@@ -131,6 +131,280 @@ export type GuideCluster = HomeImageFields & {
 
 export const guideClusters: GuideCluster[] = [
   {
+    title: "HUNGER",
+    game: "HUNGER",
+    href: "/hunger",
+    slug: "hunger",
+    kind: "game",
+    status: "active",
+    accent: "rose",
+    archiveCategory: "RPG, action, builds & combat",
+  
+    label:
+      "Walkthrough, Quests, Classes, Extraction, Professions & Cauldron",
+  
+    eyebrow:
+      "Dark Fantasy, PvPvE Extraction, Survival & Character Progression",
+  
+    hubStatus:
+      "Beginner Progression + 6 Living + 3 Expedition Maps + 9 Professions + 5 NPC Questlines + Masteries + Cauldron Unlock",
+  
+    description:
+      "Start HUNGER, choose your first Living, survive Expeditions, complete quests, learn professions, manage your Stash, develop Masteries, and unlock the Cauldron and Silver Pocket.",
+  
+    coverage: [
+      "Beginner progression, first Living, Outer Ramparts, Expedition preparation, first extraction, equipment recovery, five Mastery branches, dungeons and Prestige",
+  
+      "Extraction Balloons, 30-second countdown, Red Smoke, Deadsmoke, map discovery, death penalties, Lockbox protection, Hidden Sherpa and Alternate Escape",
+  
+      "All nine gathering and crafting professions, Scavenger, Naturalist, Conservator, Metallurgist, Outfitter, Cook, Physician, Artificer, Gunsmith, training ranks and crafting recipes",
+  
+      "All six Living including Eva, Hugo, Gabriel, Serine, Marie and Otto, Passive, Tactical and Ultimate abilities, solo recommendations, team compositions, Psyche Seeds and shared abilities",
+  
+      "Quest materials, daily and weekly deliveries, valuable keys, crafting ingredients, loot value, replacement equipment, Stash expansion and storage management",
+  
+      "Eloise, Louis, Mr Sweet, Piro and Reynauld quest progression, known prerequisites, Expedition map objectives, repeatable quests and quest completion problems",
+  
+      "Eloise quest walkthrough, Making Dough, Gavroche Family Camp, Last Embers, Mapping the Front, Bare Necessities, Votive Candle, A Touch of Bribery, all seven Down From Mount Sinai books, Cauldron and Silver Pocket",
+    ],
+  
+    image:
+      "/images/hunger/hunger-mastery-tree-overview.webp",
+    imageFit: "cover",
+    imagePosition: "center",
+    imagePadding: false,
+  
+    home: {
+      featuredHub: true,
+      featuredHubSpotlight: true,
+      featuredHubOrder: 95,
+      footerFeatured: true,
+    },
+  
+    pages: [
+      {
+        title:
+          "HUNGER Walkthrough & Beginner Guide: Quests and Progression",
+  
+        href: "/hunger",
+        type: "Guide Hub",
+  
+        description:
+          "Choose your first Living, survive your first Expedition, unlock professions, develop Masteries, recover lost equipment, and progress toward the Cauldron.",
+  
+        image:
+          "/images/hunger/hunger-mastery-tree-overview.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          spotlightMeta:
+            "First Living, Outer Ramparts, first Expedition, Making Dough, Masteries, equipment recovery, dungeons, Prestige and Cauldron",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 1,
+        },
+      },
+  
+      {
+        title:
+          "HUNGER Extraction Guide: Balloons, Red Smoke & Lockbox",
+  
+        href: "/hunger/extraction",
+        type: "Systems",
+  
+        description:
+          "Find extraction points, complete balloon departures, understand the 30-second timer and Deadsmoke, and protect valuable items with the Lockbox.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/hunger/hunger-extraction-balloon.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 584,
+  
+          spotlightMeta:
+            "Extraction Balloons, Red Smoke, Deadsmoke, 30-second countdown, Expedition maps, death penalties, Hidden Sherpa, Alternate Escape and Lockbox",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 2,
+        },
+      },
+  
+      {
+        title:
+          "HUNGER Professions Guide: Best Combinations & Crafting",
+  
+        href: "/hunger/professions",
+        type: "Systems",
+  
+        description:
+          "Compare nine gathering and crafting professions, choose complementary trades, advance profession ranks, gather resources, and unlock useful recipes.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/hunger/hunger-professions-overview.webp",
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestOrder: 585,
+  
+          spotlightMeta:
+            "Making Dough, two profession slots, three gathering professions, six crafting professions, Apprentice rank, training costs, gathering requirements and recipes",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 3,
+        },
+      },
+  
+      {
+        title:
+          "HUNGER Best Classes: All 6 Living, Abilities & Solo Picks",
+  
+        href: "/hunger/best-classes",
+        type: "Builds",
+  
+        description:
+          "Compare Eva, Hugo, Gabriel, Serine, Marie and Otto, examine their abilities, choose a Living for solo or team Expeditions, and unlock additional characters.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/hunger/hunger-eva-abilities.webp",
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestOrder: 586,
+  
+          spotlightMeta:
+            "Eva, Hugo, Gabriel, Serine, Marie, Otto, Passive, Tactical, Ultimate, solo classes, duo and trio compositions, Psyche Seeds and Prestige abilities",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 4,
+        },
+      },
+  
+      {
+        title:
+          "HUNGER Items to Keep: Quest Items, Loot & Stash Guide",
+  
+        href: "/hunger/items-to-keep",
+        type: "Systems",
+  
+        description:
+          "Check required quest materials, reserve items for repeatable deliveries, compare loot value, save useful keys and crafting ingredients, and increase Stash capacity.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/hunger/hunger-stash-reputation-lock.webp",
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestOrder: 587,
+  
+          spotlightMeta:
+            "Quest item quantities, Flour, Charcoal, Tallow Balm, valuable keys, daily and weekly deliveries, loot value, crafting materials, Stash expansion and Hunting Sling",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 5,
+        },
+      },
+  
+      {
+        title:
+          "HUNGER Quest Guide: Quest Order, NPCs & Progression",
+  
+        href: "/hunger/quests",
+        type: "Guide",
+  
+        description:
+          "Follow the five NPC questlines, check known prerequisites and required materials, combine objectives across Expedition maps, and resolve unfinished quests.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/hunger/hunger-early-quest-progression.webp",
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestOrder: 588,
+  
+          spotlightMeta:
+            "Eloise, Louis, Mr Sweet, Piro, Reynauld, quest prerequisites, Sarlat Farm, Jacques Bridge, Sombre Forest, repeatable quests and progress after death",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 6,
+        },
+      },
+  
+      {
+        title:
+          "HUNGER Eloise Quest Guide: Cauldron Unlock & All 7 Book Locations",
+  
+        href: "/hunger/eloise-quests",
+        type: "Walkthrough",
+  
+        description:
+          "Complete Eloise's questline, find the Gavroche Family Camp, retrieve the red Votive Candle, collect all seven Down From Mount Sinai books, and obtain the Silver Pocket.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/hunger/hunger-down-from-mount-sinai-objectives.webp",
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 589,
+  
+          spotlightMeta:
+            "Making Dough, Gavroche Family Camp, Last Embers, Mapping the Front, Bare Necessities, Ink In The Ashes, Votive Candle, A Touch of Bribery, seven books, Bronze, Silver and Gold Keys, Crossing The Threshold and Cauldron",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 7,
+        },
+      },
+    ],
+  },
+  {
     title: "Am I Nima",
     game: "Am I Nima",
     href: "/am-i-nima",

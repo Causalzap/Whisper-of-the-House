@@ -1,0 +1,736 @@
+import GuideQuickAnswer from "@/components/guides/GuideQuickAnswer";
+import GuideTable from "@/components/GuideTable";
+import GuideImage from "@/components/guides/GuideImage";
+
+import { getHungerQuest } from "@/data/hunger/quests";
+import { getHungerItemQuestDemands } from "@/data/hunger/items";
+
+export const lootPriorityColumns = [
+  { key: "category", label: "Item Type" },
+  { key: "priority", label: "Loot Priority" },
+  { key: "decision", label: "What to Do" },
+];
+
+export const lootPriorityRows = [
+  {
+    category: "Current quest items",
+    priority: "Very High",
+    decision: "Keep the required quantity until the quest is completed.",
+  },
+  {
+    category: "Future progression quest items",
+    priority: "High",
+    decision: "Store known requirements before unlocking the associated quests.",
+  },
+  {
+    category: "Crafting recipes",
+    priority: "High",
+    decision: "Keep useful or difficult-to-replace recipes for future profession progression.",
+  },
+  {
+    category: "Cosmetic Schemas",
+    priority: "Conditional",
+    decision: "Learn cosmetics you want to unlock or retain valuable unlearned Schemas.",
+  },
+  {
+    category: "Keys",
+    priority: "High",
+    decision: "Keep keys for relevant quest locations, locked rooms, and dungeons.",
+  },
+  {
+    category: "Backpacks and hip bags",
+    priority: "High",
+    decision: "Use them for equipment upgrades or Stash expansion before selling.",
+  },
+  {
+    category: "Lockboxes",
+    priority: "High",
+    decision: "Keep useful upgrades to your protected storage.",
+  },
+  {
+    category: "Medicines and Bloodbags",
+    priority: "High",
+    decision: "Maintain enough medical supplies for future Expeditions.",
+  },
+  {
+    category: "Armor Plates and repair tools",
+    priority: "High",
+    decision: "Keep supplies that help maintain your commonly used equipment.",
+  },
+  {
+    category: "Weapons and armor",
+    priority: "Conditional",
+    decision: "Keep equipment you can use or that offers worthwhile sale value.",
+  },
+  {
+    category: "Ammunition",
+    priority: "Conditional",
+    decision: "Prioritize ammunition for your weapons and valuable ammunition types.",
+  },
+  {
+    category: "Crafting materials",
+    priority: "Conditional",
+    decision: "Keep materials required by your quests and planned crafting recipes.",
+  },
+  {
+    category: "Food and drinks",
+    priority: "Conditional",
+    decision: "Reserve quest requirements and useful consumables.",
+  },
+  {
+    category: "Monster trophies",
+    priority: "Conditional",
+    decision: "Check quest requirements before comparing their sale value.",
+  },
+  {
+    category: "Excess valuables and common loot",
+    priority: "Low to Medium",
+    decision: "Sell when there is no remaining quest, crafting, or equipment requirement.",
+  },
+];
+
+export const questItemColumns = [
+  { key: "item", label: "Item to Keep" },
+  { key: "quantity", label: "Required Quantity" },
+  { key: "quest", label: "Quest" },
+  { key: "giver", label: "Quest Giver" },
+  { key: "note", label: "Requirement Note" },
+];
+
+export const questItemRows = getHungerItemQuestDemands()
+  .map((demand) => {
+    const quest = getHungerQuest(demand.questId);
+
+    return {
+      item: demand.item.name,
+      quantity: String(demand.quantity),
+      quest: quest?.name ?? demand.questId,
+      giver: quest?.questGiver ?? "Unknown",
+      note:
+  quest?.itemRequirementsComplete === false
+    ? "Check for additional items"
+    : demand.status === "cross-checked"
+      ? "—"
+      : "Check quantity in Quest Journal",
+    };
+  });
+
+export const repeatableItemColumns = [
+  { key: "item", label: "Item" },
+  { key: "quantity", label: "Quantity per Quest" },
+  { key: "quest", label: "Quest" },
+  { key: "giver", label: "Quest Giver" },
+  { key: "frequency", label: "Frequency" },
+  { key: "note", label: "Requirement Note" },
+];
+
+export const repeatableItemRows = getHungerItemQuestDemands({
+  includeRepeatable: true,
+})
+  .filter((demand) => demand.repeatable)
+  .map((demand) => {
+    const quest = getHungerQuest(demand.questId);
+
+    const category = quest?.category;
+
+    const frequency =
+      category === "daily"
+        ? "Daily"
+        : category === "weekly"
+          ? "Weekly"
+          : category === "monthly"
+            ? "Monthly"
+            : "Repeatable";
+
+    return {
+      item: demand.item.name,
+      quantity: String(demand.quantity),
+      quest: quest?.name ?? demand.questId,
+      giver: quest?.questGiver ?? "Unknown",
+      frequency,
+      note:
+  quest?.itemRequirementsComplete === false
+    ? "Check for additional items"
+    : demand.status === "cross-checked"
+      ? "—"
+      : "Check quantity in Quest Journal",
+    };
+  });
+
+export const craftingMaterialColumns = [
+  { key: "profession", label: "Crafting Profession" },
+  { key: "materials", label: "Materials to Prioritize" },
+  { key: "purpose", label: "Main Use" },
+];
+
+export const craftingMaterialRows = [
+  {
+    profession: "Metallurgist",
+    materials: "Metal bars and melee weapon components",
+    purpose: "Melee weapons",
+  },
+  {
+    profession: "Outfitter",
+    materials: "Textiles, leather, twine, and equipment components",
+    purpose: "Armor, bags, and storage equipment",
+  },
+  {
+    profession: "Physician",
+    materials: "Herbs and medical ingredients",
+    purpose: "Medicines, Bloodbags, and antidotes",
+  },
+  {
+    profession: "Cook",
+    materials: "Food ingredients, herbs, and spices",
+    purpose: "Food and drinks",
+  },
+  {
+    profession: "Artificer",
+    materials: "Mechanisms and relevant tool components",
+    purpose: "Tools and equipment maintenance supplies",
+  },
+  {
+    profession: "Gunsmith",
+    materials: "Gunpowder and firearm components",
+    purpose: "Firearms and ammunition",
+  },
+];
+
+export const stashExpansionColumns = [
+  { key: "equipment", label: "Expansion Equipment" },
+  { key: "storage", label: "Storage Type" },
+  { key: "decision", label: "When to Use It" },
+];
+
+export const stashExpansionRows = [
+  {
+    equipment: "Backpack",
+    storage: "General item storage",
+    decision: "Use when materials, consumables, and quest items occupy most of your Stash.",
+  },
+  {
+    equipment: "Hip Bag",
+    storage: "General item storage",
+    decision: "Use spare compatible bags to fill available expansion slots.",
+  },
+  {
+  equipment: "Weapon Sling (e.g. Hunting Sling)",
+  storage: "Weapon storage",
+  decision: "Use when weapon storage is your main limitation.",
+},
+  {
+    equipment: "Larger compatible bag",
+    storage: "Depends on the equipped bag",
+    decision: "Replace a smaller expansion bag when you obtain a better one.",
+  },
+];
+
+export const inventoryProblemColumns = [
+  { key: "problem", label: "Problem" },
+  { key: "check", label: "What to Check" },
+  { key: "action", label: "What to Do" },
+];
+
+export const inventoryProblemRows = [
+  {
+    problem: "Your Stash is full of quest materials",
+    check: "Which quests are complete, active, or still upcoming?",
+    action: "Reserve remaining requirements and remove unnecessary surplus.",
+  },
+  {
+    problem: "You cannot install another expansion bag",
+    check: "Are additional expansion slots unlocked?",
+    action: "Increase your reputation with Louis.",
+  },
+  {
+    problem: "You have general storage but no weapon space",
+    check: "Are your expansion slots filled only with ordinary bags?",
+    action: "Use a compatible weapon sling for additional weapon storage.",
+  },
+  {
+    problem: "You have no space for newly extracted loot",
+    check: "Are unused weapons, duplicate equipment, or low-priority materials filling the Stash?",
+    action: "Sell surplus items or install a spare expansion bag.",
+  },
+  {
+    problem: "You sold an item needed for a later quest",
+    check: "Can the item be purchased or obtained during another Expedition?",
+    action: "Reacquire the required quantity and reserve future quest materials.",
+  },
+  {
+    problem: "A crafting recipe is taking up storage space",
+    check: "Can your current Living discover the recipe?",
+    action: "Discover it when eligible or retain it for planned profession progression.",
+  },
+  {
+    problem: "A valuable item sells for less than expected",
+    check: "Are you comparing its base value with the vendor's actual offer?",
+    action: "Check the current selling price before completing the transaction.",
+  },
+];
+
+<section id="quick-answer" className="scroll-mt-24">
+
+<GuideQuickAnswer title="What Items Should You Keep in HUNGER?">
+  Keep items required by current and upcoming quests, valuable crafting recipes,
+  useful keys, spare bags for Stash expansion, and equipment needed for your
+  next Expeditions. Sell excess materials and equipment only after checking
+  their remaining quest and crafting uses. When your inventory is full,
+  compare the value of each occupied slot rather than judging loot by rarity
+  alone.
+</GuideQuickAnswer>
+
+</section>
+
+A stack of Flour may occupy Stash space for several Expeditions before you need it for Making Dough. Selling it immediately provides currency, but collecting the required quantity again costs time.
+
+Apply the same decision to other loot in **HUNGER**: reserve what you need for unfinished quests and planned recipes, then sell the excess once you have accounted for its remaining uses.
+
+<section id="loot-priority" className="scroll-mt-24">
+
+## Which Items Should You Always Keep in HUNGER?
+
+Prioritize loot according to what it allows you to accomplish after returning to the Château.
+
+An inexpensive item that completes a progression quest can be more useful than a rare item that only provides additional currency.
+
+<GuideTable
+  columns={lootPriorityColumns}
+  rows={lootPriorityRows}
+/>
+
+### What Should You Loot First When Your Backpack Is Full?
+
+When deciding whether to replace an item in your inventory, ask these questions in order:
+
+1. Does either item complete a current quest?
+2. Is either item required for an upcoming progression quest?
+3. Would either item be difficult to replace?
+4. Can either item improve your equipment or Stash?
+5. Does either item support your planned crafting recipes?
+6. Which remaining item offers the better value for its occupied storage space?
+
+Do not discard an important quest material simply because you discover a higher-rarity item.
+
+If neither item has an important progression or equipment use, compare their actual selling value and the number of units you can carry.
+
+</section>
+
+<section id="quest-items-to-keep" className="scroll-mt-24">
+
+## Which Quest Items Should You Save for Later?
+
+Saving materials before their associated quests become available can reduce the number of Expeditions needed to progress.
+
+For early Eloise quests, pay particular attention to Flour, Charcoal, Damp Rag, Tallow Balm, and Saltpetre.
+
+Other early quest chains introduce requirements such as Fresh Egg, Tavern Wine, Thin Mead, and Longboy.
+
+Keep these materials until you have completed their associated quests rather than assuming they are ordinary vendor loot.
+
+Items needed for an active quest display a yellow exclamation mark. Hover over the item to see which quest requires it.
+
+<GuideImage
+  src="/images/hunger/hunger-quest-item-indicator.webp"
+  alt="HUNGER Tallow Balm with a yellow quest indicator showing that it is needed for Bare Necessities"
+  width={898}
+  height={538}
+  caption="The yellow exclamation mark and Needed for tooltip identify Tallow Balm as a required item for Bare Necessities."
+/>
+
+An item without a quest indicator may still be needed for a quest you have not unlocked yet. Check upcoming requirements before selling unfamiliar materials.
+
+### One-Time Quest Items and Required Quantities
+
+Each quantity applies to an individual quest. Reserve the materials needed for your unfinished objectives rather than keeping every requested item indefinitely.
+
+<GuideTable
+  columns={questItemColumns}
+  rows={questItemRows}
+/>
+
+Books, field samples, clues, and other location-specific objectives may require separate quest interactions. Check the quantity in your current Quest Journal before selling materials reserved for an unfinished task.
+
+### When Can You Sell Quest Materials?
+
+Keep ordinary materials needed by quests you intend to complete. Flour, Charcoal, and the supplies for Bare Necessities are useful examples because you can collect them before their corresponding deliveries become available.
+
+After submitting a quest, check whether another unfinished task or planned recipe uses the same material. Sell only the quantity beyond those remaining requirements.
+
+</section>
+
+<section id="repeatable-quest-items" className="scroll-mt-24">
+
+## Which Items Should You Keep for Daily and Weekly Quests?
+
+Repeatable quests provide another reason to retain ordinary materials and monster trophies.
+
+Items that are inexpensive when sold individually can still be useful if you regularly complete the tasks that require them.
+
+Grey Ham, Distilled Water, Canvas Patch, Twine Ball, and certain trophies are examples of materials worth checking before selling.
+
+<GuideTable
+  columns={repeatableItemColumns}
+  rows={repeatableItemRows}
+/>
+
+The quantities shown apply to the individual quests, not to every future repetition.
+
+### How Many Repeatable Quest Items Should You Store?
+
+Reserve enough materials for the repeatable quests you expect to complete next. Multiply the required quantity only when you deliberately want supplies for additional cycles and have enough spare Stash capacity.
+
+For example, a player who rarely completes daily deliveries gains little from keeping several weeks of their materials while running out of space for equipment.
+
+</section>
+
+<section id="loot-value" className="scroll-mt-24">
+
+## How Do You Tell Which Loot Is Worth Selling?
+
+Rarity is useful when identifying potentially valuable loot, but it does not tell you how efficiently an item uses your inventory space.
+
+HUNGER uses three currencies:
+
+- **100 Copper = 1 Silver**
+- **100 Silver = 1 Gold**
+- **10,000 Copper = 1 Gold**
+
+Currency is automatically converted between these denominations.
+
+When comparing loot, check the number of units you actually have and how much space those units occupy.
+
+### Compare Stack Value, Not Just Individual Item Value
+
+Suppose one material can be sold for 20 Copper per unit and you are carrying ten units in one occupied inventory slot.
+
+That stack would be worth 200 Copper, or 2 Silver, at that selling price.
+
+Another item that sells for 1 Silver and cannot be stacked provides less sale value for the same storage space.
+
+You can use the following calculation:
+
+**Occupied slot value = Total current sale value ÷ Number of occupied slots**
+
+Use the quantity you are actually carrying, not the maximum possible stack size.
+
+A material that can hold 20 units in a stack is not worth the value of 20 units if you have only found two.
+
+### Is Base Item Value the Same as the Vendor's Selling Price?
+
+No. An item's listed value is not necessarily the amount a particular merchant will pay you.
+
+Vendor offers, available stock, and purchase prices can differ.
+
+Check the price displayed in the current transaction before deciding which merchant to use.
+
+An item may also cost considerably more to purchase again than the amount you receive when selling it.
+
+For equipment and consumables that you use regularly, compare their replacement cost with their immediate sale value.
+
+</section>
+
+<section id="keys-and-recipes" className="scroll-mt-24">
+
+## Should You Keep Keys, Crafting Recipes, and Schemas?
+
+These items deserve additional attention because their usefulness often extends beyond their immediate selling price.
+
+### Which Keys Should You Keep?
+
+Keep keys associated with locations you plan to visit.
+
+Bronze Keys, Silver Keys, and Gold Keys provide access to different locked locations. More specialized keys, such as the Jacques Folly Key, Undercroft Key, and Bloodbox Key, are worth retaining when you intend to explore their associated areas.
+
+Before selling a key, consider whether it is needed for:
+
+- An unfinished quest.
+- A locked location you have already discovered.
+- A future dungeon run.
+- Access to potentially valuable loot.
+
+A key with a high selling price may provide more value when used for an important progression objective.
+
+Check its remaining uses before planning another visit to a locked location.
+
+Do not assume that every key has the same number of uses or opens the same type of container.
+
+### Should You Keep Crafting Recipes?
+
+Keep recipes associated with your chosen profession or equipment you intend to produce later.
+
+A recipe may be useful even when your current profession skill is too low to craft its item.
+
+Selling it immediately can leave you searching for another copy when you eventually meet the crafting requirements.
+
+If you find a recipe for a profession you do not intend to develop, consider its rarity, alternative uses, and actual sale value before deciding whether it deserves permanent storage.
+
+### Are Cosmetic Schemas the Same as Crafting Recipes?
+
+No.
+
+Crafting Recipes provide access to craftable items, while Cosmetic Schemas unlock appearance options for characters or equipment.
+
+Keep or learn Cosmetic Schemas according to the appearances you want to unlock.
+
+Do not reserve every cosmetic item simply because you are developing a crafting profession.
+
+### What Should You Do With Maps and Missives?
+
+Study Maps and read Missives at the Château to add their information to your Compendium instead of leaving useful documents unused in your Stash.
+
+</section>
+
+<section id="consumables-and-equipment" className="scroll-mt-24">
+
+## Which Medicines, Equipment, and Consumables Are Worth Keeping?
+
+Equipment and consumables have two types of value: the currency you can receive by selling them and the future purchases they can help you avoid.
+
+Before selling useful supplies, consider what you will need to prepare your next few Expeditions.
+
+### Medicines and Bloodbags
+
+Maintain a supply of healing items that suits your usual Expedition length.
+
+Ampoules, Bloodbags, and antidotes are worth keeping when you regularly use them.
+
+A medical item that prevents you from purchasing another replacement can be more valuable than the currency you receive for selling it.
+
+Remember that certain medical supplies also appear in quest requirements.
+
+For example, a Sealed Bloodbag is associated with Piro's progression, so check your remaining tasks before using or selling one.
+
+### Armor Plates and Repair Tools
+
+Armor Plates and Tongs can help you maintain equipment rather than replacing it after every difficult encounter.
+
+Keep enough supplies to support your commonly used armor.
+
+If you already have more repair materials than you expect to consume, sell the excess when their storage cost becomes greater than their usefulness.
+
+### Weapons and Armor
+
+Retain equipment that supports your preferred loadouts and a small selection of replacements.
+
+A weapon does not need to be rare to be useful after an unsuccessful Expedition.
+
+However, storing every weapon you find can quickly fill your dedicated weapon spaces.
+
+When comparing duplicates, consider which weapon you are actually likely to use and how difficult it would be to replace.
+
+Sell equipment that does not support your planned loadouts or quest requirements.
+
+### Ammunition
+
+Prioritize ammunition that matches weapons you regularly carry.
+
+Heavy Ammunition and Exotic Ammunition may also deserve attention because of their potential sale value and quest requirements.
+
+If you do not use the corresponding weapons, check upcoming quests before deciding whether to retain or sell the ammunition.
+
+### Food and Drinks
+
+Keep consumables that provide benefits you regularly use during Expeditions.
+
+Reserve any quantities required by current or upcoming quests before consuming them.
+
+For example, Tavern Wine and Thin Mead are needed for Sweet Lubrication. Drinking those items immediately can delay the associated quest.
+
+Extra consumables that you rarely use are reasonable candidates for sale once their quest requirements have been satisfied.
+
+</section>
+
+<section id="crafting-materials" className="scroll-mt-24">
+
+## Which Crafting Materials Should You Keep in HUNGER?
+
+You do not need to retain every crafting material simply because it belongs to the crafting system.
+
+Start with your selected professions and the recipes you intend to produce.
+
+<GuideTable
+  columns={craftingMaterialColumns}
+  rows={craftingMaterialRows}
+/>
+
+These are broad material priorities. Check the exact ingredients listed by your intended recipes before deciding how much to store.
+
+### Should You Keep Materials for Professions You Do Not Have?
+
+Keep them when they are needed for a quest, a planned future recipe, or a useful trade with another player.
+
+Otherwise, prioritize materials that support your existing professions.
+
+A player developing Outfitter may benefit from keeping textiles and leather while selling unrelated materials that have no immediate use.
+
+Similarly, a Gunsmith should reserve the components needed for planned firearm and ammunition recipes rather than filling the entire Stash with ingredients for every other trade.
+
+### Should You Keep Raw or Refined Materials?
+
+Prioritize the ingredients required by your planned recipes. Keep raw resources when you intend to refine them, and retain finished materials when they are ready for your next crafting project.
+
+Avoid filling your Stash with large reserves of both forms unless you have a specific production goal.
+
+### Are Monster Trophies Worth Keeping?
+
+Some monster drops have progression or repeatable quest requirements.
+
+Before selling Waif Heads, Dreg Heads, Shambler Hands, Bloat Spines, and other trophies, check their associated quests in the item lists above.
+
+Once you have reserved the required quantities, compare the remaining trophies by their stack value and actual selling price.
+
+Common trophies are not automatically worthless, but they should not displace important quest materials or useful equipment just because you encounter them frequently.
+
+</section>
+
+<section id="stash-expansion" className="scroll-mt-24">
+
+## How Do You Increase Stash Size in HUNGER?
+
+Your Stash can be expanded by installing compatible bags into its expansion slots.
+
+Speak to **Louis** in the Outer Ramparts to access your Stash and inspect the available expansion slots.
+
+At Neutral reputation, the starting Stash provides:
+
+- 70 general item spaces.
+- 25 weapon spaces.
+- 4 expansion slots.
+
+The expansion slots allow you to increase storage using suitable bags rather than relying permanently on the initial capacity.
+
+### How Do You Add Bags to Your Stash?
+
+1. Return to the Château with a compatible spare bag.
+2. Speak to Louis and open your Item Stash.
+3. Open Expand Storage using the plus icon beside your storage capacity.
+4. Select an available expansion slot.
+5. Choose a compatible bag from the available equipment options.
+6. Check the resulting General Storage and Weapon Storage capacities.
+
+A bag installed in your Stash is no longer available to use as your Expedition backpack.
+
+Keep suitable carrying equipment for your next run instead of placing every available bag into storage.
+
+<GuideTable
+  columns={stashExpansionColumns}
+  rows={stashExpansionRows}
+/>
+
+### How Do You Unlock More Stash Expansion Slots?
+
+Increase your reputation with Louis.
+
+Completing his quests and trading with him can help develop that reputation.
+
+As you reach higher reputation tiers with Louis, additional expansion slots become available. Check the locked slots to see which reputation level is required.
+
+<GuideImage
+  src="/images/hunger/hunger-stash-reputation-lock.webp"
+  alt="HUNGER Stash expansion slots with equipped bags and a Reputation Level IV unlock requirement"
+  width={1155}
+  height={482}
+  caption="Equip compatible bags to expand your Stash. Locked expansion slots display their required reputation level."
+/>
+
+If increasing your Stash is an important early goal, directing some of your routine transactions toward Louis can be useful.
+
+Compare the immediate financial benefit of selling elsewhere against the longer-term benefit of unlocking additional storage.
+
+### Can You Increase Weapon Storage Instead of General Storage?
+
+Yes. Compatible weapon slings, such as the Hunting Sling, can provide additional weapon spaces when equipped in Stash expansion slots.
+
+<GuideImage
+  src="/images/hunger/hunger-stash-weapon-sling.webp"
+  alt="HUNGER Expand Storage menu showing Hunting Sling as a selectable stash expansion item"
+  width={788}
+  height={619}
+  caption="Select Hunting Sling from the available equipment options when configuring your Stash expansion slots."
+/>
+
+Replacing an ordinary bag with a weapon sling can reduce your General Storage while increasing Weapon Storage.
+
+Check both capacities after changing your expansion equipment. If ordinary item space is already limited, the additional weapon storage may not be worth sacrificing an existing bag.
+
+### Should You Sell Spare Backpacks?
+
+Not immediately if you still have unused expansion slots.
+
+Check whether the backpack can improve your Stash or replace a smaller bag you are currently using.
+
+Once your available expansion slots are filled, compare the spare backpack against your current storage equipment.
+
+Sell inferior duplicates when you no longer need them for carrying equipment or expanding storage.
+
+</section>
+
+<section id="stash-management" className="scroll-mt-24">
+
+## What Should You Do When Your Stash Is Full?
+
+<GuideImage
+  src="/images/hunger/hunger-stash-capacity-full.webp"
+  alt="HUNGER Item Stash showing General Storage at its maximum capacity of 196 out of 196"
+  width={609}
+  height={517}
+  caption="When General Storage reaches its capacity, free up occupied slots or increase your Stash size."
+/>
+
+A full Stash does not always mean that you need more bags.
+
+It may mean that you are keeping items without a clear future use.
+
+Start by separating your stored equipment into four groups:
+
+- Materials needed for unfinished quests.
+- Ingredients needed for planned crafting.
+- Equipment and consumables needed for future Expeditions.
+- Items that no longer have an important use.
+
+The fourth group should be the first place to look when freeing up space.
+
+### What Should You Sell First?
+
+Start with items that have no remaining quest, crafting, or equipment purpose.
+
+Typical candidates include:
+
+- Excess common materials.
+- Weapons you do not intend to use.
+- Inferior duplicate armor.
+- Unnecessary ammunition types.
+- Monster trophies beyond your remaining quest requirements.
+- Extra consumables that do not support your playstyle.
+
+Do not automatically sell a rare item before checking whether it is difficult to replace or needed for a later quest.
+
+### Is Your Stash Shared Between Living?
+
+No. Each Living has its own Stash. Reserve quest materials, crafting ingredients, and replacement equipment for the character that needs them.
+
+### How Much Replacement Equipment Should You Keep?
+
+Keep enough compatible weapons, ammunition, armor, and supplies to assemble another loadout after a failed Expedition. Remove inferior duplicates that you would not actually equip.
+
+If your equipment reserve is already exhausted, focus on [recovering after an unsuccessful Expedition](/hunger#recover-after-death).
+
+</section>
+
+<section id="inventory-problems" className="scroll-mt-24">
+
+## Why Are You Running Out of Storage in HUNGER?
+
+Check whether the problem comes from locked expansion slots, the wrong type of storage, or unnecessary items occupying your existing space.
+
+<GuideTable
+  columns={inventoryProblemColumns}
+  rows={inventoryProblemRows}
+/>
+
+If most of your Stash is filled with materials for completed quests, selling the surplus may solve the problem more efficiently than buying another expensive backpack.
+
+If your remaining equipment and materials are all useful, focus on unlocking additional expansion slots with Louis.
+
+</section>

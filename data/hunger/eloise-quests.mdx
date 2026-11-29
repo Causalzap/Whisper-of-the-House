@@ -1,0 +1,1051 @@
+import GuideQuickAnswer from "@/components/guides/GuideQuickAnswer";
+import GuideTable from "@/components/GuideTable";
+import GuideImage from "@/components/guides/GuideImage";
+
+import {
+  hungerStoryQuests,
+  getHungerQuest,
+} from "@/data/hunger/quests";
+
+import { getHungerItem } from "@/data/hunger/items";
+
+export const eloiseRouteDetails = {
+  "a-warm-welcome": {
+    destination: "Château",
+    goal: "Meet the required residents and return to Eloise.",
+  },
+  "making-dough": {
+    destination: "Sarlat Farm",
+    goal: "Collect Flour and unlock professions.",
+  },
+  "the-gavroche-family": {
+    destination: "Jacques Bridge",
+    goal: "Discover the family camp north of Gentle Hand Inn.",
+  },
+  "last-embers": {
+    destination: "Sombre Forest or other suitable loot locations",
+    goal: "Collect Charcoal.",
+  },
+  "mapping-the-front": {
+    destination: "Sarlat Farm",
+    goal: "Locate Gunline Fort and inspect the tactical map.",
+  },
+  "bare-necessities": {
+    destination: "Jacques Bridge",
+    goal: "Collect medical crafting materials, preferably around Camp Lazaret.",
+  },
+  "ink-in-the-ashes": {
+    destination: "Château",
+    goal: "Speak to Mr Sweet about Eloise's request for books.",
+  },
+  "pushing-back-the-shadows": {
+    destination: "Sarlat Farm",
+    goal: "Retrieve the red Votive Candle from the chapel.",
+  },
+  "a-touch-of-bribery": {
+  destination: "Mr Sweet at the Château",
+  goal: "Deliver Opium, an Opium Pipe, and a China Bowl.",
+},
+  "down-from-mount-sinai": {
+    destination: "All three Expedition maps",
+    goal: "Retrieve seven books after completing Mr Sweet's favor.",
+  },
+  "crossing-the-threshold": {
+    destination: "Château Bridge",
+    goal: "Speak to Prelate Castiel and return to Eloise.",
+  },
+};
+
+export const eloiseRouteColumns = [
+  { key: "quest", label: "Quest" },
+  { key: "destination", label: "Destination" },
+  { key: "goal", label: "What to Do" },
+];
+
+export const eloiseRouteRows = hungerStoryQuests
+  .filter((quest) => quest.questGiver === "Eloise")
+  .sort(
+    (a, b) =>
+      (a.chainOrder ?? Number.MAX_SAFE_INTEGER) -
+      (b.chainOrder ?? Number.MAX_SAFE_INTEGER)
+  )
+  .flatMap((quest) => {
+    const briberyQuest = getHungerQuest("a-touch-of-bribery");
+
+    return quest.id === "down-from-mount-sinai" && briberyQuest
+      ? [briberyQuest, quest]
+      : [quest];
+  })
+  .map((quest) => ({
+    quest: quest.name,
+    destination:
+      eloiseRouteDetails[quest.id]?.destination ??
+      quest.maps?.join(", ") ??
+      "Check Quest Journal",
+    goal:
+      eloiseRouteDetails[quest.id]?.goal ??
+      "Check the current objectives.",
+  }));
+
+
+export const eloiseMaterialLocations = {
+  flour: "Flour sacks, storehouses, sheds, and Garnier's Windmill",
+  charcoal: "Ash piles and stoves, especially around Cutter's Hamlet",
+  "damp-rag": "Medical camps and suitable loot containers",
+  "tallow-balm": "Physician's Cabinets and defeated Hunger",
+  saltpetre: "Tooling Bins and military supply locations",
+  opium: "Valuable loot containers and Fort Sang Rouge",
+  "opium-pipe": "Bullion Boxes and Fort Sang Rouge",
+  "china-bowl": "Wall Cabinets and wealthier residences",
+};
+
+export const buildEloiseMaterialRows = (questId) => {
+  const quest = getHungerQuest(questId);
+
+  if (!quest || quest.status === "needs-review") {
+    return [];
+  }
+
+  return (quest.requiredItems ?? []).flatMap((requirement) => {
+    const item = getHungerItem(requirement.itemId);
+
+    if (!item) {
+      return [];
+    }
+
+    return [
+      {
+        item: item.name,
+        quantity: String(requirement.quantity),
+        location:
+          eloiseMaterialLocations[requirement.itemId] ??
+          "Check the Quest Journal.",
+      },
+    ];
+  });
+};
+
+export const bareNecessitiesColumns = [
+  { key: "item", label: "Medical Material" },
+  { key: "quantity", label: "Required Quantity" },
+  { key: "location", label: "Suggested Loot Sources" },
+];
+
+export const bareNecessitiesRows =
+  buildEloiseMaterialRows("bare-necessities");
+
+export const briberyMaterialColumns = [
+  { key: "item", label: "Item" },
+  { key: "quantity", label: "Required Quantity" },
+  { key: "location", label: "Where to Search" },
+];
+
+export const briberyMaterialRows =
+  buildEloiseMaterialRows("a-touch-of-bribery");
+
+export const mountSinaiBookColumns = [
+  { key: "book", label: "Required Book" },
+  { key: "map", label: "Expedition Map" },
+  { key: "location", label: "Location" },
+  { key: "search", label: "Where to Look Inside" },
+  { key: "key", label: "Key Preparation" },
+];
+
+export const mountSinaiBookRows = [
+  {
+    book: "Census of 1806",
+    map: "Sarlat Farm",
+    location: "Garnier's Farmhouse",
+    search: "Ledger desk inside the upstairs rooms",
+    key: "Bring a Bronze Key and Gold Key",
+  },
+  {
+    book: "Course in Agriculture - Rozier",
+    map: "Sarlat Farm",
+    location: "Garnier's Windmill",
+    search: "Desk near a window in an upper locked room",
+    key: "Bring a Silver Key",
+  },
+  {
+    book: "Catechisme of Christian Doctrine, 1567",
+    map: "Sarlat Farm",
+    location: "Chapel of Weeping Virgins",
+    search: "Altar area and nearby tables inside the chapel",
+    key: "Check access requirements on arrival",
+  },
+  {
+    book: "The Spirit of the Laws - Montesquieu",
+    map: "Jacques Bridge",
+    location: "Jacques Bridge tower",
+    search: "Desk near the top of the tower",
+    key: "Check access requirements on arrival",
+  },
+  {
+    book: "Natural History, General and Particular - Buffon",
+    map: "Jacques Bridge",
+    location: "Carriage House",
+    search: "Upstairs fireplace mantel",
+    key: "Check access requirements on arrival",
+  },
+  {
+    book: "Codex Medicamentarius",
+    map: "Sombre Forest",
+    location: "Outskirts Quarantine Camp",
+    search: "Ledger desk inside a large medical tent",
+    key: "Consider bringing a Bronze Key; check the desk's lock",
+  },
+  {
+    book: "Course in Civil Architecture - Rondelet",
+    map: "Sombre Forest",
+    location: "Black Wood Mill",
+    search: "Crates beside the ledger desk upstairs",
+    key: "Check access requirements on arrival",
+  },
+];
+
+
+export const eloiseProblemColumns = [
+  { key: "problem", label: "Problem" },
+  { key: "check", label: "What to Check" },
+  { key: "solution", label: "What to Do" },
+];
+
+export const eloiseProblemRows = [
+  {
+    problem: "Eloise has no new quest",
+    check: "Have you submitted your completed tasks?",
+    solution:
+      "Check unfinished Eloise objectives and speak to her again.",
+  },
+  {
+    problem: "You cannot find enough Flour",
+    check: "Have you searched Garnier's Windmill and nearby storage containers?",
+    solution:
+      "Search flour sacks and other buildings before returning to the Château.",
+  },
+  {
+    problem: "The Gavroche Family objective is incomplete",
+    check: "Have you reached the family camp itself?",
+    solution:
+      "Search the wooded hills north of Gentle Hand Inn until the discovery objective updates.",
+  },
+  {
+    problem: "You cannot complete Mapping the Front",
+    check: "Have you interacted with the tactical map inside Gunline Fort?",
+    solution:
+      "Inspect the map in the medical tent and extract successfully.",
+  },
+  {
+    problem: "Bare Necessities is taking too long",
+    check: "Which of the three materials is still missing?",
+    solution:
+      "Search the appropriate loot containers instead of repeatedly searching unrelated locations.",
+  },
+  {
+    problem: "You cannot find the red Votive Candle",
+    check: "Are you inside the correct chapel?",
+    solution:
+      "Search the top of the cabinet near the church benches.",
+  },
+  {
+    problem: "Mr Sweet has not offered A Touch of Bribery",
+    check: "Have you completed the library conversation and remaining Eloise tasks?",
+    solution:
+      "Finish Pushing Back the Shadows and check Mr Sweet again.",
+  },
+  {
+    problem: "Down From Mount Sinai is unavailable",
+    check: "Have you completed A Touch of Bribery?",
+    solution:
+      "Submit the requested items to Mr Sweet and return to Eloise.",
+  },
+  {
+    problem: "You cannot reach a book",
+    check: "Is its room locked?",
+    solution:
+      "Bring the appropriate key and search the designated room.",
+  },
+  {
+    problem: "You collected a book but its objective is unfinished",
+    check: "Did you use the quest interaction and extract successfully?",
+    solution:
+      "Check the remaining objective before returning to the location.",
+  },
+  {
+    problem: "You still cannot enter the Cauldron",
+    check: "Have you finished the book quest and spoken to Prelate Castiel?",
+    solution:
+      "Complete the remaining Crossing The Threshold dialogue and return to Eloise.",
+  },
+];
+
+<section id="quick-answer" className="scroll-mt-24">
+
+<GuideQuickAnswer title="How Do You Unlock the Cauldron in HUNGER?">
+  Progress Eloise's quests from A Warm Welcome through Down From Mount Sinai.
+  Complete A Touch of Bribery for Mr Sweet when it becomes available, collect
+  all seven required books across Sarlat Farm, Jacques Bridge, and Sombre
+  Forest, then follow Crossing The Threshold by speaking to Prelate Castiel
+  at the Château Bridge and returning to Eloise. Completing her final quest
+  also rewards you with the Silver Pocket Lockbox.
+</GuideQuickAnswer>
+
+</section>
+
+Eloise's requests begin with introductions and ordinary material deliveries. Later, you must locate a family camp, inspect a military map, retrieve a candle, and collect seven books from buildings across all three Expedition regions.
+
+The final stages depend on Mr Sweet's favor and a conversation with Prelate Castiel at the Château Bridge. Reserve useful keys during your earlier Expeditions so locked book locations do not delay your progress.
+
+<section id="eloise-quest-order" className="scroll-mt-24">
+
+## What Is the Eloise Quest Order in HUNGER?
+
+Eloise has ten main story quests. A Touch of Bribery, given by Mr Sweet,
+is also required for her later progression.
+
+<GuideTable
+  columns={eloiseRouteColumns}
+  rows={eloiseRouteRows}
+/>
+
+A Touch of Bribery is the main departure from Eloise's own requests. Mr Sweet needs three items before helping her locate the books. Complete whichever objectives are currently available, then return to the appropriate quest giver.
+
+For the other four NPC questlines, see the [HUNGER quest progression
+guide](/hunger/quests).
+
+</section>
+
+<section id="materials-to-save" className="scroll-mt-24">
+
+## What Items Should You Save for Eloise's Quests?
+
+Start collecting Flour, Charcoal, and medical crafting materials
+during your early Expeditions.
+
+Reserve Opium, an Opium Pipe, and a China Bowl for Mr Sweet's later
+request. Keep Bronze, Silver, and Gold Keys for the book collection
+stage.
+
+The Votive Candle and the seven books require separate location-based
+quest interactions.
+
+For exact material requirements and items needed by other NPCs,
+check the [HUNGER quest items to keep guide](/hunger/items-to-keep).
+
+</section>
+
+<section id="a-warm-welcome" className="scroll-mt-24">
+
+## How Do You Complete A Warm Welcome?
+
+Speak to Eloise near the main gate in the Outer Ramparts.
+
+<GuideImage
+  src="/images/hunger/hunger-a-warm-welcome-quest.webp"
+  alt="HUNGER Eloise offering the A Warm Welcome quest in the Outer Ramparts"
+  width={932}
+  height={680}
+  caption="Speak to Eloise and select A Warm Welcome to begin your quest progression."
+/>
+
+She introduces the residents you need to meet before beginning normal
+Expeditions.
+
+To complete the quest:
+
+1. Select A Warm Welcome when speaking to Eloise.
+2. Meet Louis.
+3. Meet Piro.
+4. Meet Reynauld.
+5. Return to Eloise after completing the required introductions.
+
+If Eloise will not complete A Warm Welcome, check which introductory conversation remains unfinished. You only need to meet the requested residents before returning to her.
+
+</section>
+
+<section id="making-dough" className="scroll-mt-24">
+
+## How Do You Complete Making Dough in HUNGER?
+
+Making Dough requires **10 Flour** in the Open Beta.
+
+Completing this quest unlocks gathering and crafting professions.
+
+<GuideImage
+  src="/images/hunger/hunger-early-quest-progression.webp"
+  alt="HUNGER Making Dough quest journal showing the requirement to find 10 Flour and recommending Garnier's Windmill"
+  width={856}
+  height={598}
+  caption="Making Dough requires 10 Flour. Eloise recommends searching storehouses, sheds, settlements, and Garnier's Windmill."
+/>
+
+### Where Can You Find Flour?
+
+Eloise recommends searching buildings used for storing food and other
+supplies.
+
+Look around:
+
+- Flour sacks.
+- Storehouses.
+- Sheds.
+- Residential buildings and settlements.
+- Garnier's Windmill.
+
+Sarlat Farm is a useful destination because Garnier's Windmill provides
+a specific location to investigate when ordinary buildings do not
+provide enough Flour.
+
+### Where Is Garnier's Windmill?
+
+Garnier's Windmill is located in Sarlat Farm. Study your Sarlat Farm Map
+at the Château before departing so you can identify the landmark during
+the Expedition.
+
+Search the windmill and surrounding storage areas for Flour.
+
+<GuideImage
+  src="/images/hunger/hunger-making-dough-flour.webp"
+  alt="HUNGER Flour crafting material marked as needed for Making Dough"
+  width={553}
+  height={244}
+  caption="Flour is a common crafting material required for Making Dough."
+/>
+
+You are collecting ordinary material loot, not completing a mandatory
+interaction with the windmill itself.
+
+If you obtain all ten units from other suitable containers, return to
+Eloise rather than continuing to the windmill unnecessarily.
+
+### What Does Making Dough Unlock?
+
+Return to Eloise with the required Flour to unlock professions.
+
+You can then [learn your first professions](/hunger/professions) from
+the available trainers at the Château.
+
+</section>
+
+<section id="the-gavroche-family" className="scroll-mt-24">
+
+## Where Is the Gavroche Family Camp in HUNGER?
+
+The Gavroche Family takes you to **Jacques Bridge**.
+
+The objective is to locate the family's camp high in the hills, directly north of **The Gentle Hand Inn**.
+
+<GuideImage
+  src="/images/hunger/hunger-gavroche-family-quest.webp"
+  alt="HUNGER The Gavroche Family quest journal describing the camp north of The Gentle Hand Inn on Jacques Bridge"
+  width={805}
+  height={552}
+  caption="The quest description directs you into the hills directly north of The Gentle Hand Inn."
+/>
+
+To find it:
+
+1. Accept The Gavroche Family from Eloise.
+2. Enter Jacques Bridge.
+3. Locate Gentle Hand Inn on your map.
+4. Search uphill through the wooded area north of the inn.
+5. Approach the camp and check whether the discovery objective completes.
+
+The inn is a useful navigation landmark, but reaching it alone does not
+complete the quest.
+
+Continue toward the encampment itself.
+
+### Do You Need a Key for The Gavroche Family?
+
+The task requires discovering the family camp.
+
+Do not confuse this objective with opening a nearby crypt, searching for
+treasure, or investigating a locked container.
+
+If your Quest Journal confirms that the camp has been located, you can
+leave without attempting every nearby activity.
+
+Extract successfully and return to Eloise.
+
+</section>
+
+<section id="last-embers" className="scroll-mt-24">
+
+## Where Do You Find Charcoal for Last Embers?
+
+Last Embers requires **15 Charcoal**.
+
+The most useful containers to check are ash piles and stoves.
+
+You can find Charcoal while completing other objectives, but
+**Cutter's Hamlet in Sombre Forest** is particularly useful when you
+need a dedicated collection Expedition.
+
+### Where Should You Search in Cutter's Hamlet?
+
+Locate the damaged settlement and investigate the burned buildings
+and ash piles.
+
+Search several containers rather than assuming that every pile contains
+Charcoal.
+
+The ruined area can also contain hostile Hunger and other players.
+Collect what you need and avoid remaining in the settlement longer
+than necessary.
+
+### Can You Find Charcoal Outside Sombre Forest?
+
+Yes. Charcoal can also appear in suitable containers in other regions.
+
+Check stoves and burned areas when progressing quests elsewhere.
+
+If you already have enough Charcoal in your Stash, submit the required
+materials instead of entering Sombre Forest solely because Cutter's
+Hamlet is mentioned in the quest description.
+
+### What If Last Embers Is Not Available Yet?
+
+Keep the required Charcoal and continue your available Eloise tasks.
+
+Do not discard the materials because the quest has not appeared.
+Check Eloise again after submitting your current objective.
+
+</section>
+
+<section id="mapping-the-front" className="scroll-mt-24">
+
+## How Do You Complete Mapping the Front in HUNGER?
+
+Mapping the Front requires you to locate Gunline Fort and inspect its
+tactical map.
+
+Gunline Fort is located near Garnier's Windmill in Sarlat Farm.
+
+### Where Is the Tactical Map in Gunline Fort?
+
+Look for the green medical tent inside the fort.
+
+The tactical map is on a table beside the cabinet.
+
+To complete the investigation:
+
+1. Enter Sarlat Farm with Mapping the Front active.
+2. Locate Gunline Fort.
+3. Search the medical tents inside the fort.
+4. Find the Southwest Defence Map.
+5. Use the quest interaction to inspect it.
+6. Check that both the location and inspection objectives are complete.
+
+You do not need to search every container inside the fort once the
+required map interaction is complete.
+
+### Why Is Mapping the Front Still Incomplete?
+
+Discovering Gunline Fort is only one part of the quest.
+
+If the task remains unfinished, check whether you actually inspected
+the tactical map.
+
+Opening unrelated containers or simply walking through the medical tent
+does not replace the specific quest interaction.
+
+If you die before returning to the Château, the investigation may need
+to be repeated.
+
+Check your Quest Journal after the Expedition and repeat only the
+unfinished objectives.
+
+</section>
+
+<section id="bare-necessities" className="scroll-mt-24">
+
+## How Do You Complete Bare Necessities in HUNGER?
+
+Bare Necessities requires three types of ordinary medical crafting
+materials.
+
+<GuideTable
+  columns={bareNecessitiesColumns}
+  rows={bareNecessitiesRows}
+/>
+
+Check your Stash before departing. You may already have some of the
+required materials from earlier Expeditions.
+
+### Where Is Camp Lazaret?
+
+Camp Lazaret is a medical camp located southeast of Jacques Bridge.
+
+It is a useful location to investigate for the supplies requested
+by Eloise.
+
+Search medical containers, nearby lootable objects, and defeated
+Hunger. Check military and crafting supply containers for the
+remaining materials.
+
+Camp Lazaret is a suggested search location. You do not need every
+required item to originate from that camp.
+
+### Where Can You Find Damp Rag?
+
+Search loot containers around medical areas and field camps. The required item is Damp Rag, so other types of cloth or textile material will not satisfy the objective.
+
+### Where Can You Find Tallow Balm?
+
+Search Physician's Cabinets and defeated Hunger for Tallow Balm. It is a Common Crafting Material rather than an ordinary healing consumable, and its tooltip can identify it as an item needed for Bare Necessities.
+
+<GuideImage
+  src="/images/hunger/hunger-quest-item-indicator.webp"
+  alt="HUNGER Tallow Balm found on a Dreg and marked as needed for Bare Necessities"
+  width={898}
+  height={538}
+  caption="Tallow Balm can be found among the loot carried by defeated Dregs."
+/>
+
+### Where Can You Find Saltpetre?
+
+Search Tooling Bins and military supply areas for Saltpetre. Once you have enough Damp Rag and Tallow Balm, switch to these containers instead of continuing to search only medical cabinets.
+
+### Do You Have to Collect All Three Materials in One Expedition?
+
+No. Keep the materials you extract with and collect the missing quantities
+during later Expeditions. Return to Eloise when you have all three required
+materials in sufficient quantities.
+
+</section>
+
+<section id="ink-in-the-ashes" className="scroll-mt-24">
+
+## How Do You Complete Ink In The Ashes?
+
+Ink In The Ashes introduces Eloise's request for books and information
+that can help the residents of the Ramparts.
+
+This task requires speaking to Mr Sweet.
+
+1. Accept Ink In The Ashes from Eloise.
+2. Find Mr Sweet at the Château.
+3. Discuss Eloise's request and the books she needs.
+4. Continue the conversation until the objective updates.
+5. Return to Eloise if the Journal requires it.
+
+Mr Sweet does not immediately provide everything Eloise needs.
+
+His later favor becomes an important part of unlocking the book
+collection quest.
+
+### Why Does Mr Sweet Tell You to Come Back Later?
+
+If Mr Sweet has not offered A Touch of Bribery, finish your remaining
+Eloise objectives, including Pushing Back the Shadows, and speak to
+him again.
+
+You do not need to complete his entire personal questline before
+continuing Eloise's request for books.
+
+</section>
+
+<section id="pushing-back-the-shadows" className="scroll-mt-24">
+
+## Where Is the Red Votive Candle in Pushing Back the Shadows?
+
+The red Votive Candle is inside the **Chapel of Weeping Virgins**
+in Sarlat Farm.
+
+The chapel is located east of Sarlat.
+
+### How Do You Find the Candle Inside the Chapel?
+
+1. Accept Pushing Back the Shadows.
+2. Travel to the Chapel of Weeping Virgins.
+3. Enter the chapel and locate its benches.
+4. Look on top of the nearby cabinet for the red Votive Candle.
+5. Use the quest interaction to collect it.
+
+<GuideImage
+  src="/images/hunger/hunger-red-votive-candle.webp"
+  alt="HUNGER Votive Candle on top of a tall cabinet with the Take the Votive Candle interaction"
+  width={653}
+  height={548}
+  caption="Look above eye level for the candle on top of the cabinet and use the Take the Votive Candle interaction."
+/>
+
+If you cannot reach the candle from the floor, try repositioning
+beside the benches or standing on one to reach the cabinet.
+
+The required candle is red. Ordinary white candles do not replace
+the designated quest object.
+
+### What Should You Do After Finding the Candle?
+
+Check that the chapel discovery and candle objectives are complete.
+
+Extract successfully and return to Eloise.
+
+The quest rewards include an Undercroft Key. Keep it if you intend
+to investigate the associated dungeon later.
+
+After completing the candle task, check Mr Sweet again for the favor
+connected to Eloise's book request.
+
+</section>
+
+<section id="a-touch-of-bribery" className="scroll-mt-24">
+
+## How Do You Complete A Touch of Bribery in HUNGER?
+
+A Touch of Bribery is given by Mr Sweet rather than Eloise, but it is
+part of the progression needed to reach Down From Mount Sinai.
+
+<GuideImage
+  src="/images/hunger/hunger-a-touch-of-bribery.webp"
+  alt="HUNGER A Touch of Bribery quest requiring Opium, an Opium Pipe, and a China Bowl"
+  width={368}
+  height={205}
+  caption="Mr Sweet requests three items and recommends searching Fort Sang Rouge for Opium and wealthier homes for a China Bowl."
+/>
+
+You need three items:
+
+<GuideTable
+  columns={briberyMaterialColumns}
+  rows={briberyMaterialRows}
+/>
+
+If you collected these items during earlier Expeditions, check your
+Stash before searching for additional copies.
+
+### Where Can You Find Opium?
+
+Mr Sweet recommends searching the dungeon beneath Fort Sang Rouge
+in Jacques Bridge for Opium.
+
+Investigate the lower areas of the fort and search the available
+loot containers.
+
+Opium may also be obtained from other suitable loot sources.
+
+If you already possess the correct item, you do not need to enter
+the fort simply to obtain another copy.
+
+### Where Can You Find an Opium Pipe?
+
+Check Bullion Boxes and other valuable loot containers.
+
+Fort Sang Rouge is another location worth investigating. Some of
+its relevant rooms require a Gold Key.
+
+Do not spend every Gold Key on unrelated loot while preparing for
+Eloise's later book quest.
+
+### Where Can You Find a China Bowl?
+
+Search cabinets and valuables containers in wealthier residences.
+
+Buildings in Sarlat and Bellefontaine are useful places to check.
+The Carriage House and Underbridge Smithy are additional locations
+worth investigating.
+
+Keep the China Bowl until you have submitted Mr Sweet's request.
+
+### What Does A Touch of Bribery Unlock?
+
+Return all three requested items to Mr Sweet.
+
+He provides information about the books Eloise needs and their
+probable locations.
+
+Return to Eloise and check whether Down From Mount Sinai is now
+available.
+
+</section>
+
+<section id="down-from-mount-sinai" className="scroll-mt-24">
+
+## How Do You Complete Down From Mount Sinai in HUNGER?
+
+Down From Mount Sinai requires seven books and documents spread
+across all three main Expedition maps.
+
+Unlike Making Dough or Last Embers, this quest sends you to
+specific objects inside named buildings.
+
+<GuideImage
+  src="/images/hunger/hunger-down-from-mount-sinai-objectives.webp"
+  alt="HUNGER Down From Mount Sinai quest journal showing all seven book objectives completed before returning to Eloise"
+  width={400}
+  height={520}
+  caption="After collecting all seven books, return to Eloise to finish Down From Mount Sinai."
+/>
+
+The seven books are divided between:
+
+- Sarlat Farm: three books.
+- Jacques Bridge: two books.
+- Sombre Forest: two books.
+
+### All Seven Book Locations
+
+<GuideTable
+  columns={mountSinaiBookColumns}
+  rows={mountSinaiBookRows}
+/>
+
+Accept Down From Mount Sinai before searching for the books. Their locations span three Expedition regions, so plan separate collection runs and reserve the keys needed to reach locked rooms.
+
+</section>
+
+<section id="sarlat-farm-books" className="scroll-mt-24">
+
+## Where Are the Three Down From Mount Sinai Books in Sarlat Farm?
+
+Prepare Bronze, Silver, and Gold Keys for this part of the quest.
+
+Sarlat Farm contains three required documents, including the two
+books associated with the locked farmhouse and windmill rooms.
+
+### Census of 1806
+
+Travel to Garnier's Farmhouse.
+
+Search the upper rooms for the ledger desk containing the Census
+of 1806.
+
+Bronze and Gold Key doors can block access to the relevant rooms.
+
+Bring both types of key rather than arriving at the farmhouse with
+only a Silver Key.
+
+After reaching the correct desk, use the designated collection
+interaction and check the Census objective.
+
+### Course in Agriculture - Rozier
+
+Travel to Garnier's Windmill.
+
+Climb through Garnier's Windmill toward its upper floors and look
+for a locked room containing a desk near a window.
+
+Bring a Silver Key and check the door requirements as you move
+through the building.
+
+Once inside the relevant room, search the desk rather than
+continuing directly to the windmill's unrelated loot containers.
+
+### Catechisme of Christian Doctrine, 1567
+
+Return to the Chapel of Weeping Virgins, where you previously
+searched for the red Votive Candle.
+
+Search the altar area first. If the book is not visible there,
+check the nearby tables inside the chapel, including the right-hand
+side of the interior.
+
+The book is a separate quest object from the Votive Candle.
+Look for its collection interaction before leaving the chapel.
+
+### Which Sarlat Farm Book Should You Collect First?
+
+Your starting position should determine the route.
+
+If you spawn near the farmhouse and already have the required
+keys, it can be useful to complete that objective before visiting
+the windmill and chapel.
+
+If you arrive without a Gold Key, focus on the objectives you can
+actually access.
+
+Return for the farmhouse book once you have the missing key.
+
+</section>
+
+<section id="jacques-bridge-books" className="scroll-mt-24">
+
+## Where Are the Two Down From Mount Sinai Books in Jacques Bridge?
+
+The Jacques Bridge objectives require visiting a tower and the
+Carriage House.
+
+### The Spirit of the Laws - Montesquieu
+
+Locate the tower at Jacques Bridge and look for the scaffolding
+on the western side.
+
+Use the available stairs or scaffolding to reach the upper level,
+then search the desk near the top of the tower.
+
+The required document is a scroll rather than a conventional
+bound book.
+
+Look for the specific quest interaction before leaving the room.
+
+### Natural History, General and Particular - Buffon
+
+Locate the Carriage House northeast of Jacques Bridge.
+
+Enter the residential part of the building and search the upstairs
+room containing a fireplace.
+
+The required book is on the fireplace mantel.
+
+If you have previously visited the building while collecting
+ordinary loot, remember that this objective requires the designated
+book interaction rather than simply rediscovering the Carriage
+House.
+
+### Can You Collect Both Jacques Bridge Books in One Expedition?
+
+Yes. The tower and Carriage House are on the same map. Start with whichever building is closer to your initial position, then continue to the other if your remaining supplies and Expedition time allow it.
+
+</section>
+
+<section id="sombre-forest-books" className="scroll-mt-24">
+
+## Where Are the Two Down From Mount Sinai Books in Sombre Forest?
+
+The final two locations are Outskirts Quarantine Camp and
+Black Wood Mill.
+
+### Codex Medicamentarius
+
+Locate Outskirts Quarantine Camp in the southeastern part of
+Sombre Forest.
+
+Search the larger medical tents for the ledger desk containing
+the Codex Medicamentarius.
+
+Check whether the desk or its associated container requires an
+additional key or interaction before you can retrieve the book.
+
+Do not confuse this location with Camp Lazaret in Jacques Bridge.
+
+Although both areas contain medical supplies, they are on
+different maps.
+
+### Course in Civil Architecture - Rondelet
+
+Travel to Black Wood Mill.
+
+Climb the large staircase inside the mill and look for the upper
+room containing a ledger desk.
+
+Search the desk and the nearby crates, particularly those beside
+the desk, for the architecture book.
+
+Use its quest interaction and check whether the corresponding
+objective updates.
+
+### What Should You Do After Collecting the Last Book?
+
+Return successfully to the Château.
+
+Check that all seven Down From Mount Sinai objectives are complete
+before speaking to Eloise.
+
+If one remains unfinished, identify the specific book and its map
+rather than revisiting all seven locations.
+
+</section>
+
+<section id="book-route-planning" className="scroll-mt-24">
+
+## What Is the Best Route for Collecting All Seven Books?
+
+The locked rooms in Garnier's Farmhouse and Garnier's Windmill make Sarlat Farm particularly dependent on key preparation. Complete accessible book objectives while saving the remaining locked locations for an Expedition with the appropriate keys.
+
+### Which Keys Should You Save for Down From Mount Sinai?
+
+Before attempting the Sarlat Farm objectives, reserve:
+
+- Bronze Key.
+- Silver Key.
+- Gold Key.
+
+Check the remaining uses on your keys before departing.
+
+The farmhouse and windmill are more important than unrelated
+locked loot containers when your main objective is reaching
+the Cauldron.
+
+### Why Is a Book Missing From Its Usual Location?
+
+Check the following:
+
+- Down From Mount Sinai is active.
+- You are inside the correct building.
+- You have reached the correct room or floor.
+- You have used the designated quest interaction.
+- The book is not already recorded as collected.
+
+If a locked door prevents access, obtain the correct key before
+attempting the location again.
+
+</section>
+
+<section id="crossing-the-threshold" className="scroll-mt-24">
+
+## How Do You Complete Crossing The Threshold?
+
+After finishing Down From Mount Sinai, return to Eloise and
+accept Crossing The Threshold when it becomes available.
+
+<GuideImage
+  src="/images/hunger/hunger-crossing-the-threshold-quest.webp"
+  alt="HUNGER Crossing The Threshold story quest acceptance screen"
+  width={379}
+  height={446}
+  caption="Accept Crossing The Threshold after completing the book collection quest."
+/>
+
+This stage takes place at the Château rather than inside an
+Expedition map.
+
+1. Speak to Eloise after completing the book collection.
+2. Travel to the Château Bridge.
+3. Find Prelate Castiel.
+4. Complete the required conversation with him.
+5. Return to Eloise to finish the quest.
+
+Do not enter another Expedition to search for Prelate Castiel.
+
+The Bridge mentioned here is the Château Bridge, not the
+Jacques Bridge Expedition map.
+
+### How Do You Get the Silver Pocket?
+
+Return to Eloise after speaking with Prelate Castiel to finish Crossing The Threshold and claim the **Silver Pocket** reward.
+
+Before your next Expedition, learn [how to equip and use the Lockbox](/hunger/extraction#lockbox).
+
+### Why Is the Cauldron Still Locked?
+
+Check that you have submitted Down From Mount Sinai and
+completed the remaining conversation with Prelate Castiel.
+
+If you have spoken to Castiel but still have an unfinished
+objective, return to Eloise.
+
+Follow the remaining dialogue until the progression task is
+complete and confirm that access beyond the Bridge is available.
+
+### What Does the Cauldron Unlock?
+
+The Cauldron gives you access to additional Château merchants beyond the Outer Ramparts. Explore their available stock for equipment, weapons, armor, and medical supplies after crossing the Bridge.
+
+</section>
+
+<section id="eloise-quest-problems" className="scroll-mt-24">
+
+## Why Are You Stuck on Eloise's Questline?
+
+Most progression problems can be traced to an unfinished
+interaction, missing material, locked room, or the favor
+required from Mr Sweet.
+
+<GuideTable
+  columns={eloiseProblemColumns}
+  rows={eloiseProblemRows}
+/>
+
+</section>

@@ -1,0 +1,853 @@
+import GuideQuickAnswer from "@/components/guides/GuideQuickAnswer";
+import GuideTable from "@/components/GuideTable";
+import GuideImage from "@/components/guides/GuideImage";
+
+import {
+  hungerStoryQuests,
+  hungerOneTimeQuests,
+  hungerRepeatableQuests,
+  getHungerQuestPrerequisites,
+} from "@/data/hunger/quests";
+
+import { getHungerItem } from "@/data/hunger/items";
+
+export const questPriorityColumns = [
+  { key: "quest", label: "Quest or Progression Goal" },
+  { key: "giver", label: "Quest Giver" },
+  { key: "reason", label: "Why Prioritize It?" },
+];
+
+export const questPriorityRows = [
+  {
+    quest: "A Warm Welcome",
+    giver: "Eloise",
+    reason: "Unlock Expeditions and begin normal progression.",
+  },
+  {
+    quest: "Still Alive",
+    giver: "Louis",
+    reason: "Complete your first successful Expedition.",
+  },
+  {
+    quest: "Making Dough",
+    giver: "Eloise",
+    reason: "Unlock gathering and crafting professions.",
+  },
+  {
+    quest: "Gardon's Gambit",
+    giver: "Louis",
+    reason: "Begin progressing Louis' questline while collecting useful supplies.",
+  },
+  {
+    quest: "Sweet Lubrication",
+    giver: "Mr Sweet",
+    reason: "Advance his early questline using ordinary materials.",
+  },
+  {
+    quest: "Remains of the Day",
+    giver: "Piro",
+    reason: "Begin investigating Piro's missing convoy on Jacques Bridge.",
+  },
+  {
+    quest: "Along the Watchtowers",
+    giver: "Reynauld",
+    reason: "Progress his exploration objectives in Sombre Forest when you are ready.",
+  },
+  {
+    quest: "Crossing The Threshold",
+    giver: "Eloise",
+    reason: "Reach the Cauldron progression milestone and obtain the Silver Pocket reward.",
+  },
+];
+
+export const questGiverColumns = [
+  { key: "giver", label: "Quest Giver" },
+  { key: "storyCount", label: "Story Quests Covered" },
+  { key: "focus", label: "Main Questline Focus" },
+  { key: "priority", label: "When to Prioritize" },
+];
+
+export const questGiverDetails = [
+  {
+    giver: "Eloise",
+    focus: "Expeditions, professions, and Château progression",
+    priority: "From the beginning",
+  },
+  {
+    giver: "Louis",
+    focus: "Survival, supplies, and his family's whereabouts",
+    priority: "Alongside early Eloise quests",
+  },
+  {
+    giver: "Mr Sweet",
+    focus: "Personal requests, investigations, and favors",
+    priority: "When collecting materials or progressing Eloise's later quests",
+  },
+  {
+    giver: "Piro",
+    focus: "Missing convoy, research, samples, and specimens",
+    priority: "When exploring Jacques Bridge and later regions",
+  },
+  {
+    giver: "Reynauld",
+    focus: "Military positions, ammunition, and investigations",
+    priority: "When prepared for longer exploration and combat objectives",
+  },
+];
+
+export const questGiverRows = questGiverDetails.map((entry) => ({
+  ...entry,
+  storyCount: String(
+    hungerStoryQuests.filter(
+      (quest) => quest.questGiver === entry.giver
+    ).length
+  ),
+}));
+
+export const questChainColumns = [
+  { key: "order", label: "Sequence" },
+  { key: "quest", label: "Quest" },
+  { key: "objective", label: "Main Objective" },
+  { key: "location", label: "Known Expedition Map" },
+  { key: "prerequisites", label: "Known Prerequisites" },
+];
+
+export const buildQuestChainRows = (giver) =>
+  hungerStoryQuests
+    .filter(
+  (quest) =>
+    quest.questGiver === giver &&
+    quest.id !== "a-touch-of-bribery"
+)
+    .sort(
+      (a, b) =>
+        (a.chainOrder ?? Number.MAX_SAFE_INTEGER) -
+        (b.chainOrder ?? Number.MAX_SAFE_INTEGER)
+    )
+    .map((quest) => {
+      const prerequisites = getHungerQuestPrerequisites(quest.id);
+
+      return {
+        order: String(quest.chainOrder ?? "—"),
+        quest: quest.name,
+        objective:
+            quest.status === "needs-review"
+              ? "Check the current Quest Journal for the updated objective."
+              : quest.id === "down-from-mount-sinai"
+                ? "Retrieve the required books across all three Expedition maps."
+                : quest.objectives.join(" "),
+        location: quest.maps?.join(", ") || "—",
+        prerequisites:
+          prerequisites.length > 0
+            ? prerequisites.map((entry) => entry.name).join(", ")
+            : quest.id === "a-warm-welcome"
+              ? "Starting quest"
+              : "Check availability",
+      };
+    });
+
+export const eloiseQuestRows = buildQuestChainRows("Eloise");
+export const louisQuestRows = buildQuestChainRows("Louis");
+export const mrSweetQuestRows = buildQuestChainRows("Mr Sweet");
+export const piroQuestRows = buildQuestChainRows("Piro");
+export const reynauldQuestRows = buildQuestChainRows("Reynauld");
+
+export const briberyQuestColumns = [
+  { key: "quest", label: "Quest" },
+  { key: "giver", label: "Quest Giver" },
+  { key: "objective", label: "Quest Objective" },
+{ key: "items", label: "Required Items" },
+];
+
+export const briberyQuestRows = hungerOneTimeQuests
+  .filter(
+    (quest) => quest.id === "a-touch-of-bribery"
+  )
+  .map((quest) => ({
+    quest: quest.name,
+    giver: quest.questGiver,
+    objective:
+      quest.status === "needs-review"
+        ? "Check the current Quest Journal."
+        : quest.objectives.join(" "),
+    items:
+      quest.status === "needs-review"
+        ? "Check current requirements"
+        : (quest.requiredItems ?? [])
+            .map((requirement) => {
+              const item = getHungerItem(requirement.itemId);
+
+              return `${requirement.quantity} × ${
+                item?.name ?? "Unknown item"
+              }`;
+            })
+            .join(", ") || "Check current requirements",
+  }));
+
+
+export const expeditionPlanningColumns = [
+  { key: "map", label: "Expedition Map" },
+  { key: "objectives", label: "Objectives to Check" },
+  { key: "preparation", label: "Preparation" },
+];
+
+export const expeditionPlanningRows = [
+  {
+    map: "Sarlat Farm",
+    objectives:
+      "Making Dough, Gunline Fort investigation, Garnier's Farmhouse, Chapel of Weeping Virgins, and early material collection.",
+    preparation:
+      "Check active collection quests and location objectives before departing.",
+  },
+  {
+    map: "Jacques Bridge",
+    objectives:
+      "The Gavroche Family, Remains of the Day, camp supplies, and later Jacques Folly objectives.",
+    preparation:
+      "Check the correct destination, location requirements, and any necessary keys.",
+  },
+  {
+    map: "Sombre Forest",
+    objectives:
+      "Along the Watchtowers, later investigations, military locations, and The Pit objectives.",
+    preparation:
+      "Plan a manageable route and allow enough time for extraction.",
+  },
+];
+
+export const repeatableQuestColumns = [
+  { key: "quest", label: "Quest" },
+  { key: "giver", label: "Quest Giver" },
+  { key: "frequency", label: "Frequency" },
+  { key: "objective", label: "Main Objective" },
+];
+
+export const repeatableQuestRows = hungerRepeatableQuests.map(
+  (quest) => ({
+    quest: quest.name,
+    giver: quest.questGiver,
+    frequency:
+      quest.category === "daily"
+        ? "Daily"
+        : quest.category === "weekly"
+          ? "Weekly"
+          : "Monthly",
+    objective:
+      quest.status === "needs-review"
+        ? "Check the current Quest Journal."
+        : quest.objectives.join(" "),
+  })
+);
+
+export const questProblemColumns = [
+  { key: "problem", label: "Problem" },
+  { key: "check", label: "What to Check" },
+  { key: "solution", label: "What to Do" },
+];
+
+export const questProblemRows = [
+  {
+    problem: "A quest is not available",
+    check: "Have you completed its prerequisites?",
+    solution:
+      "Turn in unfinished quests and check the relevant NPC again.",
+  },
+  {
+    problem: "You completed an objective but cannot submit the quest",
+    check: "Are there remaining objectives or extraction requirements?",
+    solution:
+      "Review every objective in the Quest Journal and complete any unfinished requirements.",
+  },
+  {
+    problem: "Quest progress disappeared after death",
+    check: "Did the objective require a successful extraction?",
+    solution:
+      "Return to the location and repeat the unfinished objective.",
+  },
+  {
+    problem: "You have the item but the quest is not progressing",
+    check:
+      "Is it the correct item, quantity, and type of quest requirement?",
+    solution:
+      "Check the exact item name and whether the objective requires delivery or an on-site interaction.",
+  },
+  {
+    problem: "You cannot find the quest location",
+    check: "Are you on the correct Expedition map?",
+    solution:
+      "Read the location description carefully and check the appropriate landmark.",
+  },
+  {
+    problem: "You cannot enter the required room or dungeon",
+    check: "Does the objective require a key?",
+    solution:
+      "Obtain the necessary key before attempting the location again.",
+  },
+  {
+    problem: "Eloise's progression has stopped",
+    check: "Have you completed the required favor for Mr Sweet?",
+    solution:
+      "Check Ink In The Ashes, A Touch of Bribery, and your remaining Eloise objectives.",
+  },
+  {
+    problem: "A repeatable quest is unavailable",
+    check:
+      "Is it currently offered, or have you already completed its current cycle?",
+    solution:
+      "Continue available story quests and check the NPC again when the task becomes available.",
+  },
+];
+
+<section id="quick-answer" className="scroll-mt-24">
+
+<GuideQuickAnswer title="Which Quests Should You Complete First in HUNGER?">
+  Complete A Warm Welcome, Still Alive, and Making Dough before concentrating on longer investigations. Eloise unlocks Expeditions and professions, while Louis, Mr Sweet, Piro, and Reynauld provide additional objectives. Combine active tasks that share an Expedition map, and submit completed quests before checking the next available objectives.
+</GuideQuickAnswer>
+
+</section>
+
+Quest progression in **HUNGER** is divided between five residents of the Château. Their objectives often overlap geographically: a trip to Jacques Bridge for Piro can also provide opportunities to complete tasks for Louis or Eloise.
+
+The next available quest depends on completed objectives and prerequisite conversations, not simply your character level or the order in which you visited the NPCs.
+
+<section id="quest-order" className="scroll-mt-24">
+
+## What Is the Best Quest Order in HUNGER?
+
+Prioritize quests that open new systems or remove an immediate
+progression obstacle.
+
+The following order is a practical progression plan, not a requirement
+to complete every quest in a fixed sequence.
+
+<GuideTable
+  columns={questPriorityColumns}
+  rows={questPriorityRows}
+/>
+
+### Start With A Warm Welcome
+
+Speak to Eloise and complete her introductions at the Château.
+
+<GuideImage
+  src="/images/hunger/hunger-a-warm-welcome-quest.webp"
+  alt="HUNGER Eloise offering the A Warm Welcome quest at the Chateau"
+  width={932}
+  height={680}
+  caption="Speak to Eloise and select A Warm Welcome to begin your progression."
+/>
+
+Meet the required residents, then return to Eloise to finish the
+quest and unlock Expeditions.
+
+Once you can depart, check the other NPCs for available objectives
+before preparing your first loadout.
+
+### Complete Your First Successful Expedition
+
+Louis' Still Alive quest requires a successful extraction.
+
+Do not make your first Expedition unnecessarily complicated by trying
+to complete every available exploration objective.
+
+Returning alive allows you to finish this task while bringing back
+materials that may help with other early quests.
+
+### Unlock Professions Early
+
+Complete Making Dough to unlock gathering and crafting professions. This is an important early progression milestone because it allows you to develop trades while completing later Expeditions.
+
+### Work Toward the Cauldron
+
+Continue Eloise's progression after unlocking professions.
+
+Her later objectives introduce location investigations, supply
+collection, and a favor involving Mr Sweet before the final Cauldron
+progression milestone.
+
+Crossing The Threshold is an important target because its rewards
+include the Silver Pocket.
+
+You can progress Louis, Piro, Mr Sweet, and Reynauld alongside
+Eloise instead of leaving their available tasks untouched.
+
+</section>
+
+<section id="quest-givers" className="scroll-mt-24">
+
+## Who Gives Quests in HUNGER?
+
+The five main quest givers are Eloise, Louis, Mr Sweet, Piro, and
+Reynauld.
+
+Their questlines introduce different parts of the game, so it is
+useful to check more than one NPC before deciding where to go next.
+
+<GuideTable
+  columns={questGiverColumns}
+  rows={questGiverRows}
+/>
+
+### How Do You Track Multiple Quests in HUNGER?
+
+Open your Quest Journal, select an active quest, and pin it to the Quest Tracker.
+
+You can pin up to five quests at a time.
+
+<GuideImage
+  src="/images/hunger/hunger-early-quest-progression.webp"
+  alt="HUNGER Active Quests journal showing Making Dough pinned to the Quest Tracker"
+  width={856}
+  height={598}
+  caption="The Quest Journal displays your active quests, individual requirements, and the number of pinned tasks out of five."
+/>
+
+Select Remove Pin to stop tracking a quest that is not relevant to your next Expedition.
+
+Prioritize quests that share the same destination or require materials you can collect during the same trip.
+
+</section>
+
+<section id="quest-prerequisites" className="scroll-mt-24">
+
+## How Do Quest Prerequisites Work in HUNGER?
+
+Some quests become available only after you complete earlier tasks.
+
+Others require progress with another NPC, while certain objectives
+can be handled alongside the main sequence.
+
+A quest's position in a sequence does not necessarily make every earlier task a mandatory prerequisite. Some objectives depend on another resident's questline or a conversation that becomes available later.
+
+When a task remains unavailable, finish its required preceding quests and speak to the relevant NPC. Check your active Quest Journal for additional conditions before entering another Expedition.
+
+### Do You Have to Finish Every Quest Before Starting Another?
+
+No. Once you have multiple available tasks, plan around their
+objectives rather than completing one NPC's entire questline before
+visiting another.
+
+For example, an item collection task and a location investigation may
+both be suitable for the same Expedition.
+
+Before combining them, confirm that:
+
+- Both quests are available and active.
+- Their objectives can be completed on your chosen map.
+- You have any required keys or supplies.
+- You have enough time to complete the objectives and extract.
+
+Completing one objective does not necessarily unlock the next quest
+immediately. Return to its quest giver and check whether the task
+needs to be submitted first.
+
+</section>
+
+<section id="eloise-quests" className="scroll-mt-24">
+
+## Which Quests Does Eloise Give You?
+
+Eloise's requests introduce Expeditions, unlock professions through Making Dough, and eventually lead to the Cauldron.
+
+<GuideTable
+  columns={questChainColumns}
+  rows={eloiseQuestRows}
+/>
+
+### Why Has Eloise Stopped Giving You Quests?
+
+A Touch of Bribery connects Mr Sweet's tasks to Eloise's book collection quest. For the required materials, building locations, keys, and final Château Bridge conversation, follow the [complete Eloise quest walkthrough](/hunger/eloise-quests).
+
+</section>
+
+<section id="louis-quests" className="scroll-mt-24">
+
+## What Is the Louis Quest Order in HUNGER?
+
+Louis' early quests focus on survival and supplies before progressing
+into investigations concerning his family.
+
+<GuideTable
+  columns={questChainColumns}
+  rows={louisQuestRows}
+/>
+
+### Should You Prioritize Louis Alongside Eloise?
+
+Yes, particularly when you are still developing your equipment supply
+and storage capacity.
+
+Still Alive can be completed through your first successful
+Expedition, while Gardon's Gambit introduces a material collection
+requirement.
+
+Louis' later investigations become more location-specific, eventually
+including objectives associated with Jacques Folly.
+
+Do not enter a dungeon solely because a later quest mentions it.
+Confirm that the corresponding objective is active and that you have
+the necessary access requirements.
+
+### What If You Cannot Find Louis' Next Quest?
+
+Check whether you have completed the current family investigation
+and submitted its objectives.
+
+Several later quests involve clues, conversations, and visits to
+specific locations rather than simple material deliveries.
+
+If the next task is unavailable, review the remaining objectives
+before spending another Expedition searching the same area.
+
+</section>
+
+<section id="mr-sweet-quests" className="scroll-mt-24">
+
+## What Is the Mr Sweet Quest Order in HUNGER?
+
+Mr Sweet begins with requests for ordinary items before introducing
+more specific investigations and personal favors.
+
+<GuideTable
+  columns={questChainColumns}
+  rows={mrSweetQuestRows}
+/>
+
+### Which Mr Sweet Quests Can You Prepare for Early?
+
+Sweet Lubrication requires Tavern Wine and Thin Mead.
+
+These items can look like ordinary consumables, so check your
+remaining quest requirements before using them.
+
+A Long Boy requires the Longboy pistol. Check available merchants
+and your stored equipment before entering another Expedition solely
+to search for one.
+
+### Is A Touch of Bribery Part of Mr Sweet's Main Questline?
+
+A Touch of Bribery is a separate favor associated with Eloise's later
+progression.
+
+<GuideTable
+  columns={briberyQuestColumns}
+  rows={briberyQuestRows}
+/>
+
+This story quest is required for Down From Mount Sinai. Its availability is associated with Eloise's later progression rather than a simple continuation of Mr Sweet's numbered quest sequence.
+
+If it has not appeared, continue your unfinished Eloise objectives and return to Mr Sweet. See [where to find the three requested items](/hunger/eloise-quests#a-touch-of-bribery) once the quest becomes available.
+
+
+</section>
+
+<section id="piro-quests" className="scroll-mt-24">
+
+## What Is the Piro Quest Order in HUNGER?
+
+Piro's quests involve investigations, research materials, field
+samples, and specimens obtained from the Hunger.
+
+<GuideTable
+  columns={questChainColumns}
+  rows={piroQuestRows}
+/>
+
+### Where Should You Start Piro's Questline?
+
+Begin with Remains of the Day, which requires locating Piro's missing
+convoy on Jacques Bridge.
+
+Jacques Bridge is the name of the Expedition region, not necessarily
+the exact position of the objective.
+
+Do not limit your search to the bridge structure itself. Read the
+quest description and investigate the relevant area of the region.
+
+### Do You Need to Find Piro's Lens for Seeing Clearly?
+
+Check the current objectives of Seeing Clearly in your Quest Journal.
+
+If finding Piro's Lens is not listed as a separate requirement, follow the remaining investigation objectives instead of searching for an additional item.
+
+### Should You Collect Research Materials Before Piro Requests Them?
+
+Ordinary materials such as medical components and creature trophies
+can be useful for later Piro quests.
+
+However, a field sample or a location-specific research objective
+may require an interaction during the appropriate Expedition.
+
+Collect ordinary materials when practical, but wait until the
+relevant quest is active before attempting a specific investigation.
+
+</section>
+
+<section id="reynauld-quests" className="scroll-mt-24">
+
+## What Is the Reynauld Quest Order in HUNGER?
+
+Reynauld's quests introduce military locations, ammunition
+requirements, and investigations involving lost soldiers and
+equipment.
+
+<GuideTable
+  columns={questChainColumns}
+  rows={reynauldQuestRows}
+/>
+
+### How Should You Approach Along the Watchtowers?
+
+Along the Watchtowers requires locating four named towers in
+Sombre Forest:
+
+- Constantius.
+- Galerius.
+- Maximian.
+- Diocletian.
+
+Check the towers already recorded in your Quest Journal before
+planning another Expedition.
+
+Do not assume that seeing a tower from a distance is sufficient.
+Approach the required location and check whether the corresponding
+objective updates.
+
+If you have already completed part of the task, prioritize your
+remaining towers rather than revisiting every location unnecessarily.
+
+### Which Reynauld Quests Need Additional Preparation?
+
+Bearing Arms is an ammunition collection task, while later objectives
+involve specific military locations and dungeon investigations.
+
+Check whether the current quest requires a material delivery,
+location visit, interaction, or access to a restricted area.
+
+For objectives involving The Pit, confirm your access requirements
+and prepare for the Expedition before attempting the investigation.
+
+</section>
+
+<section id="quests-by-map" className="scroll-mt-24">
+
+## Which Quests Can You Complete on the Same Expedition Map?
+
+Piro's missing convoy and Eloise's Gavroche Family investigation both take place on Jacques Bridge. Accepting both quests before departing lets you plan around two specific destinations instead of making separate runs.
+
+<GuideImage
+  src="/images/hunger/hunger-expedition-quest-tracker.webp"
+  alt="HUNGER Expedition HUD tracking five active quests and their remaining objectives"
+  width={924}
+  height={677}
+  caption="Pinned quests display their remaining objectives during an Expedition, helping you track several tasks without reopening the Quest Journal."
+/>
+
+<GuideTable
+  columns={expeditionPlanningColumns}
+  rows={expeditionPlanningRows}
+/>
+
+Some collection items can be found in multiple regions. The listed
+maps are useful planning locations, not exclusive drop locations for
+every material.
+
+### How Should You Plan an Expedition Around Several Quests?
+
+1. Select the map required by your most important active quest.
+2. Check which other available objectives use the same region.
+3. Pin the relevant quests to your Quest Tracker.
+4. Bring any keys or supplies required by those objectives.
+5. Complete your primary objective before attempting optional tasks.
+
+If the remaining objectives require a substantial detour, return to the Château and submit your completed quests before attempting another route.
+
+</section>
+
+<section id="quest-items-and-objectives" className="scroll-mt-24">
+
+## What Is the Difference Between Quest Items and Location Objectives?
+
+Not every quest requires an item that can be collected in advance.
+
+Recognizing the objective type helps you avoid unnecessary
+Expeditions.
+
+### Ordinary Material Collection
+
+Tasks such as Making Dough and Sweet Lubrication require specific inventory items. Check the required item names and quantities before submitting the quest.
+
+### Location Investigation
+
+These tasks require visiting a designated location or interacting
+with a particular object.
+
+Finding unrelated loot in the same region does not necessarily
+complete the objective.
+
+Mapping the Front, for example, involves an investigation of the
+tactical map at Gunline Fort.
+
+### Quest-Specific Objects
+
+Certain objectives require books, clues, samples, or other objects
+associated with a particular task.
+
+Do not assume these can be prepared in advance in the same way as
+ordinary crafting materials.
+
+Check the active quest before attempting to retrieve them.
+
+### Successful Extraction
+
+Some Expedition objectives only remain completed when you survive
+and return to the Château.
+
+Reaching the location or interacting with the objective does not
+always mean the quest has been permanently completed.
+
+If the Journal indicates a successful extraction requirement,
+prioritize returning safely once the objective is finished.
+
+</section>
+
+<section id="repeatable-quests" className="scroll-mt-24">
+
+## How Do Daily, Weekly, and Monthly Quests Work in HUNGER?
+
+Repeatable quests provide additional objectives alongside the
+main story progression.
+
+They can involve delivering materials, collecting trophies, or
+hunting particular enemies.
+
+The following list covers selected repeatable quests offered by the
+five main NPCs. Check the currently available tasks before planning
+an Expedition around them.
+
+<GuideTable
+  columns={repeatableQuestColumns}
+  rows={repeatableQuestRows}
+/>
+
+### Should You Complete Daily Quests Before Story Quests?
+
+Prioritize a story quest when it unlocks a feature or area that
+you currently need.
+
+Daily quests are particularly useful when their requirements overlap
+with items you already intend to collect.
+
+For example, a material delivery can be worth completing when most
+of its required items are already in your Stash.
+
+A repeatable task that requires an entirely separate Expedition may
+be less useful than an available story progression objective.
+
+### Are Weekly and Monthly Quests Worth Doing?
+
+They are worth considering when they align with your regular
+Expedition goals.
+
+Some require larger material collections or more demanding combat
+objectives, so do not treat them as equally urgent.
+
+Check their current requirements and your remaining time before
+committing to a difficult hunt or an additional dungeon run.
+
+You do not need to complete every repeatable quest to continue
+normal story progression.
+
+</section>
+
+<section id="quest-progress-after-death" className="scroll-mt-24">
+
+## Do You Lose Quest Progress When You Die in HUNGER?
+
+Submitted quests remain completed after a later death. Unsubmitted Expedition objectives behave differently: an investigation may need to be repeated if successful extraction is part of its requirements.
+
+### Why Do You Have to Visit the Same Quest Location Again?
+
+An objective may have appeared completed during the Expedition but
+failed to remain completed after your character died.
+
+Mapping the Front is an example of an investigation you may need to
+repeat if you fail to return successfully.
+
+After an unsuccessful Expedition:
+
+1. Open your Quest Journal.
+2. Identify objectives that are no longer complete.
+3. Check whether any required items are missing.
+4. Repeat only the unfinished objectives and extract successfully.
+
+Previously submitted quests do not need to be completed again.
+
+</section>
+
+<section id="quest-turn-in" className="scroll-mt-24">
+
+## How Do You Turn In Completed Quests in HUNGER?
+
+Returning to the Château is only part of the process.
+
+A collection or investigation quest may still require you to speak
+to its quest giver and submit the completed task.
+
+After extracting:
+
+1. Review your Quest Journal.
+2. Check which quests have satisfied their objectives.
+3. Visit the corresponding NPC.
+4. Submit the completed task and collect its rewards.
+5. Check whether a new quest has become available.
+6. Review its requirements before preparing another Expedition.
+
+<GuideImage
+  src="/images/hunger/hunger-quest-completed.webp"
+  alt="HUNGER Quest Completed confirmation after finishing a quest"
+  width={903}
+  height={658}
+  caption="The Quest Completed notification confirms that the quest has been completed."
+/>
+
+### Why Has the Next Quest Not Unlocked?
+
+First, confirm that the previous quest has actually been submitted.
+
+If it has, check whether another NPC's quest is required or whether
+additional objectives remain unfinished.
+
+This is especially important during Eloise's later progression, when
+a task involving Mr Sweet can become relevant.
+
+Do not rely only on the order in which quests appear in a list.
+The current Quest Journal and available NPC interactions determine
+which objectives you can progress.
+
+</section>
+
+<section id="quest-problems" className="scroll-mt-24">
+
+## Why Are Your Quests Not Progressing in HUNGER?
+
+If a quest appears to be stuck, identify whether the problem involves
+availability, item requirements, a location interaction, successful
+extraction, or final submission.
+
+<GuideTable
+  columns={questProblemColumns}
+  rows={questProblemRows}
+/>
+
+When an objective requires a specific item, compare its exact name
+with the item you have collected.
+
+Similarly, when a quest mentions an Expedition region, check whether
+the actual objective is a particular camp, building, or landmark
+within that region.
+
+Avoid repeating the same Expedition without first identifying which
+requirement remains unfinished.
+
+</section>

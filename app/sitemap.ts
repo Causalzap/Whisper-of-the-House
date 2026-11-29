@@ -1315,6 +1315,15 @@ const paths = [
      'am-i-nima/word-combinations',
      'am-i-nima/endings',
      'am-i-nima/achievements',
+
+     'hunger',
+     'hunger/quests',
+     'hunger/eloise-quests',
+     'hunger/items-to-keep',
+     'hunger/extraction',
+     'hunger/professions',
+     'hunger/best-classes',
+     
 ] as const;
 
 type SitemapPath = (typeof paths)[number];
@@ -1322,6 +1331,14 @@ type SitemapPath = (typeof paths)[number];
 // Add a date only after a page receives a meaningful content update.
 // Do not use new Date() here: that would mark every deployment as a page update.
 const lastModifiedByPath: Partial<Record<SitemapPath, string>> = {
+  'hunger': '2026-11-29',
+  'hunger/quests': '2026-11-29',
+  'hunger/eloise-quests': '2026-11-29',
+  'hunger/items-to-keep': '2026-11-29',
+  'hunger/extraction': '2026-11-29',
+  'hunger/professions': '2026-11-29',
+  'hunger/best-classes': '2026-11-29',
+
   'am-i-nima': '2026-11-28',
   'am-i-nima/word-combinations': '2026-11-28',
   'am-i-nima/endings': '2026-11-28',
