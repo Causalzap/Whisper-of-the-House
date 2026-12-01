@@ -1,0 +1,623 @@
+import GuideQuickAnswer from "@/components/guides/GuideQuickAnswer";
+import GuideTable from "@/components/GuideTable";
+import GuideImage from "@/components/guides/GuideImage";
+import ProgressChecklist from "@/components/tools/ProgressChecklist";
+
+import {
+  dawnOfWar4Badges,
+  dawnOfWar4BadgeCount,
+  formatDawnOfWar4BadgeGoal,
+} from "@/data/checklists/dawn-of-war-4/achievements";
+
+export const badgeModeLabels = {
+  campaign: "Campaign",
+  "last-stand": "Last Stand",
+  skirmish: "Skirmish",
+  "skirmish-multiplayer": "Skirmish / Multiplayer",
+  painter: "Army Painter",
+  unspecified: "Check eligible game modes",
+};
+
+export const dawnOfWar4AchievementChecklistItems =
+  dawnOfWar4Badges.map((badge) => ({
+    id: badge.id,
+    name: badge.name,
+    category: badge.category,
+    requirement: [
+      badge.missionName ? `${badge.missionName}:` : "",
+      badge.requirement,
+      badge.goal.kind === "thresholds"
+        ? `Targets: ${formatDawnOfWar4BadgeGoal(badge.goal)}.`
+        : "",
+      badge.goal.kind === "pending"
+        ? "Check the current target in your in-game Badge panel."
+        : "",
+    ]
+      .filter(Boolean)
+      .join(" "),
+    timing:
+      badge.missionName ??
+      badgeModeLabels[badge.mode],
+    detailHref:
+  badge.mode === "last-stand"
+    ? "#last-stand-badges"
+    : badge.detailHref,
+  }));
+
+export const badgeCategoryColumns = [
+  { key: "category", label: "Category" },
+  { key: "count", label: "Badges" },
+  { key: "focus", label: "Main Requirements" },
+];
+
+export const badgeCategoryDetails = [
+  {
+    category: "General",
+    focus: "Campaign completion, economy, match victories and Last Stand",
+  },
+  {
+    category: "Space Marines",
+    focus: "Campaign restrictions, orbital deployment and combat challenges",
+  },
+  {
+    category: "Orks",
+    focus: "Mission challenges, Waaagh!, buildings and Warboss abilities",
+  },
+  {
+    category: "Adeptus Mechanicus",
+    focus: "Mission objectives, Noosphere Network and specialized abilities",
+  },
+  {
+    category: "Necrons",
+    focus: "Campaign challenges, Power Matrix, resurrection and teleportation",
+  },
+];
+
+export const badgeCategoryRows =
+  badgeCategoryDetails.map((entry) => ({
+    category: entry.category,
+    count: dawnOfWar4Badges.filter(
+      (badge) => badge.category === entry.category,
+    ).length,
+    focus: entry.focus,
+  }));
+
+export const missionBadgeColumns = [
+  { key: "faction", label: "Faction" },
+  { key: "mission", label: "Mission" },
+  { key: "badge", label: "Badge" },
+  { key: "condition", label: "Special Requirement" },
+];
+
+export const missionBadgeRows = dawnOfWar4Badges
+  .filter(
+    (badge) =>
+      badge.mode === "campaign" &&
+      badge.missionName,
+  )
+  .map((badge) => ({
+    faction: badge.category,
+    mission: badge.missionName,
+    badge: badge.name,
+    condition: [
+      badge.requirement,
+      badge.goal.kind === "thresholds"
+        ? formatDawnOfWar4BadgeGoal(badge.goal)
+        : "",
+      badge.goal.kind === "pending"
+        ? "Check the required time in the Badge panel."
+        : "",
+    ]
+      .filter(Boolean)
+      .join(" "),
+  }));
+
+<GuideQuickAnswer title="How Do You Unlock Achievements and Badges in Dawn of War 4?">
+  Complete the Prologue and all four faction campaigns, then replay missions with unfinished special objectives. Work toward cumulative combat and economy milestones during normal play, complete restricted Skirmish and Multiplayer challenges separately, and develop your Last Stand Commanders. For Badges with multiple tiers, continue until you reach the highest required target.
+</GuideQuickAnswer>
+
+**Dawn of War 4** includes in-game achievement Badges covering campaign progression, faction mechanics, army customization, competitive battles, and Last Stand.
+
+Dawn of War 4 has {dawnOfWar4BadgeCount} Badges. Unlocking the first tier of a Badge does not always mean you have finished it. Some require more victories or kills, while others demand fewer unit losses or stricter mission conditions.
+
+Finishing every campaign is only part of the challenge. Several Badges require you to change how you approach a particular mission, such as completing it without losing units, destroying a specific target before reinforcements arrive, or avoiding additional production.
+
+<section id="achievement-checklist" className="scroll-mt-24">
+
+## Dawn of War 4 Achievements and Badges Checklist
+
+<ProgressChecklist
+  storageKey="dawn-of-war-4-achievements-guide"
+  title="Dawn of War 4 — Achievement Badges"
+  description="Track your completed Badges, search requirements, filter categories, and save your progress in this browser."
+  items={dawnOfWar4AchievementChecklistItems}
+  shareText="I'm tracking my Dawn of War 4 achievement Badges on Whisper of the House."
+/>
+
+For a multi-tier Badge, mark it complete after unlocking its final tier. Some tiers require higher cumulative totals, while others impose stricter limits on losses or other actions.
+
+Your checklist progress is saved in this browser. It does not automatically synchronize with your game profile or Steam account.
+
+<GuideTable
+  columns={badgeCategoryColumns}
+  rows={badgeCategoryRows}
+/>
+
+</section>
+
+<section id="badge-profile" className="scroll-mt-24">
+
+## Where Can You See Your Badges in Dawn of War 4?
+
+Open the Home menu and select Badges to inspect achievement requirements and progression.
+
+Use the Profile tab to customize your Player Card and choose which earned Badges to display. Hover over a Badge icon to inspect its requirement.
+
+<GuideImage
+  src="/images/dawn-of-war-4/achievements-badge-profile.webp"
+  alt="Dawn of War 4 Profile showing Badge icons and the Muster The Army requirement"
+  width={1732}
+  height={836}
+  caption="Open your Profile to inspect Badge requirements and customize your Player Card."
+/>
+
+Check the Badge's current tier and requirement before attempting a challenge.
+
+This is particularly important for resource milestones and timed mission objectives, where the next required target may differ from an earlier tier.
+
+### Are Badges the Same as Steam Achievements?
+
+Badges are displayed through the game's own profile and progression system.
+
+A named Badge can contain multiple progression tiers. Consequently, the number of Badge entries should not automatically be treated as the number of separate Steam achievements.
+
+Use the in-game Profile to check Badge progression and Steam to check your Steam achievement status separately.
+
+</section>
+
+<section id="general-badges" className="scroll-mt-24">
+
+## General Achievements — Campaigns, Resources and Match Victories
+
+The General category contains progression goals that are not limited to one faction.
+
+### Complete the Prologue and Four Main Campaigns
+
+**A New War Beckons** requires completing the Prologue.
+
+**War Is Eternal** requires finishing every main campaign.
+
+The four faction campaigns also have their own completion Badges:
+
+- **Victory At All Cost:** Complete the Space Marine campaign.
+- **Da New Boss Is ‘Ere!:** Complete the Ork campaign.
+- **Unearthed And Unleashed:** Complete the Adeptus Mechanicus campaign.
+- **A World In Darkness:** Complete the Necron campaign.
+
+Follow the [Dawn of War 4 Prologue walkthrough](/dawn-of-war-4/prologue) for the opening missions.
+
+Afterward, use the [campaign order and mission guide](/dawn-of-war-4/campaign) to plan the remaining faction campaigns.
+
+You do not need to force every special mission challenge into your first campaign run. Complete the storyline, then revisit unfinished challenges through the available mission selection.
+
+### How Do Resource and Combat Milestones Work?
+
+Enemy kills advance **Foe Slayer**, unit production advances **Muster The Army**, and spent Command Points advance **Every Strength Leveraged**.
+
+**Power Overwhelming** and **The Means Of War** track resource accumulation rather than spending. Check the current resource target for The Means Of War before attempting its final tier.
+
+### No Expense Spared and Praise The Motive Force
+
+These two Badges require spending resources within one match.
+
+No Expense Spared concerns Requisition, while Praise The Motive Force concerns Power.
+
+Do not confuse them with the cumulative resource milestones.
+
+Before starting a long match specifically for either Badge, inspect its current requirement in the Profile. Use actual spending rather than simply accumulating a large resource balance.
+
+If your progress does not advance as expected, check that you are playing an eligible match type.
+
+### How Do You Unlock the Fast Victory Badges?
+
+**A Decisive Victory** tracks victories achieved in less than ten minutes.
+
+**Lightning Assault** requires winning a match in less than five minutes.
+
+A fast attack must still result in a registered victory. Inflicting substantial damage before the timer expires is not sufficient if the match continues beyond the required time.
+
+For these challenges, prioritize the actual victory condition instead of expanding your economy for a long battle.
+
+The separate **There Is Only War** Badge tracks accumulated match victories, so successful fast victories can also contribute toward your longer-term win milestones when the match is eligible.
+
+### Complete the Restricted Match Challenges Separately
+
+Some General Badges are easier to plan as individual matches.
+
+**Abominable Intelligence** requires a 1v1 victory against the highest-difficulty AI.
+
+**We Shall Never Relent** requires winning while your team has fewer players than the opposing team.
+
+**Vanguard Detachment** restricts your force to the Commander and no more than three units of one unit type.
+
+Read the army restriction before producing additional squads. Winning after exceeding the permitted force composition does not satisfy a challenge that explicitly limits your army.
+
+For **Know No Fear**, the victory must occur despite the defeat of at least one ally.
+
+</section>
+
+<section id="campaign-mission-badges" className="scroll-mt-24">
+
+## Which Campaign Missions Have Special Badge Requirements?
+
+Sixteen mission-specific Badges are associated with individual battles across the four faction campaigns.
+
+Their requirements can be stricter than the mission's ordinary victory conditions.
+
+<GuideTable
+  columns={missionBadgeColumns}
+  rows={missionBadgeRows}
+/>
+
+Check the special condition before starting each battle. A mission can end in Victory while its timed, no-loss or objective-order Badge remains unfinished.
+
+</section>
+
+<section id="space-marine-badges" className="scroll-mt-24">
+
+## Space Marine Achievements and Badge Challenges
+
+The Space Marine challenges focus on mission timing, restricted production, orbital deployment, and the use of specialized units.
+
+### Courage Of The Emperor — Frozen Dominion
+
+Destroy the Solar Harvester before Imperial reinforcements arrive. Waiting for reinforcements during [Frozen Dominion](/dawn-of-war-4/space-marine-campaign#frozen-dominion) can make the ordinary mission easier, but leaves this Badge unfinished if the Harvester is still standing.
+
+Prepare your attack before the reinforcement event instead of relying on the additional troops.
+
+### Mechanized Assault — Tundra Raid
+
+Complete Tundra Raid without producing further infantry.
+
+Use your starting infantry carefully and develop your available mechanical or vehicle support instead of relying on replacement infantry squads.
+
+The important restriction is production. Before selecting another unit, check whether it belongs to an allowed unit type.
+
+Do not assume that producing infantry early and avoiding it during the final assault satisfies the condition.
+
+### Vile Constructs Laid Low — Cold Front
+
+Destroy at least five Canoptek Doomstalkers before completing Cold Front.
+
+These units are additional targets for the Badge rather than simply another way to describe the mission's ordinary objective.
+
+Watch the enemy formations for Doomstalkers, prioritize them when your army has sufficient anti-armour firepower, and confirm that the required number has been destroyed before ending the mission.
+
+### No Threat Too Great — Grand Engagement
+
+Defeat the C’tan Shard of the Void Dragon within the displayed time limit.
+
+Destroying the Necron base can finish [Grand Engagement](/dawn-of-war-4/space-marine-campaign#grand-engagement) without satisfying this challenge. Concentrate your firepower on the Shard before the Badge timer expires.
+
+### Orbital Deployment Badges
+
+Several Space Marine Badges involve using orbital deployment in different ways.
+
+**Airborne Insertion** tracks units deployed through a Thunderhawk Relay. **Deep Strike** tracks Drop Pods.
+
+Two other Badges require a particular result from deployment:
+
+- **Between Hammer And Anvil:** Destroy a unit during Hammerfall Bunker deployment.
+- **Death From Above:** Destroy a unit during Drop Pod deployment.
+
+For these two challenges, choose a deployment position where the landing itself can affect an enemy unit.
+
+Producing the structure or deploying the pod normally is not sufficient if the required enemy destruction never occurs.
+
+### Deadly Precision and Clash Of Titans
+
+Deadly Precision tracks enemies defeated with the Captain's Special Issue Ammunition. Use the specified ammunition against weakened targets to increase the chance of securing the required kills.
+
+Clash Of Titans requires a Redemptor Dreadnought to destroy an enemy Deff Dread.
+
+Allow your Redemptor to finish the target rather than letting supporting units deliver the final blow.
+
+### No Ground Yielded and Sufficient Strength
+
+No Ground Yielded requires winning an eligible Skirmish or Multiplayer match as Space Marines without using Retreat.
+
+Sufficient Strength requires winning as Space Marines without upgrading production structures.
+
+For No Ground Yielded, reposition threatened squads using ordinary movement orders instead of the Retreat command.
+
+For Sufficient Strength, plan your army around the units available without production structure upgrades.
+
+Attempt these restrictions separately if combining them makes the battle more difficult.
+
+</section>
+
+<section id="ork-badges" className="scroll-mt-24">
+
+## Ork Achievements — Waaagh!, Warboss Abilities and Mission Challenges
+
+The Ork Badges reward both the development of a large warband and specific restrictions during the campaign.
+
+### Show ‘Em What Real Orks Can Do! — Too Many Bosses
+
+Finish [Too Many Bosses](/dawn-of-war-4/ork-campaign#too-many-bosses) without losing a unit. Gather the Orks recruited from each crash site before advancing and support Stormboyz when they jump onto elevated positions.
+
+A successful rescue of the remaining warband does not undo a unit loss.
+
+### Speed Kultist — Da Race
+
+Check the displayed time limit before attempting [Da Race](/dawn-of-war-4/ork-campaign#da-race). Shorten the reinforcement route, avoid unnecessary fights with Gorgutz and capture the Strategic Location before the time expires.
+
+### Told Ya Dey Was Rubbish! — Rok Hunt
+
+Eliminate the enemy patrol before reaching the second Rok. Keep your advancing units away from the second objective until the patrol has been defeated.
+
+### Where D’ya Fink Yer Goin’? — Huntin’ Humies
+
+Complete the mission without allowing Astra Militarum units to escape.
+
+Prioritize the escaping units rather than concentrating exclusively on the strongest enemy formation.
+
+Keep available mobile troops ready to intercept enemies attempting to leave the battlefield.
+
+Check the status of the escape objective before completing the mission.
+
+### Da Biggest Waaagh! and Muscle And Mayhem
+
+These two Badges count different uses of the Ork faction mechanic.
+
+**Da Biggest Waaagh!** tracks how often you reach maximum Waaagh! strength.
+
+**Muscle And Mayhem** requires five Waaagh! activations within one match.
+
+Do not treat reaching maximum strength as equivalent to activating the ability five times.
+
+For the second challenge, continue using available activations during the same eligible match and check the required progress before finishing.
+
+The [Ork campaign guide](/dawn-of-war-4/ork-campaign#waaagh-mechanics) explains how Waaagh! develops and unlocks further military options.
+
+### All Mobbed Up!
+
+Maximize the squad size of Slugga Boyz, Shoota Boyz or Beast Snagga Boyz.
+
+Check the selected squad's current and maximum size. Increasing the number of separate squads is not the same as maximizing the size of an eligible squad.
+
+### Building and Warboss Combat Challenges
+
+**Armed To Da Teef** tracks damage inflicted by Ork buildings.
+
+**Da ‘Ead ‘Unter** tracks damage from Warboss abilities.
+
+Place armed structures where enemies actually enter their attack range, and use the required Warboss abilities during substantial engagements.
+
+Simply constructing a large number of buildings or equipping a stronger Warboss does not directly satisfy a damage-based requirement.
+
+For the more specific combat challenges:
+
+- **A Lesson In Humility:** Down an opposing Commander using Gretchin.
+- **Crash Fasta!:** Kill four enemy units with one Rok Drop.
+- **Da Bigga Stompa:** Destroy an opposing Gorkanaut using a Gorkanaut.
+
+Pay attention to the unit or ability delivering the required result. Damage from unrelated units may destroy the target without satisfying the Badge.
+
+</section>
+
+<section id="adeptus-mechanicus-badges" className="scroll-mt-24">
+
+## Adeptus Mechanicus Achievements — Noosphere Network and Mission Restrictions
+
+Several Adeptus Mechanicus Badges require preserving units or completing objectives in a specific order.
+
+The remaining faction challenges focus on network coverage, defensive structures, and specialized abilities.
+
+### Combat Resource Optimisation and Expert Explorator Cohort
+
+Complete Forward Base Fabrication for Combat Resource Optimisation and The Signal for Expert Explorator Cohort without losing a unit.
+
+Preserve damaged squads and repair mechanical units before the next engagement. Replacing a destroyed unit does not restore a zero-loss result.
+
+### Disdain For The Flesh — Hive City Counterattack
+
+Recover the unmanned Rogal Dorn tanks before assisting the Astra Militarum. Prioritize the tanks even if the allied forces are already under attack.
+
+### All Is One Within The Machine
+
+Link every Resource Point on the map to the Noosphere Network.
+
+Capturing the Resource Points and linking them to the network are separate requirements.
+
+Inspect the network coverage around each position. An isolated Resource Point can prevent full completion even when your faction controls the surrounding territory.
+
+### How Do You Complete Daisy Chain?
+
+Connect ten Cogitator Relays in a continuous chain, with no relay having more than two connections.
+
+Avoid adding branches that create a third connection to an existing relay, even if those branches would improve your ordinary Noosphere Network coverage.
+
+### Noospheric Augmentation and Ability Milestones
+
+Noospheric Augmentation tracks reaching full Noosphere Network Strength.
+
+Other Adeptus Mechanicus Badges track different activities:
+
+- **Battlefield Reconnaissance:** Infoslave Skull activations.
+- **Rad Saturated:** Rad-Bombardment damage.
+- **The Machine Protects:** Emanatus Field Generators or Void Shield Generators constructed.
+
+Use the relevant abilities and buildings during eligible battles. Check which counter increases rather than assuming that every form of Mechanicus support contributes toward the same milestone.
+
+**Prognostication Of Victory** is a separate deployment challenge requiring an enemy unit to be destroyed during Drop Keep deployment.
+
+</section>
+
+<section id="necron-badges" className="scroll-mt-24">
+
+## Necron Achievements — Power Matrix, Resurrection and Campaign Challenges
+
+The Necron category contains objective-order challenges, network expansion goals, and several specialized combat requirements.
+
+### The Relentless March — Awakening
+
+Rescue the tomb complex under attack before destroying the Astra Militarum base. Finish the rescue objective before launching the final assault.
+
+### Unassailable From The Outset — Reanimated
+
+Complete Reanimated using the existing Sentry Pylons. Support those defenses with your army rather than constructing additional pylons.
+
+### More Hindrance Than Help — Transference
+
+Destroy the Ork base while every gate is still intact. Redirect units attacking the gates toward the base instead.
+
+### Uncontested Property — Light Eater
+
+Complete Light Eater while limiting the number of lost Trans-dimensional Caches.
+
+Its four tier targets allow at most 3, 2, 1 and 0 lost caches respectively.
+
+For the final tier, finish without losing any caches.
+
+Prioritize threatened caches instead of pursuing enemies away from the locations you need to protect. Once a cache is lost, the zero-loss condition is no longer achievable during that attempt.
+
+### A Great Dynasty and Dominion Reclaimed
+
+Both Badges involve the Power Matrix, but they measure different results.
+
+A Great Dynasty tracks accumulated expansion area.
+
+Dominion Reclaimed requires covering an entire map with the Power Matrix.
+
+For the map-wide challenge, inspect areas that remain outside the network rather than repeatedly expanding positions that are already covered.
+
+A large accumulated expansion total does not necessarily mean that every part of one map has been covered.
+
+### Deathless Legions, Terrifying Advance and Death Defeated
+
+**Deathless Legions** tracks units restored through a Resurrection Gallery.
+
+**Terrifying Advance** tracks teleported Necron units.
+
+**Death Defeated** requires healing a Necron unit from 1% health to full health.
+
+For Death Defeated, preserve the critically damaged unit instead of allowing it to be destroyed.
+
+Check the unit's starting health and recovery progress. Restoring a destroyed unit is not necessarily equivalent to healing a surviving unit from the specified health threshold.
+
+### Ancient Grudge and Ceaseless Destruction
+
+Ancient Grudge requires the C’tan Shard of the Void Dragon to destroy an enemy Monolith.
+
+For Ceaseless Destruction, kill five units during one Eternal Madness activation by a Skorpekh Lord.
+
+Wait for an engagement containing enough suitable enemies before activating Eternal Madness. Kills spread across several activations do not satisfy a single-activation requirement.
+
+**Creeping Barrage** similarly requires a specific attacker and target: use Sentry or Gauss Pylons to destroy an armed enemy fortification.
+
+</section>
+
+<section id="last-stand-badges" className="scroll-mt-24">
+
+## Last Stand Achievements — Commander Levels, Survival and Wave Challenges
+
+Last Stand includes ten Badge entries across the General and Necron categories.
+
+Some accumulate naturally as you play more matches. Others require maintaining a particular condition during a successful run.
+
+For equipment selection, healing and revival, use the [Dawn of War 4 Last Stand guide](/dawn-of-war-4/last-stand).
+
+### Armed And Armoured
+
+Reach a Commander's maximum level or complete their equipment unlock progression.
+
+Focus on developing one Commander if this is your immediate goal.
+
+Unsuccessful runs can still provide XP, so you do not need to win all 20 waves before making progress toward your equipment unlocks.
+
+### Expanded Strike Force and Hard-Won Vitality
+
+Expanded Strike Force tracks spent Deployment Points.
+
+Hard-Won Vitality tracks collected Medicae Supplies.
+
+For the first challenge, inspect how your Badge progress changes after completing matches with different loadouts.
+
+For the second, make sure available medical supplies are collected during the match rather than left unused.
+
+Keep these cumulative requirements separate from individual run restrictions.
+
+### No Mercy, No Respite and Heroic Resilience
+
+No Mercy, No Respite tracks survived waves, with progression targets extending to 500 waves.
+
+Heroic Resilience requires surviving waves without Commander incapacitations. Its listed tier targets are 8, 12, 16 and 20 waves.
+
+For Heroic Resilience, withdraw endangered Commanders before they fall. Do not rely on a later revival to satisfy a no-incapacitation requirement.
+
+### Ruthless Efficiency
+
+Survive waves while maintaining a score multiplier of at least 20.
+
+A high final score alone is not the stated requirement. The relevant multiplier must meet the threshold during the waves that contribute toward the Badge.
+
+Clear enemies efficiently, maintain control of Strategic Locations, and avoid Commander incapacitations that reduce survival-related scoring benefits.
+
+The [Last Stand score guide](/dawn-of-war-4/last-stand#last-stand-score) explains the scoring multipliers.
+
+### Capture And Control
+
+Capture every Strategic Location during Wave 1 and win the match while retaining them.
+
+The arena has three Strategic Locations.
+
+Coordinate before the first wave so that the team can claim all three without leaving important positions undefended.
+
+The challenge continues after the opening captures. Protect those locations throughout the run rather than assuming that capturing them once is sufficient.
+
+Do not rely on recapturing a lost position to restore the condition.
+
+### Foul Reflections and Survivalist
+
+Foul Reflections requires defeating the doppelganger of every Commander.
+
+Track which doppelgangers you have defeated rather than simply counting the total number of Last Stand victories.
+
+Survivalist involves successful Last Stand challenges with Commanders.
+
+Check the current Badge description for the exact Commander-count requirement before planning repeated wins. A requirement involving several Commanders should not automatically be interpreted as a simultaneous team-size requirement.
+
+### Shattered Edifices — Wave 8
+
+Survive Wave 8 without allowing a Convergence of Dominion to finish construction.
+
+Attack the developing structures immediately. Destroying an installation after its construction is complete does not satisfy the prevention condition.
+
+</section>
+
+<section id="badge-tiers-and-progress" className="scroll-mt-24">
+
+## Why Is Your Achievement or Badge Not Unlocking?
+
+If a Badge remains locked after a successful match, check the following conditions:
+
+- **Game mode:** Make sure the battle qualifies for the Badge.
+- **Progression tier:** Check whether you have reached the final required target.
+- **Special restrictions:** Confirm that you did not lose a required unit, exceed a time limit or produce a prohibited unit.
+- **Required attacker:** Check whether the specified unit or ability delivered the required kill.
+
+### Which Badges Should You Check Before Starting a Challenge?
+
+Inspect the current in-game requirements for these six Badges before committing to a long match or timed replay:
+
+- The Means Of War.
+- No Expense Spared.
+- Praise The Motive Force.
+- Speed Kultist.
+- No Threat Too Great.
+- Survivalist.
+
+Follow the currently displayed resource target, time limit or Commander requirement when planning your attempt.
+
+</section>

@@ -131,6 +131,318 @@ export type GuideCluster = HomeImageFields & {
 
 export const guideClusters: GuideCluster[] = [
   {
+    title: "Warhammer 40,000: Dawn of War IV",
+    game: "Warhammer 40,000: Dawn of War IV",
+    href: "/dawn-of-war-4",
+    slug: "dawn-of-war-4",
+    kind: "game",
+    status: "active",
+    accent: "amber",
+    archiveCategory: "Strategy, simulation, puzzle & discovery",
+  
+    label:
+      "Beginner, Campaigns, Last Stand & 79 Badges",
+  
+    eyebrow:
+      "Warhammer 40,000 Real-Time Strategy, Faction Warfare & Co-op",
+  
+    hubStatus:
+      "4 Factions + 70+ Campaign Missions + 6 Mission Types + Campaign Co-op + 20 Last Stand Waves + 79 Badges",
+  
+    description:
+      "Command four factions, manage resource income, counter enemy armor, complete the Prologue, follow Guzcutta and the Space Marines, survive Last Stand, and unlock achievement Badges.",
+  
+    coverage: [
+      "Four playable factions, Requisition, Power, Dominion, Supply Cost, Resource Decay, Noosphere Network, Power Matrix and research progression",
+  
+      "Four armor types, Armour Effectiveness, Armor Penetration, Invulnerable Save, Veterancy, Wargear, Commander Attachment, Stratagems, Auto-Reinforce, combat stances and hotkeys",
+  
+      "Both Prologue missions, Ork Hunt and Angels of the Emperor, Lieutenant Dansk, Rogal Dorn reinforcements, Astra Militarum rescue and Forward Command defense",
+  
+      "Da Beastboss objectives, four Resource Points, two Beast Snagga Huts, ten produced units, four Waaagh! Banners, resource upgrades and enemy base assault",
+  
+      "Guzcutta's Ork campaign through Too Many Bosses, Da Race, A Dreadful Union, Shiny Gubbinz, Da Alpha Squig, Rainin' Loot and the final confrontation with Gorgutz",
+  
+      "Space Marine campaign through Hammer Assault, Beachhead, Iron Allies, Foul Monuments, Grand Engagement, Frozen Dominion, Encirclement, Anomaly and The Price of Victory",
+  
+      "Last Stand through five Commanders, Deployment Points, Companion Units, Wargear, Revive Cooldown, Medicae Supplies, score multipliers, 20 waves and level 30 progression",
+  
+      "79 achievement Badges with an interactive checklist, five categories, 16 campaign mission challenges, ten Last Stand Badges and multi-tier requirements",
+  
+      "Recommended campaign order, branching missions, Play Mission unlocks, five difficulty settings, six mission types, shared army control and two-player campaign co-op",
+    ],
+  
+    image:
+      "/images/dawn-of-war-4/space-marine-campaign-hammer-assault.webp",
+    imageFit: "cover",
+    imagePosition: "center",
+    imagePadding: false,
+  
+    home: {
+      featuredHub: true,
+      featuredHubSpotlight: true,
+      featuredHubOrder: 96,
+      footerFeatured: true,
+    },
+  
+    pages: [
+      {
+        title:
+          "Dawn of War 4 Guide: Beginner Tips, Economy & Combat",
+  
+        href: "/dawn-of-war-4",
+        type: "Guide Hub",
+  
+        description:
+          "Choose your faction, improve resource income, manage Supply Cost, counter enemy armor, upgrade Wargear and preserve veteran squads.",
+  
+        image:
+          "/images/dawn-of-war-4/dawn-of-war-4-requisition-supply-cost.webp",
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          spotlightMeta:
+            "Four factions, Requisition, Power, Dominion, Supply Cost, Resource Decay, research, armor, Wargear, Commanders, Stratagems and hotkeys",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 1,
+        },
+      },
+  
+      {
+        title:
+          "Dawn of War 4 Prologue Walkthrough: Both Missions",
+  
+        href: "/dawn-of-war-4/prologue",
+        type: "Walkthrough",
+  
+        description:
+          "Complete Ork Hunt and Angels of the Emperor, use Dansk's Voice of Command, rescue Imperial troops and defend the Forward Command.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/dawn-of-war-4/prologue-rogal-dorn-reinforcements.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestOrder: 590,
+  
+          spotlightMeta:
+            "Ork Hunt, Angels of the Emperor, Lieutenant Dansk, Voice of Command, Rogal Dorn, Astra Militarum rescue and Forward Command",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 2,
+        },
+      },
+  
+      {
+        title:
+          "Dawn of War 4 Da Beastboss Walkthrough",
+  
+        href: "/dawn-of-war-4/da-beastboss",
+        type: "Walkthrough",
+  
+        description:
+          "Establish Guzcutta's base, capture four Resource Points, build two Beast Snagga Huts, develop Waaagh! and destroy the Adeptus Mechanicus base.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/dawn-of-war-4/da-beastboss-waaagh-banners-complete.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestOrder: 591,
+  
+          spotlightMeta:
+            "Four Resource Points, two Beast Snagga Huts, ten units, four Waaagh! Banners, four resource upgrades, Gretchin and enemy base assault",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 3,
+        },
+      },
+  
+      {
+        title:
+          "Dawn of War 4 Ork Campaign Walkthrough: Guzcutta Route",
+  
+        href: "/dawn-of-war-4/ork-campaign",
+        type: "Walkthrough",
+  
+        description:
+          "Find the crashed Rok, compete against Gorgutz, obtain Deff Dreads and Mega Armour, tame the Squigosaur, and collect 4,000 Scrap in Rainin' Loot.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/dawn-of-war-4/ork-campaign-squigosaur-unlock.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 592,
+  
+          spotlightMeta:
+            "Guzcutta, Gorgutz, Too Many Bosses, Da Race, four Deff Dreads, Mega Armour, four Beast Snagga camps, Squigosaur, 4,000 Scrap and Gorkanaut",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 4,
+        },
+      },
+  
+      {
+        title:
+          "Dawn of War 4 Space Marine Campaign Walkthrough",
+  
+        href: "/dawn-of-war-4/space-marine-campaign",
+        type: "Walkthrough",
+  
+        description:
+          "Lead the Blood Ravens and Dark Angels, destroy Solar Harvesters, rescue the Adeptus Mechanicus, and protect Lion El'Jonson during the final operation.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/dawn-of-war-4/space-marine-campaign-lion-eljonson.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 593,
+  
+          spotlightMeta:
+            "Hammer Assault, Beachhead, Iron Allies, Foul Monuments, Commander Revival, C'tan Shard, Frozen Dominion, Anomaly, Lion El'Jonson and Solar Prism",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 5,
+        },
+      },
+  
+      {
+        title:
+          "Dawn of War 4 Last Stand Guide: Loadouts, XP & Survival",
+  
+        href: "/dawn-of-war-4/last-stand",
+        type: "Systems",
+  
+        description:
+          "Compare five Commanders, manage Deployment Points, equip Companion Units, recover fallen allies, improve your score and unlock more Wargear.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/dawn-of-war-4/last-stand-technoarcheologist-loadout.webp",
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 594,
+  
+          spotlightMeta:
+            "Five Commanders, Deployment Points, four companion slots, Kataphron Destroyers, Revive Cooldown, Voltagheist Shock, score multipliers, 20 waves and level 30",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 6,
+        },
+      },
+  
+      {
+        title:
+          "Dawn of War 4 Achievements & Badges Guide",
+  
+        href: "/dawn-of-war-4/achievements",
+        type: "Achievements",
+  
+        description:
+          "Track 79 Badges, complete campaign mission restrictions, reach final-tier targets, and unlock faction-specific and Last Stand challenges.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/dawn-of-war-4/achievements-badge-profile.webp",
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 595,
+  
+          spotlightMeta:
+            "79 Badges, interactive checklist, five categories, 16 mission challenges, ten Last Stand Badges, final-tier requirements, Daisy Chain and Shattered Edifices",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 7,
+        },
+      },
+  
+      {
+        title:
+          "Dawn of War 4 Campaign Guide: Order, Missions & Co-op",
+  
+        href: "/dawn-of-war-4/campaign",
+        type: "Guide",
+  
+        description:
+          "Choose the recommended campaign order, explore alternative missions, replay unlocked battles, manage difficulty settings and play two-player co-op.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/dawn-of-war-4/campaign-domination-rules.webp",
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestOrder: 596,
+  
+          spotlightMeta:
+            "70+ missions, recommended campaign order, branching choices, Play Mission, five difficulties, Annihilation, Gauntlet, Race, Domination, Defense, Maelstrom and co-op",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 8,
+        },
+      },
+    ],
+  },
+  {
     title: "HUNGER",
     game: "HUNGER",
     href: "/hunger",

@@ -1323,6 +1323,15 @@ const paths = [
      'hunger/extraction',
      'hunger/professions',
      'hunger/best-classes',
+
+     'dawn-of-war-4',
+     'dawn-of-war-4/campaign',
+     'dawn-of-war-4/prologue',
+     'dawn-of-war-4/da-beastboss',
+     'dawn-of-war-4/ork-campaign',
+     'dawn-of-war-4/space-marine-campaign',
+     'dawn-of-war-4/last-stand',
+     'dawn-of-war-4/achievements',
      
 ] as const;
 
@@ -1331,6 +1340,15 @@ type SitemapPath = (typeof paths)[number];
 // Add a date only after a page receives a meaningful content update.
 // Do not use new Date() here: that would mark every deployment as a page update.
 const lastModifiedByPath: Partial<Record<SitemapPath, string>> = {
+  'dawn-of-war-4': '2026-12-01',
+  'dawn-of-war-4/campaign': '2026-12-01',
+  'dawn-of-war-4/prologue': '2026-12-01',
+  'dawn-of-war-4/da-beastboss': '2026-12-01',
+  'dawn-of-war-4/ork-campaign': '2026-12-01',
+  'dawn-of-war-4/space-marine-campaign': '2026-12-01',
+  'dawn-of-war-4/last-stand': '2026-12-01',
+  'dawn-of-war-4/achievements': '2026-12-01',
+
   'hunger': '2026-11-29',
   'hunger/quests': '2026-11-29',
   'hunger/eloise-quests': '2026-11-29',

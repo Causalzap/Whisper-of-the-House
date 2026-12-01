@@ -1,0 +1,785 @@
+import GuideQuickAnswer from "@/components/guides/GuideQuickAnswer";
+import GuideTable from "@/components/GuideTable";
+import GuideImage from "@/components/guides/GuideImage";
+import GameDiscoveryCta from "@/components/game-recommender/GameDiscoveryCta";
+
+export const factionColumns = [
+  { key: "faction", label: "Faction" },
+  { key: "mechanic", label: "Core Mechanic" },
+  { key: "playstyle", label: "Playstyle" },
+  { key: "risk", label: "What Can Go Wrong" },
+];
+
+export const factionRows = [
+  {
+    faction: "Space Marines",
+    mechanic: "Armor of Contempt and orbital deployment",
+    playstyle: "Elite squads, customizable weapons and commander support.",
+    risk: "Losing experienced squads after investing in their Wargear.",
+  },
+  {
+    faction: "Orks",
+    mechanic: "Waaagh!",
+    playstyle: "Aggressive expansion, growing warbands and forward construction.",
+    risk: "Falling behind in Waaagh! progression or leaving construction unfinished.",
+  },
+  {
+    faction: "Adeptus Mechanicus",
+    mechanic: "Noosphere Network",
+    playstyle: "Connected structures, defensive positions and mechanical firepower.",
+    risk: "Losing a connecting structure and cutting off part of the network.",
+  },
+  {
+    faction: "Necrons",
+    mechanic: "Dominion and Power Matrix",
+    playstyle: "Territorial expansion, durable units and resurrection.",
+    risk: "Fighting outside the Power Matrix or losing access to resurrection support.",
+  },
+];
+
+export const armorColumns = [
+  { key: "armor", label: "Armor Type" },
+  { key: "examples", label: "Example Targets" },
+  { key: "counter", label: "What to Look For" },
+];
+
+export const armorRows = [
+  {
+    armor: "Light",
+    examples: "Infiltrators, Intercessors and many basic infantry units",
+    counter: "Weapons with high Light armor effectiveness.",
+  },
+  {
+    armor: "Heavy",
+    examples: "Terminators and other heavily armored infantry",
+    counter: "High Heavy armor effectiveness and sufficient Armor Penetration.",
+  },
+  {
+    armor: "Vehicle",
+    examples: "Redemptor Dreadnoughts, tanks and armored walkers",
+    counter: "Anti-vehicle weapons and suitable Armor Penetration.",
+  },
+  {
+    armor: "Structure",
+    examples: "Headquarters, production buildings and fortifications",
+    counter: "Weapons with high Structure armor effectiveness.",
+  },
+];
+
+export const stanceColumns = [
+  { key: "stance", label: "Stance" },
+  { key: "behavior", label: "Unit Behavior" },
+  { key: "use", label: "When to Use It" },
+];
+
+export const stanceRows = [
+  {
+    stance: "Aggressive",
+    behavior: "Pursues enemies until no new targets remain within range, then returns.",
+    use: "Clearing enemy formations when pursuing them is safe.",
+  },
+  {
+    stance: "Defensive",
+    behavior: "Briefly pursues enemies that attack the unit before returning.",
+    use: "Holding a forward position while responding to nearby threats.",
+  },
+  {
+    stance: "Passive",
+    behavior: "Engages enemies within range without pursuing them.",
+    use: "Guarding resource points, defensive lines and important objectives.",
+  },
+];
+
+export const hotkeyColumns = [
+  { key: "key", label: "Default Key / Input" },
+  { key: "action", label: "Action" },
+];
+
+export const hotkeyRows = [
+  {
+    key: "R",
+    action: "Retreat selected units.",
+  },
+  {
+    key: "T",
+    action: "Reinforce selected units or set a Rally Point when a production building is selected.",
+  },
+  {
+    key: "Y",
+    action: "Attack Move.",
+  },
+  {
+    key: "Q / E",
+    action: "Rotate the camera.",
+  },
+  {
+    key: "F5",
+    action: "Quick Save during campaign play.",
+  },
+  {
+    key: "F9",
+    action: "Quick Load during campaign play.",
+  },
+  {
+    key: "F6 / F7 / F8",
+    action: "Access headquarters and corresponding production structures.",
+  },
+  {
+    key: "F / G / H / J / K",
+    action: "Select production slots in the currently selected building.",
+  },
+  {
+    key: "Double-click a unit",
+    action: "Select units of the same type in view.",
+  },
+  {
+    key: "Right-click Reinforce",
+    action: "Toggle automatic reinforcement for selected eligible units.",
+  },
+  {
+    key: "Right-click the minimap",
+    action: "Order selected units to move toward that position.",
+  },
+  {
+  key: "U",
+  action: "Open the selected unit's Wargear menu.",
+},
+{
+  key: "C",
+  action: "Halt selected units.",
+},
+{
+  key: "N",
+  action: "Switch between ranged and melee combat modes for eligible units.",
+},
+{
+  key: "Ctrl + A",
+  action: "Select your units currently visible on the screen.",
+},
+{
+  key: "Ctrl + 1",
+  action: "Assign selected units to control group 1.",
+},
+{
+  key: "1",
+  action: "Select control group 1.",
+},
+];
+
+export const economyProblemColumns = [
+  { key: "problem", label: "Problem" },
+  { key: "cause", label: "Likely Cause" },
+  { key: "action", label: "What to Do" },
+];
+
+export const economyProblemRows = [
+  {
+    problem: "Requisition income falls as your army grows",
+    cause: "Increasing Supply Cost",
+    action: "Capture more Resource Points and upgrade existing ones.",
+  },
+  {
+  problem: "Resource income falls while your stockpile grows",
+  cause: "Resource Decay",
+  action: "Inspect the decay deduction and spend surplus resources on useful military development.",
+},
+  {
+    problem: "Power income is too low",
+    cause: "Insufficient Power Nodes or generators",
+    action: "Capture and develop additional Power Nodes, then protect them.",
+  },
+  {
+    problem: "Resources disappear during combat",
+    cause: "Automatic reinforcement or other ongoing expenditure",
+    action: "Check which squads are replacing lost members.",
+  },
+  {
+    problem: "An advanced unit remains locked",
+    cause: "Missing research, building upgrade, faction requirement or mission restriction",
+    action: "Read the unit's production tooltip before constructing another building.",
+  },
+];
+
+<GuideQuickAnswer title="How Do You Get Started in Dawn of War 4?">
+  Begin with the Prologue, then capture territory to support your army. Check Effective Income before producing more units, keep available research progressing, and retreat endangered squads before losing their Veterancy and Wargear. Choose weapons according to enemy armor types. Space Marines, Orks and Adeptus Mechanicus use Requisition and Power, while Necrons generate Dominion through their Power Matrix.
+</GuideQuickAnswer>
+
+Winning battles in **Warhammer 40,000: Dawn of War IV** requires more than producing a large army. Units increase your Supply Cost, advanced weapons depend on Power and research, and an expensive veteran squad can still struggle against the wrong armor type.
+
+Capture territory early, preserve experienced units, and adapt your army as the enemy introduces heavier infantry, vehicles and fortifications.
+
+<section id="getting-started" className="scroll-mt-24">
+
+## What Should You Do First in Dawn of War 4?
+
+Learn the controls in the two-mission [Prologue](/dawn-of-war-4/prologue) before commanding a full faction army.
+
+When playing Space Marines, Orks or Adeptus Mechanicus:
+
+1. Send your starting infantry to capture nearby Resource Points.
+2. Construct the production buildings needed for your opening army.
+3. Improve Requisition income before increasing your Supply Cost.
+4. Capture Power Nodes and develop their generators for advanced production.
+5. Start available research while your troops fight for territory.
+
+If you are playing Necrons, expand the Power Matrix to generate Dominion instead of following a conventional Requisition and Power opening.
+
+Expand beyond your starting position early enough to secure the income your army needs. Timed missions and contested Strategic Locations may require an attack before your economy is fully developed.
+
+</section>
+
+<section id="choose-faction" className="scroll-mt-24">
+
+## Which Faction Should You Choose in Dawn of War 4?
+
+The four factions differ in how they construct buildings, sustain their armies and unlock military technology.
+
+<GuideTable
+  columns={factionColumns}
+  rows={factionRows}
+/>
+
+### Space Marines — Preserve Your Experienced Squads
+
+Space Marines favor smaller armies with specialized weapons and durable infantry. Their Armor of Contempt and orbital deployment help maintain forward positions, but losing experienced squads also means losing the resources invested in their Wargear.
+
+Learn their faction-specific mechanics during the [Space Marine campaign](/dawn-of-war-4/space-marine-campaign).
+
+### Orks — Expand While Fighting
+
+Combat damage and Waaagh! Banners help Orks unlock stronger units and structures. Develop your warband while expanding toward new resource points instead of waiting inside your starting base.
+
+[Da Beastboss](/dawn-of-war-4/da-beastboss) introduces Ork construction and production, while later [Ork campaign battles](/dawn-of-war-4/ork-campaign) bring mechanical units and other military options.
+
+### Adeptus Mechanicus — Keep Your Noosphere Network Connected
+
+Connect structures and Cogitator Relays to the Dominus Forge Shrine. Higher Noosphere Network strength unlocks technology, reduces production costs and improves defensive turrets.
+
+A forward position can lose its network benefits if an enemy destroys the structure linking it to the headquarters. Protect exposed relays with defensive generators and ranged units, and restore broken connections before expanding farther.
+
+### Necrons — Fight Inside the Power Matrix
+
+Necrons generate Dominion instead of Requisition and Power. Expand the Power Matrix through Tomb Citadels and Convergences of Dominion to support your economy and extend the territory in which your units benefit from regeneration, durability and free squad reinforcement.
+
+Assign units to Resurrection Galleries so they can be restored after destruction. Expand the Matrix alongside your army and protect the structures that support its recovery.
+
+</section>
+
+<section id="requisition" className="scroll-mt-24">
+
+## How Does Requisition Work in Dawn of War 4?
+
+Requisition funds ordinary military development, including infantry production, construction and many Wargear purchases.
+
+For factions using the conventional economy, capture Requisition Points to increase your income.
+
+An unprotected point can be captured by enemy infantry. Upgrading it increases its income and can prevent the enemy from taking it directly while the associated structure remains intact.
+
+A developed point therefore contributes both resources and territorial protection.
+
+Prioritize upgrades on positions you can defend instead of investing heavily in isolated territory that is about to be lost.
+
+### Why Does Requisition Income Drop When You Build More Units?
+
+Producing a unit has two economic costs: its initial production price and its ongoing Supply Cost.
+
+Hover over Requisition in the top-left corner to inspect your Effective Income.
+
+**Effective Income = Income − Resource Decay − Supply Cost**
+
+For example, an army generating 310 Requisition per minute with a Supply Cost of 72 and no Resource Decay receives 238 Requisition per minute.
+
+<GuideImage
+  src="/images/dawn-of-war-4/dawn-of-war-4-requisition-supply-cost.webp"
+  alt="Requisition tooltip showing 310 income, 72 Supply Cost and 238 Effective Income per minute"
+  width={1554}
+  height={834}
+  caption="An income of 310 minus a Supply Cost of 72 leaves 238 Requisition per minute."
+/>
+
+Before producing another squad, check whether your remaining income can support its upkeep and reinforcement costs.
+
+Capture more Requisition Points or upgrade existing ones if your army is becoming too expensive to maintain.
+
+### Is Supply Cost the Same as Population Capacity?
+
+No. Supply Cost is an economic upkeep mechanism.
+
+A larger army can reduce your available income even when you are still permitted to produce additional units.
+
+A production restriction and an upkeep penalty are different problems. Check whether the unit is actually unavailable or whether you simply lack the resources needed to field it.
+
+Do not assume every faction has the same upkeep values or army limits.
+
+</section>
+
+<section id="resource-decay" className="scroll-mt-24">
+
+## Why Does Your Resource Income Keep Dropping?
+
+Resource Decay reduces your Effective Income as your stored resources accumulate.
+
+Unlike Supply Cost, which comes from maintaining your army, Resource Decay penalizes keeping resources unused.
+
+Hover over the resource display to see which deduction is reducing your income.
+
+If Resource Decay is high, spend surplus resources on useful Wargear, production buildings or defensive upgrades.
+
+If Supply Cost is the larger deduction, improve your territory income before producing more units.
+
+</section>
+
+<section id="power" className="scroll-mt-24">
+
+## How Do You Get More Power in Dawn of War 4?
+
+Capture Power Nodes with infantry and construct generators to increase their output.
+
+For Space Marines, a captured Power Node can generate 15 Power per minute before development. Constructing all three generators increases its output to 45 Power per minute.
+
+<GuideImage
+  src="/images/dawn-of-war-4/dawn-of-war-4-power-generators.webp"
+  alt="Space Marine Power Node with three generators producing 45 Power"
+  width={1990}
+  height={950}
+  caption="A fully developed Space Marine Power Node generates 45 Power per minute."
+/>
+
+Generators require an initial investment, so prioritize Power Nodes you can defend.
+
+### Why Do You Keep Losing Your Power Nodes?
+
+Unlike an upgraded Requisition Point that prevents direct enemy capture, a Power Node can remain vulnerable to enemy infantry even after you develop its generators.
+
+Do not assume that building every generator makes the position secure.
+
+Place available defenses nearby or leave a squad capable of responding to enemy capture attempts.
+
+If your vehicle production repeatedly stops because Power income disappears, protect the developed nodes before investing in additional expensive vehicles.
+
+</section>
+
+<section id="research" className="scroll-mt-24">
+
+## Does Research Cost Resources in Dawn of War 4?
+
+Ordinary research costs time rather than Requisition or Power. Start useful upgrades as soon as they become available, but keep resources available for construction, structure upgrades and Wargear purchases.
+
+### Can You Research Several Upgrades at Once?
+
+Yes. Separate buildings can process their own research queues simultaneously.
+
+Research queued within one building is completed in sequence, but another building can work through its own queue at the same time.
+
+Prioritize upgrades for the units you already need in combat before spending research time on technology you cannot yet use.
+
+### Why Is a Unit Still Locked After Research?
+
+Inspect the unit's production requirements for missing structures, research or faction-specific conditions.
+
+Campaign restrictions can also prevent production regardless of your available resources.
+
+For example, some tanks cannot be produced during [Beachhead](/dawn-of-war-4/space-marine-campaign#beachhead).
+
+</section>
+
+<section id="unit-health-veterancy" className="scroll-mt-24">
+
+## How Do Unit Health, Squad Members and Veterancy Work?
+
+Ordinary healing restores the health of surviving squad members. It cannot restore the full original strength of a squad that has lost members, so use Reinforce when replacements are needed.
+
+### Why Should You Preserve Veteran Units?
+
+Combat XP can improve a squad's maximum health and damage through Veterancy. Retreat before the entire squad is destroyed to preserve its accumulated experience and purchased Wargear.
+
+Reinforcing surviving veterans is often more valuable than producing inexperienced replacements.
+
+</section>
+
+<section id="retreat-reinforce" className="scroll-mt-24">
+
+## How Do You Retreat and Reinforce Units?
+
+Select an endangered unit and use **Retreat**, normally bound to R.
+
+Retreat is useful when a squad can no longer sustain its current engagement.
+
+Do not wait until its final member is about to die. Withdraw early enough to preserve the unit.
+
+To replace missing squad members, use **Reinforce**, normally bound to T.
+
+Check the unit's current member count to determine whether reinforcement is necessary.
+
+### How Do You Enable Auto-Reinforce?
+
+Select an eligible squad and right-click its Reinforce button to enable automatic reinforcement.
+
+You can also select multiple squads and toggle automatic reinforcement for them together.
+
+<GuideImage
+  src="/images/dawn-of-war-4/dawn-of-war-4-auto-reinforce.webp"
+  alt="Assault Intercessor Reinforce tooltip explaining automatic reinforcement and showing a cost of 61 Requisition"
+  width={1554}
+  height={902}
+  caption="Right-click Reinforce to automate replacement of lost squad members."
+/>
+
+Each replacement consumes resources. For example, replacing one member of the displayed Assault Intercessor Squad costs 61 Requisition.
+
+Check your Effective Income before enabling automatic reinforcement across a large army.
+
+### Should You Turn Auto-Reinforce Off?
+
+Leave it enabled when your economy can sustain the army and you want depleted squads restored without constant attention.
+
+Consider disabling it temporarily if you need to preserve resources for a critical building, vehicle or upgrade.
+
+Last Stand uses different wave-based recovery rules. For that mode, follow the [Last Stand healing and reinforcement mechanics](/dawn-of-war-4/last-stand#medicae-supplies).
+
+</section>
+
+<section id="armor-types" className="scroll-mt-24">
+
+## What Are the Four Armor Types in Dawn of War 4?
+
+Weapons have different effectiveness against Light, Heavy, Vehicle and Structure armor.
+
+<GuideTable
+  columns={armorColumns}
+  rows={armorRows}
+/>
+
+Inspect the target's armor type rather than judging it solely by its appearance or faction.
+
+A Space Marine wearing power armor does not necessarily have the same armor classification as a Terminator.
+
+Select a unit and hover over the area above its health bar to inspect Armour Effectiveness against the four target categories.
+
+For example, one Intercessor Squad weapon configuration displays these effectiveness ranges:
+
+- **Light:** 150–205.
+- **Heavy:** 75–130.
+- **Vehicle:** 45–95.
+- **Structure:** 25–95.
+
+<GuideImage
+  src="/images/dawn-of-war-4/dawn-of-war-4-armor-effectiveness.webp"
+  alt="Intercessor Squad Armour Effectiveness values against Light, Heavy, Vehicle and Structure armor"
+  width={1522}
+  height={852}
+  caption="This Intercessor configuration is more effective against Light armor than vehicles or structures."
+/>
+
+These values change with the unit's equipment. They should not be treated as guaranteed damage against every target.
+
+### Why Is Your Infantry Doing Almost No Damage to a Vehicle?
+
+A weapon intended for ordinary infantry may have poor effectiveness against vehicles.
+
+Purchasing more copies of the same squad may increase the total damage without solving the underlying problem.
+
+Inspect your available Wargear and look for a weapon with better Vehicle armor effectiveness.
+
+If the current unit has no suitable upgrade, produce a specialized anti-vehicle unit instead.
+
+</section>
+
+<section id="armor-penetration" className="scroll-mt-24">
+
+## What Is the Difference Between Armor and Armor Penetration?
+
+Armour Effectiveness describes a weapon's performance against different target categories. Armour and Armour Penetration determine a separate reduction in incoming damage.
+
+Each point by which the defender's Armour exceeds the attacker's Armour Penetration reduces damage by 8%.
+
+For example, 7 Armour against 5 Armour Penetration gives a difference of two points, resulting in 16% damage reduction from armour.
+
+When penetration equals or exceeds Armour, this particular reduction no longer applies. Other defensive effects and weapon effectiveness can still affect the damage received.
+
+<GuideImage
+  src="/images/dawn-of-war-4/dawn-of-war-4-armor-penetration.webp"
+  alt="Armour tooltip explaining 8 percent damage reduction per point above enemy Armour Penetration"
+  width={1234}
+  height={806}
+  caption="Each point of Armour above the attacker's Armour Penetration reduces damage by 8%."
+/>
+
+Choose weapons with both suitable penetration and favorable effectiveness against the target's armor category.
+
+### What Does Invulnerable Save Mean?
+
+Invulnerable Save provides a chance to negate incoming damage. It is not a fixed damage reduction percentage and should not be added directly to ordinary armour reduction.
+
+</section>
+
+<section id="wargear" className="scroll-mt-24">
+
+## How Do You Upgrade Wargear in Dawn of War 4?
+
+Select a unit and open its Wargear menu.
+
+The available options depend on the unit, faction and current military progression.
+
+Wargear can change weapons, provide new abilities, improve mobility or alter the unit's battlefield role.
+
+Check the cost and completion time before purchasing an upgrade.
+
+### Which Wargear Should You Choose?
+
+Choose Wargear according to the enemy your current army struggles to defeat.
+
+For Intercessor Squads, Auto Bolt Rifles favor infantry combat, while Stalker Bolt Rifles offer better effectiveness against vehicles and structures compared with Auto Bolt Rifles.
+
+Inspect the resulting Armour Effectiveness values before purchasing the upgrade.
+
+Infiltrators can also specialize in support. One upgrade increases Command Point generation, while Helix Gauntlets automatically restore lost squad members over time.
+
+Choose the Command Point upgrade if you need more frequent Stratagems. Choose Helix Gauntlets if preserving the squad is the greater priority.
+
+### What Do the Symbols Above Units Mean?
+
+Unit icons provide information about their role and equipment.
+
+A plus symbol can indicate an upgraded unit. Additional symbols can identify weapons or equipment such as flamers, grenade launchers and jump packs.
+
+Some weapon upgrades also change the unit's displayed combat role.
+
+Use these symbols to distinguish squads during a large battle, but inspect the full unit card if you need to compare exact weapon effectiveness.
+
+</section>
+
+<section id="commanders" className="scroll-mt-24">
+
+## How Do You Attach Commanders to Units?
+
+Select your Commander, activate the attachment command and choose a compatible squad.
+
+After attachment, the Commander and the squad move together. The combined unit card displays the Commander's information alongside the attached squad's member count and combat statistics.
+
+<GuideImage
+  src="/images/dawn-of-war-4/dawn-of-war-4-commander-attachment.webp"
+  alt="Chief Librarian attached to a squad with a combined member count and attachment icon"
+  width={2030}
+  height={1364}
+  caption="The combined unit card and attachment icon help identify an attached Commander."
+/>
+
+Match Commanders with squads that complement their abilities and movement.
+
+A ranged Commander can support ranged infantry, while a mounted Commander can accompany suitable mobile units.
+
+### Why Can't You Attach a Commander to a Particular Squad?
+
+Not every Commander is compatible with every unit.
+
+Differences in armor, equipment and movement capabilities can restrict attachment.
+
+For example, a Commander without the necessary Terminator equipment may be unable to attach to Terminators.
+
+Inspect the available attachment targets instead of assuming that belonging to the same faction makes every combination valid.
+
+### How Should You Upgrade Commander Abilities?
+
+Commander Wargear can include equipment changes, active abilities and passive effects.
+
+Some options are alternatives rather than upgrades you can equip simultaneously.
+
+Before choosing between them, inspect what each option affects:
+
+- The Commander's own attacks.
+- The accompanying squad.
+- Ability cooldowns.
+- Nearby friendly units.
+
+A passive ability that strengthens an attached squad can be more useful than a personal damage increase when that Commander spends most of the battle supporting the formation.
+
+</section>
+
+<section id="command-points" className="scroll-mt-24">
+
+## How Do You Earn and Spend Command Points?
+
+Command Points (CP) are generated through combat, capturing and holding Resource Points, and producing units and structures for factions using this system.
+
+Spend Command Points on available Stratagems.
+
+For Space Marines, **Battle Honours** grants a large amount of XP to a selected unit. It costs two Command Points and has a 120-second cooldown.
+
+<GuideImage
+  src="/images/dawn-of-war-4/dawn-of-war-4-stratagem-command-points.webp"
+  alt="Battle Honours Stratagem showing a cost of two Command Points and a 120-second cooldown"
+  width={1342}
+  height={844}
+  caption="Battle Honours grants unit XP for two Command Points."
+/>
+
+Use Battle Honours on a squad you intend to keep fighting with. Its Veterancy benefits can improve the unit's performance in later engagements.
+
+Other Stratagems provide different effects, including revealing enemy positions or bombarding an area.
+
+### Why Can't You Activate a Stratagem?
+
+Check whether the ability is available, whether you have enough Command Points and whether its cooldown has finished.
+
+Some faction abilities follow different requirements.
+
+Orks use Waaagh! progression rather than the conventional Command Point expenditure for their Stratagems.
+
+See the [Ork Waaagh! mechanics](/dawn-of-war-4/ork-campaign#waaagh-mechanics) for their specific activation rules.
+
+</section>
+
+<section id="combat-stances" className="scroll-mt-24">
+
+## What Is the Difference Between Aggressive, Defensive and Passive Stance?
+
+Combat stances determine how far your units will pursue enemies without receiving another order.
+
+<GuideTable
+  columns={stanceColumns}
+  rows={stanceRows}
+/>
+
+If your defenders repeatedly leave a resource point while chasing enemies, switch them to Passive Stance. They can still attack targets within range without pursuing them.
+
+Use Aggressive Stance when following fleeing enemies will not leave an important position exposed.
+
+</section>
+
+<section id="attack-move" className="scroll-mt-24">
+
+## When Should You Use Attack Move Instead of Move?
+
+A normal movement order directs units toward a destination.
+
+Attack Move instructs them to advance while engaging enemies they encounter.
+
+Use Attack Move, normally bound to Y, when advancing through hostile territory.
+
+Instead of sending a squad directly through several enemy formations, you allow it to stop and engage targets along the way.
+
+This is particularly useful when moving a mixed force of infantry and vehicles toward a defended area.
+
+A normal movement order is still valuable when repositioning units, withdrawing from an unfavorable engagement or moving toward a location where stopping to fight would interfere with the objective.
+
+Do not use Attack Move for every situation regardless of what the unit needs to accomplish.
+
+### How Do You Counter Ranged Infantry With Melee?
+
+Engaging ranged infantry in melee can prevent it from using its ranged weapons effectively.
+
+Send appropriate melee units into the enemy firing line while your ranged troops continue dealing damage from behind them.
+
+You can switch eligible units between ranged and melee combat modes through the unit controls.
+
+This does not mean every ranged squad should fight in melee. Use the switch when tying up an enemy or protecting another squad provides a greater benefit than maintaining that unit's normal ranged damage.
+
+</section>
+
+<section id="rally-points" className="scroll-mt-24">
+
+## How Do You Set Rally Points?
+
+Select a production building and use its Rally Point command, or right-click the desired destination.
+
+Newly produced units move toward that position automatically. Set the point behind your frontline so reinforcements reach the army without entering enemy territory unsupported.
+
+Move Rally Points as the front advances or withdraws. Different production buildings can supply separate fronts.
+
+</section>
+
+<section id="hotkeys" className="scroll-mt-24">
+
+## Which Dawn of War 4 Hotkeys Should You Learn First?
+
+Start with the shortcuts you use repeatedly during combat rather than memorizing every available command.
+
+<GuideTable
+  columns={hotkeyColumns}
+  rows={hotkeyRows}
+/>
+
+Production and building shortcuts depend on your current selection.
+
+For example, T reinforces a selected squad but can set a Rally Point when you select a production building.
+
+Check the controls displayed in the command panel and your configured keybindings if an input behaves differently.
+
+### How Should You Organize Control Groups?
+
+Select your melee infantry and press Ctrl + 1 to assign them to control group 1. Press 1 whenever you need to select that group again.
+
+Create separate groups for ranged infantry, vehicles and mobile units.
+
+This allows you to send melee squads forward without pulling your entire army into close combat.
+
+### Be Careful With Quick Load
+
+F5 creates a quick save during campaign play.
+
+F9 loads the quick save.
+
+Avoid pressing Quick Load accidentally while using the surrounding function keys to access production buildings.
+
+If the default arrangement causes problems, check whether a different keybinding configuration is more comfortable.
+
+</section>
+
+<section id="economy-troubleshooting" className="scroll-mt-24">
+
+## Why Can't You Afford More Units in Dawn of War 4?
+
+Inspect your resource income and production requirements before deciding whether you need more territory or fewer expenses.
+
+<GuideTable
+  columns={economyProblemColumns}
+  rows={economyProblemRows}
+/>
+
+If your effective income is falling, producing another large group of units may make the problem worse.
+
+Improve the economy first, protect the squads you already have and avoid unnecessary expenditure on upgrades that do not address your current opponents.
+
+If the economy is healthy but a particular unit remains unavailable, inspect its prerequisites instead of repeatedly constructing the same production building.
+
+</section>
+
+<section id="campaign-progression" className="scroll-mt-24">
+
+## Which Campaign Should You Play Next?
+
+Follow the story in the order of Prologue, Orks, Adeptus Mechanicus, Necrons and Space Marines.
+
+- [Prologue](/dawn-of-war-4/prologue) — Ork Hunt and Angels of the Emperor.
+- [Da Beastboss](/dawn-of-war-4/da-beastboss) — build Guzcutta's first base.
+- [Ork campaign](/dawn-of-war-4/ork-campaign) — compete against Gorgutz and obtain the Squigosaur.
+- [Space Marine campaign](/dawn-of-war-4/space-marine-campaign) — complete the final operation on Kronus.
+
+Use the [campaign guide](/dawn-of-war-4/campaign) when choosing another route, replaying missions or starting co-op.
+
+</section>
+
+<section id="last-stand" className="scroll-mt-24">
+
+## How Do You Get Started With Last Stand?
+
+Survive 20 enemy waves with two teammates. Configure your Commander and companions before deployment, then earn XP toward equipment and unit unlocks.
+
+Learn how to manage Deployment Points and recovery in [Last Stand](/dawn-of-war-4/last-stand).
+
+</section>
+
+<section id="achievements" className="scroll-mt-24">
+
+## How Do You Unlock Dawn of War 4 Achievements and Badges?
+
+Check the [Badge requirements](/dawn-of-war-4/achievements) before attempting timed victories, restricted army compositions or special mission challenges. Completing a battle does not necessarily satisfy its additional achievement conditions.
+
+</section>
+
+<GameDiscoveryCta
+  gameTitle="Warhammer 40,000: Dawn of War IV"
+  heading="Looking for another strategy game after Dawn of War 4?"
+  description="Discover another RTS, tactical combat game, or faction-driven strategy adventure with the quick game recommender, or build your Gaming DNA profile from nine games you already love."
+/>
