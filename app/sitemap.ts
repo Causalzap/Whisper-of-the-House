@@ -1332,6 +1332,13 @@ const paths = [
      'dawn-of-war-4/space-marine-campaign',
      'dawn-of-war-4/last-stand',
      'dawn-of-war-4/achievements',
+
+     'hela-of-mice-and-magic',
+     'hela-of-mice-and-magic/brewing-recipes',
+     'hela-of-mice-and-magic/abilities',
+     'hela-of-mice-and-magic/rituals',
+     'hela-of-mice-and-magic/animal-friends',
+     'hela-of-mice-and-magic/achievements',
      
 ] as const;
 
@@ -1340,6 +1347,13 @@ type SitemapPath = (typeof paths)[number];
 // Add a date only after a page receives a meaningful content update.
 // Do not use new Date() here: that would mark every deployment as a page update.
 const lastModifiedByPath: Partial<Record<SitemapPath, string>> = {
+  'hela-of-mice-and-magic': '2026-12-02',
+  'hela-of-mice-and-magic/brewing-recipes': '2026-12-02',
+  'hela-of-mice-and-magic/abilities': '2026-12-02',
+  'hela-of-mice-and-magic/rituals': '2026-12-02',
+  'hela-of-mice-and-magic/animal-friends': '2026-12-02',
+  'hela-of-mice-and-magic/achievements': '2026-12-02',
+
   'dawn-of-war-4': '2026-12-01',
   'dawn-of-war-4/campaign': '2026-12-01',
   'dawn-of-war-4/prologue': '2026-12-01',

@@ -131,6 +131,251 @@ export type GuideCluster = HomeImageFields & {
 
 export const guideClusters: GuideCluster[] = [
   {
+    title: "Hela: of Mice & Magic",
+    game: "Hela: of Mice & Magic",
+    href: "/hela-of-mice-and-magic",
+    slug: "hela-of-mice-and-magic",
+    kind: "game",
+    status: "active",
+    accent: "emerald",
+    archiveCategory: "Strategy, simulation, puzzle & discovery",
+  
+    label:
+      "Walkthrough, Brewing, Abilities, Rituals & 30 Achievements",
+  
+    eyebrow:
+      "Cozy Adventure, Environmental Puzzles & Co-op Exploration",
+  
+    hubStatus:
+      "3 Harmony + 23 Rituals + Brewing Recipes + Movement & Stamina Upgrades + 3 Animal Friends + 30 Steam Achievements",
+  
+    description:
+      "Restore the Song, help Jesper, Holger and Gohar, prepare magical brews, unlock movement abilities, solve Rituals, befriend animals, and reach the Hidden Instrument.",
+  
+    coverage: [
+      "Main story progression through A New Familiar, the Frog Conductor, Arctic Tonic, Learn to Glide, A New Song, Shades, Glimmer and ingredient gathering",
+  
+      "Dark Voice, Summer Memories and Almost Lovers, including Strong Token, Sea Cave Rumble, Lasting Token, Passionate Token, three memories and villager Harmony rewards",
+  
+      "Brewing recipes for Arctic Tonic, Flying Soup, Jump Mixture, Plunge Boost, Stamina Sip, Tailwind, Recollector and Matchmaker, plus Stamina Slurp requirements and brewing failure recovery",
+  
+      "Owl, Squirrel, Fox and Moose altar requests, animal Essences, Glide, Double Jump prerequisites, Plunge, teleportation and stamina upgrades",
+  
+      "Ritual Magic, Floating Bridge, Bouncy Backpack, Double Jumper, Buzzer Beater, Tea Party, Broken Rituals, the 2-2-6 safe code and June 22 at 9 o'clock sculpture setting",
+  
+      "Magpie, Hare and Pike friendship requests, stolen eye, Shiny Stone, dandelion, Pike Food, Summon Tokens, riding challenges and animal races",
+  
+      "The Door to the Instrument through 3 Harmony and 23 Rituals, Ever-burning Coal, Water Wheel, Earth Discs, Air Instrument and the final four-mouse platform",
+  
+      "All 30 Steam achievements with an interactive checklist, hidden achievement requirements, Remedy-powered ziplines, Toil And Trouble, Whoosh!, The Great Trek and special exploration challenges",
+    ],
+  
+    image:
+      "/images/hela-of-mice-and-magic/hela-hidden-instrument-final-pads.webp",
+    imageFit: "cover",
+    imagePosition: "center",
+    imagePadding: false,
+  
+    home: {
+      featuredHub: true,
+      featuredHubSpotlight: true,
+      featuredHubOrder: 97,
+      footerFeatured: true,
+    },
+  
+    pages: [
+      {
+        title:
+          "Hela: of Mice & Magic Walkthrough & Guide",
+  
+        href: "/hela-of-mice-and-magic",
+        type: "Guide Hub",
+  
+        description:
+          "Follow A New Familiar, help the three villagers, collect 3 Harmony, complete 23 Rituals and reach the final Instrument puzzles.",
+  
+        image:
+          "/images/hela-of-mice-and-magic/hela-door-ritual-condition.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          spotlightMeta:
+            "A New Familiar, A New Song, Dark Voice, Summer Memories, Almost Lovers, 3 Harmony, 23 Rituals and The Hidden Instrument",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 1,
+        },
+      },
+  
+      {
+        title:
+          "Hela: of Mice & Magic Brewing Recipes & Remedies",
+  
+        href: "/hela-of-mice-and-magic/brewing-recipes",
+        type: "Systems",
+  
+        description:
+          "Check ingredient quantities, follow brewing instructions, prepare Tailwind, Recollector and Matchmaker, and recover from failed brews.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/hela-of-mice-and-magic/hela-stamina-sip-brew-complete.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 597,
+  
+          spotlightMeta:
+            "Arctic Tonic, Flying Soup, Jump Mixture, Plunge Boost, Stamina Sip, Tailwind, Recollector, Matchmaker and brewing mistakes",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 2,
+        },
+      },
+  
+      {
+        title:
+          "Hela: of Mice & Magic Abilities & Stamina Upgrades",
+  
+        href: "/hela-of-mice-and-magic/abilities",
+        type: "Systems",
+  
+        description:
+          "Unlock Glide and Plunge, collect animal Essences, prepare Jump Mixture, complete Upgrade Stamina I and check the final stamina requirements.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/hela-of-mice-and-magic/hela-moose-essence-challenge.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestOrder: 598,
+  
+          spotlightMeta:
+            "Owl Altar, Squirrel Altar, Fox Altar, Moose Altar, Glide, Double Jump, Plunge, teleportation, Stamina Sip and Stamina Slurp",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 3,
+        },
+      },
+  
+      {
+        title:
+          "Hela: of Mice & Magic Rituals & Puzzle Solutions",
+  
+        href: "/hela-of-mice-and-magic/rituals",
+        type: "Puzzle Help",
+  
+        description:
+          "Solve Shade puzzles, complete Floating Bridge, open the Almost Lovers safe, find Sea Cave Rumble and explore the Hidden Instrument mechanisms.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/hela-of-mice-and-magic/hela-almost-lovers-sculpture-date.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 599,
+  
+          spotlightMeta:
+            "23 Rituals, Floating Bridge, Bouncy Backpack, Tea Party, Sea Cave Magical Machine, 2-2-6 safe code, June 22 at 9 o'clock and elemental puzzles",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 4,
+        },
+      },
+  
+      {
+        title:
+          "Hela: of Mice & Magic Animal Friends Unlock Guide",
+  
+        href: "/hela-of-mice-and-magic/animal-friends",
+        type: "Guide",
+  
+        description:
+          "Recover the Magpie Altar's eye, offer a dandelion to the Hare, befriend the Pike, earn Summon Tokens and travel with animal companions.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/hela-of-mice-and-magic/hela-hare-timed-rings.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestOrder: 600,
+  
+          spotlightMeta:
+            "Befriend the Magpie, Hare and Pike, Shiny Stone, dandelion, Pike Food, timed riding challenges, Summon Tokens and animal races",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 5,
+        },
+      },
+  
+      {
+        title:
+          "Hela: of Mice & Magic Achievements Guide & Tracker",
+  
+        href: "/hela-of-mice-and-magic/achievements",
+        type: "Achievements",
+  
+        description:
+          "Track all 30 Steam achievements, check hidden unlock requirements and complete story, ability, animal friendship, brewing and exploration challenges.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/hela-of-mice-and-magic/hela-brewing-mistakes-and-restart.webp",
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 601,
+  
+          spotlightMeta:
+            "30 Steam achievements, interactive checklist, hidden achievements, Whoosh!, Little Chef, Toil And Trouble, Cogs Are Turning and The Great Trek",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 6,
+        },
+      },
+    ],
+  },
+  {
     title: "Warhammer 40,000: Dawn of War IV",
     game: "Warhammer 40,000: Dawn of War IV",
     href: "/dawn-of-war-4",
