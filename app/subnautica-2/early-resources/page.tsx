@@ -5,7 +5,19 @@ import GuideArticlePage from "@/components/guides/GuideArticlePage";
 import EarlyResourcesContent from "@/data/subnautica-2/early-resources.mdx";
 
 const siteUrl = "https://www.whisperofthehouse.com";
-const pageUrl = `${siteUrl}/subnautica-2/early-resources`;
+const gameHref = "/subnautica-2";
+const pageUrl = `${siteUrl}${gameHref}/early-resources`;
+
+const metadataTitle =
+  "Subnautica 2 Early Resources: Silver, Quartz & Copper";
+const metadataDescription =
+  "Find early Titanium, Copper, Quartz, Silver, Fibrous Pulp, Lucifer Rotsack, Salt and other crafting materials around the Subnautica 2 Lifepod.";
+const articleTitle =
+  "Where Can You Find Early Resources in Subnautica 2?";
+const articleDescription =
+  "Locate the materials for your first tools and oxygen upgrades, identify nearby deposits and gather the quantities needed for crafting.";
+const jsonLdDescription =
+  "Early material locations and gathering routes around the Lifepod, including mineral deposits, harvestable plants, Silver caves and crafting priorities.";
 
 const imageUrls = [
   `${siteUrl}/images/subnautica-2/subnautica-2-early-resource-route-map.webp`,
@@ -25,7 +37,9 @@ const toc = [
   { id: "fibrous-pulp-lucifer-rotsack", label: "Rubber & Fiber" },
   { id: "silver-standard-air-tank", label: "Silver" },
   { id: "digestion-salt-food", label: "Digestion" },
+  { id: "salt-sulfur-gold", label: "Salt, Sulfur and Gold" },
   { id: "if-you-get-lost", label: "Troubleshooting" },
+  { id: "co-op-resources", label: "Co-op gathering" },
   { id: "what-to-craft-next", label: "Craft next" },
   { id: "faq", label: "FAQ" },
 ];
@@ -33,26 +47,19 @@ const toc = [
 const relatedLinks = [
   { href: "/subnautica-2", label: "Subnautica 2 Guide" },
   { href: "/subnautica-2/what-to-do-first", label: "What to Do First" },
-  {
-    href: "/subnautica-2/fully-functional-fabricator",
-    label: "Fully Functional Fabricator Fix",
-  },
-  { href: "/subnautica-2/navigation-guide", label: "Navigation Guide" },
+  { href: "/subnautica-2/oxygen-air-tank-rebreather", label: "Oxygen, Air Tanks & Rebreather" },
   { href: "/subnautica-2/digestion-adaptation", label: "Digestion Adaptation" },
-  { href: "/subnautica-2/tadpole-submarine", label: "Tadpole Submarine" },
+  { href: "/subnautica-2/navigation-guide", label: "Navigation & Beacons" },
+  { href: "/subnautica-2/fully-functional-fabricator", label: "Fully Functional Fabricator" },
 ];
 
 export const metadata: Metadata = {
-  title: "Subnautica 2 Early Resources: Silver, Quartz, Copper",
-  description:
-    "Follow a safe Subnautica 2 early resource route for Copper, Quartz, Rubber, Fiber, Silver, Salt and Digestion without wasting oxygen.",
-  alternates: {
-    canonical: pageUrl,
-  },
+  title: metadataTitle,
+  description: metadataDescription,
+  alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Subnautica 2 Early Resources: Silver, Quartz, Copper",
-    description:
-      "Use this Lifepod-based route to gather the early resources you actually need for tools, air, food, bases and the Tadpole path.",
+    title: metadataTitle,
+    description: metadataDescription,
     url: pageUrl,
     siteName: "Whisper of the House",
     type: "article",
@@ -61,15 +68,14 @@ export const metadata: Metadata = {
         url: imageUrls[0],
         width: 1600,
         height: 900,
-        alt: "Subnautica 2 early resource route map from Lifepod to Copper, Quartz, Rubber, Fiber and Silver.",
+        alt: "Subnautica 2 early resource route map from Lifepod to cave, coral dome, huge coral, Silver cave, and early habitat route.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Subnautica 2 Early Resources: Silver, Quartz, Copper",
-    description:
-      "A player-first route for the early Subnautica 2 resources that unlock Scanner, Fins, Air Tank, Fabricator progress and safer dives.",
+    title: metadataTitle,
+    description: metadataDescription,
     images: [imageUrls[0]],
   },
 };
@@ -81,24 +87,14 @@ const jsonLd = {
       "@type": "BreadcrumbList",
       "@id": `${pageUrl}#breadcrumb`,
       itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: siteUrl,
-        },
+        { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
         {
           "@type": "ListItem",
           position: 2,
           name: "Subnautica 2 Guide",
-          item: `${siteUrl}/subnautica-2`,
+          item: `${siteUrl}${gameHref}`,
         },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: "Early Resources",
-          item: pageUrl,
-        },
+        { "@type": "ListItem", position: 3, name: "Early Resources", item: pageUrl },
       ],
     },
     {
@@ -107,26 +103,23 @@ const jsonLd = {
       mainEntityOfPage: {
         "@type": "WebPage",
         "@id": pageUrl,
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
       },
-      headline:
-        "Subnautica 2 Early Resource Route: Silver, Copper, Quartz, Rubber, Fiber, Salt and Digestion",
-      description:
-        "A Subnautica 2 Early Access resource route for new players that starts at the Lifepod and explains where to gather Titanium, Copper, Acidic Raion Pouches, Quartz, Lucifer Rotsack, Fibrous Pulp, Silver, Salt, and early food support. The guide focuses on what each resource unlocks, when to stop farming one material and move to the next objective, how to avoid common oxygen mistakes, and how the route supports Scanner, Fins, Air Bladder, Standard Air Tank, Fabricator progression, Digestion, and the Tadpole path.",
+      headline: articleTitle,
+      description: jsonLdDescription,
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-05-14",
-      dateModified: "2026-05-15",
+      dateModified: "2026-12-02",
       about: [
-        {
-          "@type": "VideoGame",
-          name: "Subnautica 2",
-        },
-        { "@type": "Thing", name: "Early Resources" },
-        { "@type": "Thing", name: "Silver" },
-        { "@type": "Thing", name: "Quartz" },
+        { "@type": "VideoGame", name: "Subnautica 2" },
+        { "@type": "Thing", name: "Titanium" },
         { "@type": "Thing", name: "Copper" },
-        { "@type": "Thing", name: "Rubber" },
-        { "@type": "Thing", name: "Digestion Adaptation" },
+        { "@type": "Thing", name: "Quartz" },
+        { "@type": "Thing", name: "Silver" },
+        { "@type": "Thing", name: "Fibrous Pulp" },
+        { "@type": "Thing", name: "Lucifer Rotsack" },
+        { "@type": "Thing", name: "Salt" },
       ],
       isPartOf: {
         "@type": "WebSite",
@@ -140,9 +133,6 @@ const jsonLd = {
         name: "Whisper of the House",
         url: siteUrl,
       },
-      breadcrumb: {
-        "@id": `${pageUrl}#breadcrumb`,
-      },
     },
     {
       "@type": "FAQPage",
@@ -150,47 +140,42 @@ const jsonLd = {
       mainEntity: [
         {
           "@type": "Question",
-          name: "Should I farm every resource I see in Subnautica 2?",
+          name: "Can I skip Fins and rush the Air Bladder?",
           acceptedAnswer: {
             "@type": "Answer",
-            text:
-              "No. In the opening route, gather for the next unlock instead of filling your inventory with random materials. Prioritize Multitool, Scanner, Fins, Air Bladder, Standard Air Tank, Digestion, and the first base chain.",
+            text: "You can, but most players should craft Fins early because they improve every resource trip. Air Bladder is the better emergency oxygen tool; Fins are the better route-speed upgrade.",
           },
         },
         {
           "@type": "Question",
-          name: "When should I stop farming Copper and look for Silver?",
+          name: "When should I stop farming Copper?",
           acceptedAnswer: {
             "@type": "Answer",
-            text:
-              "Once you have enough Copper and Acidic Raion Pouches for your first batteries and Scanner route, move toward Silver because the Standard Air Tank gives a major dive-time upgrade and opens safer deeper exploration.",
+            text: "Stop focusing on Copper once you can craft two Batteries. After that, Quartz for Scanner progression and Silver for Standard Air Tank usually matter more.",
           },
         },
         {
           "@type": "Question",
-          name: "Do I need Fins before going for Silver?",
+          name: "Should I farm Silver before making Fins?",
           acceptedAnswer: {
             "@type": "Answer",
-            text:
-              "Fins are not strictly required, but they make the Silver run safer because you swim faster and waste less oxygen. New players should make Fins before pushing into longer cave routes.",
+            text: "Only if you already know the cave and oxygen reset. For a first playthrough, Fins or Air Bladder make the Silver trip safer and less stressful.",
           },
         },
         {
           "@type": "Question",
-          name: "What does Digestion unlock in Subnautica 2?",
+          name: "Should a co-op group split resources or stay together?",
           acceptedAnswer: {
             "@type": "Answer",
-            text:
-              "Digestion lets your character safely use local cooked food as a reliable food source. Before that adaptation, some local food can cause digestive incompatibility or be inefficient for survival.",
+            text: "Split by route once everyone knows the Lifepod return path. One player can do Copper, one Quartz, one Lifepod basics, and one Silver scouting. Pool everything in shared storage.",
           },
         },
         {
           "@type": "Question",
-          name: "How should resources be split in Subnautica 2 co-op?",
+          name: "Do I need Salt before Digestion?",
           acceptedAnswer: {
             "@type": "Answer",
-            text:
-              "Do not send the whole team into the same cave. Have one player handle Copper and Acidic Raion Pouches, another collect Quartz, Rubber and Fiber, and a safer player push toward Silver once oxygen tools are ready.",
+            text: "Not urgently. Salt becomes more useful after your food loop opens up. Before that, prioritize tools, oxygen, and the resources tied to pinned recipes.",
           },
         },
       ],
@@ -205,16 +190,16 @@ export default function Page() {
       <main>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         <GuideArticlePage
-          title="Subnautica 2 Early Resource Route: What to Grab First and When to Move On"
-          description="A Lifepod-based route for the resources that actually unlock your first tools, more oxygen, safer food, starter base progress, and the Tadpole path."
+          title={articleTitle}
+          description={articleDescription}
           gameTitle="Subnautica 2"
-          gameHref="/subnautica-2"
+          gameHref={gameHref}
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="May 15, 2026"
+          updatedAt="December 2, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

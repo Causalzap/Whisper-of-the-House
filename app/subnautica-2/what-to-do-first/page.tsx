@@ -5,7 +5,19 @@ import GuideArticlePage from "@/components/guides/GuideArticlePage";
 import WhatToDoFirstContent from "@/data/subnautica-2/what-to-do-first.mdx";
 
 const siteUrl = "https://www.whisperofthehouse.com";
-const pageUrl = `${siteUrl}/subnautica-2/what-to-do-first`;
+const gameHref = "/subnautica-2";
+const pageUrl = `${siteUrl}${gameHref}/what-to-do-first`;
+
+const metadataTitle =
+  "Subnautica 2 What to Do First: Beginner Walkthrough";
+const metadataDescription =
+  "Craft your first tools, reach the Welcome Center, unlock Digestion, find Silver and prepare a powered habitat in Subnautica 2.";
+const articleTitle =
+  "Subnautica 2: What Should You Do in Your First Two Hours?";
+const articleDescription =
+  "Start with the Lifepod, craft the Scanner and Fins, obtain the Habitat Builder and Digestion, then prepare for longer dives.";
+const jsonLdDescription =
+  "Opening progression in Subnautica 2, including basic tools, oxygen equipment, Welcome Center fragments, Biolab access, Anita’s signal and the first habitat.";
 
 const imageUrls = [
   `${siteUrl}/images/subnautica-2/subnautica-2-lifepod-fabricator.webp`,
@@ -17,7 +29,7 @@ const imageUrls = [
 ];
 
 const toc = [
-  { id: "early-access-note", label: "EA note" },
+  { id: "early-access-note", label: "Opening priorities" },
   { id: "first-30-seconds", label: "First 30 seconds" },
   { id: "first-two-hours-route", label: "2-hour route" },
   { id: "why-this-order", label: "Why this order" },
@@ -38,26 +50,19 @@ const toc = [
 const relatedLinks = [
   { href: "/subnautica-2", label: "Subnautica 2 Guide" },
   { href: "/subnautica-2/early-resources", label: "Early Resources" },
-  {
-    href: "/subnautica-2/fully-functional-fabricator",
-    label: "Fully Functional Fabricator Fix",
-  },
-  { href: "/subnautica-2/navigation-guide", label: "Navigation Guide" },
+  { href: "/subnautica-2/oxygen-air-tank-rebreather", label: "Oxygen, Air Tanks & Rebreather" },
+  { href: "/subnautica-2/welcome-center-habitat-builder", label: "Welcome Center & Habitat Builder" },
   { href: "/subnautica-2/digestion-adaptation", label: "Digestion Adaptation" },
-  { href: "/subnautica-2/tadpole-submarine", label: "Tadpole Submarine" },
+  { href: "/subnautica-2/first-base-setup", label: "First Base Setup" },
 ];
 
 export const metadata: Metadata = {
-  title: "Subnautica 2 What to Do First: First 2 Hours Guide",
-  description:
-    "Follow a safe Subnautica 2 first 2 hours route: Multitool, Scanner, Fins, Welcome Center, Digestion, Silver and your first base path.",
-  alternates: {
-    canonical: pageUrl,
-  },
+  title: metadataTitle,
+  description: metadataDescription,
+  alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Subnautica 2 What to Do First: First 2 Hours Guide",
-    description:
-      "A player-first opening route for Subnautica 2: what to click first, what to craft first, where to go, and how to recover after your first death.",
+    title: metadataTitle,
+    description: metadataDescription,
     url: pageUrl,
     siteName: "Whisper of the House",
     type: "article",
@@ -66,15 +71,14 @@ export const metadata: Metadata = {
         url: imageUrls[0],
         width: 1600,
         height: 900,
-        alt: "Subnautica 2 Lifepod Fabricator showing first tools and early crafting route.",
+        alt: "Subnautica 2 Lifepod Fabricator showing the first tools to craft in the opening minutes.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Subnautica 2 What to Do First: First 2 Hours Guide",
-    description:
-      "Start Subnautica 2 with the right early route: tools, Scanner, Welcome Center, Digestion, Silver, oxygen and base prep.",
+    title: metadataTitle,
+    description: metadataDescription,
     images: [imageUrls[0]],
   },
 };
@@ -86,24 +90,14 @@ const jsonLd = {
       "@type": "BreadcrumbList",
       "@id": `${pageUrl}#breadcrumb`,
       itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: siteUrl,
-        },
+        { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
         {
           "@type": "ListItem",
           position: 2,
           name: "Subnautica 2 Guide",
-          item: `${siteUrl}/subnautica-2`,
+          item: `${siteUrl}${gameHref}`,
         },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: "What to Do First",
-          item: pageUrl,
-        },
+        { "@type": "ListItem", position: 3, name: "What to Do First", item: pageUrl },
       ],
     },
     {
@@ -112,25 +106,21 @@ const jsonLd = {
       mainEntityOfPage: {
         "@type": "WebPage",
         "@id": pageUrl,
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
       },
-      headline:
-        "Subnautica 2 What to Do First: First Two Hours Route for Tools, Welcome Center, Digestion, Silver and Base Progression",
-      description:
-        "A Subnautica 2 Early Access opening progression guide for new players that explains the first 30 seconds, the first two hours, what to craft first, how to use the Lifepod as a route anchor, how to reach the Welcome Center, where the Habitat Builder fragments fit into progression, how to power the Biolab, when Anita's Digestion signal matters, when to go for Silver, and what to do after the first death.",
+      headline: articleTitle,
+      description: jsonLdDescription,
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-05-14",
-      dateModified: "2026-05-15",
+      dateModified: "2026-12-02",
       about: [
-        {
-          "@type": "VideoGame",
-          name: "Subnautica 2",
-        },
-        { "@type": "Thing", name: "Beginner Guide" },
-        { "@type": "Thing", name: "First Two Hours" },
+        { "@type": "VideoGame", name: "Subnautica 2" },
+        { "@type": "Thing", name: "Survival Multi-Tool" },
+        { "@type": "Thing", name: "Scanner" },
+        { "@type": "Thing", name: "Fins" },
         { "@type": "Thing", name: "Welcome Center" },
-        { "@type": "Thing", name: "Habitat Builder" },
-        { "@type": "Thing", name: "Digestion Adaptation" },
+        { "@type": "Thing", name: "Digestion" },
         { "@type": "Thing", name: "Standard Air Tank" },
       ],
       isPartOf: {
@@ -145,9 +135,6 @@ const jsonLd = {
         name: "Whisper of the House",
         url: siteUrl,
       },
-      breadcrumb: {
-        "@id": `${pageUrl}#breadcrumb`,
-      },
     },
     {
       "@type": "FAQPage",
@@ -158,8 +145,7 @@ const jsonLd = {
           name: "Can I skip the Welcome Center and build a base anyway?",
           acceptedAnswer: {
             "@type": "Answer",
-            text:
-              "Not realistically for a smooth early route. The Welcome Center gives key scans, including Habitat Builder progress, and it introduces the Biolab and early survival upgrades.",
+            text: "Not realistically for a smooth early route. The Welcome Center gives you key scans, including Habitat Builder progress, and it also introduces the Biolab and early survival upgrades. You can wander first, but you will usually come back because the crafting chain needs those unlocks.",
           },
         },
         {
@@ -167,8 +153,7 @@ const jsonLd = {
           name: "Anita’s signal is not showing. What should I do?",
           acceptedAnswer: {
             "@type": "Answer",
-            text:
-              "Check the NOA in your Lifepod, keep scanning early objects, and open the Signals tab to make sure the marker is not hidden. If it has not appeared yet, finish your basic tool loop first.",
+            text: "Check the NOA in your Lifepod, keep scanning early objects, and open your Signals tab to make sure the marker is not hidden. Anita is an early objective, but if you have not progressed enough, finish your basic tool loop first.",
           },
         },
         {
@@ -176,8 +161,7 @@ const jsonLd = {
           name: "I found only one Habitat Builder fragment. Where is the second one?",
           acceptedAnswer: {
             "@type": "Answer",
-            text:
-              "The first fragment is near the front-right exterior of the Welcome Center. The second is lower, beneath the main Welcome Center area, so check underneath before leaving.",
+            text: "The first fragment is near the front-right exterior of the Welcome Center. The second is lower, beneath the main Welcome Center area. Use oxygen bubbles or nearby air pockets, swim down from the center area, and scan the lower fragment before leaving.",
           },
         },
         {
@@ -185,8 +169,7 @@ const jsonLd = {
           name: "Can I go for Silver before Fins or Air Bladder?",
           acceptedAnswer: {
             "@type": "Answer",
-            text:
-              "You can, but new players should not. Fins reduce wasted oxygen, and Air Bladder gives a recovery option if the cave route takes longer than expected.",
+            text: "You can, but new players should not. Fins reduce wasted oxygen, and Air Bladder gives a recovery option if the cave route takes longer than expected.",
           },
         },
         {
@@ -194,8 +177,7 @@ const jsonLd = {
           name: "What should I do if I die and lose my items?",
           acceptedAnswer: {
             "@type": "Answer",
-            text:
-              "Respawn at the Lifepod, turn on the death marker in Signals if needed, return with empty inventory and oxygen backup, open the death container, recover the items, and leave instead of continuing deeper.",
+            text: "Respawn at the Lifepod, turn on the death marker in Signals if needed, return with empty inventory and oxygen backup, open the death container, recover the items, and leave instead of continuing deeper.",
           },
         },
       ],
@@ -210,16 +192,16 @@ export default function Page() {
       <main>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         <GuideArticlePage
-          title="Subnautica 2 What to Do First: A Safe First Two Hours Route"
-          description="Start with the right tools, avoid the early traps, reach the Welcome Center, unlock Digestion, get Silver, and prepare for your first real base."
+          title={articleTitle}
+          description={articleDescription}
           gameTitle="Subnautica 2"
-          gameHref="/subnautica-2"
+          gameHref={gameHref}
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="May 15, 2026"
+          updatedAt="December 2, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

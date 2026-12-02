@@ -1,43 +1,8 @@
-import Link from "next/link";
 import Image from "next/image";
 import GuideQuickAnswer from "@/components/guides/GuideQuickAnswer";
-import GuideCallout from "@/components/guides/GuideCallout";
 import GuideTable from "@/components/GuideTable";
+import GuideImage from "@/components/guides/GuideImage";
 import AdUnit from "@/components/ads/AdUnit";
-
-export const decisionColumns = [
-  { key: "situation", label: "Situation" },
-  { key: "decision", label: "What I Would Do" },
-  { key: "why", label: "Why" },
-];
-
-export const decisionRows = [
-  {
-    situation: "You only need to cross the edge of its biome",
-    decision: "Skirt the edge, keep an exit route, and do not stop for extra resources.",
-    why: "Most deaths happen because you turn a quick crossing into a greedy farming trip.",
-  },
-  {
-    situation: "You are carrying rare materials",
-    decision: "Leave first, unload, then come back with a clean inventory.",
-    why: "Collector territory is not where you should gamble a full backpack.",
-  },
-  {
-    situation: "You want the scan entry",
-    decision: "Bring Scanner, Distraction Flares, healing, and a vehicle or base escape plan.",
-    why: "The scan is possible, but the attempt should be planned like a short dive, not a casual swim.",
-  },
-  {
-    situation: "It has turned toward you or closed distance fast",
-    decision: "Stop scouting and escape immediately.",
-    why: "Once it is locked in, distance, flare timing, and a clear route out matter more than sneaking.",
-  },
-  {
-    situation: "Your Tadpole is near it",
-    decision: "Do not park or idle. Point the vehicle toward your escape route.",
-    why: "The Tadpole helps you travel, but it is not a safe room.",
-  },
-];
 
 export const loadoutColumns = [
   { key: "item", label: "Bring This" },
@@ -47,39 +12,54 @@ export const loadoutColumns = [
 
 export const loadoutRows = [
   {
+    item: "Fins",
+    priority: "High",
+    use: "Provides access to Dash for short bursts of movement.",
+  },
+  {
+    item: "Camouflage",
+    priority: "Strongly recommended",
+    use: "Conceals you from predators while stationary near terrain.",
+  },
+  {
+    item: "Static Apnea",
+    priority: "Recommended",
+    use: "Reduces oxygen consumption while waiting for a Collector to pass.",
+  },
+  {
     item: "Distraction Flare",
-    priority: "Required",
-    use: "Throw it away from your escape path to pull attention off you long enough to leave or reset the attempt.",
+    priority: "Optional backup",
+    use: "May redirect attention temporarily. Do not rely on it to interrupt a grab attack.",
   },
   {
-    item: "Scanner",
-    priority: "Required if scanning",
-    use: "Only bring it if you are actually going for the Collector scan; otherwise keep the hotbar clean.",
+    item: "Bioscanner",
+    priority: "Required for Biomod research",
+    use: "A Collector Bio Scan unlocks Backscatter Echo.",
   },
   {
-    item: "Fast movement option",
-    priority: "Very high",
-    use: "Use your best fins or mobility setup so you are not trying to outrun a Leviathan with early-game movement.",
+    item: "Oxygen equipment",
+    priority: "High",
+    use: "Provides enough air to reach cover and wait for a patrol to move away.",
   },
   {
-    item: "Air Bladder or oxygen backup",
-    priority: "Very high",
-    use: "Gives you a recovery option if the route out takes longer than planned.",
+    item: "Repair Tool",
+    priority: "High when using a Tadpole",
+    use: "Repairs vehicle damage after you have reached a safer location.",
   },
   {
     item: "First Aid Kits",
-    priority: "High",
-    use: "Lets you survive a bad hit long enough to reach a hatch, vehicle, or open water.",
+    priority: "Recommended",
+    use: "Recover health after surviving an attack.",
   },
   {
-    item: "Beacon or route marker",
-    priority: "High",
-    use: "Marks your exit, panic base, or safe return line so you are not navigating by memory while stressed.",
+    item: "Beacon",
+    priority: "Recommended",
+    use: "Marks a shelter, outpost or reliable return route.",
   },
   {
     item: "Tadpole",
-    priority: "Useful, not invincible",
-    use: "Good for entry and retreat, but do not treat it as protection once the Collector is close.",
+    priority: "Useful for longer expeditions",
+    use: "Provides transport and oxygen but remains vulnerable to Collector attacks.",
   },
 ];
 
@@ -92,387 +72,269 @@ export const encounterColumns = [
 export const encounterRows = [
   {
     phase: "Before entering",
-    action: "Unload rare items, equip flare, check oxygen, and point your route back toward safety.",
-    doNot: "Enter with a full inventory just because the biome looks open.",
+    action: "Identify terrain cover, check oxygen and repair your vehicle.",
+    doNot: "Enter deep open water without a return route.",
   },
   {
-    phase: "First sighting",
-    action: "Stop, mark the direction, and decide whether you are scouting, scanning, or leaving.",
-    doNot: "Swim closer just to get a better look unless that is the whole plan.",
+    phase: "Collector nearby",
+    action: "Stay near terrain and observe its movement before proceeding.",
+    doNot: "Approach simply to inspect the creature.",
   },
   {
-    phase: "It notices you",
-    action: "Commit to the exit. Throw a Distraction Flare away from your escape lane, then move out.",
-    doNot: "Let the flare pull danger into the same path you need to use.",
+    phase: "Collector investigating",
+    action: "Move behind terrain to break line of sight. Use Camouflage if swimming outside your vehicle.",
+    doNot: "Rely entirely on switching off your lights.",
   },
   {
-    phase: "Tadpole gets threatened",
-    action: "Break line, use the flare window, and leave the area instead of trying to save the route.",
-    doNot: "Idle, turn slowly, or assume the vehicle can tank the encounter.",
+    phase: "Collector pursuing",
+    action: "Retreat toward accessible cover or a safer area.",
+    doNot: "Depend on a single flare or attempt to finish a scan.",
   },
   {
-    phase: "You reach a sealed base",
-    action: "Get inside the hatch and reset. Heal, breathe, and wait before going back out.",
-    doNot: "Step back outside immediately just because the screen feels calm.",
+    phase: "Tadpole threatened",
+    action: "Move away before the Collector reaches grabbing distance.",
+    doNot: "Assume armor or an upgraded chassis makes the vehicle immune.",
+  },
+  {
+    phase: "Collector loses interest",
+    action: "Check oxygen, health and vehicle condition before continuing.",
+    doNot: "Immediately return to the same exposed position.",
   },
 ];
 
-export const mistakeColumns = [
-  { key: "mistake", label: "Mistake" },
-  { key: "betterPlay", label: "Better Play" },
-];
-
-export const mistakeRows = [
-  {
-    mistake: "Entering Collector territory with no purpose.",
-    betterPlay: "Decide first: crossing, scanning, scouting, or retreating. If you cannot name the goal, do not go in.",
-  },
-  {
-    mistake: "Thinking low lights alone make you safe.",
-    betterPlay: "Use low light to reduce early attention, but once it locks on, switch to flare plus escape.",
-  },
-  {
-    mistake: "Throwing a Distraction Flare down your own exit path.",
-    betterPlay: "Throw the flare sideways or behind the threat so your escape lane stays clean.",
-  },
-  {
-    mistake: "Staying because the scan, screenshot, or pickup feels almost done.",
-    betterPlay: "Reset the attempt. A failed dive is cheaper than a death marker.",
-  },
-  {
-    mistake: "Parking the Tadpole inside the danger zone.",
-    betterPlay: "Keep the vehicle pointed out and use it as a retreat tool, not a campsite.",
-  },
-];
-
-<GuideQuickAnswer title="Quick Answer">
-**Only enter Collector territory with a reason, an exit, and a Distraction Flare on your hotbar. It is reported in Sparse Plains and Outer Bounds, can be scanned, uses sonar-style detection rather than pure visual stealth, and can threaten both you and the Tadpole.**
-
-If you see it at distance, decide immediately: leave, cross the edge, or attempt a planned scan. If it turns toward you or closes fast, stop playing stealthy. Throw a **Distraction Flare away from your escape route**, move out, and do not try to finish “one more thing.”
+<GuideQuickAnswer title="How Do You Survive the Collector Leviathan in Subnautica 2?">
+  Stay close to terrain, break line of sight when the Collector approaches, and avoid leaving your Tadpole exposed. Camouflage combined with Static Apnea is useful when you need to remain still near cover. In the Tar Delta, the Leviathan Harp can temporarily attract Collectors away from exploration targets. Distraction Flares are a backup rather than a guaranteed escape method. Scan a Collector with the Bioscanner to unlock Backscatter Echo.
 </GuideQuickAnswer>
 
-<figure className="my-8">
-  <Image
-    src="/images/subnautica-2/subnautica-2-distraction-flare-pickup.webp"
-    alt="Subnautica 2 Distraction Flare picked up before entering dangerous territory."
-    width={1600}
-    height={900}
-    className="rounded-xl"
-  />
-  <figcaption className="mt-3 text-sm text-slate-400">
-    The best Collector plan starts before the encounter: bring the flare, know the exit, and do not enter with a full inventory.
-  </figcaption>
-</figure>
+<h2 id="should-you-enter-collector-territory">Should You Enter Collector Territory?</h2>
 
-<h2 id="should-you-enter-collector-territory">Should you enter Collector territory right now?</h2>
+Collector encounters are easier to manage when you have a specific destination and know where to take cover.
 
-Most players should **not** enter Collector territory just because they found it. Treat the area like a planned dive.
+Before crossing its territory, check your oxygen supply, vehicle condition and the terrain along your return route.
 
-I would only go in if one of these is true:
+If you are carrying important crafting materials, unload them before attempting a risky creature scan or wreck investigation.
 
-- you need to cross the edge of the biome,
-- you are specifically hunting for the scan entry,
-- you are mapping the boundary from a safe distance,
-- you have a vehicle, base, or oxygen route already planned,
-- you have Distraction Flares ready on your hotbar.
-
-If you are carrying rare resources, low on oxygen, missing healing, or just “checking it out,” leave first. The Collector is exactly the kind of threat that turns curiosity into a lost inventory.
-
-<GuideTable
-  caption="Collector Leviathan decision table."
-  columns={decisionColumns}
-  rows={decisionRows}
-/>
+In deeper regions, prioritize reaching the next shelter rather than travelling directly across exposed water.
 
 <AdUnit placement="article_after_first_h2" />
 
-<h2 id="collector-location">Where to find the Collector Leviathan</h2>
+<h2 id="collector-location">Where Do Collector Leviathans Spawn?</h2>
 
-The Collector Leviathan is associated with **Sparse Plains** and **Outer Bounds** in current Early Access reporting. That matters because a lot of players only prepare for Sparse Plains, then relax too much near the outer edge of the map.
+Collector Leviathans can be encountered along the deeper exploration routes of Subnautica 2, including the Tar Delta introduced in Tar Trek.
 
-Ocean currents can pull you into **Sparse Plains** without warning. Check your position on the HUD before any deep dive near the biome edge.
+Watch for Collector activity in the following areas:
 
-My rule is simple:
+- **Sparse Plains:** The deep crossing between the earlier exploration areas and the Alien Ruins.
+- **Karakorum Metal Farms:** Waters around the alien industrial structures.
+- **Tar Delta:** Deep routes through the Tar Trenches, around the Cicada Frog Bay and toward the Collection Zone.
 
-- **Sparse Plains:** expect possible Collector activity.
-- **Outer Bounds:** do not assume safety just because you left Sparse Plains.
-- **Biome edge plus deep open water plus no clear exit:** leave or mark the route first.
+Do not assume that passing a Collector once means the surrounding area will remain clear.
 
-Do not build a main base, park the Tadpole, or start a long resource run just because the area looks empty for the first minute. Scout from the edge, watch for movement, and keep enough distance that you can still turn around without panic.
+### What Changed in the Tar Trek Update?
 
-<GuideCallout title="Location rule">
-If you are going into Sparse Plains or Outer Bounds, pretend the Collector is already nearby until you prove otherwise.
-</GuideCallout>
+Collectors now spawn approximately 425m from the player instead of the previous 500m spawning distance.
 
-<h2 id="what-to-bring">What to bring before going in</h2>
+They are also more reliable at grabbing the Tadpole, making exposed vehicle routes riskier.
 
-Do not treat the Collector like a normal fish encounter. Set your hotbar before you cross into its territory.
+Collectors no longer enter Coral Gardens in Early Access 2.
 
-The minimum kit I would bring is:
+The spawning distance is not the Collector's detection or attack range. Do not use 425m as a guaranteed safe distance.
 
-- **Distraction Flare** on an easy hotkey,
-- **Scanner** only if I am actually going for the scan,
-- the best movement setup I currently have,
-- oxygen backup,
-- First Aid Kits,
-- a route marker or beacon,
-- Tadpole nearby but not parked right beside the threat.
+If you encounter Leviathans beyond the outer world boundary, you may be dealing with Shiver Leviathans rather than Collectors.
+
+<h2 id="what-to-bring">What Equipment Should You Bring?</h2>
+
+Prepare for the possibility of waiting underwater while a Collector searches the area. Movement speed alone is not enough if you run out of oxygen before it leaves.
 
 <GuideTable
-  caption="Collector Leviathan survival loadout."
+  caption="Equipment for exploring Collector Leviathan territory."
   columns={loadoutColumns}
   rows={loadoutRows}
 />
 
-<figure className="my-8">
-  <Image
-    src="/images/subnautica-2/subnautica-2-scanner-essential-tool.webp"
-    alt="Subnautica 2 Scanner prepared before a dangerous scan attempt."
-    width={1600}
-    height={900}
-    className="rounded-xl"
-  />
-  <figcaption className="mt-3 text-sm text-slate-400">
-    Bring the Scanner only when scanning is the mission. Otherwise, keep the hotbar focused on escape tools.
-  </figcaption>
-</figure>
+For deep wrecks, equip Pathfinder alongside Camouflage and Static Apnea if you have unlocked enough passive slots.
 
-<h2 id="first-sighting-decision">What to do when you first see it</h2>
+The [Biomods guide](/subnautica-2/biomods-guide) explains their unlock requirements and equipment combinations.
 
-The first sighting is the safest moment because you still have distance. Do not waste that advantage.
+<h2 id="first-sighting-decision">What Should You Do When You See a Collector?</h2>
 
-Do this instead:
+Stop approaching and identify the nearest terrain feature that can conceal you or your vehicle.
 
-- stop moving forward,
-- check oxygen,
-- check inventory value,
-- turn your camera toward the exit,
-- decide whether you are leaving, crossing, scanning, or observing.
+Watch the Collector's movement. If it begins turning toward your position or investigating the surrounding area, move behind terrain before it reaches you.
 
-If you only came for navigation, leave wide space around it. If you came for a scan, wait for a better angle instead of swimming straight at its face. If you came for resources, ask yourself whether the item is worth a death run. Usually, it is not.
+In the Tar Delta, use trenches, rock formations and wreckage to reduce your exposure in open water.
 
-Low light and quieter movement can help before you are noticed, but do not overrate them. The Collector is not just a visual stealth puzzle. Once it starts reacting hard, you need to switch from “sneak” to “escape.”
+Avoid unnecessary tool use and vehicle movement while waiting for the creature to pass.
 
-<h2 id="lock-on-escape-plan">What to do if the Collector locks on</h2>
+Turning off your lights can help reduce attention, but darkness alone does not guarantee that the Collector will ignore you.
 
-The Collector’s detection should be treated as **sonar-style lock-on**, not “I turned my lights off so I am safe.”
+<h2 id="lock-on-escape-plan">How to Escape a Collector Leviathan</h2>
 
-That changes the decision:
+When a Collector begins pursuing you, move toward terrain that can interrupt its view of your position.
 
-- before it notices you, reduce obvious attention and stay outside the route,
-- once it turns, closes distance, or commits to you, stop hiding,
-- throw a Distraction Flare away from your escape path,
-- move toward open water, your Tadpole, or a sealed base,
-- ignore dropped items and reset the dive after you are safe.
+<GuideImage
+  src="/images/subnautica-2/subnautica-2-collector-leviathan-close-encounter.webp"
+  alt="Close encounter with the Collector Leviathan showing its mouth and tentacles"
+  width={863}
+  height={691}
+  caption="Retreat before the Collector gets close enough to reach you with its tentacles."
+/>
 
-Once the encounter has flipped from scouting to chase, greed is the real danger. You are no longer optimizing the route. You are saving the run.
+If you are piloting a Tadpole, retreat along the seabed or behind large rock formations rather than remaining exposed while the creature approaches.
+
+<GuideImage
+  src="/images/subnautica-2/subnautica-2-collector-leviathan-terrain-cover.webp"
+  alt="Narrow underwater trench surrounded by rock formations at 572m in the Tar Delta"
+  width={882}
+  height={596}
+  caption="Use trenches and surrounding rock formations to reduce exposure to Collector patrols."
+/>
+
+If you are swimming outside the vehicle, use available cover and avoid moving back into open water until the Collector has passed.
 
 <GuideTable
-  caption="Collector encounter flow."
+  caption="How to respond at different stages of a Collector encounter."
   columns={encounterColumns}
   rows={encounterRows}
 />
 
-<h2 id="common-mistakes">Common Collector mistakes</h2>
+### Use Camouflage and Static Apnea
 
-This is the section I would check before going in. Most Collector deaths come from small decisions that looked harmless five seconds earlier.
+Move close to terrain and remain stationary with Camouflage equipped.
 
-<GuideTable
-  caption="Common Collector Leviathan mistakes."
-  columns={mistakeColumns}
-  rows={mistakeRows}
-/>
+Static Apnea helps conserve oxygen while you wait for the Collector to move away.
 
+Check the creature's position before leaving cover. Do not assume that becoming concealed makes your nearby Tadpole invisible as well.
 
-<h2 id="distraction-flare-strategy">How to use Distraction Flare against the Collector</h2>
+### Watch for Changes in Its Appearance
 
-**Distraction Flare is the specific tool you should name and use here.** Do not write this off as a vague “decoy.”
+The Collector's glowing body and head structures can change as it becomes aggressive or investigates a target.
 
-Use it like this:
+If it turns toward you and displays a more aggressive posture, prepare to retreat instead of continuing your scan or resource collection.
 
-1. Equip the flare before entering the biome.
-2. When the Collector notices you, aim away from your escape route.
-3. Throw the flare to the side or behind the threat.
-4. Leave while the flare creates a distraction window.
-5. Do not wait to confirm every animation.
+<h2 id="common-mistakes">Common Collector Leviathan Mistakes</h2>
 
-The direction matters. If you throw the flare along your exit path, you may pull the danger toward the same route you need to use. If you throw it at your own feet, you have not created separation. The best flare is one that buys distance, not one that makes a cool light show.
+The Collector can remain dangerous even when you have switched off your lights or equipped defensive upgrades. Avoid returning to an exposed resource deposit immediately after escaping an encounter.
+
+When leaving the Tadpole to scan equipment, check that the vehicle is not parked directly along the creature's patrol route.
+
+<h2 id="distraction-flare-strategy">Do Distraction Flares Work Against the Collector?</h2>
+
+Try a Distraction Flare if you need to redirect a Collector's attention, but be prepared to retreat if it continues pursuing you.
+
+Throw the flare away from your intended escape route and move toward cover if the creature becomes distracted.
+
+Do not throw it directly along the route you need to follow.
 
 <figure className="my-8">
   <Image
     src="/images/subnautica-2/subnautica-2-distraction-flare-throw.webp"
-    alt="Subnautica 2 Distraction Flare thrown away from the player to draw danger off the escape route."
+    alt="Distraction Flare thrown away from the player's intended escape route"
     width={1600}
     height={900}
     className="rounded-xl"
   />
   <figcaption className="mt-3 text-sm text-slate-400">
-    Throw the flare where you want the threat to look, not where you want to swim.
+    Throw the flare away from your retreat path to create separation.
   </figcaption>
 </figure>
 
-<GuideCallout title="Flare rule">
-Throw the Distraction Flare where you want the Collector to look — not where you want to swim.
-</GuideCallout>
+Do not depend on a flare to interrupt a grab attack that has already begun.
 
-<h2 id="scan-collector-safely">How to scan the Collector Leviathan safely</h2>
+If the Collector continues approaching, prioritize terrain cover and retreat rather than remaining in place to throw additional flares.
 
-Yes, the Collector can be scanned, but I would not make your first sighting a scan attempt.
+<h2 id="leviathan-harp">How to Distract Collectors With the Leviathan Harp</h2>
 
-A safer scan plan looks like this:
+The Leviathan Harp in the Tar Delta attracts nearby Collector Leviathans when activated.
 
-1. **Scout first.** Find the edge of the area and identify a route out.
-2. **Unload valuables.** Do not bring rare materials into the scan attempt.
-3. **Bring at least one Distraction Flare.** Two is better if you are learning the timing.
-4. **Approach from a side angle.** Do not swim straight at the head.
-5. **Start scanning only when you have room to abort.**
-6. **Abort the second it turns hard or closes distance.**
-7. **Do not chase the scan.** If the window is bad, leave and reset.
+Use the playback period to move past nearby patrols or reach otherwise exposed wreckage. The Collector's change in behaviour is temporary, so remain prepared to retreat.
 
-The scan is not worth forcing. A clean failed attempt is better than dying with the Scanner in your hand and no route back.
+Follow the [Leviathan Harp activation instructions](/subnautica-2/tar-delta-walkthrough#leviathan-harp) to locate the device and operate it with the EMT Tool.
 
-<figure className="my-8">
-  <Image
-    src="/images/subnautica-2/subnautica-2-air-bladder-escape-tool.webp"
-    alt="Subnautica 2 Air Bladder used as an emergency oxygen and escape tool before dangerous exploration."
-    width={1600}
-    height={900}
-    className="rounded-xl"
-  />
-  <figcaption className="mt-3 text-sm text-slate-400">
-    Scan attempts need an exit tool. If the angle is bad, leave and reset instead of chasing the scan.
-  </figcaption>
-</figure>
+<h2 id="scan-collector-safely">How to Scan the Collector Leviathan Safely</h2>
 
-<AdUnit placement="article_middle" />
+Use the Bioscanner if your objective is to unlock Backscatter Echo rather than simply record the creature in your Databank.
 
-<h2 id="tadpole-safety">Is the Tadpole safe near the Collector?</h2>
+Prepare a route that lets you return to terrain cover without crossing a large stretch of open water.
 
-The Tadpole is useful near Collector territory, but it is not a panic room.
+Wait until the Collector is moving away from you or distracted by another target.
 
-Use it for:
+Approach only when you have enough oxygen to complete the scan and retreat.
 
-- getting to the edge of the biome,
-- keeping oxygen and storage nearby,
-- turning a failed scout into a faster retreat,
-- carrying enough supplies for a second attempt.
+If the Collector begins turning toward you, abandon the attempt and move back toward cover.
 
-Do not use it for:
+### What Does Scanning the Collector Unlock?
 
-- idling inside Collector patrol space,
-- parking next to a scan attempt,
-- assuming the vehicle can absorb every mistake,
-- slowly turning around after the Collector reacts.
+A successful Collector Leviathan Bio Scan unlocks **Backscatter Echo**, an active Biomod that highlights nearby resources with a sonar pulse.
 
-If you bring the Tadpole, park it facing the way out. That sounds small, but it matters. A vehicle pointed into danger is not an escape plan.
+Return to a Bio Lab to equip it.
 
-<figure className="my-8">
-  <Image
-    src="/images/subnautica-2/subnautica-2-tadpole-repair-tool.webp"
-    alt="Subnautica 2 Tadpole repaired after taking damage during dangerous exploration."
-    width={1600}
-    height={900}
-    className="rounded-xl"
-  />
-  <figcaption className="mt-3 text-sm text-slate-400">
-    The Tadpole is a retreat tool, not a guaranteed safe room. Keep it pointed out before things go wrong.
-  </figcaption>
-</figure>
+If you have not upgraded your Scanner yet, follow the [Bioscanner unlock instructions](/subnautica-2/biomods-guide#how-to-get-bioscanner).
 
-<h2 id="base-safety">Are bases safe from the Collector?</h2>
+### Can You Scan a Collector Near the Leviathan Harp?
 
-A **sealed base compartment** is the one place I would treat as a real reset point. If you make it through the hatch into a sealed base, use that moment to breathe, heal, and wait.
+The activated harp attracts nearby Collectors and can create a better opportunity to observe them.
 
-But that does **not** mean you should build your main base on the Collector’s route.
+Bring your Bioscanner when visiting the device, but do not assume a distracted Collector is incapable of attacking.
 
-The smart use is a small emergency setup near the edge:
+<h2 id="tadpole-safety">Can the Collector Destroy Your Tadpole?</h2>
 
-- small room,
-- hatch,
-- power,
-- beacon,
-- maybe one locker.
+Yes. The Collector can grab, strike and severely damage the Tadpole.
 
-Use it as a panic room or oxygen stop, not as your beautiful permanent base. The danger is not usually “will the Collector break the base?” The danger is “can I reach the hatch before it catches me?”
+The Tar Trek update makes its vehicle grabs more reliable, so an upgraded Tadpole should not be treated as a safe hiding place.
 
-<figure className="my-8">
-  <Image
-    src="/images/subnautica-2/subnautica-2-powered-base-safe-oxygen.webp"
-    alt="Subnautica 2 powered base interior used as a safe oxygen reset point."
-    width={1600}
-    height={900}
-    className="rounded-xl"
-  />
-  <figcaption className="mt-3 text-sm text-slate-400">
-    A powered sealed base gives you a reset point after you reach it. Do not confuse that with permission to build on the patrol route.
-  </figcaption>
-</figure>
+Keep your vehicle near accessible terrain and leave the area before the Collector reaches grabbing distance.
 
-<div>
-  For full base placement logic, use the{" "}
-  <Link href="/subnautica-2/first-base-setup">first base setup guide</Link>.
-</div>
+### Which Tadpole Upgrades Help?
 
-<h2 id="pearl-warning-signs">Pearls as a Collector territory warning sign</h2>
+Strike Armor can help protect the vehicle, while the Cavitation Muffler reduces its noise signature.
 
-Pearls are worth treating as a warning sign around Collector territory. Current creature data links the Collector with **Pearl Stash** interactions, so if you notice pearl-related objects in a suspicious deep zone, do not assume you found a peaceful loot pocket.
+These upgrades are useful for dangerous routes, but neither should be treated as immunity to Collector attacks.
 
-My rule:
+Check the [Tadpole equipment guide](/subnautica-2/tadpole-submarine) when preparing your vehicle.
 
-- if you find a pearl stash, slow down,
-- check your exit,
-- do not farm with a full inventory,
-- expect Collector attention until proven safe.
+### What Should You Do After a Collector Attack?
 
-This does not mean every pearl guarantees an immediate attack. It means pearls should change your behavior from “loot mode” to “territory check.”
+If your Tadpole survives the encounter, retreat to a safer location before using the Repair Tool.
 
-<h2 id="can-you-kill-collector">Can you kill the Collector Leviathan?</h2>
+Check its remaining health and energy before attempting another deep expedition.
 
-Do not plan around killing the Collector Leviathan.
+You cannot save the game while a Collector is grabbing your Tadpole, so make any manual saves before entering dangerous territory.
 
-For a practical player guide, the answer is:
+<h2 id="base-safety">Are Bases Safe From Collector Leviathans?</h2>
 
-- do not fight it,
-- do not test damage with rare items on you,
-- do not stay to see if it works,
-- scan, distract, escape, and come back later if needed.
+A powered, enclosed habitat provides a useful place to recover oxygen and health after retreating from a dangerous area.
 
-If a future Early Access update adds a reliable neutralization method, this section should be updated with the patch version, tool, and exact steps. Until then, the winning strategy is not bravery. It is leaving early enough that you do not need to recover a corpse marker.
+Build an outpost away from active Collector patrol routes rather than directly beside a wreck or nest.
 
-<h2 id="faq">FAQ</h2>
+Leave enough space around the entrance to approach your habitat without crossing exposed water unnecessarily.
 
-### Where does the Collector Leviathan spawn?
+A base gives you a recovery point, but reaching its hatch can still be dangerous if a Collector is pursuing you.
 
-Current reporting places the Collector Leviathan in **Sparse Plains** and **Outer Bounds**. Treat both areas as dangerous until you have confirmed the route yourself.
+See the [first base setup guide](/subnautica-2/first-base-setup) for habitat construction and power requirements.
 
-### Can ocean currents drag me into Collector territory?
+<h2 id="pearl-warning-signs">What Do the Pearl Piles in Collector Territory Mean?</h2>
 
-Yes. Ocean currents can pull you into Sparse Plains faster than you expect, so check your HUD position before deep dives near the biome edge.
+Large accumulations of Great Jaw Pearls and salvaged equipment can identify a Collector's storage area.
 
-### Should I go into Collector territory early?
+In the Tar Delta, the Collection Zone contains a nest where Collectors have gathered materials, containers and machinery.
 
-Only if you have a clear reason and a way out. Do not enter with rare materials, low oxygen, no flare, or no exit marker.
+<GuideImage
+  src="/images/subnautica-2/subnautica-2-tar-delta-collector-nest.webp"
+  alt="Large accumulation of Great Jaw Pearls in the Collector Nest at approximately 634m"
+  width={1320}
+  height={1034}
+  caption="Large piles of pearls and collected equipment help identify the Collector Nest."
+/>
 
-### Does turning off lights make me safe?
+Finding pearls does not guarantee that a Collector is immediately beside you. However, inspect the surroundings and prepare a retreat route before searching the collected objects.
 
-No. Low light may help before the Collector notices you, but the important point is that its detection should be treated as sonar-style tracking. Once it locks on, escape and flare timing matter more than staying dark.
+If you are looking for the missing reactor fuel cell, follow the [Collector Nest investigation](/subnautica-2/tar-delta-walkthrough#collector-nest).
 
-### Does Distraction Flare work?
+<h2 id="can-you-kill-collector">Can You Kill the Collector Leviathan?</h2>
 
-Yes, Distraction Flare is the tool I would bring. Throw it away from your escape route so the attention moves off your path instead of following you.
+There is no reliable way to kill the Collector Leviathan in the current Tar Trek update.
 
-### Can you scan the Collector Leviathan?
+Distraction tools, defensive Biomods and vehicle upgrades help you survive encounters rather than defeat the creature.
 
-Yes, but do it as a planned scan attempt. Bring flares, keep an exit route, approach from an angle, and abort if it turns toward you.
-
-### Is the Tadpole safe from the Collector?
-
-No. The Tadpole is useful for travel and retreat, but it is not a guaranteed safe room. Keep it pointed toward the exit and do not idle near the Collector.
-
-### Are bases safe from the Collector?
-
-A sealed base compartment is a safe reset point once you are inside. The risky part is reaching the hatch, so do not build your main base directly in its route.
-
-### Can you kill the Collector Leviathan?
-
-Do not plan around killing it. Treat the Collector as an avoid, distract, scan, and escape threat unless a future patch adds a verified method.
+Use terrain to avoid its attacks, complete your exploration objective and retreat before it closes the distance.

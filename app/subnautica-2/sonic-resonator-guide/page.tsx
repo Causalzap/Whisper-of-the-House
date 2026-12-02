@@ -5,7 +5,19 @@ import GuideArticlePage from "@/components/guides/GuideArticlePage";
 import SonicResonatorContent from "@/data/subnautica-2/sonic-resonator-guide.mdx";
 
 const siteUrl = "https://www.whisperofthehouse.com";
-const pageUrl = `${siteUrl}/subnautica-2/sonic-resonator-guide`;
+const gameHref = "/subnautica-2";
+const pageUrl = `${siteUrl}${gameHref}/sonic-resonator-guide`;
+
+const metadataTitle =
+  "Subnautica 2 Sonic Resonator & Feedback Resonator Guide";
+const metadataDescription =
+  "Locate Sonic Resonator fragments, craft the tool, break large deposits and unlock Feedback Resonator for Angel Comb progression in Subnautica 2.";
+const articleTitle =
+  "How Do You Get and Upgrade the Sonic Resonator in Subnautica 2?";
+const articleDescription =
+  "Find the fragments and crafting materials, clear blocked passages, process Celestine and prepare the Feedback Resonator.";
+const jsonLdDescription =
+  "Sonic Resonator fragment locations, crafting requirements, mineral extraction, Bloom Biofilm and Feedback Resonator progression in Subnautica 2.";
 
 const imageUrls = [
   `${siteUrl}/images/subnautica-2/subnautica-2-sonic-resonator-crafting-recipe.webp`,
@@ -13,6 +25,7 @@ const imageUrls = [
   `${siteUrl}/images/subnautica-2/subnautica-2-sonic-resonator-fragment-spider-dome.webp`,
   `${siteUrl}/images/subnautica-2/subnautica-2-sonic-resonator-large-deposit.webp`,
   `${siteUrl}/images/subnautica-2/subnautica-2-feedback-resonator-green-pool-fragment.webp`,
+  `${siteUrl}/images/subnautica-2/subnautica-2-feedback-resonator-crystal-cave-fragment.webp`,
 ];
 
 const toc = [
@@ -34,28 +47,20 @@ const toc = [
 
 const relatedLinks = [
   { href: "/subnautica-2", label: "Subnautica 2 Guide" },
-  { href: "/subnautica-2/what-to-do-first", label: "What to Do First" },
   { href: "/subnautica-2/early-resources", label: "Early Resources" },
-  {
-    href: "/subnautica-2/fully-functional-fabricator",
-    label: "Fully Functional Fabricator Fix",
-  },
-  { href: "/subnautica-2/biomods-guide", label: "Biomods Guide" },
+  { href: "/subnautica-2/fully-functional-fabricator", label: "Fully Functional Fabricator" },
   { href: "/subnautica-2/tadpole-submarine", label: "Tadpole Submarine" },
-  { href: "/subnautica-2/navigation-guide", label: "Navigation Guide" },
+  { href: "/subnautica-2/alien-power-plant", label: "Alien Power Plant" },
+  { href: "/subnautica-2/tadpole-depth-module-mk2", label: "Tadpole Depth Module MK.2" },
 ];
 
 export const metadata: Metadata = {
-  title: "Subnautica 2 Sonic Resonator Guide: Fragments & Recipe",
-  description:
-    "Find Sonic Resonator fragments in Subnautica 2, craft the tool, mine large deposits, clear Bloom Biofilm, and upgrade it into the Feedback Resonator.",
-  alternates: {
-    canonical: pageUrl,
-  },
+  title: metadataTitle,
+  description: metadataDescription,
+  alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Subnautica 2 Sonic Resonator Guide: Fragments & Recipe",
-    description:
-      "A player-first guide to Sonic Resonator fragments, Old Habitat unlock route, crafting materials, mining priorities, Bloom blockers, and the Feedback Resonator upgrade.",
+    title: metadataTitle,
+    description: metadataDescription,
     url: pageUrl,
     siteName: "Whisper of the House",
     type: "article",
@@ -70,9 +75,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Subnautica 2 Sonic Resonator Guide: Fragments & Recipe",
-    description:
-      "Scan Sonic Resonator fragments, craft the tool at your base, mine the right deposits first, and plan the Feedback Resonator upgrade route.",
+    title: metadataTitle,
+    description: metadataDescription,
     images: [imageUrls[0]],
   },
 };
@@ -84,24 +88,14 @@ const jsonLd = {
       "@type": "BreadcrumbList",
       "@id": `${pageUrl}#breadcrumb`,
       itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: siteUrl,
-        },
+        { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
         {
           "@type": "ListItem",
           position: 2,
           name: "Subnautica 2 Guide",
-          item: `${siteUrl}/subnautica-2`,
+          item: `${siteUrl}${gameHref}`,
         },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: "Sonic Resonator Guide",
-          item: pageUrl,
-        },
+        { "@type": "ListItem", position: 3, name: "Sonic & Feedback Resonator", item: pageUrl },
       ],
     },
     {
@@ -110,29 +104,22 @@ const jsonLd = {
       mainEntityOfPage: {
         "@type": "WebPage",
         "@id": pageUrl,
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
       },
-      headline:
-        "Subnautica 2 Sonic Resonator Guide: Fragment Locations, Recipe, Mining Targets, and Feedback Resonator Upgrade",
-      description:
-        "A complete Subnautica 2 Sonic Resonator guide explaining where to scan Sonic Resonator fragments, why Old Habitat is the fastest route, how to craft the Sonic Resonator at a player-built base Fabricator, which materials block the recipe, how to use the tool on large deposits and Bloom Biofilm, what to mine first, and how to progress into the Feedback Resonator upgrade with Cicada Wreck, Metal Farms, Creature Enamel, Conduit Crystal, Celestine, and Strontium.",
+      headline: articleTitle,
+      description: jsonLdDescription,
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-05-18",
-      dateModified: "2026-05-18",
+      dateModified: "2026-12-02",
       about: [
-        {
-          "@type": "VideoGame",
-          name: "Subnautica 2",
-        },
+        { "@type": "VideoGame", name: "Subnautica 2" },
         { "@type": "Thing", name: "Sonic Resonator" },
         { "@type": "Thing", name: "Feedback Resonator" },
-        { "@type": "Thing", name: "Old Habitat" },
         { "@type": "Thing", name: "Bloom Biofilm" },
-        { "@type": "Thing", name: "Large Mineral Deposits" },
-        { "@type": "Thing", name: "Cicada Wreck" },
-        { "@type": "Thing", name: "Metal Farms" },
-        { "@type": "Thing", name: "Creature Enamel" },
+        { "@type": "Thing", name: "Celestine" },
         { "@type": "Thing", name: "Strontium" },
+        { "@type": "Thing", name: "Angel Comb" },
       ],
       isPartOf: {
         "@type": "WebSite",
@@ -146,9 +133,6 @@ const jsonLd = {
         name: "Whisper of the House",
         url: siteUrl,
       },
-      breadcrumb: {
-        "@id": `${pageUrl}#breadcrumb`,
-      },
     },
     {
       "@type": "FAQPage",
@@ -156,10 +140,10 @@ const jsonLd = {
       mainEntity: [
         {
           "@type": "Question",
-          name: "How many Sonic Resonator fragments do I need in Subnautica 2?",
+          name: "How many Sonic Resonator fragments do I need?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "You need two Sonic Resonator fragments. The fastest route is Old Habitat, where both fragments can be scanned in one trip.",
+            text: "You need two Sonic Resonator fragments. The fastest route is Old Habitat, where you can scan both fragments in one trip.",
           },
         },
         {
@@ -167,12 +151,12 @@ const jsonLd = {
           name: "Where is the best Sonic Resonator fragment location?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Old Habitat is the best Sonic Resonator fragment location because it has two fragments inside and sits roughly 370 to 420 meters north or north-northwest of the Lifepod. The north-northwest cave and southwest Spider Dome fragments are useful backups.",
+            text: "Old Habitat is the best location because it has two fragments inside and sits roughly 370-420m north / north-northwest of the Lifepod. The north-northwest cave and southwest Spider Dome fragments are good backups.",
           },
         },
         {
           "@type": "Question",
-          name: "What is the Sonic Resonator recipe in Subnautica 2?",
+          name: "What is the Sonic Resonator recipe?",
           acceptedAnswer: {
             "@type": "Answer",
             text: "In the current Early Access build, the Sonic Resonator recipe is 1 Basic Battery, 2 Titanium Ingots, 2 Lead, and 1 Wiring Kit.",
@@ -183,23 +167,15 @@ const jsonLd = {
           name: "Why can I not craft the Sonic Resonator after scanning it?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Check that you have the required materials and that you are crafting at a Fabricator in a player-built base rather than the basic Lifepod Fabricator. You may also need your Processor chain online for Titanium Ingots.",
+            text: "Check two things: you need the required materials, and you need to craft it at a base Fabricator, not the basic Lifepod Fabricator. You may also need your Processor chain online for Titanium Ingots.",
           },
         },
         {
           "@type": "Question",
-          name: "What does the Sonic Resonator do?",
+          name: "What does the Sonic Resonator actually do?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "The Sonic Resonator breaks large ore deposits, clears Bloom Biofilm and certain infected blockers, and becomes the base item for the Feedback Resonator upgrade.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "What should I mine first with the Sonic Resonator?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Mine the resource that solves your current blocker. Prioritize Titanium for base expansion, Lead for tool chains, Copper, Silver, and Quartz for electronics and glass, then save Creature Enamel and Celestine for the Feedback Resonator phase.",
+            text: "It breaks large ore deposits, clears Bloom Biofilm / certain infected blockers, and becomes the base item for the Feedback Resonator upgrade.",
           },
         },
         {
@@ -215,7 +191,7 @@ const jsonLd = {
           name: "Is the Sonic Resonator a weapon?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Not really. It can sometimes disrupt smaller threats, but its main purpose is mining and clearing breakable progression blockers. Use movement, flares, and your vehicle as your main survival tools.",
+            text: "Not really. It can sometimes disrupt smaller threats, but its real job is mining and clearing breakable progression blockers. Use movement, flares, and your vehicle as your main survival tools.",
           },
         },
       ],
@@ -230,16 +206,16 @@ export default function Page() {
       <main>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         <GuideArticlePage
-          title="Subnautica 2 Sonic Resonator Guide: Fragments, Recipe, Mining, and Feedback Upgrade"
-          description="Scan the Sonic Resonator fragments, craft the tool at your base, use it on the right deposits first, clear Bloom blockers, and plan the Feedback Resonator upgrade route."
+          title={articleTitle}
+          description={articleDescription}
           gameTitle="Subnautica 2"
-          gameHref="/subnautica-2"
+          gameHref={gameHref}
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="May 18, 2026"
+          updatedAt="December 2, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

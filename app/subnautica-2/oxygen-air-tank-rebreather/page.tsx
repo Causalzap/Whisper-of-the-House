@@ -5,7 +5,19 @@ import GuideArticlePage from "@/components/guides/GuideArticlePage";
 import OxygenAirTankRebreatherContent from "@/data/subnautica-2/oxygen-air-tank-rebreather.mdx";
 
 const siteUrl = "https://www.whisperofthehouse.com";
-const pageUrl = `${siteUrl}/subnautica-2/oxygen-air-tank-rebreather`;
+const gameHref = "/subnautica-2";
+const pageUrl = `${siteUrl}${gameHref}/oxygen-air-tank-rebreather`;
+
+const metadataTitle =
+  "Subnautica 2 Oxygen Guide: Air Tanks & Rebreather";
+const metadataDescription =
+  "Find Air Tank blueprints, the Rebreather and Portable Oxygen Generator, including the Ultra High Capacity Air Tank in Tar Trek.";
+const articleTitle =
+  "How Do You Increase Your Oxygen in Subnautica 2?";
+const articleDescription =
+  "Extend diving time with oxygen equipment, locate the tank and Rebreather blueprints, and prepare for deep Tar Delta exploration.";
+const jsonLdDescription =
+  "Oxygen equipment progression in Subnautica 2, including Air Bladder, Standard Air Tank, High Capacity Air Tank, Ultra High Capacity Air Tank, Rebreather and oxygen sources.";
 
 const imageUrls = [
   `${siteUrl}/images/subnautica-2/subnautica-2-high-capacity-air-tank-databox.webp`,
@@ -21,6 +33,7 @@ const toc = [
   { id: "what-each-upgrade-does", label: "Upgrade roles" },
   { id: "high-capacity-air-tank", label: "High Capacity Tank" },
   { id: "high-capacity-crafting", label: "High Capacity recipe" },
+  { id: "ultra-high-capacity-air-tank", label: "Ultra High Capacity Air Tank" },
   { id: "rebreather", label: "Rebreather" },
   { id: "rebreather-crafting", label: "Rebreather recipe" },
   { id: "portable-oxygen-generator", label: "Oxygen Generator" },
@@ -28,39 +41,26 @@ const toc = [
   { id: "when-to-use-rebreather", label: "Dive setups" },
   { id: "troubleshooting", label: "Troubleshooting" },
   { id: "route-order", label: "Route order" },
-  { id: "faq", label: "FAQ" },
 ];
 
 const relatedLinks = [
   { href: "/subnautica-2", label: "Subnautica 2 Guide" },
-  { href: "/subnautica-2/what-to-do-first", label: "What to Do First" },
   { href: "/subnautica-2/early-resources", label: "Early Resources" },
-  {
-    href: "/subnautica-2/welcome-center-habitat-builder",
-    label: "Welcome Center & Habitat Builder",
-  },
-  {
-    href: "/subnautica-2/fully-functional-fabricator",
-    label: "Fully Functional Fabricator Fix",
-  },
-  {
-    href: "/subnautica-2/sonic-resonator-guide",
-    label: "Sonic Resonator Guide",
-  },
+  { href: "/subnautica-2/welcome-center-habitat-builder", label: "Welcome Center & Habitat Builder" },
+  { href: "/subnautica-2/biomods-guide", label: "Biomods & Bioscanner" },
+  { href: "/subnautica-2/navigation-guide", label: "Navigation & Beacons" },
   { href: "/subnautica-2/tadpole-submarine", label: "Tadpole Submarine" },
+  { href: "/subnautica-2/tadpole-depth-module-mk2", label: "Tadpole Depth Module MK.2" },
+  { href: "/subnautica-2/frog-chassis", label: "Seafrog Chassis (FROG)" },
 ];
 
 export const metadata: Metadata = {
-  title: "Subnautica 2 Oxygen Guide: Air Tanks & Rebreather",
-  description:
-    "Upgrade oxygen in Subnautica 2 with the Standard Air Tank, High Capacity Air Tank, Rebreather, Air Bladder, Portable Oxygen Generator, and safe deep-dive routes.",
-  alternates: {
-    canonical: pageUrl,
-  },
+  title: metadataTitle,
+  description: metadataDescription,
+  alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Subnautica 2 Oxygen Guide: Air Tanks & Rebreather",
-    description:
-      "A player-first oxygen progression guide covering tank oxygen numbers, High Capacity Air Tank data card routes, Rebreather fragments, depth penalties, and safer deep dives.",
+    title: metadataTitle,
+    description: metadataDescription,
     url: pageUrl,
     siteName: "Whisper of the House",
     type: "article",
@@ -75,9 +75,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Subnautica 2 Oxygen Guide: Air Tanks & Rebreather",
-    description:
-      "Learn the best oxygen upgrade order, where to get the High Capacity Air Tank and Rebreather, and how to survive deeper Subnautica 2 routes.",
+    title: metadataTitle,
+    description: metadataDescription,
     images: [imageUrls[0]],
   },
 };
@@ -89,24 +88,14 @@ const jsonLd = {
       "@type": "BreadcrumbList",
       "@id": `${pageUrl}#breadcrumb`,
       itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: siteUrl,
-        },
+        { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
         {
           "@type": "ListItem",
           position: 2,
           name: "Subnautica 2 Guide",
-          item: `${siteUrl}/subnautica-2`,
+          item: `${siteUrl}${gameHref}`,
         },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: "Oxygen, Air Tanks, and Rebreather",
-          item: pageUrl,
-        },
+        { "@type": "ListItem", position: 3, name: "Oxygen, Air Tanks & Rebreather", item: pageUrl },
       ],
     },
     {
@@ -115,28 +104,23 @@ const jsonLd = {
       mainEntityOfPage: {
         "@type": "WebPage",
         "@id": pageUrl,
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
       },
-      headline:
-        "Subnautica 2 Oxygen Guide: Air Tank Upgrades, High Capacity Tank, Rebreather, and Deep-Dive Routes",
-      description:
-        "A Subnautica 2 Early Access oxygen progression guide explaining the oxygen numbers that matter, when to craft the Standard Air Tank, how to find and craft the High Capacity Air Tank, where to scan the Rebreather, why depth penalties make deep dives dangerous, how the Portable Oxygen Generator fits into longer routes, and which oxygen setup to use for shallow caves, long wrecks, and deep exploration.",
+      headline: articleTitle,
+      description: jsonLdDescription,
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-05-18",
-      dateModified: "2026-05-18",
+      dateModified: "2026-12-02",
       about: [
-        {
-          "@type": "VideoGame",
-          name: "Subnautica 2",
-        },
+        { "@type": "VideoGame", name: "Subnautica 2" },
         { "@type": "Thing", name: "Oxygen" },
-        { "@type": "Thing", name: "Air Tank" },
-        { "@type": "Thing", name: "High Capacity Air Tank" },
-        { "@type": "Thing", name: "Rebreather" },
         { "@type": "Thing", name: "Air Bladder" },
+        { "@type": "Thing", name: "Standard Air Tank" },
+        { "@type": "Thing", name: "High Capacity Air Tank" },
+        { "@type": "Thing", name: "Ultra High Capacity Air Tank" },
+        { "@type": "Thing", name: "Rebreather" },
         { "@type": "Thing", name: "Portable Oxygen Generator" },
-        { "@type": "Thing", name: "Plasteel Ingot" },
-        { "@type": "Thing", name: "Lithium" },
       ],
       isPartOf: {
         "@type": "WebSite",
@@ -150,79 +134,6 @@ const jsonLd = {
         name: "Whisper of the House",
         url: siteUrl,
       },
-      breadcrumb: {
-        "@id": `${pageUrl}#breadcrumb`,
-      },
-    },
-    {
-      "@type": "FAQPage",
-      "@id": `${pageUrl}#faq`,
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "What is the best first oxygen upgrade in Subnautica 2?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "The Standard Air Tank is the best first permanent oxygen upgrade because it raises your oxygen from the starting 45 range to the 75 range. Carry an Air Bladder as emergency support while you gather the Silver and Rubber needed for the tank.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "How much oxygen do the tanks give in Subnautica 2?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "The starting oxygen pool is 45 oxygen. The Standard Air Tank raises it to 75 oxygen, and the High Capacity Air Tank raises it to 120 oxygen.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Where is the High Capacity Air Tank blueprint in Subnautica 2?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "A close early route is the southwest or south-southwest colony-ruin data card route, roughly 250 to 290 meters from the Lifepod and around 90 meters deep. Some players may also find a later Research Center or Alien Ruins data card source, so treat that as an alternate if you are already following the later story route.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "What do I need for Plasteel Ingot in Subnautica 2?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Plasteel Ingot is made from 2 Titanium and 1 Lithium through the Processor. You need it to craft the High Capacity Air Tank after unlocking the data card and already having a Standard Air Tank.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Does the Rebreather increase oxygen capacity?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "No. The Rebreather does not add more oxygen to your tank. It prevents oxygen from draining faster at deep depth, making your existing tank last normally below 100 meters.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Where should I get the Rebreather first?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "The cleanest first Rebreather route is south or southeast of the Lifepod, roughly 320 to 330 meters out. Head between south and southeast, pass the rock columns, and check the ground-level scrap box for a fragment.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Do I need multiple Rebreather fragments in Subnautica 2?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "In the current Early Access build, scanning one Rebreather fragment unlocks the recipe. Other Rebreather fragments are backup locations rather than required scans.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Should I get the High Capacity Air Tank or Rebreather first?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Get the High Capacity Air Tank first if your problem is total dive time in wrecks or colony ruins. Get the Rebreather first if your problem is deep-water oxygen drain below 100 meters. Most players should craft Standard Air Tank, then High Capacity Air Tank, then Rebreather.",
-          },
-        },
-      ],
     },
   ],
 };
@@ -234,16 +145,16 @@ export default function Page() {
       <main>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         <GuideArticlePage
-          title="Subnautica 2 Oxygen Guide: Air Tanks, Rebreather, and Safer Deep Dives"
-          description="A practical oxygen progression route for Standard Air Tank, High Capacity Air Tank, Rebreather, Air Bladder, Portable Oxygen Generator, and natural oxygen resets."
+          title={articleTitle}
+          description={articleDescription}
           gameTitle="Subnautica 2"
-          gameHref="/subnautica-2"
+          gameHref={gameHref}
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="May 18, 2026"
+          updatedAt="December 2, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

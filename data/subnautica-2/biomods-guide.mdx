@@ -1,9 +1,21 @@
-import Link from "next/link";
 import Image from "next/image";
 import GuideQuickAnswer from "@/components/guides/GuideQuickAnswer";
 import GuideCallout from "@/components/guides/GuideCallout";
 import GuideTable from "@/components/GuideTable";
-import AdUnit from "@/components/ads/AdUnit";
+import GuideImage from "@/components/guides/GuideImage";
+
+export const passiveSlotColumns = [
+  { key: "slot", label: "Passive Slot" },
+  { key: "scans", label: "Total Bio Scans Required" },
+];
+
+export const passiveSlotRows = [
+  { slot: "1", scans: "0" },
+  { slot: "2", scans: "10" },
+  { slot: "3", scans: "20" },
+  { slot: "4", scans: "40" },
+  { slot: "5", scans: "80" },
+];
 
 export const bioscannerPrepColumns = [
   { key: "item", label: "Bring / Unlock" },
@@ -74,32 +86,33 @@ export const bioscannerRouteRows = [
     whatToDo:
       "Look for a wreck doorway with a yellow strip along the bottom and the number 73 above it. Park your vehicle nearby.",
     tip:
-      "This is the image I would use in the guide because it gives players the clearest visual confirmation.",
-  },
+  "Confirm the wreck entrance before leaving your vehicle.",
+  }
+  ,
   {
-    step: "4",
-    landmark: "Repairable door",
-    whatToDo:
-      "Repair the door, press the button, and enter. Go through the first room, turn left into the next room, then continue to the small tunnel / shaft.",
-    tip:
-      "No Repair Tool means no clean entry. Do not try to brute-force the wreck without it.",
-  },
-  {
-    step: "5",
-    landmark: "Oxygen bubble inside the wreck",
-    whatToDo:
-      "Use the oxygen bubble as a checkpoint before pushing deeper. From there, continue down through the lower hole / chamber.",
-    tip:
-      "This is why a Standard Air Tank can work, but only if you are calm and use the air reset instead of panicking.",
-  },
-  {
-    step: "6",
-    landmark: "Bioscanner fragment",
-    whatToDo:
-      "Scan the Bioscanner fragment / degraded Bioscanner in the lower section. One scan is enough to unlock the blueprint.",
-    tip:
-      "Scan it, leave, and craft later. Do not turn the first visit into a full wreck-clear if your oxygen route is messy.",
-  },
+  step: "4",
+  landmark: "Repairable door",
+  whatToDo:
+    "Repair the damaged door and proceed through the interior rooms toward Iso's Blackbox.",
+  tip:
+    "Bring a Repair Tool to open the intended route.",
+},
+{
+  step: "5",
+  landmark: "Circular floor hatch",
+  whatToDo:
+    "Look for the circular maintenance hatch near the Blackbox room. Descend through it and follow the pipe toward the red-lit opening.",
+  tip:
+    "Check your oxygen before entering the lower section.",
+},
+{
+  step: "6",
+  landmark: "Bioscanner fragment",
+  whatToDo:
+    "Descend through the red-lit opening and scan the degraded Bioscanner resting on the deck.",
+  tip:
+    "Repair the nearby damaged door to open a shorter exit route.",
+},
 ];
 
 export const bioscannerCraftColumns = [
@@ -115,7 +128,7 @@ export const bioscannerCraftRows = [
     note: "Craft or bring a normal Scanner. The Bioscanner is an upgrade to that tool, not a separate handheld device.",
   },
   {
-    material: "Enamelled Glass",
+    material: "Enameled Glass",
     amount: "2",
     note: "Made from Glass plus Creature Enamel. Despite the name, look for Creature Enamel deposits / clump-like nodes around the Alien Ruins biome; one useful route is about 280m southeast of the Alien Ruins, near the rocky structure area.",
   },
@@ -124,11 +137,7 @@ export const bioscannerCraftRows = [
     amount: "3",
     note: "Found farther east from the Alien Ruins side, around the same broader late-zone route as other advanced schematics and corrupted growths.",
   },
-  {
-    material: "Modification Station",
-    amount: "Station required",
-    note: "You craft the Bioscanner at the Modification Station, which is a mid-game station tied to the second major / Alien Ruins-side progression rather than a starter Fabricator. If you have the blueprint but cannot craft it, unlock or build this station first.",
-  },
+
 ];
 
 export const activeColumns = [
@@ -140,19 +149,13 @@ export const activeColumns = [
 
 export const activeRows = [
   {
-    biomod: "Dash",
-    unlock: "Starter Bio Lab interaction",
-    where: "First Bio Lab / opening progression route",
-    bestUse: "Short movement bursts, dodging, and reaching air a few seconds faster.",
-  },
-  {
     biomod: "Pathfinder",
     unlock: "Starter Bio Lab interaction",
     where: "First Bio Lab / opening progression route",
     bestUse: "Caves, wrecks, salvage interiors, and any route where the exit is the real danger.",
   },
   {
-    biomod: "Sonic Echo",
+    biomod: "Backscatter Echo",
     unlock: "Bio Scan: Collector Leviathan",
     where: "Massive trench between the starter side and the late alien-ruins side",
     bestUse: "Resource farming, because it highlights nearby collectable materials.",
@@ -186,7 +189,7 @@ export const passiveRows = [
     playerTake: "Best default passive for exploration because faster seafloor travel improves almost every route.",
   },
   {
-    biomod: "Oxygen Control",
+    biomod: "Static Apnea",
     unlock: "Starter Bio Lab interaction",
     where: "First Bio Lab / opening progression route",
     playerTake: "Useful if you stop often to scan, read terrain, or wait in a safe pocket.",
@@ -198,28 +201,28 @@ export const passiveRows = [
     playerTake: "Interesting, but usually weaker than speed, safety, food, or water passives.",
   },
   {
-    biomod: "Camouflage",
-    unlock: "Bio Scan: Bullethead",
-    where: "Large ravine / canyon wall between the starter side and the alien-ruins side",
-    playerTake: "Strong if you stop moving before the predator fully commits.",
-  },
+  biomod: "Camouflage",
+  unlock: "Bio Scan: Bullethead",
+  where: "Large ravine / canyon wall between the starter side and the alien-ruins side",
+  playerTake: "Conceals you from predators while stationary near terrain. Stopping in open water is not enough.",
+},
   {
-    biomod: "Water Retention",
+    biomod: "Killer Kidneys",
     unlock: "Bio Scan: Coral Crab",
     where: "Warmer area east of the Lifepod route, a few hundred meters from the start",
     playerTake: "Good if you already carry water items and want each one to stretch farther.",
   },
-  {
-    biomod: "Homing Sense",
+    {
+    biomod: "Oxide Sense",
     unlock: "Bio Scan: Surge Jelly + Hammerhead",
-    where: "Surge Jelly near south / southeast starter waters; Hammerhead east of the Lifepod route",
-    playerTake: "Best when you are hunting powered base POIs and blueprint rooms.",
+    where: "Surge Jelly and Hammerhead habitats",
+    playerTake: "Detects Alterra wrecks and ruined bases, making it easier to locate abandoned structures.",
   },
   {
-    biomod: "Threat Sense",
+    biomod: "Lateral Line",
     unlock: "Bio Scan: Hoverthorn",
-    where: "Later zone near the large life-form route, especially the northern late-zone edge",
-    playerTake: "Helpful if surprise attacks are the problem, weaker if you already know the patrol routes.",
+    where: "Later zone near the northern edge of the Alien Ruins region",
+    playerTake: "Detects nearby threats, providing additional awareness when exploring predator territory.",
   },
   {
     biomod: "Dermal Garden",
@@ -228,17 +231,35 @@ export const passiveRows = [
     playerTake: "Good food sustain for long trips if you forget to pack meals.",
   },
   {
-    biomod: "Slow Metabolism",
+    biomod: "Ketone Synthesis",
     unlock: "Bio Scan: Nibbler Mango",
     where: "Around the Angel Comb point-of-interest route, usually above or near that area",
     playerTake: "Similar survival value to Dermal Garden, but without adding food items to your inventory.",
   },
   {
-    biomod: "Water Secretion",
+    biomod: "Salt Gland",
     unlock: "Bio Scan: Water Slug",
     where: "Very common near the starting base / Lifepod waters and some later areas",
     playerTake: "One of the easiest useful passives to unlock after you craft the Bioscanner.",
   },
+  {
+  biomod: "Bubble Trail",
+  unlock: "Bio Scan: Snorkelback + Rift Jelly",
+  where: "Search for Rift Jelly while exploring the Tar Delta",
+  playerTake: "Creates breathable bubbles when dashing, particularly useful when diving with other players.",
+},
+{
+  biomod: "Porpoising",
+  unlock: "Available at a Bio Lab; no creature scan requirement listed",
+  where: "Surface waters",
+  playerTake: "Increases swimming speed near the surface and allows repeated leaps out of the water.",
+},
+{
+  biomod: "Hard Skull",
+  unlock: "Bio Scan: Tar Crab + Trench Lantern",
+  where: "Tar Delta",
+  playerTake: "Reduces physical damage by 10% and temporarily stuns predators when you dash into them.",
+},
 ];
 
 export const comboColumns = [
@@ -250,34 +271,52 @@ export const comboColumns = [
 
 export const comboRows = [
   {
-    problem: "I am still mapping early routes",
-    active: "Pathfinder or Dash",
-    passive: "Sea Skimmer",
-    why: "Speed helps every trip; the active slot decides whether you need a trail or a burst of movement.",
-  },
-  {
-    problem: "I keep getting lost in caves / wrecks",
+    problem: "General exploration",
     active: "Pathfinder",
-    passive: "Oxygen Control or Sea Skimmer",
-    why: "Pathfinder solves the return route. Pick Oxygen Control if you stop often, or Sea Skimmer if speed is the issue.",
+    passive: "Sea Skimmer",
+    why: "Improve movement near terrain while keeping a return route available.",
   },
   {
-    problem: "Predators interrupt scans",
-    active: "Chum Cloud or Electric Discharge",
-    passive: "Camouflage or Threat Sense",
-    why: "Chum Cloud creates a distraction, Electric Discharge handles contact, and the passive slot reduces surprise or visibility problems.",
+    problem: "Deep wrecks and caves",
+    active: "Pathfinder",
+    passive: "Static Apnea + Sea Skimmer",
+    why: "Reduce oxygen consumption during stationary scans and travel efficiently between air sources.",
   },
   {
-    problem: "I am farming specific materials",
-    active: "Sonic Echo",
-    passive: "Sea Skimmer or Water Secretion",
-    why: "Sonic Echo finds nearby resources; the passive slot supports faster loops or longer trips.",
+  problem: "Collector territory",
+  active: "Pathfinder",
+  passive: "Camouflage + Static Apnea",
+  why: "Stay concealed near terrain, conserve oxygen during patrols and preserve a route back to safety.",
+},
+  {
+    problem: "Resource gathering",
+    active: "Backscatter Echo",
+    passive: "Sea Skimmer + Salt Gland",
+    why: "Locate useful deposits while supporting longer gathering trips.",
   },
   {
-    problem: "Food or water ends routes early",
-    active: "Dash or Chum Cloud",
-    passive: "Water Secretion, Water Retention, Dermal Garden, or Slow Metabolism",
-    why: "The active handles danger while the passive removes one survival tax from the route.",
+    problem: "Long survival expeditions",
+    active: "Pathfinder or Chum Cloud",
+    passive: "Salt Gland + Killer Kidneys + Ketone Synthesis",
+    why: "Support hydration and reduce food consumption during extended exploration.",
+  },
+  {
+    problem: "Multiplayer diving",
+    active: "Pathfinder",
+    passive: "Bubble Trail + Static Apnea",
+    why: "Create breathable bubbles during movement and conserve oxygen when stationary.",
+  },
+  {
+    problem: "Surface travel",
+    active: "Pathfinder",
+    passive: "Porpoising",
+    why: "Improve surface swimming speed and maintain momentum between leaps.",
+  },
+  {
+    problem: "Frequent predator encounters",
+    active: "Electric Discharge",
+    passive: "Hard Skull + Lateral Line",
+    why: "Improve awareness of nearby threats and gain additional protection against physical attacks.",
   },
 ];
 
@@ -289,46 +328,40 @@ export const unlockOrderColumns = [
 
 export const unlockOrderRows = [
   {
-    phase: "1. Starter Bio Lab",
-    target: "Dash, Pathfinder, Sea Skimmer, Oxygen Control",
-    why: "These come early and immediately make routes safer.",
+    phase: "1. Early Biolab progression",
+    target: "Pathfinder and available exploration passives",
+    why: "Improve navigation and movement during the opening exploration.",
   },
   {
-    phase: "2. Bioscanner prep",
-    target: "Repair Tool, Scanner, oxygen upgrades, vehicle route, Modification Station access",
-    why: "Most later Biomods are blocked by the Bioscanner trip and its crafting station.",
+    phase: "2. Bioscanner preparation",
+    target: "Repair Tool, Scanner, oxygen equipment and Modification Station",
+    why: "Prepare the equipment needed to unlock advanced creature-based Biomods.",
   },
   {
-    phase: "3. Bioscanner wreck",
-    target: "Alien Ruins route, wreck entrance 73, repair door, scan Bioscanner fragment",
-    why: "This unlocks the tool that makes creature scans count for Biomods.",
+    phase: "3. Bioscanner upgrade",
+    target: "Bioscanner blueprint and crafting materials",
+    why: "Unlock additional Biomods through creature research.",
   },
   {
-    phase: "4. Easy rescans",
-    target: "Water Slug, Coral Crab, Surge Jelly, Hammerhead, Sandspear, Toxic Sponge",
-    why: "These give useful passives and some combo requirements without starting with the worst predators.",
+    phase: "4. Passive slot expansion",
+    target: "Bioscan additional species",
+    why: "Increase the number of passive Biomods you can equip simultaneously.",
   },
   {
-    phase: "5. Late-zone scans",
-    target: "Electric Geordie, Houndgar, Hoverthorn, Needler Mango, Nibbler Mango, Bullethead",
-    why: "Do these once your vehicle route and oxygen plan are stable.",
+    phase: "5. Deep exploration preparation",
+    target: "Camouflage, Static Apnea and predator-defense abilities",
+    why: "Prepare for dangerous wrecks and deeper exploration.",
   },
   {
-    phase: "6. High-risk completion",
-    target: "Collector Leviathan for Sonic Echo",
-    why: "Sonic Echo is strong, but the scan is dangerous enough to save for later.",
-  },
+  phase: "6. Tar Delta exploration",
+  target: "Bubble Trail and Hard Skull",
+  why: "Unlock additional oxygen support and defensive abilities by scanning the region's wildlife.",
+},
 ];
 
-<GuideQuickAnswer title="Quick Answer">
-**For most players, the best Biomod setup in Subnautica 2 is Pathfinder or Dash as your active Biomod and Sea Skimmer as your passive Biomod.** Use Pathfinder when the route is confusing, Dash when you already know where you are going, and Sea Skimmer as your default passive for faster seafloor travel.
-
-The upgrade you should not skip is the **Bioscanner**. Many later Biomods do not unlock from normal Scanner entries. The wreck is roughly **1,800m east of the Lifepod / starting area** if you count the full route: first to the Alien Ruins, then another long push to the wreck marked with **73**. Scan the Bioscanner fragment, craft the upgrade at a **Modification Station**, then rescan the required creatures or plants with the upgraded Scanner.
+<GuideQuickAnswer title="What Are the Best Biomods in Subnautica 2?">
+  Pathfinder and Sea Skimmer are useful starting choices for exploration. After unlocking additional passive slots, combine Camouflage with Static Apnea for dangerous wrecks and Collector territory. Dash is now granted by equipped Fins rather than occupying an active Biomod slot. Unlock more Biomods through Bioscanner research and story progression, then return to a Biolab to equip them.
 </GuideQuickAnswer>
-
-<GuideCallout title="Early Access note">
-This guide is written for the current Subnautica 2 Early Access build. Biomod names, recipes, creature locations, and slot behavior may change. Use the route landmarks and in-game UI first if a later update changes exact requirements.
-</GuideCallout>
 
 <figure className="my-8">
   <Image
@@ -344,29 +377,55 @@ This guide is written for the current Subnautica 2 Early Access build. Biomod na
   </figcaption>
 </figure>
 
-<h2 id="how-biomods-work">How Biomods work in Subnautica 2</h2>
+<h2 id="how-biomods-work">How Do Biomods Work in Subnautica 2?</h2>
 
-Biomods are character upgrades you equip through the Bio Lab interface. I treat them like route tools rather than permanent perks: before a trip, ask what is most likely to end the run. Is it the exit route, oxygen, predators, food, water, or finding the right resource?
+Biomods are biological upgrades that you equip at a Biolab.
 
-There are two types:
+- **Active Biomods** provide abilities you trigger manually.
+- **Passive Biomods** provide continuous or conditional benefits while equipped.
 
-1. **Active Biomods** are abilities you trigger manually, such as Dash, Pathfinder, Sonic Echo, Electric Discharge, and Chum Cloud.
-2. **Passive Biomods** stay active while equipped, such as Sea Skimmer, Oxygen Control, Camouflage, Water Secretion, and the food / water passives.
+Unlocking a Biomod makes it available for selection, but you must equip it at a Biolab before receiving its effects.
 
-In the current Early Access build, plan around **one active Biomod and one usable passive Biomod**. Some UI / guide data shows room for up to **six passive slots**, but only **one passive slot is currently usable** for normal play. Until a later update unlocks more, treat every passive choice as a real tradeoff.
+<GuideImage
+  src="/images/subnautica-2/subnautica-2-biomods-active-passive-menu.webp"
+  alt="Bio Lab interface showing Electric Discharge as the active Biomod and Camouflage as an equipped passive Biomod"
+  width={1180}
+  height={646}
+  caption="Install unlocked active and passive Biomods through the Bio Lab interface."
+/>
 
-<AdUnit placement="article_after_first_h2" />
+### How Many Biomods Can You Equip?
 
-<h2 id="starter-biomods">Unlock the starter Biomods first</h2>
+You can equip one active Biomod and up to five passive Biomods. Additional passive slots unlock as your total Bio Scans increase.
 
-Your first Bio Lab gives you the starter kit:
+<GuideTable
+  columns={passiveSlotColumns}
+  rows={passiveSlotRows}
+/>
 
-- **Dash**
-- **Pathfinder**
-- **Sea Skimmer**
-- **Oxygen Control**
+<GuideImage
+  src="/images/subnautica-2/subnautica-2-biomods-passive-slots-expanded.webp"
+  alt="Bio Lab showing three unlocked passive Biomod slots and additional slots requiring 40 and 80 Bio Scans"
+  width={1386}
+  height={680}
+  caption="The fourth passive Biomod slot unlocks at 40 Bio Scans and the fifth at 80."
+/>
 
-That is enough to improve the opening hours before you chase the Bioscanner. My default early setup is **Sea Skimmer** in the passive slot, then **Pathfinder** for caves / wrecks or **Dash** for routes I already understand.
+The requirements are cumulative. You do not need another 80 scans after unlocking the fourth slot.
+
+As more slots become available, combine movement, oxygen conservation and defensive Biomods to prepare for longer expeditions.
+
+<h2 id="starter-biomods">Where Do You Unlock Your First Biomods?</h2>
+
+Begin at the Biolab in the Welcome Center and equip the abilities available during your opening progression.
+
+Additional Biolabs can be found in Coral Gardens and Axum Ruins, allowing you to expand your available Biomods as you explore.
+
+Pathfinder is useful when investigating caves and wrecks, while Sea Skimmer improves swimming near underwater surfaces.
+
+Equip Fins for Dash without sacrificing your active Biomod slot.
+
+As you progress, revisit a Biolab to equip newly unlocked abilities.
 
 <figure className="my-8">
   <Image
@@ -393,11 +452,19 @@ Before making the trip, prepare like this:
   rows={bioscannerPrepRows}
 />
 
-The **Repair Tool** is the hard requirement. The rest makes the route safer, but if you reach the wreck without the Repair Tool, you are probably not getting through the intended door.
+Bring both a Repair Tool and a Scanner. The Repair Tool opens the damaged wreck door, while the Scanner unlocks the Bioscanner blueprint.
+
+A Tadpole, improved oxygen equipment and Fins make the expedition safer.
 
 <h2 id="bioscanner-route">Bioscanner route from the Lifepod and Alien Ruins</h2>
 
-Use the Alien Ruins as your main reference point. From the opening area, head east until you reach the Alien Ruins / tower landmark. From there, the wreck is another long push roughly east / bearing 120. In total, expect the Bioscanner wreck to be about **1,800m east of the Lifepod / starting area**, so treat this as a prepared mid-game route rather than a quick starter-zone detour.
+The Bioscanner fragment is inside the **Cicada Wreck (EVA Prep)**.
+
+Use the Alien Ruins tower as your navigation reference. Continue southeast toward the wreck after reaching the ruins.
+
+If you have the **Blackbox – Iso** signal, follow it to the wreck instead of navigating by distance alone.
+
+Look for the entrance marked with the number 73.
 
 <GuideTable
   caption="Subnautica 2 Bioscanner route, landmarks, and risk tips."
@@ -427,7 +494,7 @@ Use the Alien Ruins as your main reference point. From the opening area, head ea
     className="rounded-xl"
   />
   <figcaption className="mt-3 text-sm text-slate-400">
-    The Repair Tool is the one item I would not compromise on. Repair the door, open it, then follow the rooms down to the Bioscanner fragment.
+    Repair the damaged wreck door before descending toward the Bioscanner fragment.
   </figcaption>
 </figure>
 
@@ -437,7 +504,11 @@ If you scanned a Water Slug, Coral Crab, Electric Geordie, or any other Biomod t
 
 <h2 id="craft-bioscanner">How to craft the Bioscanner</h2>
 
-After scanning the Bioscanner fragment, craft the upgrade at the **Modification Station**. This is not the basic Fabricator, and it is not something most players have at the start of the game. If you have the Bioscanner blueprint but cannot craft it, the missing piece may be the Modification Station itself; look for it during the second major / Alien Ruins-side progression and build that station before blaming the Bioscanner materials.
+Craft the Bioscanner at a **Modification Station**, not the basic Fabricator.
+
+If you have not unlocked the station, search the Cicada Wreck and Alien Ruins Research Station for its blueprint.
+
+The upgrade consumes your existing Scanner along with the required crafting materials.
 
 <GuideTable
   caption="Bioscanner crafting requirements and material notes."
@@ -445,11 +516,9 @@ After scanning the Bioscanner fragment, craft the upgrade at the **Modification 
   rows={bioscannerCraftRows}
 />
 
-I would not overbuild this section with screenshots. The two most useful visuals are the wreck entrance and the scan itself. Material screenshots are better saved for a separate **Bioscanner location / materials** guide if you decide to make that a standalone spoke later.
-
 <h2 id="all-active-biomods">All active Biomods and where to unlock them</h2>
 
-Active Biomods are the abilities I swap before a specific objective. Pathfinder is for route confusion, Sonic Echo is for farming, Electric Discharge is for contact, and Chum Cloud is for making a predator look somewhere else.
+Use Pathfinder for navigation, Backscatter Echo to locate resources, Electric Discharge to deter approaching predators and Chum Cloud to create a distraction.
 
 <GuideTable
   caption="All active Biomods in Subnautica 2, with unlock requirements, location hints, and best uses."
@@ -459,7 +528,9 @@ Active Biomods are the abilities I swap before a specific objective. Pathfinder 
 
 <h2 id="active-biomod-notes">Active Biomod notes</h2>
 
-**Dash** is the simple mobility pick. **Pathfinder** is the better safety pick when the route has caves, wreck rooms, or several turns where it is easy to forget the exit.
+Use **Pathfinder** when exploring caves or wrecks with multiple turns. Its trail helps you retrace your route when oxygen is running low.
+
+Dash remains available through equipped Fins, so you no longer have to choose between movement bursts and Pathfinder.
 
 <figure className="my-8">
   <Image
@@ -470,23 +541,34 @@ Active Biomods are the abilities I swap before a specific objective. Pathfinder 
     className="rounded-xl"
   />
   <figcaption className="mt-3 text-sm text-slate-400">
-    Pathfinder is the active Biomod I equip when the way back is more dangerous than the way in.
+    Follow the Pathfinder trail back through caves and wrecks when the exit is difficult to locate.
   </figcaption>
 </figure>
 
-**Sonic Echo** is excellent for farming, but the Collector Leviathan scan is dangerous enough that I would not make it your first Bioscanner rescan. Wait until you have a vehicle, enough oxygen, and a clean escape route.
+**Backscatter Echo** emits a sonar pulse that highlights nearby resources. Unlock it by scanning a Collector Leviathan with the Bioscanner.
 
-**Electric Discharge** and **Chum Cloud** both solve predator pressure, but they solve different moments. Use Electric Discharge when the creature is already on you. Use Chum Cloud when you want a distraction window before contact.
+<GuideImage
+  src="/images/subnautica-2/subnautica-2-biomods-backscatter-echo.webp"
+  alt="Backscatter Echo Biomod showing its resource sonar effect and Collector Leviathan Bio Scan requirement"
+  width={1304}
+  height={704}
+  caption="A Collector Leviathan Bio Scan unlocks Backscatter Echo."
+/>
 
+Prepare your vehicle and oxygen equipment before attempting this scan. Use the [Collector Leviathan survival guide](/subnautica-2/collector-leviathan) to plan your approach.
 
-<AdUnit placement="article_middle" />
+**Electric Discharge** releases an 800-volt shock to deter medium and large predators. Use it when a predator approaches rather than waiting until you are already trapped.
 
-<h2 id="all-passive-biomods">All passive Biomods and where to unlock them</h2>
+**Chum Cloud** creates a distraction that can give you time to scan equipment, repair your vehicle or retreat.
 
-Passive Biomods are the harder decision because your passive slot has real opportunity cost. Speed, oxygen, predator safety, water, and food are all useful, but you usually cannot solve every problem with one passive.
+<h2 id="all-passive-biomods">Passive Biomods and Their Unlock Requirements</h2>
+
+Check the abilities available at your Bio Lab and prioritize the ones that address your current exploration problems.
+
+If an ability remains locked, pin its displayed unlock requirements before leaving the Bio Lab.
 
 <GuideTable
-  caption="All passive Biomods in Subnautica 2, with unlock requirements, location hints, and player-use notes."
+  caption="Passive Biomods, creature scan requirements and exploration benefits."
   columns={passiveColumns}
   rows={passiveRows}
 />
@@ -504,13 +586,71 @@ Passive Biomods are the harder decision because your passive slot has real oppor
     className="rounded-xl"
   />
   <figcaption className="mt-3 text-sm text-slate-400">
-    Sea Skimmer is the passive I would leave on by default until a route has a specific food, water, oxygen, or predator issue.
+    Sea Skimmer increases swimming speed when travelling close to the seabed.
   </figcaption>
 </figure>
 
-**Oxygen Control** helps when you stop moving to scan or read terrain. It does not replace better tanks or a safer route. **Camouflage** is strong against predators if you stop moving early enough, but it is weaker if you only remember it after panic-swimming into danger.
+**Static Apnea** reduces oxygen consumption while you remain stationary. **Camouflage** conceals you from predators when you stop moving near terrain.
 
-For long survival routes, **Water Secretion** is the easiest convenience pick, **Water Retention** stretches carried water, **Dermal Garden** creates emergency food over time, and **Slow Metabolism** slows hunger drain without adding extra items to your inventory.
+Equip both when investigating dangerous wrecks or Collector territory. Find cover near the seabed or wreckage, stop moving and wait for the predator to pass.
+
+Stopping in exposed water does not satisfy Camouflage's terrain requirement.
+
+For longer expeditions, **Salt Gland** helps supply fresh water, **Killer Kidneys** increases hydration gained from available sources, and **Ketone Synthesis** reduces food consumption.
+
+Combine these abilities when food or water shortages repeatedly force you to return to your base.
+
+### Oxide Sense
+
+Oxide Sense detects Alterra wrecks and ruined bases. Equip it when searching unfamiliar areas for wreckage and abandoned structures.
+
+<GuideImage
+  src="/images/subnautica-2/subnautica-2-biomods-oxide-sense.webp"
+  alt="Oxide Sense passive Biomod showing Surge Jelly and Hammerhead Bio Scan requirements"
+  width={798}
+  height={464}
+  caption="Complete Bio Scans of Surge Jelly and Hammerhead to unlock Oxide Sense."
+/>
+
+### Bubble Trail
+
+Unlock Bubble Trail by completing Bio Scans of Snorkelback and Rift Jelly.
+
+<GuideImage
+  src="/images/subnautica-2/subnautica-2-biomods-bubble-trail-unlock.webp"
+  alt="Bubble Trail passive Biomod showing the Snorkelback and Rift Jelly Bio Scan requirements"
+  width={1264}
+  height={696}
+  caption="Scan Snorkelback and Rift Jelly to unlock Bubble Trail."
+/>
+
+With Bubble Trail equipped, dashing produces breathable air bubbles. Nearby teammates can collect these bubbles during multiplayer expeditions.
+
+Equip Fins to use Dash and trigger the effect.
+
+### Porpoising
+
+Porpoising increases swimming speed near the water's surface.
+
+Approach the surface at an angle and break through it to leap above the water. Repeat the movement to travel between surface destinations.
+
+Its main benefit is surface mobility rather than exploration inside deep wrecks.
+
+### Hard Skull
+
+Complete Bio Scans of Tar Crab and Trench Lantern to unlock Hard Skull.
+
+<GuideImage
+  src="/images/subnautica-2/subnautica-2-biomods-hard-skull.webp"
+  alt="Hard Skull Biomod showing its physical damage reduction and Tar Crab and Trench Lantern unlock requirements"
+  width={876}
+  height={716}
+  caption="Hard Skull reduces physical damage by 10% and lets you temporarily stun predators by dashing into them."
+/>
+
+Use Hard Skull for expeditions where close encounters with predators are likely.
+
+Do not rely on it to interrupt every Leviathan attack.
 
 <h2 id="best-biomods-by-situation">Best Biomods by situation</h2>
 
@@ -522,11 +662,13 @@ Do not choose Biomods from a tier list in a vacuum. Choose for the next route.
   rows={comboRows}
 />
 
-This is the part of the system that should age well. If future updates unlock more passive slots, combinations like **Sea Skimmer + Water Secretion + Camouflage** become much stronger than they are when only one passive has to carry the whole route.
+If you have not unlocked enough passive slots for a complete combination, equip the abilities that address your most immediate obstacle.
+
+Continue Bioscanning additional species to expand your loadout.
 
 <h2 id="unlock-order">Suggested Biomod unlock order</h2>
 
-This is the order I would follow on a normal playthrough. It prioritizes route value and avoids starting with the most dangerous scans.
+Unlock the abilities available near the Lifepod first. Obtain the Bioscanner before targeting creatures in deeper regions.
 
 <GuideTable
   caption="Suggested Biomod unlock order for a practical Subnautica 2 playthrough."
@@ -534,66 +676,30 @@ This is the order I would follow on a normal playthrough. It prioritizes route v
   rows={unlockOrderRows}
 />
 
-<h2 id="common-problems">Common Biomod problems and fixes</h2>
+<h2 id="common-problems">Why Are My Biomods Not Working?</h2>
 
-### I scanned the creature, but the Biomod did not unlock
+### I Scanned the Creature but the Biomod Did Not Unlock
 
-You probably scanned it with the normal Scanner before crafting the Bioscanner. The old scan does not count for Biomod progress. Equip the Bioscanner upgrade and scan that same creature or plant again.
+Check the locked Biomod at a Biolab. It may require a Bioscanner scan of another species or additional story progression.
 
-### I have the Bioscanner blueprint, but I cannot craft it
+Ordinary Scanner entries do not necessarily satisfy Bioscanner research requirements.
 
-Check whether you have access to a **Modification Station**. The Bioscanner is crafted there, not at the basic Fabricator. You also need **1 Scanner, 2 Enamelled Glass, and 3 Conduit Crystal**.
+### I Unlocked a Biomod but Cannot Use It
 
-### Where do I get the Modification Station?
+Return to a Biolab and equip the newly unlocked ability. Unlocking a Biomod does not automatically add it to your equipped loadout.
 
-Treat the Modification Station as a **mid-game / second-major-area unlock**, not a Lifepod-starter station. If you have not pushed into the Alien Ruins-side progression yet, you may be too early to craft the Bioscanner even if you already know the recipe.
+### Why Are Some Passive Slots Still Locked?
 
-### I cannot find the Bioscanner wreck
+Continue Bioscanning additional species. Check your cumulative scan progress and the next slot requirement at a Biolab.
 
-Use the Alien Ruins as the midpoint landmark. From the start, head east to the Alien Ruins side, then continue roughly east / bearing 120 for about 600m more. The full route is roughly 1,800m from the Lifepod / starting area, and the final visual target is the wreck door with the yellow bottom strip and 73 above it.
+### Why Is Dash Missing From the Biomod Menu?
 
-### Can I get the Bioscanner with only a Standard Air Tank?
+Dash is now granted by equipped Fins. It no longer appears as an active Biomod.
 
-Yes, if you use the interior oxygen bubble and already know the route. A High-Capacity Air Tank, Rebreather, Fins, and vehicle make the trip more comfortable, but the Repair Tool and Scanner are the real hard requirements.
+### Why Is Camouflage Not Working?
 
-### Why does the guide say one passive slot if the UI shows more?
+Move close to terrain and remain stationary. Simply stopping in exposed water does not activate the same concealment effect.
 
-Because that is the current practical limit for Early Access play: **one active Biomod and one usable passive Biomod**. The passive menu may show room for up to **six passive slots**, but only **one passive slot is usable right now**. Future passive-slot expansion is possible, but it is not something I would build this guide around until the game actually unlocks it.
+### Why Can I Not Craft the Bioscanner?
 
-<h2 id="faq">FAQ</h2>
-
-### What is the best Biomod in Subnautica 2?
-
-For most players, **Sea Skimmer** is the best passive Biomod because faster seafloor travel improves almost every early route. For active Biomods, use **Pathfinder** if you get lost and **Dash** if you want simple mobility.
-
-### How do I unlock more Biomods?
-
-Get the Bioscanner upgrade first, then scan the required creature or plant with the Bioscanner equipped. Normal Scanner records are not enough for most later Biomods.
-
-### Where do I get the Bioscanner?
-
-Scan the Bioscanner fragment inside the wreck beyond the Alien Ruins route, roughly **1,800m east of the Lifepod / starting area** in total. Bring a Repair Tool, a normal Scanner, and a safe oxygen / vehicle route. After scanning it, craft the upgrade at a Modification Station.
-
-### What materials does the Bioscanner need?
-
-The Bioscanner is crafted at a Modification Station with **1 Scanner, 2 Enamelled Glass, and 3 Conduit Crystal**. Enamelled Glass uses Glass plus Creature Enamel, and Creature Enamel is gathered from clump-like deposits around the Alien Ruins biome rather than from random starter-zone fish.
-
-### Do I need to rescan creatures after getting the Bioscanner?
-
-Yes. If you scanned a creature with the normal Scanner before you had the Bioscanner, scan it again with the upgraded Scanner. Earlier normal scans do not retroactively unlock Biomods.
-
-### Which Biomod should I use for caves?
-
-Use **Pathfinder** as your active Biomod. For the passive slot, choose **Sea Skimmer** if movement speed is the problem or **Oxygen Control** if you stop often to scan and read the cave.
-
-### Which Biomod helps against predators?
-
-Use **Electric Discharge** when a predator is already close, **Chum Cloud** when you want to distract one before contact, **Camouflage** when you can stop moving early, or **Threat Sense** if surprise attacks are the problem.
-
-### Is Sonic Echo worth unlocking?
-
-Yes, but not as your first risky scan. Sonic Echo is excellent for highlighting resources, but the Collector Leviathan scan is dangerous. Wait until you have a vehicle, oxygen plan, and escape route.
-
-### Are food and water Biomods worth using?
-
-Yes for long trips. **Water Secretion** is the easiest convenience pick, **Water Retention** stretches water items, **Dermal Garden** creates emergency food, and **Slow Metabolism** slows hunger loss without adding inventory clutter.
+Check that you have unlocked the Bioscanner blueprint and have access to a Modification Station with the required crafting materials.

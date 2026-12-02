@@ -1,538 +1,653 @@
-import Link from "next/link";
 import Image from "next/image";
 import GuideQuickAnswer from "@/components/guides/GuideQuickAnswer";
-import GuideCallout from "@/components/guides/GuideCallout";
 import GuideTable from "@/components/GuideTable";
-import AdUnit from "@/components/ads/AdUnit";
+import GuideImage from "@/components/guides/GuideImage";
 
 export const fragmentColumns = [
-  { key: "fragment", label: "Fragment" },
-  { key: "location", label: "Location" },
+  { key: "location", label: "Search Area" },
   { key: "route", label: "Route Clue" },
-  { key: "whatToWatch", label: "What To Watch For" },
+  { key: "whatToWatch", label: "What to Look For" },
 ];
 
 export const fragmentRows = [
   {
-    fragment: "Fragment #1",
+    location: "Deep crater south of the Lifepod",
+    route: "Descend past the wreckage south of the Welcome Center.",
+    whatToWatch: "Tadpole fragments among the debris at approximately 90m.",
+  },
+  {
     location: "Blackbox Ruby route",
-    route:
-      "Follow the Ruby / black box progression route and scan near wreck debris around the Ruby section.",
-    whatToWatch:
-      "Bring extra oxygen and do not keep pushing deeper after the scan. This is a progression route, not a farming trip.",
+    route: "Investigate the surrounding wreckage while following Ruby's Blackbox objective.",
+    whatToWatch: "Damaged vehicle components near the wreck.",
   },
   {
-    fragment: "Fragment #2",
-    location: "Cicada wreck / colonist outpost route",
-    route:
-      "Move through the large arch route, then check the right-side colonist structure / outpost area.",
-    whatToWatch:
-      "This one is easy to miss because damaged structure pieces and scannables can blend together.",
+    location: "Cicada wreck / colonist outpost",
+    route: "Pass through the large arch and inspect the colonist structures on the right.",
+    whatToWatch: "Scannable vehicle parts among damaged equipment.",
   },
   {
-    fragment: "Fragment #3",
-    location: "Colonist Bunker route",
-    route:
-      "Head roughly 280m southwest from the Lifepod toward the Colonist Bunker entrance area.",
-    whatToWatch:
-      "Mark the route before entering. The bunker route can also reward extra progression, so do not rush in with bad oxygen.",
+    location: "Colonist Bunker",
+    route: "Search approximately 280m southwest of the Lifepod.",
+    whatToWatch: "Vehicle fragments around the bunker approach and surrounding equipment.",
+  },
+  {
+    location: "Lead Zone",
+    route: "Explore the wreckage and small shelters northeast of the Lifepod.",
+    whatToWatch: "Additional Tadpole fragments if your blueprint remains incomplete.",
+  },
+  {
+    location: "Tadpole Pens",
+    route: "Follow the eastern story progression into the Graveyard.",
+    whatToWatch: "Multiple vehicle fragments, chassis technology and supporting equipment.",
   },
 ];
 
 export const materialColumns = [
   { key: "material", label: "Material" },
   { key: "amount", label: "Amount" },
-  { key: "where", label: "Where To Get It" },
-  { key: "why", label: "Why You Need It" },
+  { key: "where", label: "How to Obtain It" },
 ];
 
 export const materialRows = [
   {
     material: "Titanium Ingot",
     amount: "2",
-    where:
-      "Farm Titanium, then use the Processor / advanced material chain to turn it into Ingots.",
-    why:
-      "Main vehicle hull material.",
+    where: "Process 3 Titanium per ingot at the Processor.",
   },
   {
     material: "Glass",
     amount: "1",
-    where:
-      "Use Quartz from coral domes and shallow resource routes.",
-    why:
-      "Vehicle canopy / structural component.",
+    where: "Craft using 2 Quartz at the Fabricator.",
   },
   {
     material: "System Chip",
     amount: "1",
-    where:
-      "Use the Processor and electronics chain after your base crafting setup is working.",
-    why:
-      "Vehicle electronics.",
+    where: "Combine 1 Wiring Kit and 2 Quartz at the Fabricator.",
   },
   {
     material: "Power Cell",
     amount: "1",
-    where:
-      "Craft through the battery / silicone material route.",
-    why:
-      "The Tadpole's power source.",
+    where: "Combine 2 Basic Batteries, 1 Strong Acid and 1 Salt.",
   },
 ];
 
 export const constructionColumns = [
-  { key: "build", label: "Build" },
-  { key: "materials", label: "Materials" },
-  { key: "note", label: "Note" },
+  { key: "build", label: "Equipment" },
+  { key: "materials", label: "Construction Materials" },
+  { key: "note", label: "Purpose" },
 ];
 
 export const constructionRows = [
   {
     build: "Moonpool",
-    materials: "5x Titanium",
-    note:
-      "Needed for the vehicle construction path. Build it over deep enough water so the Tadpole Deck is not blocked.",
+    materials: "5 Titanium",
+    note: "Provides space for vehicle construction and docking.",
   },
   {
     build: "Vehicle Fabricator",
-    materials: "Confirm in your current Early Access build",
-    note:
-      "Recipes can shift during Early Access. Check the build menu after Moonpool progress unlocks.",
+    materials: "2 Titanium Ingots, 1 Copper Ingot, 2 Glass",
+    note: "Required to manufacture the Tadpole and its chassis.",
   },
   {
-    build: "Tadpole",
-    materials: "2x Titanium Ingot, 1x Glass, 1x System Chip, 1x Power Cell",
-    note:
-      "This is the final vehicle craft after the fragment and Moonpool chain.",
-  },
-];
-
-export const buildChainColumns = [
-  { key: "step", label: "Step" },
-  { key: "unlock", label: "Unlock / Build" },
-  { key: "why", label: "Why It Matters" },
-];
-
-export const buildChainRows = [
-  {
-    step: "1",
-    unlock: "Scan 3 Tadpole Fragments",
-    why:
-      "The blueprint does not unlock from one scan. You need multiple fragment scans before building.",
+    build: "Tadpole Dock",
+    materials: "2 Titanium Ingots, 1 Silver Ingot, 2 Copper Wire",
+    note: "Optional docking and recharging equipment.",
   },
   {
-    step: "2",
-    unlock: "Build a powered base",
-    why:
-      "The Tadpole route depends on real base crafting, not just the Lifepod Fabricator.",
-  },
-  {
-    step: "3",
-    unlock: "Use the Processor chain",
-    why:
-      "Advanced materials such as Ingots and electronics become part of the vehicle path.",
-  },
-  {
-    step: "4",
-    unlock: "Build Moonpool / vehicle construction setup",
-    why:
-      "The Tadpole is not crafted directly from the basic Fabricator.",
-  },
-  {
-    step: "5",
-    unlock: "Craft Tadpole",
-    why:
-      "Once materials and vehicle construction are ready, the Tadpole becomes your first true submarine route tool.",
+    build: "Modification Station",
+    materials: "2 Titanium, 2 Celestine, 2 Copper",
+    note: "Crafts vehicle upgrade modules after their blueprints are unlocked.",
   },
 ];
 
-export const utilityColumns = [
-  { key: "feature", label: "Tadpole Feature" },
-  { key: "How To Use It", label: "How To Use It" },
-  { key: "Why It Matters", label: "Why It Matters" },
+export const depthColumns = [
+  { key: "configuration", label: "Configuration" },
+  { key: "depth", label: "Maximum Safe Depth" },
+  { key: "use", label: "Useful For" },
 ];
 
-export const utilityRows = [
+export const depthRows = [
   {
-    feature: "Portable Locker mounts",
-    "How To Use It":
-      "Attach Portable Lockers to the rear hardpoint / attachment spots when available.",
-    "Why It Matters":
-      "Extra storage turns the Tadpole into a resource-run vehicle instead of only an oxygen shelter.",
+    configuration: "Standard Tadpole",
+    depth: "250m",
+    use: "Early wrecks, resource gathering and shallow exploration.",
   },
   {
-    feature: "Power Cell management",
-    "How To Use It":
-      "Carry or prepare spare power and recharge old cells at a Power Cell Terminal when your base setup supports it.",
-    "Why It Matters":
-      "A powerless vehicle deep in a route becomes a liability.",
+    configuration: "Depth Module MK.1",
+    depth: "450m",
+    use: "Alien Ruins, deeper wrecks and the upper Tar Delta.",
   },
   {
-    feature: "Oxygen relay",
-    "How To Use It":
-      "Park the Tadpole between a base, outpost, or deep entry point so you can reset oxygen during long dives.",
-    "Why It Matters":
-      "The Tadpole makes dangerous routes repeatable, but only if parked where it helps your return path.",
-  },
-  {
-    feature: "Repair Tool support",
-    "How To Use It":
-      "Unlock and bring the Repair Tool before serious predator or deep routes.",
-    "Why It Matters":
-      "The Tadpole can take damage, and repairs matter more once you depend on it for oxygen and transport.",
+    configuration: "Depth Module MK.2",
+    depth: "800m",
+    use: "Tar Trenches, Cicada Frog Bay and deeper Tar Trek objectives.",
   },
 ];
 
 export const upgradeColumns = [
-  { key: "upgrade", label: "Upgrade / System" },
-  { key: "Use", label: "Use" },
-  { key: "Priority", label: "Priority" },
+  { key: "upgrade", label: "Upgrade Module" },
+  { key: "materials", label: "Crafting Materials" },
+  { key: "effect", label: "What It Does" },
 ];
 
 export const upgradeRows = [
   {
-    upgrade: "Scout Ray Chassis",
-    Use:
-      "Improves movement / handling path for faster or safer vehicle travel depending on build.",
-    Priority:
-      "Good once basic Tadpole use is stable.",
+    upgrade: "Depth Module MK.1",
+    materials: "3 Celestine, 2 Enameled Glass, 1 System Chip",
+    effect: "Increases the maximum safe depth to 450m.",
+  },
+  {
+    upgrade: "Depth Module MK.2",
+    materials: "See MK.2 upgrade instructions",
+    effect: "Increases the maximum safe depth to 800m.",
+  },
+  {
+    upgrade: "Engine Efficiency",
+    materials: "1 Titanium Ingot, 2 Glass, 1 System Chip",
+    effect: "Reduces vehicle energy consumption.",
+  },
+  {
+    upgrade: "Strike Armor",
+    materials: "2 Enameled Glass, 2 Strontium",
+    effect: "Reduces physical damage to the vehicle.",
   },
   {
     upgrade: "Cavitation Muffler",
-    Use:
-      "Helps reduce noise and makes cautious routes safer around threats.",
-    Priority:
-      "High if you are entering predator-heavy or Leviathan-adjacent routes.",
+    materials: "3 Titanium, 2 Strontium",
+    effect: "Reduces the vehicle's noise signature.",
   },
   {
-    upgrade: "Crush depth upgrades",
-    Use:
-      "Increase how deep the Tadpole can safely go before pressure damage becomes a problem.",
-    Priority:
-      "High when progression pushes beyond your current safe depth.",
-  },
-  {
-    upgrade: "Storage / utility attachments",
-    Use:
-      "Turn the Tadpole into a better resource and logistics platform.",
-    Priority:
-      "High for long material routes and co-op runs.",
+    upgrade: "Photovoltaic Charger",
+    materials: "1 Copper Ingot, 1 Strong Acid, 1 Troilite",
+    effect: "Recharges the Power Cell in suitable shallow daylight conditions.",
   },
 ];
 
-<GuideQuickAnswer title="Quick Answer">
-**To unlock the Tadpole in Subnautica 2, scan 3 Tadpole Fragments, then build it through the Moonpool / vehicle construction chain using 2x Titanium Ingot, 1x Glass, 1x System Chip, and 1x Power Cell.**
+export const chassisColumns = [
+  { key: "chassis", label: "Chassis" },
+  { key: "role", label: "Main Purpose" },
+  { key: "strength", label: "Best Use" },
+  { key: "tradeoff", label: "Trade-Off" },
+];
 
-The Tadpole is your first true submarine-style vehicle. It gives you safer oxygen routing, longer material runs, portable storage options, upgrade paths, and a better way to push toward deep routes. The big mistake is treating it as invincible: you still need power, repairs, safe parking, and depth awareness.
+export const chassisRows = [
+  {
+    chassis: "Standard Tadpole",
+    role: "Basic exploration",
+    strength: "Compact vehicle for ordinary travel and oxygen recovery.",
+    tradeoff: "Limited cargo and no specialized chassis functions.",
+  },
+  {
+    chassis: "Scout Ray",
+    role: "Speed and agility",
+    strength: "Long-distance exploration and faster travel between locations.",
+    tradeoff: "Wider profile than the standard Tadpole.",
+  },
+  {
+    chassis: "Haul",
+    role: "Cargo and passengers",
+    strength: "Material transport, additional attachments and multiplayer expeditions.",
+    tradeoff: "Slower handling and larger docking requirements.",
+  },
+  {
+    chassis: "Seafrog",
+    role: "Heavy equipment",
+    strength: "Climbing, breaking barricades and transporting large resource clusters.",
+    tradeoff: "Heat management and more demanding construction clearance.",
+  },
+];
+
+The Tadpole is your first powered submersible in **Subnautica 2**. With a charged Power Cell, it provides transport and a renewable supply of oxygen, allowing you to explore wrecks that are difficult to reach on a single dive.
+
+Its usefulness expands considerably after construction. You can equip depth modules, install defensive upgrades and switch between chassis designed for speed, cargo or heavy underwater work.
+
+<GuideQuickAnswer title="How Do You Unlock and Build the Tadpole in Subnautica 2?">
+  Scan three Tadpole fragments, build a Moonpool with a Vehicle Fabricator, then manufacture the Tadpole using 2 Titanium Ingots, 1 Glass, 1 System Chip and 1 Power Cell. Its initial maximum safe depth is 250m. Depth Module MK.1 increases that limit to 450m, while the MK.2 upgrade introduced in Tar Trek allows you to reach 800m. Build additional chassis at the Vehicle Fabricator to expand the Tadpole's movement and cargo capabilities.
 </GuideQuickAnswer>
 
-<h2 id="tadpole-route-loop">
-  The Tadpole route loop you are building toward
-</h2>
+<h2 id="tadpole-route-loop">What Can You Do With the Tadpole?</h2>
 
-This guide is not only about unlocking the blueprint. The real value of the Tadpole is that it turns dangerous routes into repeatable routes.
+Park the Tadpole near a wreck entrance to replenish oxygen between dives. Its external attachments allow you to transport equipment and gathered materials, while additional chassis extend its movement and cargo capabilities.
 
-```text
-Base
-→ Tadpole parked near deep entry
-→ scan / gather route
-→ return to Tadpole for oxygen
-→ unload at base
-→ recharge / repair
-→ repeat with better upgrades
-```
+<h2 id="fragment-locations">Where Are the Tadpole Fragments in Subnautica 2?</h2>
 
-That loop is why Fragment locations, Moonpool placement, Portable Lockers, Power Cells, repairs, and crush depth all matter. If the Tadpole is parked badly, unpowered, or overloaded with rare materials, it stops being a safety tool and becomes another recovery problem.
+Scan **three Tadpole fragments** to unlock the vehicle blueprint.
 
-<figure className="my-8">
-  <Image
-    src="/images/subnautica-2/subnautica-2-tadpole-fragment-ruby-wreck.webp"
-    alt="Subnautica 2 Tadpole Fragment near the Ruby black box wreck route."
-    width={1600}
-    height={900}
-    priority={true}
-    className="rounded-xl"
-  />
-  <figcaption className="mt-3 text-sm text-slate-400">
-    The Tadpole route starts with fragment scanning. Do not leave the wreck route after only one scan if your blueprint progress still needs more fragments.
-  </figcaption>
-</figure>
-
-<AdUnit placement="article_middle" />
-
-<h2 id="fragment-locations">
-  Tadpole Fragment locations
-</h2>
-
-You need **3 Tadpole Fragment scans** to unlock the Tadpole blueprint. Do not plan your route around finding only one piece.
+There are more than three fragments scattered throughout the world. You do not need to visit three particular locations in a fixed order.
 
 <GuideTable
-  caption="Subnautica 2 Tadpole Fragment locations and route clues."
   columns={fragmentColumns}
   rows={fragmentRows}
 />
 
-<GuideCallout title="Fragment route rule">
-When you find one Tadpole Fragment, slow down and scan the surrounding structure. Vehicle fragments are usually placed as part of a route, not as isolated loot.
-</GuideCallout>
+Check your blueprint progress after each successful scan.
 
-<AdUnit placement="article_after_first_h2" />
+If you find additional fragments while investigating a wreck, collect the nearby scans before making a separate journey to another area.
 
-<h2 id="fragment-1-ruby">
-  Fragment #1: Blackbox Ruby route
-</h2>
+The shallow and intermediate-depth locations are preferable when you are still relying on handheld oxygen equipment.
 
-The first useful Tadpole route is near the Ruby / black box progression area. Look around the wreck debris and nearby structure pieces instead of only following the objective marker.
+<h2 id="fragment-1-ruby">Tadpole Fragments Near Blackbox Ruby</h2>
 
-This is a good first fragment because it naturally connects to the midgame material path. The risk is that players push too deep after the scan and lose the route back.
+Follow the Blackbox Ruby investigation and search the wreckage surrounding the objective.
 
-Take this approach:
-
-1. follow the Ruby / black box route,
-2. scan the Tadpole Fragment,
-3. check only the nearby debris,
-4. leave before oxygen becomes uncomfortable.
+Look beyond the Blackbox itself. Damaged vehicle components can be found among the surrounding debris.
 
 <figure className="my-8">
   <Image
     src="/images/subnautica-2/subnautica-2-tadpole-fragment-ruby-wreck.webp"
-    alt="Subnautica 2 first Tadpole Fragment near the Ruby black box route."
+    alt="Tadpole Fragment among the wreckage near the Blackbox Ruby investigation"
     width={1600}
     height={900}
     className="rounded-xl"
   />
   <figcaption className="mt-3 text-sm text-slate-400">
-    Fragment #1 is tied to the Ruby / black box route. Scan it, then leave cleanly unless your oxygen route is safe.
+    Inspect damaged vehicle components around the Blackbox Ruby wreckage.
   </figcaption>
 </figure>
 
-<h2 id="fragment-2-cicada">
-  Fragment #2: Cicada wreck / colonist outpost route
-</h2>
+If your oxygen is running low after reaching the fragment, complete the scan and return to an air source before investigating the rest of the area.
 
-The second route is the one many players miss. After moving through the large arch / wreck path, check the right-side colonist structure or outpost area. Damaged rooms, scannables, and wreck pieces can make the fragment easy to overlook.
+You can return with the Tadpole once the vehicle is constructed.
 
-If you are making screenshots for this section, show the arch or entry approach first, then the fragment inside the colonist structure. A close-up scan prompt alone is less useful than a route screenshot.
+<h2 id="fragment-2-cicada">Tadpole Fragments Around the Cicada Wreck</h2>
+
+Follow the large underwater arch toward the damaged colonist structures.
+
+Inspect the equipment around the structures on the right-hand side of the approach.
 
 <figure className="my-8">
   <Image
     src="/images/subnautica-2/subnautica-2-tadpole-fragment-cicada-outpost.webp"
-    alt="Subnautica 2 Tadpole Fragment inside the Cicada wreck colonist outpost route."
+    alt="Tadpole Fragment among damaged equipment around the Cicada wreck and colonist structures"
     width={1600}
     height={900}
     className="rounded-xl"
   />
   <figcaption className="mt-3 text-sm text-slate-400">
-    Fragment #2 is easy to miss because the colonist structure contains several damaged pieces and route distractions.
+    Check the damaged equipment around the colonist structures for additional Tadpole fragments.
   </figcaption>
 </figure>
 
-<h2 id="fragment-3-bunker">
-  Fragment #3: Colonist Bunker route
-</h2>
+Look for the actual Tadpole Fragment scan interaction rather than assuming every damaged piece of machinery belongs to the vehicle.
 
-The third route points toward the colonist bunker direction, roughly southwest from the Lifepod and far enough away that you should not treat it like a casual shallow swim.
+If your blueprint is already complete, continue gathering other useful equipment scans instead of searching for unnecessary Tadpole fragments.
 
-Before going:
+<h2 id="fragment-3-bunker">Tadpole Fragments Near the Colonist Bunker</h2>
 
-- bring a clear oxygen plan,
-- keep inventory space open,
-- mark the route if Beacons are unlocked,
-- avoid carrying rare materials you do not need for the scan.
+Travel approximately 280m southwest of the Lifepod and investigate the equipment around the Colonist Bunker approach.
 
-<GuideCallout title="Do not miss the bunker reward">
-The Colonist Bunker route can also include a Biobed unlock tied to inventory expansion progress. If you came all the way for Fragment #3, scan the room carefully before leaving.
-</GuideCallout>
+Bring enough oxygen to explore the surrounding structures without rushing the return journey.
 
-This is where your <Link href="/subnautica-2/navigation-guide">navigation habits</Link> matter. A fragment is not useful if you die trying to leave with it.
+The bunker also contains additional progression opportunities. Check the available equipment scans and Biobed technology before leaving.
 
-<h2 id="materials">
-  Tadpole materials
-</h2>
+If you have difficulty finding your way back to the Lifepod, use the [navigation guide](/subnautica-2/navigation-guide) to prepare a reliable return route.
 
-After the blueprint unlocks, your next blocker is usually materials. The Tadpole is not a random Fabricator recipe; it sits inside the base and vehicle construction chain.
+### Other Early Tadpole Fragment Locations
+
+If the bunker or Blackbox routes are difficult to reach, search the deeper crater directly south of the Lifepod.
+
+Wreckage around 90m contains early vehicle technology.
+
+Additional Tadpole fragments can be found among the Lead Zone debris northeast of the Lifepod.
+
+Use these locations to complete any remaining scans rather than travelling all the way to the Tadpole Pens with an unfinished blueprint.
+
+<h2 id="materials">What Materials Do You Need to Build the Tadpole?</h2>
+
+The vehicle itself requires four types of crafted materials.
 
 <GuideTable
-  caption="Subnautica 2 Tadpole crafting materials."
   columns={materialColumns}
   rows={materialRows}
 />
 
-If one of these materials is not obvious yet, do not brute-force the Tadpole route. Go back through the <Link href="/subnautica-2/fully-functional-fabricator">Fully Functional Fabricator guide</Link> and make sure your Processor and powered-base chain are working.
+You will also need the materials for a Moonpool and Vehicle Fabricator if you have not constructed them yet.
+
+Prepare your ingots at the Processor before attempting vehicle construction.
+
+If the Processor is still unavailable, complete the [Fully Functional Fabricator progression](/subnautica-2/fully-functional-fabricator) first.
+
+<h2 id="moonpool">How to Build the Moonpool and Vehicle Fabricator</h2>
+
+The Tadpole is manufactured at a Vehicle Fabricator rather than an ordinary Fabricator.
+
+Build a powered habitat and unlock the construction options needed for its vehicle area.
 
 <GuideTable
-  caption="Moonpool and Tadpole construction checklist."
   columns={constructionColumns}
   rows={constructionRows}
 />
 
-<h2 id="moonpool">
-  You need the Moonpool / vehicle construction chain
-</h2>
+### Unlock the Moonpool
 
-You cannot craft the Tadpole directly from the Lifepod Fabricator or a basic starter setup. The vehicle route depends on a Moonpool-style construction chain and enough water space to place the vehicle systems.
+Look for Moonpool recipe data cards while exploring early wrecks and colonist facilities.
 
-Use this progression chain:
+If your Tadpole blueprint is available but the Moonpool is missing from your Habitat Builder, you still need to unlock its separate construction recipe.
 
-<GuideTable
-  caption="Tadpole build chain from fragments to vehicle construction."
-  columns={buildChainColumns}
-  rows={buildChainRows}
-/>
+### Place the Vehicle Fabricator
+
+Construct the Moonpool inside a suitable habitat room.
+
+Place the Vehicle Fabricator along its edge, then open the vehicle construction menu and select the Tadpole.
+
+Manufacture the vehicle after placing the required materials in your inventory.
+
+You do not need to construct the Tadpole Dock before manufacturing your first Tadpole. The dock provides a separate place to secure and recharge the vehicle.
+
+### Why Is the Tadpole Dock Blocked?
+
+Check the space underneath the Moonpool before placing the docking equipment.
+
+The dock extends into the water below your habitat and requires sufficient clearance.
 
 <figure className="my-8">
   <Image
     src="/images/subnautica-2/subnautica-2-tadpole-deck-blocked-depth.webp"
-    alt="Subnautica 2 Tadpole Deck blocked because the water below the Moonpool is too shallow."
+    alt="Tadpole docking equipment blocked by insufficient clearance below a Moonpool"
     width={1600}
     height={900}
     className="rounded-xl"
   />
   <figcaption className="mt-3 text-sm text-slate-400">
-    If the Tadpole Deck or Moonpool placement is blocked, move to deeper water and leave more space below the base.
+    Leave enough open water below the Moonpool for the docking equipment and vehicle.
   </figcaption>
 </figure>
 
-The placement rule is simple: do not build the vehicle area too close to the seafloor. If the placement preview shows blocked, move the Moonpool / deck farther from terrain or build over deeper water.
+If the placement preview remains blocked, check for rocks, the seabed or other habitat pieces underneath the construction area.
 
-<h2 id="portable-lockers">
-  How to attach Portable Lockers to the Tadpole
-</h2>
+Move the vehicle facilities to deeper water if necessary.
 
-This is one of the best Tadpole tricks and many players miss it. The Tadpole has rear attachment points that can support Portable Lockers or other utility attachments depending on your current build and unlocks.
+### Why Does the Vehicle Fabricator Say Moonpool Too Narrow?
 
-Use Portable Lockers for planned material runs, not for permanent storage. They are strongest when the run has one clear purpose: Titanium, Quartz, Silver, Salt, base materials, or co-op drop-off.
+Larger chassis require more construction clearance than the standard Tadpole. Expand the Moonpool and keep its docking area free from obstructions.
 
-Label your route mentally:
+For the Seafrog, follow the [Moonpool clearance and construction instructions](/subnautica-2/frog-chassis#craft-and-deploy-seafrog).
 
-```text
-Tadpole storage = current run only
-Base storage = long-term materials
-Rare materials = return immediately
-```
+<h2 id="portable-lockers">How to Attach Portable Lockers to the Tadpole</h2>
 
-If you overload the vehicle with important materials, then park it badly or lose power, you turn your best tool into your biggest problem.
+The standard Tadpole has a rear hardpoint that supports portable utility equipment.
 
-<h2 id="power-cell">
-  Power Cell management
-</h2>
+Craft a Portable Locker and bring it to the vehicle.
 
-The Tadpole runs on power. When the Power Cell drains, you need to swap or recharge instead of assuming the vehicle will always be ready.
+Approach the rear attachment point while carrying the locker and use the available attachment interaction.
 
-Good habits:
+Once mounted, the locker provides additional inventory space for gathering trips.
 
-- check power before leaving base,
-- keep a spare Power Cell when routes get longer,
-- recharge old cells at a Power Cell Terminal when your base supports it,
-- do not park your only vehicle deep with an almost-empty cell.
+### Why Can You Not Attach a Locker or Chassis?
 
-For co-op, assign one player as the vehicle lead. That person checks power, storage, parking, and upgrades before the group leaves.
+Check whether the hardpoint is already occupied.
 
-<h2 id="repair-tool">
-  Bring the Repair Tool before dangerous routes
-</h2>
+If a Portable Locker is attached to the Tadpole's rear connection, remove it before attempting to attach a chassis that uses the same connection.
 
-The Repair Tool matters because the Tadpole can take damage. If you are pushing into predator routes, tight wreck routes, or deeper water, do not treat repairs as optional.
+After installing the chassis, use its available hardpoints for compatible portable equipment.
 
-Bring the Repair Tool when:
+The Haul Chassis is particularly useful when you need more storage and external attachments.
 
-- predators are nearby,
-- the route is deep enough that losing the Tadpole would strand you,
-- you are carrying important materials,
-- you are testing a new biome.
+Unload valuable materials at your base before taking a fully loaded vehicle into Collector territory.
 
-If you do not have the Repair Tool yet, play the Tadpole conservatively. Use it as oxygen support and transport, not as armor.
+<h2 id="power-cell">How to Recharge the Tadpole Power Cell</h2>
 
-<h2 id="crush-depth">
-  Crush depth and deep route limits
-</h2>
+The Tadpole requires a charged Power Cell to provide propulsion and oxygen.
 
-The Tadpole has a safe depth limit. If you push beyond its current crush depth, the vehicle can take pressure damage. Depth upgrades make the Tadpole more useful later, but the first version should be treated as an early-to-mid route vehicle, not a free pass to every biome.
+Check the vehicle's remaining energy before beginning a long expedition.
 
-Before descending:
+### How to Craft a Power Cell
 
-- check the vehicle depth warning,
-- mark the entry route,
-- keep enough power to return,
-- leave before damage becomes a recovery problem.
+The Power Cell recipe becomes available as you begin scanning Tadpole fragments.
 
-<h2 id="upgrades">
-  Tadpole upgrades to look for
-</h2>
+Craft it at the Fabricator using:
 
-Once the Tadpole is built, upgrades become the next progression layer.
+- 2 Basic Batteries.
+- 1 Strong Acid.
+- 1 Salt.
+
+Strong Acid can be produced at the Processor using suitable harvested materials.
+
+The Power Cell is separate from the Basic Batteries used by your handheld tools.
+
+### Recharge the Tadpole at a Dock
+
+Construct a Tadpole Dock on the Moonpool and connect your habitat to a working power supply.
+
+Dock the vehicle to recharge its installed Power Cell.
+
+If the Tadpole is not charging, check whether the habitat has enough available power.
+
+### Use a Power Cell Terminal
+
+A Power Cell Terminal lets you recharge removed vehicle cells at your base.
+
+Its construction requires:
+
+- 3 Titanium.
+- 3 Copper.
+- 1 Wiring Kit.
+
+Keep a charged spare cell for expeditions where you cannot easily return to your docking station.
+
+If the Tadpole runs out of energy away from your base, replace the depleted Power Cell with a charged one.
+
+### Which Upgrades Reduce Power Problems?
+
+Engine Efficiency reduces the energy required during vehicle operation.
+
+The Photovoltaic Charger can replenish energy in suitable shallow daylight conditions.
+
+For deep expeditions, a charged spare Power Cell remains useful because sunlight is unavailable throughout much of the route.
+
+<h2 id="repair-tool">How to Repair a Damaged Tadpole</h2>
+
+Use the Repair Tool to restore the Tadpole's vehicle health.
+
+Move away from the immediate threat before exiting the vehicle to make repairs.
+
+In the Tar Trek update, you can also aim the Repair Tool at an attached chassis to repair the Tadpole. You do not need to remove the chassis just to access the core vehicle.
+
+Check the HUD for low-health, low-energy and collapse warnings. The Tadpole can no longer be deconstructed. Repair damaged vehicles and recover detachable equipment before abandoning them.
+
+### Can the Tadpole Protect You From Predators?
+
+The driver is protected from physical damage while piloting the Tadpole, but the vehicle itself remains vulnerable.
+
+A Collector Leviathan can grab and severely damage it.
+
+Do not remain exposed while attempting to repair a vehicle that is still being pursued.
+
+Retreat toward terrain cover or a safer location before using the Repair Tool.
+
+For dangerous crossings and vehicle attacks, follow the [Collector Leviathan survival guide](/subnautica-2/collector-leviathan).
+
+<h2 id="crush-depth">How Deep Can the Tadpole Go?</h2>
+
+The standard Tadpole has a maximum safe operating depth of **250m**.
+
+Descending beyond this limit causes pressure damage to the vehicle.
+
+Install depth modules to reach deeper areas without continuously repairing the hull.
 
 <GuideTable
-  caption="Useful Tadpole upgrades and systems to watch for."
+  columns={depthColumns}
+  rows={depthRows}
+/>
+
+### Where to Find Depth Module MK.1
+
+The Depth Module MK.1 recipe data card can be found near a crashed Tadpole in the Needler Nest at approximately 295m.
+
+Because the unmodified Tadpole is limited to 250m, park the vehicle within its safe operating range and swim the remaining distance with suitable oxygen equipment.
+
+Collect the recipe data card and return to a Modification Station.
+
+Craft MK.1 using:
+
+- 3 Celestine.
+- 2 Enameled Glass.
+- 1 System Chip.
+
+Install the completed module in a vehicle upgrade slot.
+
+Your Tadpole can now reach 450m without exceeding its upgraded depth limit.
+
+### How to Unlock the 800m Depth Upgrade
+
+Tar Trek introduces Depth Module MK.2 as an obtainable upgrade in the Tar Delta.
+
+<GuideImage
+  src="/images/subnautica-2/subnautica-2-tadpole-depth-module-mk2-800m.webp"
+  alt="Tadpole HUD displaying an upgraded maximum safe depth of 800 meters"
+  width={1122}
+  height={1042}
+  caption="Depth Module MK.2 allows the Tadpole to reach 800m for deeper Tar Delta exploration."
+/>
+
+The recipe is inside the Axom Shed, which depends on power from the Karakorum turbine.
+
+Follow the [Tadpole Depth Module MK.2 guide](/subnautica-2/tadpole-depth-module-mk2) for the blueprint location, crafting materials and installation instructions.
+
+Depth modules do not stack. Replace MK.1 with MK.2 when the new upgrade is ready.
+
+<h2 id="upgrades">Which Tadpole Upgrades Should You Craft?</h2>
+
+Vehicle modules and chassis serve different purposes.
+
+Modules improve specific properties of the core vehicle, such as its depth limit, energy consumption, physical damage resistance or noise.
+
+Chassis change how the Tadpole moves, carries equipment or interacts with the environment.
+
+### Tadpole Upgrade Module Recipes
+
+Manufacture unlocked modules at the Modification Station and install them in the vehicle's upgrade compartment.
+
+<GuideTable
   columns={upgradeColumns}
   rows={upgradeRows}
 />
 
-You do not need every upgrade immediately. Prioritize based on the problem you actually have: depth, noise, storage, movement, or repair risk.
+For the full MK.2 recipe, see the [depth module crafting materials](/subnautica-2/tadpole-depth-module-mk2#mk2-crafting-materials).
 
-<h2 id="how-to-use">
-  How to actually use the Tadpole well
-</h2>
+### Which Tadpole Upgrades Are Best?
 
-The Tadpole makes you safer, but only if you use it as a route tool.
+Start with the upgrade that solves the current limit of your exploration.
 
-Use it for:
+- **Depth Module:** Prioritize this when the next wreck or objective lies below your vehicle's safe depth.
+- **Engine Efficiency:** Useful when long journeys repeatedly leave you low on power.
+- **Strike Armor:** Helps when vehicle damage from physical impacts is a frequent problem.
+- **Cavitation Muffler:** Useful for reducing vehicle noise around predators.
+- **Photovoltaic Charger:** Suitable for vehicles spending substantial time in shallow, illuminated water.
 
-- oxygen relay between base and deep entry,
-- material transport with Portable Lockers,
-- safe return point near wrecks,
-- co-op meeting point,
-- scouting before building a forward base.
+For deep Tar Delta exploration, prioritize depth capability before optional convenience modules.
 
-Avoid using it as armor, a junk drawer, or a reason to ignore crush depth. Keep the vehicle powered, repaired, and parked where it helps the return route.
+Neither Strike Armor nor the Cavitation Muffler makes the Tadpole immune to Collector attacks.
 
-<h2 id="tadpole-pens">
-  What to do after building the Tadpole
-</h2>
+### Which Tadpole Chassis Should You Use?
 
-After building the Tadpole, your next goals are not just “go deeper.” Use the vehicle to open safer progression routes:
+Choose a chassis according to your destination and the equipment you need to transport.
 
-- revisit fragment and wreck routes you skipped,
-- move materials for better base setup,
-- work toward Tadpole Pens / later route objectives,
-- build a forward outpost near a repeated deep entry,
-- start collecting upgrade materials.
+<GuideTable
+  columns={chassisColumns}
+  rows={chassisRows}
+/>
 
-If you are still missing the base chain, go back to the <Link href="/subnautica-2/first-base-setup">First Base Setup guide</Link>. If you keep getting lost, use the <Link href="/subnautica-2/navigation-guide">Navigation Guide</Link> before pushing farther.
+### Scout Ray Chassis
 
-<h2 id="faq">
-  FAQ
-</h2>
+The Scout Ray improves the Tadpole's speed and manoeuvrability.
 
-### How many Tadpole Fragments do I need?
+Search the Tadpole Pens during your eastern exploration and scan the available Scout Ray technology.
 
-You need 3 Tadpole Fragment scans to unlock the Tadpole blueprint.
+Craft the chassis at a Vehicle Fabricator using:
 
-### Can I build the Tadpole without a Moonpool?
+- 2 Plasteel Ingots.
+- 1 Advanced Wiring Kit.
+- 1 Dedicated Core.
+- 1 Strong Acid.
 
-No. The Tadpole belongs to the vehicle construction chain, so you need the Moonpool / vehicle setup rather than only the Lifepod Fabricator.
+Choose the Scout Ray when the main objective is reaching distant wrecks or travelling quickly between bases.
 
-### What materials do I need for the Tadpole?
+Its wider frame may require additional Moonpool clearance.
 
-The current recipe is 2x Titanium Ingot, 1x Glass, 1x System Chip, and 1x Power Cell.
+### Haul Chassis
 
-### Can teammates use my Tadpole in co-op?
+The Haul Chassis sacrifices some mobility in exchange for cargo capacity and additional support for passengers.
 
-Yes. Treat the Tadpole as a shared vehicle in co-op. Agree on where it is parked and what materials are inside.
+Look for its fragments and recipe data cards around the later wrecks and industrial areas of the Axum Ruins.
 
-### Can I attach storage to the Tadpole?
+Craft it at a Vehicle Fabricator using:
 
-Yes, the Tadpole can support utility attachments such as Portable Lockers through rear attachment points when available.
+- 4 Titanium Ingots.
+- 3 Strontium.
+- 3 Enameled Glass.
+- 1 Dedicated Core.
 
-### What happens if the Tadpole exceeds crush depth?
+The Haul is suitable for transporting supplies to distant outposts, gathering large quantities of ordinary resources and travelling with other players.
 
-The vehicle can take pressure damage if it goes beyond its safe depth. Upgrade depth before treating the Tadpole as a deep-biome vehicle.
+Its external attachment points also make it useful for carrying portable equipment.
 
-### How do I recharge the Tadpole Power Cell?
+### Seafrog Chassis
 
-Swap in a charged Power Cell or recharge drained cells through your base power / Power Cell Terminal setup when available.
+The Tadpole Seafrog Chassis introduced in Tar Trek provides an alternative to ordinary swimming movement.
 
-### Do I need the Repair Tool?
+It can traverse the seabed, climb steep terrain, break heavy barricades and transport large resource clusters.
 
-Yes, if you plan to use the Tadpole in predator routes or deeper areas. It is your main way to recover from vehicle damage.
+<GuideImage
+  src="/images/subnautica-2/subnautica-2-frog-chassis-heavy-resource.webp"
+  alt="Tadpole Seafrog Chassis carrying a large underwater resource cluster"
+  width={1254}
+  height={1012}
+  caption="Use the Seafrog Chassis when an objective requires heavy resource handling."
+/>
+
+The Seafrog becomes particularly important when investigating the buried construction project in the Tar Delta.
+
+Follow the [Seafrog Chassis guide](/subnautica-2/frog-chassis) to locate its fragments, prepare the crafting materials and operate its heavy equipment.
+
+### How to Collapse and Transport Chassis
+
+Tar Trek allows the Scout Ray, Haul and Seafrog chassis to be collapsed into smaller transportable forms.
+
+You no longer need to leave every unused chassis at your main base.
+
+To transport a spare chassis:
+
+1. Detach the chassis from the Tadpole.
+2. Approach the detached chassis and select its Collapse interaction.
+3. Attach the collapsed chassis to a compatible external hardpoint.
+4. Travel to your destination using your current vehicle configuration.
+5. Deploy the transported chassis when you need to switch roles.
+
+Check which vehicle the collapsed chassis is attached to before deploying it.
+
+Unfolding a chassis while it is attached to a compatible Tadpole connection can cause it to attach directly to that vehicle.
+
+In multiplayer, coordinate chassis swaps so you do not accidentally replace another player's equipment.
+
+Carry a swimming chassis for long journeys and deploy the Seafrog when an objective requires heavy equipment.
+
+<h2 id="how-to-use">How to Use the Tadpole for Exploration</h2>
+
+Before leaving your base, check three things on your vehicle: depth capability, hull condition and remaining energy.
+
+Park near an accessible route back from the investigation area.
+
+When leaving the vehicle to scan or gather resources, remember that your oxygen recovery point is the Tadpole's location rather than the deepest place you can reach.
+
+In multiplayer, keep track of which player is carrying the group's resources and spare chassis before changing vehicles.
+
+If you are planning to explore below 450m, finish the MK.2 upgrade before attempting to take the Tadpole into the deepest Tar Delta wreckage.
+
+<h2 id="tadpole-pens">What Should You Do After Building the Tadpole?</h2>
+
+Once your first Tadpole is operational, investigate the eastern wrecks and Tadpole Pens to expand your vehicle options.
+
+Search for additional upgrade blueprints and chassis technology while progressing toward the Alien Ruins.
+
+Your main vehicle progression goals are:
+
+- Obtain Depth Module MK.1 for exploration down to 450m.
+- Unlock additional chassis for faster travel and cargo transport.
+- Restore the Karakorum turbine through the [Alien Power Plant investigation](/subnautica-2/alien-power-plant).
+- Obtain Depth Module MK.2 for the deeper Tar Delta.
+- Build the Seafrog Chassis for heavy underwater work.
+
+With these upgrades available, continue the [Tar Trek walkthrough](/subnautica-2/tar-delta-walkthrough) to investigate the Buried Construction Site and restore the Trident.
+
+For earlier progression objectives, return to the [Subnautica 2 walkthrough and guide](/subnautica-2).

@@ -5,54 +5,63 @@ import GuideArticlePage from "@/components/guides/GuideArticlePage";
 import TadpoleContent from "@/data/subnautica-2/tadpole-submarine.mdx";
 
 const siteUrl = "https://www.whisperofthehouse.com";
-const pageUrl = `${siteUrl}/subnautica-2/tadpole-submarine`;
+const gameHref = "/subnautica-2";
+const pageUrl = `${siteUrl}${gameHref}/tadpole-submarine`;
+
+const metadataTitle =
+  "Subnautica 2 Tadpole Guide: Fragments, Upgrades & Chassis";
+const metadataDescription =
+  "Find Tadpole fragments, build the Moonpool and Vehicle Fabricator, manage power and repairs, unlock depth modules and choose a chassis.";
+const articleTitle =
+  "How Do You Unlock, Build and Upgrade the Tadpole in Subnautica 2?";
+const articleDescription =
+  "Find the vehicle fragments and construction materials, recharge and repair the Tadpole, then install depth modules and switch chassis for different expeditions.";
+const jsonLdDescription =
+  "Tadpole construction and operation in Subnautica 2, including fragment locations, Vehicle Fabricator, docking, Power Cells, upgrade modules, Scout Ray, Haul and Seafrog chassis.";
 
 const imageUrls = [
   `${siteUrl}/images/subnautica-2/subnautica-2-tadpole-fragment-ruby-wreck.webp`,
   `${siteUrl}/images/subnautica-2/subnautica-2-tadpole-fragment-cicada-outpost.webp`,
   `${siteUrl}/images/subnautica-2/subnautica-2-tadpole-deck-blocked-depth.webp`,
+  `${siteUrl}/images/subnautica-2/subnautica-2-tadpole-depth-module-mk2-800m.webp`,
+  `${siteUrl}/images/subnautica-2/subnautica-2-frog-chassis-heavy-resource.webp`,
 ];
 
 const toc = [
+  { id: "tadpole-route-loop", label: "Tadpole uses" },
   { id: "fragment-locations", label: "Fragments" },
   { id: "fragment-1-ruby", label: "Fragment #1" },
   { id: "fragment-2-cicada", label: "Fragment #2" },
   { id: "fragment-3-bunker", label: "Fragment #3" },
   { id: "materials", label: "Materials" },
-  { id: "moonpool", label: "Moonpool" },
+  { id: "moonpool", label: "Moonpool and Vehicle Fabricator" },
   { id: "portable-lockers", label: "Portable Lockers" },
   { id: "power-cell", label: "Power Cell" },
   { id: "repair-tool", label: "Repair Tool" },
-  { id: "crush-depth", label: "Crush depth" },
-  { id: "upgrades", label: "Upgrades" },
+  { id: "crush-depth", label: "Depth limits" },
+  { id: "upgrades", label: "Modules and chassis" },
   { id: "how-to-use", label: "How to use it" },
-  { id: "tadpole-pens", label: "After building" },
-  { id: "faq", label: "FAQ" },
+  { id: "tadpole-pens", label: "Next vehicle objectives" },
 ];
 
 const relatedLinks = [
   { href: "/subnautica-2", label: "Subnautica 2 Guide" },
-  { href: "/subnautica-2/what-to-do-first", label: "What to Do First" },
-  { href: "/subnautica-2/early-resources", label: "Early Resources" },
-  {
-    href: "/subnautica-2/fully-functional-fabricator",
-    label: "Fully Functional Fabricator Fix",
-  },
-  { href: "/subnautica-2/navigation-guide", label: "Navigation Guide" },
-  { href: "/subnautica-2/co-op-guide", label: "Co-op Guide" },
+  { href: "/subnautica-2/fully-functional-fabricator", label: "Fully Functional Fabricator" },
+  { href: "/subnautica-2/first-base-setup", label: "First Base Setup" },
+  { href: "/subnautica-2/oxygen-air-tank-rebreather", label: "Oxygen, Air Tanks & Rebreather" },
+  { href: "/subnautica-2/collector-leviathan", label: "Collector Leviathan" },
+  { href: "/subnautica-2/tadpole-depth-module-mk2", label: "Tadpole Depth Module MK.2" },
+  { href: "/subnautica-2/frog-chassis", label: "Seafrog Chassis (FROG)" },
+  { href: "/subnautica-2/alien-power-plant", label: "Alien Power Plant" },
 ];
 
 export const metadata: Metadata = {
-  title: "Subnautica 2 Tadpole Guide: Fragments, Materials & Upgrades",
-  description:
-    "Find Tadpole Fragments, craft the Tadpole, build through Moonpool, manage Power Cells, attach Portable Lockers and avoid crush depth.",
-  alternates: {
-    canonical: pageUrl,
-  },
+  title: metadataTitle,
+  description: metadataDescription,
+  alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Subnautica 2 Tadpole Guide: Fragments, Materials & Upgrades",
-    description:
-      "A practical Tadpole guide for Subnautica 2 covering fragment locations, materials, Moonpool setup, Portable Lockers, Power Cells, repairs and upgrades.",
+    title: metadataTitle,
+    description: metadataDescription,
     url: pageUrl,
     siteName: "Whisper of the House",
     type: "article",
@@ -61,15 +70,14 @@ export const metadata: Metadata = {
         url: imageUrls[0],
         width: 1600,
         height: 900,
-        alt: "Subnautica 2 Tadpole Fragment near the Ruby black box route.",
+        alt: "Tadpole Fragment among the wreckage near the Blackbox Ruby investigation",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Subnautica 2 Tadpole Guide: Fragments, Materials & Upgrades",
-    description:
-      "Unlock and use the Tadpole in Subnautica 2 with fragment routes, materials, Moonpool setup, storage tricks and depth safety.",
+    title: metadataTitle,
+    description: metadataDescription,
     images: [imageUrls[0]],
   },
 };
@@ -86,14 +94,9 @@ const jsonLd = {
           "@type": "ListItem",
           position: 2,
           name: "Subnautica 2 Guide",
-          item: `${siteUrl}/subnautica-2`,
+          item: `${siteUrl}${gameHref}`,
         },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: "Tadpole Submarine",
-          item: pageUrl,
-        },
+        { "@type": "ListItem", position: 3, name: "Tadpole Submarine", item: pageUrl },
       ],
     },
     {
@@ -102,22 +105,25 @@ const jsonLd = {
       mainEntityOfPage: {
         "@type": "WebPage",
         "@id": pageUrl,
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
       },
-      headline:
-        "Subnautica 2 Tadpole Guide: Fragment Locations, Materials, Moonpool Setup, Portable Lockers, Power Cells and Upgrades",
-      description:
-        "A Subnautica 2 Early Access Tadpole guide that explains how many fragments are needed, where to look for Tadpole Fragments, what materials are required, why the Moonpool and vehicle construction chain matter, how to avoid Tadpole Deck placement problems, how to attach Portable Lockers, manage Power Cells, repair damage, respect crush depth, choose upgrades, and use the Tadpole as an oxygen relay and co-op logistics vehicle.",
+      headline: articleTitle,
+      description: jsonLdDescription,
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-05-14",
-      dateModified: "2026-05-15",
+      dateModified: "2026-12-02",
       about: [
         { "@type": "VideoGame", name: "Subnautica 2" },
         { "@type": "Thing", name: "Tadpole" },
-        { "@type": "Thing", name: "Tadpole Fragments" },
         { "@type": "Thing", name: "Moonpool" },
+        { "@type": "Thing", name: "Vehicle Fabricator" },
+        { "@type": "Thing", name: "Tadpole Dock" },
         { "@type": "Thing", name: "Power Cell" },
-        { "@type": "Thing", name: "Portable Locker" },
+        { "@type": "Thing", name: "Depth Module" },
+        { "@type": "Thing", name: "Scout Ray" },
+        { "@type": "Thing", name: "Haul" },
+        { "@type": "Thing", name: "Seafrog" },
       ],
       isPartOf: {
         "@type": "WebSite",
@@ -131,59 +137,6 @@ const jsonLd = {
         name: "Whisper of the House",
         url: siteUrl,
       },
-      breadcrumb: {
-        "@id": `${pageUrl}#breadcrumb`,
-      },
-    },
-    {
-      "@type": "FAQPage",
-      "@id": `${pageUrl}#faq`,
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "How many Tadpole Fragments do I need?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "You need 3 Tadpole Fragment scans to unlock the Tadpole blueprint.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Can I build the Tadpole without a Moonpool?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text:
-              "No. The Tadpole belongs to the vehicle construction chain, so you need the Moonpool or vehicle setup rather than only the Lifepod Fabricator.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "What materials do I need for the Tadpole?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text:
-              "The current recipe is 2 Titanium Ingots, 1 Glass, 1 System Chip and 1 Power Cell.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Can I attach storage to the Tadpole?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text:
-              "Yes. The Tadpole can support utility attachments such as Portable Lockers through rear attachment points when available.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "What happens if the Tadpole exceeds crush depth?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text:
-              "The vehicle can take pressure damage if it goes beyond its safe depth. Upgrade depth before treating the Tadpole as a deep-biome vehicle.",
-          },
-        },
-      ],
     },
   ],
 };
@@ -195,16 +148,16 @@ export default function Page() {
       <main>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         <GuideArticlePage
-          title="Subnautica 2 Tadpole Guide: Fragments, Materials, Moonpool and Upgrades"
-          description="Find the fragments, craft the materials, avoid blocked placement, attach storage, manage power, and use the Tadpole as a real route tool."
+          title={articleTitle}
+          description={articleDescription}
           gameTitle="Subnautica 2"
-          gameHref="/subnautica-2"
+          gameHref={gameHref}
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="May 15, 2026"
+          updatedAt="December 2, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

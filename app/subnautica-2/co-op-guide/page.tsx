@@ -5,7 +5,19 @@ import GuideArticlePage from "@/components/guides/GuideArticlePage";
 import CoopGuideContent from "@/data/subnautica-2/co-op-guide.mdx";
 
 const siteUrl = "https://www.whisperofthehouse.com";
-const pageUrl = `${siteUrl}/subnautica-2/co-op-guide`;
+const gameHref = "/subnautica-2";
+const pageUrl = `${siteUrl}${gameHref}/co-op-guide`;
+
+const metadataTitle =
+  "Subnautica 2 Co-op Guide: Crossplay, Roles & Saves";
+const metadataDescription =
+  "Set up Subnautica 2 multiplayer, invite friends, convert saves, manage guest progression, share storage and coordinate vehicles and expeditions.";
+const articleTitle =
+  "How Do You Play Co-op in Subnautica 2?";
+const articleDescription =
+  "Host a world, manage guest progress and shared resources, coordinate exploration roles and prepare vehicles for group expeditions.";
+const jsonLdDescription =
+  "Multiplayer in Subnautica 2, including crossplay, hosting, save conversion, guest progression, team roles, storage, death recovery and vehicle logistics.";
 
 const imageUrls = [
   `${siteUrl}/images/subnautica-2/subnautica-2-coop-crossplay-invite.webp`,
@@ -14,7 +26,7 @@ const imageUrls = [
 ];
 
 const toc = [
-  { id: "last-updated", label: "EA note" },
+  { id: "last-updated", label: "Prepare a multiplayer world" },
   { id: "coop-roles", label: "Roles" },
   { id: "phase-plan", label: "Phase plan" },
   { id: "new-guest-quick-start", label: "New guest" },
@@ -35,32 +47,27 @@ const toc = [
   { id: "vehicles", label: "Vehicles" },
   { id: "dive-elevator", label: "Dive Elevator" },
   { id: "creative-mode", label: "Creative" },
+  { id: "related-guides", label: "Further exploration" },
   { id: "faq", label: "FAQ" },
 ];
 
 const relatedLinks = [
   { href: "/subnautica-2", label: "Subnautica 2 Guide" },
   { href: "/subnautica-2/what-to-do-first", label: "What to Do First" },
-  { href: "/subnautica-2/early-resources", label: "Early Resources" },
-  { href: "/subnautica-2/navigation-guide", label: "Navigation Guide" },
-  {
-    href: "/subnautica-2/fully-functional-fabricator",
-    label: "Fully Functional Fabricator Fix",
-  },
+  { href: "/subnautica-2/first-base-setup", label: "First Base Setup" },
+  { href: "/subnautica-2/navigation-guide", label: "Navigation & Beacons" },
   { href: "/subnautica-2/tadpole-submarine", label: "Tadpole Submarine" },
+  { href: "/subnautica-2/biomods-guide", label: "Biomods & Bioscanner" },
+  { href: "/subnautica-2/frog-chassis", label: "Seafrog Chassis (FROG)" },
 ];
 
 export const metadata: Metadata = {
-  title: "Subnautica 2 Co-op Guide: Crossplay, Roles & Saves",
-  description:
-    "Set up Subnautica 2 co-op with crossplay, save conversion, guest progress, roles, shared storage, death recovery and Dive Elevator logistics.",
-  alternates: {
-    canonical: pageUrl,
-  },
+  title: metadataTitle,
+  description: metadataDescription,
+  alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Subnautica 2 Co-op Guide: Crossplay, Roles & Saves",
-    description:
-      "A player-first Subnautica 2 co-op guide covering crossplay, solo-to-multiplayer saves, guest setup, shared storage, roles, death recovery and Dive Elevator logistics.",
+    title: metadataTitle,
+    description: metadataDescription,
     url: pageUrl,
     siteName: "Whisper of the House",
     type: "article",
@@ -69,15 +76,14 @@ export const metadata: Metadata = {
         url: imageUrls[0],
         width: 1600,
         height: 900,
-        alt: "Subnautica 2 co-op invite and crossplay guide image.",
+        alt: "Subnautica 2 co-op invite flow showing host world, platform friends, in-game friends, Friend Code, Steam, Epic, Windows Store and Xbox.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Subnautica 2 Co-op Guide: Crossplay, Roles & Saves",
-    description:
-      "Learn Subnautica 2 co-op saves, roles, guest progress, shared storage, death recovery and Dive Elevator logistics.",
+    title: metadataTitle,
+    description: metadataDescription,
     images: [imageUrls[0]],
   },
 };
@@ -94,14 +100,9 @@ const jsonLd = {
           "@type": "ListItem",
           position: 2,
           name: "Subnautica 2 Guide",
-          item: `${siteUrl}/subnautica-2`,
+          item: `${siteUrl}${gameHref}`,
         },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: "Co-op Guide",
-          item: pageUrl,
-        },
+        { "@type": "ListItem", position: 3, name: "Co-op Guide", item: pageUrl },
       ],
     },
     {
@@ -110,21 +111,21 @@ const jsonLd = {
       mainEntityOfPage: {
         "@type": "WebPage",
         "@id": pageUrl,
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
       },
-      headline:
-        "Subnautica 2 Co-op Guide: Crossplay, Save Conversion, Guest Progress, Roles, Shared Storage, Death Recovery and Dive Elevator Logistics",
-      description:
-        "A Subnautica 2 Early Access co-op guide explaining native multiplayer without mods, crossplay platforms, solo-to-multiplayer and multiplayer-to-solo save conversion, host responsibilities, save copy transfer, new guest quick-start steps, shared versus personal progression, role splits by group size, phase planning, storage risks, death drops, Biobed respawns, known co-op issues, solo versus co-op differences, vehicles, Creative Mode, and Dive Elevator logistics.",
+      headline: articleTitle,
+      description: jsonLdDescription,
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-05-14",
-      dateModified: "2026-05-15",
+      dateModified: "2026-12-02",
       about: [
         { "@type": "VideoGame", name: "Subnautica 2" },
         { "@type": "Thing", name: "Co-op" },
         { "@type": "Thing", name: "Crossplay" },
         { "@type": "Thing", name: "Save Conversion" },
         { "@type": "Thing", name: "Guest Progress" },
+        { "@type": "Thing", name: "Shared Storage" },
         { "@type": "Thing", name: "Dive Elevator" },
       ],
       isPartOf: {
@@ -139,9 +140,6 @@ const jsonLd = {
         name: "Whisper of the House",
         url: siteUrl,
       },
-      breadcrumb: {
-        "@id": `${pageUrl}#breadcrumb`,
-      },
     },
     {
       "@type": "FAQPage",
@@ -152,8 +150,7 @@ const jsonLd = {
           name: "Do I need mods for Subnautica 2 co-op?",
           acceptedAnswer: {
             "@type": "Answer",
-            text:
-              "No. Subnautica 2 has native co-op support, so you do not need a multiplayer mod.",
+            text: "No. Subnautica 2 has native co-op support, so you do not need a multiplayer mod.",
           },
         },
         {
@@ -161,8 +158,7 @@ const jsonLd = {
           name: "Can I switch a multiplayer save back to solo?",
           acceptedAnswer: {
             "@type": "Answer",
-            text:
-              "Yes. Use world or session options to convert the multiplayer world back to single player, then continue alone.",
+            text: "Yes. Use world or session options to convert the multiplayer world back to single player, then continue alone.",
           },
         },
         {
@@ -170,8 +166,7 @@ const jsonLd = {
           name: "Can a friend host my save instead?",
           acceptedAnswer: {
             "@type": "Answer",
-            text:
-              "Yes, if you deliberately share a copy of the save with a trusted teammate. Confirm the correct save location for your platform or storefront first.",
+            text: "Yes, if you deliberately share a copy of the save with a trusted teammate. Confirm the correct save location for your platform or storefront first.",
           },
         },
         {
@@ -179,8 +174,7 @@ const jsonLd = {
           name: "Can a teammate recover my dropped items?",
           acceptedAnswer: {
             "@type": "Answer",
-            text:
-              "Yes, if they can safely reach the death location. A teammate may be able to pick up dropped items, but the team should still regroup after recovery.",
+            text: "Yes, if they can safely reach the death location. A teammate may be able to pick up dropped items, but the team should still regroup after recovery.",
           },
         },
         {
@@ -188,8 +182,7 @@ const jsonLd = {
           name: "Does a new guest get my adaptations?",
           acceptedAnswer: {
             "@type": "Answer",
-            text:
-              "No. Treat DNA Adaptations and personal body upgrades as personal progression. A new guest should check their own survival setup first.",
+            text: "No. Treat DNA Adaptations and personal body upgrades as personal progression. A new guest should check their own survival setup first.",
           },
         },
       ],
@@ -204,16 +197,16 @@ export default function Page() {
       <main>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         <GuideArticlePage
-          title="Subnautica 2 Co-op Guide: Roles, Saves, Crossplay and Guest Progress"
-          description="Set up a clean co-op save, avoid shared-storage chaos, onboard fresh guests, split roles, recover dropped items, and use Dive Elevator logistics."
+          title={articleTitle}
+          description={articleDescription}
           gameTitle="Subnautica 2"
-          gameHref="/subnautica-2"
+          gameHref={gameHref}
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="May 15, 2026"
+          updatedAt="December 2, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

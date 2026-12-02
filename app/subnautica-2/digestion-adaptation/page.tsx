@@ -5,7 +5,19 @@ import GuideArticlePage from "@/components/guides/GuideArticlePage";
 import DigestionAdaptationContent from "@/data/subnautica-2/digestion-adaptation.mdx";
 
 const siteUrl = "https://www.whisperofthehouse.com";
-const pageUrl = `${siteUrl}/subnautica-2/digestion-adaptation`;
+const gameHref = "/subnautica-2";
+const pageUrl = `${siteUrl}${gameHref}/digestion-adaptation`;
+
+const metadataTitle =
+  "Subnautica 2 Digestion Adaptation: Angel Comb Location";
+const metadataDescription =
+  "Find the Angel Comb near Anita’s signal, unlock Digestion and resolve digestive incompatibility to eat local food in Subnautica 2.";
+const articleTitle =
+  "How Do You Unlock Digestion Adaptation in Subnautica 2?";
+const articleDescription =
+  "Follow Anita’s signal and the black cable to the Angel Comb, then prepare reliable food and drinking water for longer dives.";
+const jsonLdDescription =
+  "The Digestion adaptation in Subnautica 2, including the Angel Comb location, unlock interaction and early food and water options.";
 
 const imageUrls = [
   `${siteUrl}/images/subnautica-2/subnautica-2-anita-digestion-plant.webp`,
@@ -30,25 +42,18 @@ const relatedLinks = [
   { href: "/subnautica-2", label: "Subnautica 2 Guide" },
   { href: "/subnautica-2/what-to-do-first", label: "What to Do First" },
   { href: "/subnautica-2/early-resources", label: "Early Resources" },
-  {
-    href: "/subnautica-2/fully-functional-fabricator",
-    label: "Fully Functional Fabricator Fix",
-  },
-  { href: "/subnautica-2/navigation-guide", label: "Navigation Guide" },
+  { href: "/subnautica-2/oxygen-air-tank-rebreather", label: "Oxygen, Air Tanks & Rebreather" },
+  { href: "/subnautica-2/welcome-center-habitat-builder", label: "Welcome Center & Habitat Builder" },
   { href: "/subnautica-2/first-base-setup", label: "First Base Setup" },
 ];
 
 export const metadata: Metadata = {
-  title: "Subnautica 2 Digestion Adaptation: Angel Comb Location & Food Fix",
-  description:
-    "Find the Digestion Adaptation in Subnautica 2, follow Anita’s signal to the Angel Comb, use the black cable route, fix digestive incompatibility, and build a better early food loop.",
-  alternates: {
-    canonical: pageUrl,
-  },
+  title: metadataTitle,
+  description: metadataDescription,
+  alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Subnautica 2 Digestion Adaptation: Angel Comb Location & Food Fix",
-    description:
-      "A player-first Digestion guide for Subnautica 2: when to unlock it, where to find the Angel Comb, what to bring, and how food and water change after the adaptation.",
+    title: metadataTitle,
+    description: metadataDescription,
     url: pageUrl,
     siteName: "Whisper of the House",
     type: "article",
@@ -63,9 +68,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Subnautica 2 Digestion Adaptation Guide",
-    description:
-      "Find the Angel Comb, unlock Digestion, fix digestive incompatibility, and turn local fish into a reliable early food source.",
+    title: metadataTitle,
+    description: metadataDescription,
     images: [imageUrls[0]],
   },
 };
@@ -77,24 +81,14 @@ const jsonLd = {
       "@type": "BreadcrumbList",
       "@id": `${pageUrl}#breadcrumb`,
       itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: siteUrl,
-        },
+        { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
         {
           "@type": "ListItem",
           position: 2,
           name: "Subnautica 2 Guide",
-          item: `${siteUrl}/subnautica-2`,
+          item: `${siteUrl}${gameHref}`,
         },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: "Digestion Adaptation",
-          item: pageUrl,
-        },
+        { "@type": "ListItem", position: 3, name: "Digestion Adaptation", item: pageUrl },
       ],
     },
     {
@@ -103,27 +97,21 @@ const jsonLd = {
       mainEntityOfPage: {
         "@type": "WebPage",
         "@id": pageUrl,
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
       },
-      headline:
-        "Subnautica 2 Digestion Adaptation Guide: Angel Comb Location, Black Cable Route, Food Values and Digestive Incompatibility Fix",
-      description:
-        "A practical Subnautica 2 Early Access guide that explains why Digestion matters, when to unlock it, where to find the Angel Comb near Anita's signal, how to use the black cable route, what the Angel Comb looks like, what to bring before going, how to avoid common mistakes, early food and water values, and what to do after unlocking Digestion.",
+      headline: articleTitle,
+      description: jsonLdDescription,
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-05-15",
-      dateModified: "2026-05-15",
+      dateModified: "2026-12-02",
       about: [
-        {
-          "@type": "VideoGame",
-          name: "Subnautica 2",
-        },
+        { "@type": "VideoGame", name: "Subnautica 2" },
         { "@type": "Thing", name: "Digestion Adaptation" },
         { "@type": "Thing", name: "Angel Comb" },
-        { "@type": "Thing", name: "Anita's Signal" },
-        { "@type": "Thing", name: "Digestive Incompatibility" },
-        { "@type": "Thing", name: "Water Slug" },
-        { "@type": "Thing", name: "Nutrient Block" },
-        { "@type": "Thing", name: "Early Food" },
+        { "@type": "Thing", name: "Anita" },
+        { "@type": "Thing", name: "Food" },
+        { "@type": "Thing", name: "Water" },
       ],
       isPartOf: {
         "@type": "WebSite",
@@ -137,9 +125,6 @@ const jsonLd = {
         name: "Whisper of the House",
         url: siteUrl,
       },
-      breadcrumb: {
-        "@id": `${pageUrl}#breadcrumb`,
-      },
     },
     {
       "@type": "FAQPage",
@@ -150,17 +135,15 @@ const jsonLd = {
           name: "Why can’t I eat local food in Subnautica 2?",
           acceptedAnswer: {
             "@type": "Answer",
-            text:
-              "You need Digestion Adaptation first. Until then, local cooked food may show digestive incompatibility instead of working like normal food.",
+            text: "Because you need Digestion Adaptation first. Until then, local cooked food may show digestive incompatibility instead of working like normal food.",
           },
         },
         {
           "@type": "Question",
-          name: "Where is the Digestion Adaptation in Subnautica 2?",
+          name: "Where is the Digestion Adaptation?",
           acceptedAnswer: {
             "@type": "Answer",
-            text:
-              "The Digestion Adaptation is near Anita’s early signal route, roughly north-northeast from the Lifepod. Look for the massive glowing Angel Comb and interact with the central pink bulb at the base.",
+            text: "It is near Anita’s early signal route, roughly north-northeast from the Lifepod. Look for the massive glowing Angel Comb and interact with the central pink bulb at the base.",
           },
         },
         {
@@ -168,8 +151,7 @@ const jsonLd = {
           name: "What does the Angel Comb look like?",
           acceptedAnswer: {
             "@type": "Answer",
-            text:
-              "The Angel Comb looks like a huge glowing pink-purple plant with spiky angel-wing shapes. The important interact point is the central pink bulb near the base.",
+            text: "It looks like a huge glowing pink-purple plant with spiky angel-wing shapes. The important interact point is the central pink bulb near the base.",
           },
         },
         {
@@ -177,8 +159,7 @@ const jsonLd = {
           name: "Is there an easier way to find the Angel Comb?",
           acceptedAnswer: {
             "@type": "Answer",
-            text:
-              "Yes. Follow Anita’s signal if it is active, and watch for the black cable running along the seafloor toward the Angel Comb area.",
+            text: "Yes. Follow Anita’s signal if it is active, and watch for the black cable running along the seafloor toward the area.",
           },
         },
         {
@@ -186,17 +167,23 @@ const jsonLd = {
           name: "Is the Digestion plant the same as Anita’s black box?",
           acceptedAnswer: {
             "@type": "Answer",
-            text:
-              "No. Anita’s black box is nearby progression content, but the food fix comes from interacting with the Angel Comb bulb. Do both before leaving.",
+            text: "No. Anita’s black box / data point is nearby progression content, but the food fix comes from interacting with the Angel Comb bulb. Do both before leaving.",
           },
         },
         {
           "@type": "Question",
-          name: "Should Digestion be my first objective in Subnautica 2?",
+          name: "Do I need the Scanner for Digestion?",
           acceptedAnswer: {
             "@type": "Answer",
-            text:
-              "Not literally first. Craft basic tools first, then unlock Digestion early before longer resource runs.",
+            text: "The plant interaction is the key unlock, but I still bring the Scanner because the area has useful nearby story and progression objects.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Should Digestion be my first objective?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Not literally first. Craft basic tools first, then get Digestion early before longer resource runs.",
           },
         },
         {
@@ -204,8 +191,7 @@ const jsonLd = {
           name: "What should I eat before Digestion?",
           acceptedAnswer: {
             "@type": "Answer",
-            text:
-              "Use Lifepod supplies, found food, and Nutrient Blocks. If you have the Processor route later, Biofuel Block plus Salt can also become an emergency Nutrient Block option.",
+            text: "Use Lifepod supplies, found food, and Nutrient Blocks. If you have the Processor route later, Biofuel Block plus Salt can also become an emergency Nutrient Block option.",
           },
         },
         {
@@ -213,8 +199,7 @@ const jsonLd = {
           name: "Are Water Slugs food or water?",
           acceptedAnswer: {
             "@type": "Answer",
-            text:
-              "Treat Water Slugs as water materials. Turning them into bottled water is usually the better habit.",
+            text: "Treat Water Slugs as water materials. Turning them into bottled water is usually the better habit.",
           },
         },
       ],
@@ -229,16 +214,16 @@ export default function Page() {
       <main>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         <GuideArticlePage
-          title="Subnautica 2 Digestion Adaptation Guide: Angel Comb Location and Food Fix"
-          description="Unlock Digestion early, find the Angel Comb near Anita’s signal, follow the black cable route, fix digestive incompatibility, and turn local fish into a reliable early food source."
+          title={articleTitle}
+          description={articleDescription}
           gameTitle="Subnautica 2"
-          gameHref="/subnautica-2"
+          gameHref={gameHref}
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="May 15, 2026"
+          updatedAt="December 2, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

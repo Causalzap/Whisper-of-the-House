@@ -5,14 +5,25 @@ import GuideArticlePage from "@/components/guides/GuideArticlePage";
 import NavigationGuideContent from "@/data/subnautica-2/navigation-guide.mdx";
 
 const siteUrl = "https://www.whisperofthehouse.com";
-const pageUrl = `${siteUrl}/subnautica-2/navigation-guide`;
+const gameHref = "/subnautica-2";
+const pageUrl = `${siteUrl}${gameHref}/navigation-guide`;
+
+const metadataTitle =
+  "Subnautica 2 Navigation Guide: Signals, Beacons & Pathfinder";
+const metadataDescription =
+  "Navigate Subnautica 2 using the Lifepod, Signals, Beacons, Pathfinder, oxygen stops and environmental landmarks. Recover dropped items and find your way home.";
+const articleTitle =
+  "How Do You Navigate and Find Your Way Back in Subnautica 2?";
+const articleDescription =
+  "Use landmarks, Signals and Beacons to plan return routes, navigate caves and recover items after a failed dive.";
+const jsonLdDescription =
+  "Subnautica 2 navigation with Lifepod landmarks, Signals, Beacons, Pathfinder, cave exits, outposts and death recovery.";
 
 const imageUrls = [
   `${siteUrl}/images/subnautica-2/subnautica-2-navigation-lifepod-zero-point.webp`,
   `${siteUrl}/images/subnautica-2/subnautica-2-signals-tab-marker-toggle.webp`,
   `${siteUrl}/images/subnautica-2/subnautica-2-cave-oxygen-bubbles-route.webp`,
   `${siteUrl}/images/subnautica-2/subnautica-2-pathfinder-biomod-trail.webp`,
-  `${siteUrl}/images/subnautica-2/subnautica-2-beacon-naming-system.webp`,
 ];
 
 const toc = [
@@ -30,32 +41,25 @@ const toc = [
   { id: "lost-decision-tree", label: "Lost?" },
   { id: "coop-navigation", label: "Co-op" },
   { id: "death-recovery", label: "Death recovery" },
-  { id: "faq", label: "FAQ" },
 ];
 
 const relatedLinks = [
   { href: "/subnautica-2", label: "Subnautica 2 Guide" },
   { href: "/subnautica-2/what-to-do-first", label: "What to Do First" },
   { href: "/subnautica-2/early-resources", label: "Early Resources" },
-  {
-    href: "/subnautica-2/fully-functional-fabricator",
-    label: "Fully Functional Fabricator Fix",
-  },
-  { href: "/subnautica-2/co-op-guide", label: "Co-op Guide" },
+  { href: "/subnautica-2/oxygen-air-tank-rebreather", label: "Oxygen, Air Tanks & Rebreather" },
+  { href: "/subnautica-2/biomods-guide", label: "Biomods & Bioscanner" },
   { href: "/subnautica-2/first-base-setup", label: "First Base Setup" },
+  { href: "/subnautica-2/collector-leviathan", label: "Collector Leviathan" },
 ];
 
 export const metadata: Metadata = {
-  title: "Subnautica 2 Navigation Guide: Map, Beacons & Signals",
-  description:
-    "Stop getting lost in Subnautica 2. Learn Signals, Beacons, Lifepod routes, cave exits, Pathfinder, mini outposts and co-op navigation.",
-  alternates: {
-    canonical: pageUrl,
-  },
+  title: metadataTitle,
+  description: metadataDescription,
+  alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Subnautica 2 Navigation Guide: Map, Beacons & Signals",
-    description:
-      "A practical no-map navigation guide for Subnautica 2: Lifepod routes, Signals, Beacons, cave exits, environmental clues, Pathfinder and co-op route names.",
+    title: metadataTitle,
+    description: metadataDescription,
     url: pageUrl,
     siteName: "Whisper of the House",
     type: "article",
@@ -64,15 +68,14 @@ export const metadata: Metadata = {
         url: imageUrls[0],
         width: 1600,
         height: 900,
-        alt: "Subnautica 2 Lifepod used as a zero point for early navigation routes.",
+        alt: "Subnautica 2 navigation guide showing the Lifepod as the first zero point for early routes.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Subnautica 2 Navigation Guide: Map, Beacons & Signals",
-    description:
-      "Use Lifepod routes, Signals, Beacons, cave rules and environmental clues to stop getting lost in Subnautica 2.",
+    title: metadataTitle,
+    description: metadataDescription,
     images: [imageUrls[0]],
   },
 };
@@ -84,24 +87,14 @@ const jsonLd = {
       "@type": "BreadcrumbList",
       "@id": `${pageUrl}#breadcrumb`,
       itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: siteUrl,
-        },
+        { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
         {
           "@type": "ListItem",
           position: 2,
           name: "Subnautica 2 Guide",
-          item: `${siteUrl}/subnautica-2`,
+          item: `${siteUrl}${gameHref}`,
         },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: "Navigation Guide",
-          item: pageUrl,
-        },
+        { "@type": "ListItem", position: 3, name: "Navigation & Beacons", item: pageUrl },
       ],
     },
     {
@@ -110,25 +103,21 @@ const jsonLd = {
       mainEntityOfPage: {
         "@type": "WebPage",
         "@id": pageUrl,
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
       },
-      headline:
-        "Subnautica 2 Navigation Guide: Lifepod Routes, Signals, Beacons, Environmental Clues, Pathfinder and Co-op Navigation",
-      description:
-        "A Subnautica 2 Early Access navigation guide for players who get lost without a traditional map. It explains how to use the Lifepod as a zero point, manage Signals, read environmental clues, unlock and name Beacons, navigate shallow water, caves and deep routes, build mini outposts, use Pathfinder, recover when completely lost, and coordinate route names in co-op.",
+      headline: articleTitle,
+      description: jsonLdDescription,
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-05-14",
-      dateModified: "2026-05-15",
+      dateModified: "2026-12-02",
       about: [
-        {
-          "@type": "VideoGame",
-          name: "Subnautica 2",
-        },
+        { "@type": "VideoGame", name: "Subnautica 2" },
         { "@type": "Thing", name: "Navigation" },
         { "@type": "Thing", name: "Signals" },
-        { "@type": "Thing", name: "Beacons" },
-        { "@type": "Thing", name: "Pathfinder Biomod" },
-        { "@type": "Thing", name: "Co-op Navigation" },
+        { "@type": "Thing", name: "Beacon" },
+        { "@type": "Thing", name: "Pathfinder" },
+        { "@type": "Thing", name: "Death Recovery" },
       ],
       isPartOf: {
         "@type": "WebSite",
@@ -142,60 +131,6 @@ const jsonLd = {
         name: "Whisper of the House",
         url: siteUrl,
       },
-      breadcrumb: {
-        "@id": `${pageUrl}#breadcrumb`,
-      },
-    },
-    {
-      "@type": "FAQPage",
-      "@id": `${pageUrl}#faq`,
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "Does Subnautica 2 have a map?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text:
-              "Do not rely on a traditional map in the opening route. The practical navigation system is made from Signals, landmarks, Beacons, bases, outposts and your own route memory.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "How do I unlock Beacons in Subnautica 2?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text:
-              "In the current Early Access route, Beacons come from early blueprint progression, so keep scanning fragments, wreck pieces, habitat objects and useful route items as you explore. The exact trigger may change during Early Access.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "What should I name my first Beacon?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text:
-              "Name your first base Beacon BASE-01. After that, use functional names like SILVER-CAVE, O2-STOP, DEEP-ENTRY or DANGER-PREDATOR.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Is Pathfinder better than Dash in Subnautica 2?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text:
-              "Pathfinder is better when you get lost in caves because it can leave a visible return trail. Dash, another early active Biomod from the Welcome Center Biolab, is better for speed and escaping danger.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "How do I stop getting lost in co-op?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text:
-              "Use shared Beacon names, call out routes by function, and avoid everyone using different names for the same place. If someone gets lost, guide them back to a named marker instead of sending the whole team searching.",
-          },
-        },
-      ],
     },
   ],
 };
@@ -207,16 +142,16 @@ export default function Page() {
       <main>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         <GuideArticlePage
-          title="Subnautica 2 Navigation Guide: How to Stop Getting Lost"
-          description="Use Lifepod routes, Signals, Beacons, environmental clues, Pathfinder, mini outposts and shared co-op names to build routes you can actually repeat."
+          title={articleTitle}
+          description={articleDescription}
           gameTitle="Subnautica 2"
-          gameHref="/subnautica-2"
+          gameHref={gameHref}
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="May 15, 2026"
+          updatedAt="December 2, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >
