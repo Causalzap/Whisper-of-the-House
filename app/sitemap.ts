@@ -1341,6 +1341,12 @@ const paths = [
      '/hela-of-mice-and-magic/rituals',
      '/hela-of-mice-and-magic/animal-friends',
      '/hela-of-mice-and-magic/achievements',
+
+     '/barotrauma-home-and-harbor',
+'/barotrauma-home-and-harbor/outpost',
+'/barotrauma-home-and-harbor/outpost-economy',
+'/barotrauma-home-and-harbor/research-tree',
+'/barotrauma-home-and-harbor/descendants',
      
 ] as const;
 
@@ -1349,6 +1355,12 @@ type SitemapPath = (typeof paths)[number];
 // Add a date only after a page receives a meaningful content update.
 // Do not use new Date() here: that would mark every deployment as a page update.
 const lastModifiedByPath: Partial<Record<SitemapPath, string>> = {
+  '/barotrauma-home-and-harbor': '2026-12-03',
+'/barotrauma-home-and-harbor/outpost': '2026-12-03',
+'/barotrauma-home-and-harbor/outpost-economy': '2026-12-03',
+'/barotrauma-home-and-harbor/research-tree': '2026-12-03',
+'/barotrauma-home-and-harbor/descendants': '2026-12-03',
+
   '/subnautica-2': '2026-12-02',
 '/subnautica-2/alien-power-plant': '2026-12-02',
 '/subnautica-2/biomods-guide': '2026-12-02',

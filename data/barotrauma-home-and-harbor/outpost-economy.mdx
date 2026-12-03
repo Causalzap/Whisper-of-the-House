@@ -1,0 +1,598 @@
+import Link from "next/link";
+import GuideQuickAnswer from "@/components/guides/GuideQuickAnswer";
+import GuideImage from "@/components/guides/GuideImage";
+import GuideTable from "@/components/GuideTable";
+
+export const workstationColumns = [
+  { key: "Role", label: "Dweller role" },
+  { key: "Purpose", label: "What they provide" },
+  { key: "Requirements", label: "What to check" },
+];
+
+export const workstationRows = [
+  {
+    Role: "Outpost Manager",
+    Purpose: "Management services, taxes, trade and basic research.",
+    Requirements:
+      "Completed Admin Module and an assigned dweller.",
+  },
+  {
+  Role: "Store Keeper",
+  Purpose: "Provides merchant services and generates Wealth.",
+  Requirements:
+    "Storefront Workstation and a resident with suitable Hospitality skills.",
+},
+{
+  Role: "HR Manager",
+  Purpose: "Provides crew management services.",
+  Requirements: "HR Workstation and an assigned dweller.",
+},
+{
+  Role: "Outpost Doctor",
+  Purpose: "Provides medical services.",
+  Requirements: "Doctor's Workstation and an assigned dweller.",
+},
+  {
+    Role: "Fisher",
+    Purpose: "Food obtained by hunting fish outside the outpost.",
+    Requirements:
+      "Fisher's Workstation, Harpoon Gun and suitable diving equipment.",
+  },
+  {
+    Role: "Diver-Gatherer",
+    Purpose: "Aquatic plants and other useful organic resources.",
+    Requirements:
+      "Diver-Gatherer's Workstation, diving equipment and Plasma Cutter.",
+  },
+  {
+    Role: "Miner",
+    Purpose: "Ore and mineral resources.",
+    Requirements:
+      "Mining facilities, functioning equipment and power.",
+  },
+  {
+    Role: "Farmer",
+    Purpose: "Plant cultivation and agricultural resources.",
+    Requirements:
+      "Farming facilities, suitable growing conditions and an assigned worker.",
+  },
+  {
+    Role: "Mechanic",
+    Purpose: "Maintenance and material processing, including ethanol production.",
+    Requirements:
+      "Appropriate workstation, equipment and processing ingredients.",
+  },
+  {
+    Role: "Electrician",
+    Purpose: "Electrical maintenance.",
+    Requirements:
+      "Appropriate workstation and functioning electrical infrastructure.",
+  },
+  {
+    Role: "Chef",
+    Purpose: "Cooked and processed food.",
+    Requirements:
+      "Chef's Workstation and suitable food ingredients.",
+  },
+  {
+    Role: "Rancher",
+    Purpose: "Care of captive creatures and livestock production.",
+    Requirements:
+      "Ranching facilities, captive creatures and feed.",
+  },
+  {
+    Role: "Researcher",
+    Purpose: "Research Points for technology development.",
+    Requirements:
+      "Operational Research Station and an active research project.",
+  },
+  {
+    Role: "Security Officer",
+    Purpose: "Guard duties and ammunition production.",
+    Requirements:
+      "Suitable security workstation, weapons, ammunition or crafting supplies.",
+  },
+];
+
+export const productionProblemColumns = [
+  { key: "Symptom", label: "Problem" },
+  { key: "Cause", label: "Likely cause" },
+  { key: "Action", label: "What to do" },
+];
+
+export const productionProblemRows = [
+  {
+    Symptom: "Workstation produces nothing",
+    Cause: "No assigned worker",
+    Action:
+      "Open Dwellers and check that the workstation has an assigned resident.",
+  },
+  {
+    Symptom: "Fisher or diver does not leave the outpost",
+    Cause: "Missing diving equipment or job-specific tools",
+    Action:
+      "Approach the worker, check their complaints and provide the missing equipment.",
+  },
+  {
+    Symptom: "Miners are not producing resources",
+    Cause: "Insufficient power or inactive equipment",
+    Action:
+      "Check electrical supply and the workstation's operating conditions.",
+  },
+  {
+    Symptom: "No ore appears in storage",
+    Cause: "Ore may have been processed automatically",
+    Action:
+      "Inspect resource history and the enabled material conversion recipes.",
+  },
+  {
+    Symptom: "Processing produces nothing",
+    Cause: "Required ingredients are missing",
+    Action:
+      "Check the workstation's recipe and available input materials.",
+  },
+  {
+    Symptom: "No immediate change after fixing a problem",
+    Cause: "The next economic update may not have occurred",
+    Action:
+      "Check the remaining Work Shift time and inspect the resource history after the next shift.",
+  },
+];
+
+export const happinessColumns = [
+  { key: "Complaint", label: "Dweller complaint" },
+  { key: "Problem", label: "Underlying problem" },
+  { key: "Solution", label: "How to improve it" },
+];
+
+export const happinessRows = [
+  {
+    Complaint: "Overcrowding",
+    Problem: "Insufficient accommodation",
+    Solution:
+      "Provide additional beds before accepting more dwellers.",
+  },
+  {
+    Complaint: "No place to sleep",
+    Problem: "Not enough sleeping facilities",
+    Solution:
+      "Install bunks or expand the outpost's living quarters.",
+  },
+  {
+    Complaint: "Fuel ran out",
+    Problem: "The outpost cannot maintain its energy supply",
+    Solution:
+      "Replenish the appropriate fuel and review its consumption.",
+  },
+  {
+    Complaint: "Insufficient lighting",
+    Problem: "The settlement lacks adequate lighting",
+    Solution:
+      "Check installed lights, their electrical connections and available power.",
+  },
+  {
+    Complaint: "Only raw food available",
+    Problem: "Food quality is not meeting expectations",
+    Solution:
+      "Introduce cooked or processed food through a Chef's Workstation.",
+  },
+  {
+    Complaint: "Lack of weapons or ammunition",
+    Problem: "Insufficient defensive resources",
+    Solution:
+      "Supply appropriate equipment and develop the outpost's security facilities.",
+  },
+];
+
+<GuideQuickAnswer title="Quick Answer">
+If your outpost's resources are not increasing, open **Resources** and inspect its production history. Then check worker assignments, missing equipment, fuel and electricity.
+
+Speak directly to any dweller who refuses to work. Fishers and diver-gatherers may need diving suits or specific tools even when their workstation already has someone assigned.
+</GuideQuickAnswer>
+
+<h2 id="outpost-management">
+  How Outpost Management Works
+</h2>
+
+An outpost with a full population and several workstations can still produce very little. The important question is whether its inhabitants have everything they need to perform their assigned jobs.
+
+Outpost Management is available while you are travelling as well as when you are docked. Use its different sections to diagnose problems:
+
+- **Overview:** Check population, happiness and the settlement's general condition.
+- **Dwellers:** Inspect residents, their roles and workstation assignments.
+- **Resources:** Examine production, consumption, processing and resource history.
+- **Research:** Select a technology for your research workers to develop.
+- **Modules:** Check whether additional facilities are required.
+
+If you have not yet constructed an Admin Module, complete the initial setup in the <Link href="/barotrauma-home-and-harbor/outpost">outpost building guide</Link> first.
+
+Once the management facilities are available, concentrate on making the settlement productive rather than immediately increasing its size.
+
+<h2 id="work-shifts">
+  How Work Shifts Affect Your Outpost
+</h2>
+
+Your dwellers consume supplies, generate resources and advance research through Work Shifts.
+
+Time spent completing submarine missions can contribute to these shifts, so your settlement can continue developing while you explore other parts of Europa.
+
+Check the elapsed Work Shifts and remaining shift time in Outpost Management. The round summary also shows how much time has passed for your outpost.
+
+This matters when diagnosing a production problem. Giving a worker a missing tool may allow them to resume their job, but you should inspect the resource history after another Work Shift before deciding whether production has recovered.
+
+The same applies to fuel shortages and other resource problems. Replenishing a supply does not necessarily make every previous complaint disappear immediately.
+
+Use the shift history to distinguish an ongoing problem from an earlier shortage that you have already addressed.
+
+<h2 id="recruiting-dwellers">
+  How to Get More Dwellers
+</h2>
+
+Leave spare sleeping space in your outpost if you want to attract new residents.
+
+Potential dwellers can arrive and ask for permission to live and work at the settlement. Speak to these newcomers and find out what skills they have before deciding how to use them.
+
+A resident with farming experience is more useful when you are expanding agricultural production. A mechanically skilled resident can help operate industrial facilities.
+
+Dwellers also improve their relevant skills while performing their jobs, so keeping someone in a suitable role has long-term benefits.
+
+You can move people between your submarine crew and your outpost. However, assigning your best submarine mechanic or engineer to the settlement can leave an important gap aboard your vessel.
+
+Before accepting another resident, check three things:
+
+- Whether there is a spare bed.
+- Whether the settlement has sufficient food and oxygen.
+- Whether there is a useful job available.
+
+More residents increase both your potential workforce and the amount of supplies your outpost needs. Unemployed dwellers are particularly expensive when food and fuel are already running low.
+
+<h2 id="assigning-workers">
+  How to Assign Dwellers to Workstations
+</h2>
+
+The first important assignment is the Outpost Manager. After constructing the Admin Module, open Dwellers and assign a resident to the **Outpost Manager's Workstation**.
+
+<GuideImage
+  src="/images/barotrauma-home-and-harbor/outpost-assign-manager.webp"
+  alt="Outpost Manager assigned to a workstation with its capacity showing one of one"
+  width={1556}
+  height={906}
+  caption="Check the workstation assignment and available capacity in the Dwellers interface."
+/>
+
+The manager can collect taxes, arrange trades, organize expeditions and contribute to research.
+
+For other jobs, install the appropriate workstation, select an available resident and assign them to it.
+
+Do not treat every workstation as interchangeable. Workers need suitable equipment, and their relevant skills affect how effectively they perform the job.
+
+<GuideTable
+  caption="Outpost jobs, their main functions and the conditions to check before assigning workers."
+  columns={workstationColumns}
+  rows={workstationRows}
+/>
+
+You do not need all of these roles in your first settlement.
+
+A small workforce can begin with a manager, a fisher and a diver-gatherer. Add agricultural, industrial and security roles as the necessary facilities become available and the population can support them.
+
+<h2 id="dwellers-not-working">
+  Why Are Your Dwellers Not Working?
+</h2>
+
+### Check the Worker's Equipment
+
+A workstation showing an assigned resident does not guarantee that the resident can perform the job.
+
+Fishers need diving equipment and a Harpoon Gun. Diver-gatherers need a Diving Suit and Plasma Cutter. Missing equipment can prevent either worker from collecting resources even when their workstation is staffed.
+
+Check the chat log and speak to the affected dweller. Their complaints can identify missing equipment that is not obvious from the assignment screen.
+
+<GuideImage
+  src="/images/barotrauma-home-and-harbor/outpost-dweller-missing-equipment.webp"
+  alt="Diver-Gatherer requesting a Plasma Cutter and Diving Suit in the outpost chat log"
+  width={1442}
+  height={1030}
+  caption="Check the chat log for missing equipment. This Diver-Gatherer needs a Plasma Cutter and Diving Suit."
+/>
+Bring the required equipment into the settlement and make it accessible to the worker. Check that they can obtain and use it rather than leaving it aboard your submarine.
+
+For early outdoor jobs, keep these supplies in mind:
+
+- Diving suits and usable oxygen bottles.
+- Harpoon Guns for fishing.
+- Plasma Cutters for underwater gathering.
+
+Some tools are also used as workstation purchase requirements. Check what the installed workstation contains before buying duplicate equipment.
+
+Once the missing items have been supplied, observe whether the worker resumes the job and check the next resource update.
+
+### Check the Operating Conditions
+
+Not every inactive workstation has an equipment problem.
+
+A miner cannot solve a power shortage by receiving another Plasma Cutter. A processing workstation cannot make a product without the appropriate ingredients.
+
+Use the resource balance and workstation information to narrow down the cause.
+
+<GuideTable
+  caption="Common causes of workstation inactivity and missing resource production."
+  columns={productionProblemColumns}
+  rows={productionProblemRows}
+/>
+
+Avoid constructing duplicate workstations until you understand why the existing ones are inactive.
+
+<h2 id="resource-production">
+  How to Check Resource Production
+</h2>
+
+The Resources section is more useful than inspecting storage containers alone.
+
+It lets you examine what the settlement produces, what it consumes, and how its resource totals have changed. This helps identify which part of the economy is responsible for an unexpected shortage.
+
+<GuideImage
+  src="/images/barotrauma-home-and-harbor/outpost-resource-production-log.webp"
+  alt="Outpost resource history showing food, ores, materials and tax changes"
+  width={480}
+  height={804}
+  caption="Use the resource history to confirm what your dwellers produced, what the population consumed and how much tax revenue the outpost generated."
+/>
+
+Read the Happenings panel to distinguish production from consumption. For example, if workstations generate 2 Food and the population consumes 2 Food during the same Work Shift, those two entries result in zero net food gain despite successful workstation production.
+
+Check where new materials came from as well. An expedition can deliver minerals even when your miners are inactive. Workstation production entries confirm that some workers are generating resources, but they do not prove that every assigned workstation is operating.
+
+### Why Your Miners Are Not Producing Ore
+
+Before assuming that your Mining workstation is broken, check the material processing settings.
+
+The outpost can convert collected resources into other materials automatically. If you only inspect raw ore, you may overlook the processed products created from it.
+
+Open the resource conversion settings and review which processing recipes are enabled.
+
+<GuideImage
+  src="/images/barotrauma-home-and-harbor/outpost-resource-processing-settings.webp"
+  alt="Automatic outpost resource conversion recipes with ore inputs and processed material outputs"
+  width={1546}
+  height={682}
+  caption="Enabled processing recipes consume raw materials each Work Shift. One Bornite produces two Copper while supplies last."
+/>
+
+For example, an enabled Bornite conversion consumes one Bornite to produce two Copper per Work Shift while supplies last. Uncheck the recipe if you want to retain the raw ore.
+
+Allow another Work Shift to pass and compare the raw materials, processed products and resource history.
+
+Automatic processing is convenient when you want ready-to-use supplies. Keeping raw materials gives you more control when your submarine crew needs specific crafting ingredients.
+
+<h2 id="food-production">
+  How to Keep Your Outpost Supplied with Food
+</h2>
+
+Food shortages become increasingly important as more residents join the settlement.
+
+Fishing is a practical way to feed your first few dwellers, but it is not a production system that can expand indefinitely.
+
+### Fishing
+
+Each outpost can have up to two Fisher's Workstations.
+
+Fishers travel outside the settlement and hunt aquatic creatures using Harpoon Guns. Their effectiveness depends partly on their weapons skill, and local fish availability limits how much food fishing can provide.
+
+<GuideImage
+  src="/images/barotrauma-home-and-harbor/outpost-device-catalog-fisher.webp"
+  alt="Device Catalog showing Fisher's Workstation requirements and Ethanol Power Generator"
+  width={754}
+  height={922}
+  caption="Fishing has a two-workstation limit per outpost. The Ethanol Power Generator also requires oxygen."
+/>
+
+Check that each fisher has access to diving equipment and the appropriate weapon.
+
+If food production still cannot support the population, invest in agriculture or arrange an incoming food shipment instead of relying entirely on additional fishers.
+
+### Farming and Ranching
+
+Research **Basic Farming** to begin developing agricultural production.
+
+Farming provides another way to generate food and useful plant resources, reducing your dependence on fishing. Assign a suitable dweller to the Farmer's Workstation and make sure the necessary agricultural facilities are available.
+
+Different plants have different growing conditions. Some aquatic plants need to grow underwater, while others require low-light environments.
+
+Research Industrial Farming to unlock the Biofuel Processor and Grow Light. Aqua-Farming unlocks the Hydroponic Planter Box, which eliminates manual watering but requires power to operate its pumps.
+
+Ranching is a later expansion option. It requires suitable enclosures, captured creatures, a rancher and a reliable feed supply.
+
+Develop these systems according to your available workforce and resources. Building a ranch will not solve an immediate food shortage if you cannot maintain the animals or provide feed.
+
+### Cooked Food and the Chef's Workstation
+
+Having enough food does not always mean your dwellers are satisfied with it.
+
+Check the Happiness modifiers in Outpost Management. A raw-food-only diet can impose a -10 penalty, with another -10 possible when the outpost loses power.
+
+<GuideImage
+  src="/images/barotrauma-home-and-harbor/outpost-raw-food-happiness.webp"
+  alt="Outpost happiness modifiers showing penalties for raw food and lack of power"
+  width={1174}
+  height={394}
+  caption="Raw food and a lack of power each impose a -10 Happiness modifier in this outpost."
+/>
+
+The solution is to improve the food supply rather than simply increase the quantity of raw ingredients.
+
+Research **Dweller Utilities**, which costs 12 Research Points and requires access to advanced research. It unlocks the Chef's Workstation.
+
+Install the workstation, assign a resident and provide suitable ingredients for food processing.
+
+Check the food balance afterward. The chef needs ingredients to work, so cooked food production should complement your existing fishing and farming systems.
+
+<h2 id="outpost-power">
+  How to Supply Power to Your Outpost
+</h2>
+
+An early outpost can use an Ethanol Power Generator before more substantial electrical infrastructure becomes available.
+
+The generator has two important operating requirements:
+
+1. A supply of Ethanol.
+2. Sufficient oxygen.
+
+A settlement can therefore have fuel available and still encounter generator problems if its oxygen supply is inadequate.
+
+When the generator runs out of fuel, the consequences extend beyond lighting. Workstations and other equipment may stop operating, causing a wider production shortage.
+
+Keep a reserve of Ethanol at the outpost instead of taking every available bottle aboard your submarine.
+
+### Producing Ethanol
+
+Diver-gatherers and farmers can help supply organic materials for fuel production.
+
+A Mechanic's Workstation can process suitable ingredients, including Yeast Shrooms, into Ethanol. The Biofuel Processor provides another way to convert excess plant materials into fuel.
+
+The long-term objective is to maintain enough fuel production to cover the settlement's consumption.
+
+Check the conversion recipes and resource balance rather than assuming that installing a Biofuel Processor will make the entire base self-sufficient.
+
+If Ethanol continues to decrease between shifts, you are still consuming more than your settlement can supply.
+
+### Expanding the Electrical Grid
+
+Additional equipment increases the demands placed on your electrical infrastructure.
+
+This becomes particularly noticeable when you install larger machinery such as an Oxygen Generator or industrial equipment.
+
+If several workstations stop functioning after you install a new machine, check whether the existing power supply can support the additional demand.
+
+Research Power Grid and Engineering to access more electrical equipment and engineering facilities. Nuclear Engineering later provides access to a Nuclear Reactor as an alternative power option.
+
+The <Link href="/barotrauma-home-and-harbor/research-tree">Research Tree guide</Link> covers the technologies and facilities needed to develop your outpost's electrical infrastructure.
+
+<h2 id="outpost-oxygen">
+  How to Maintain an Oxygen Supply
+</h2>
+
+Your population is limited by more than sleeping space and food. The settlement also needs enough oxygen to support its inhabitants.
+
+Insert a filled Oxygen Tank into an Oxygen Dispenser to supply oxygen to its room and any rooms connected through linked vents. Replace or refill the tank when it runs out.
+
+Do not assume that having diving suits and oxygen bottles available provides a permanent solution for the whole settlement.
+
+An Oxygen Generator becomes useful when you have the appropriate engineering facilities and research.
+
+Before relying on it:
+
+- Check that the device is installed in a compatible equipment position.
+- Ensure that the outpost has sufficient electricity.
+- Inspect whether the device is operating.
+- Check the settlement's oxygen status afterward.
+
+Keep your temporary oxygen supplies available until the replacement system is working reliably.
+
+<h2 id="increase-happiness">
+  How to Increase Outpost Happiness
+</h2>
+
+Low happiness can reduce your settlement's productivity. It can also lead to more serious problems, including residents refusing to work.
+
+The most useful way to improve happiness is to resolve the complaints that your dwellers are reporting.
+
+<GuideTable
+  caption="Common sources of dweller dissatisfaction and the facilities or supplies needed to address them."
+  columns={happinessColumns}
+  rows={happinessRows}
+/>
+
+Start with problems that affect survival and production. There is little benefit in spending money on decorations while your residents lack food, oxygen or power.
+
+### Beds and Overcrowding
+
+Install additional bunks when residents complain about having nowhere to sleep.
+
+Shared accommodation can support a developing settlement, but the expectations of your dwellers increase as the population grows.
+
+Private bedrooms and more developed living facilities become worthwhile once the outpost can maintain its essential supplies.
+
+Leave enough sleeping space for new applicants without accepting more residents than the settlement can feed.
+
+### Insufficient Lighting
+
+If dwellers report insufficient lighting, inspect the settlement's power supply as well as the installed lights.
+
+Adding another lamp will not help if the electrical grid cannot power it.
+
+After addressing the problem, review the happiness complaints again. Do not rely solely on how bright the settlement appears on your screen.
+
+### Recreation and Living Conditions
+
+Larger settlements have higher expectations. Once food, oxygen and power are stable, consider private bedrooms and recreational facilities to improve Happiness.
+
+<h2 id="security-and-maintenance">
+  Security and Outpost Maintenance
+</h2>
+
+The Security resource reflects the defensive capability of the settlement.
+
+Weapons, ammunition, assigned security personnel and defensive installations all contribute to the outpost's ability to protect itself.
+
+If dwellers complain about missing ammunition or weapons, inspect their equipment before adding more defensive workstations.
+
+Attacks can also consume defensive resources, so check Security again after fighting off hostile submarines or creatures.
+
+Dirty outposts can develop infested vents that spawn Scurrywags. Use a Welding Tool to clear the infestation. A Flamer or fire can also destroy it, but take care around your residents.
+
+A functioning economy depends on keeping its workforce alive as well as supplying its workstations.
+
+For defensive module construction and physical expansion, see the <Link href="/barotrauma-home-and-harbor/outpost">outpost building guide</Link>.
+
+<h2 id="wealth-and-taxes">
+  How to Make Money from Your Outpost
+</h2>
+
+Outpost Wealth and your available Marks are different resources.
+
+Workstations, commercial services and surplus resources generate Wealth. Assign dwellers with good Hospitality skills to storefronts to improve their contribution.
+
+Wealth supports the settlement's economy and can be spent on expeditions. Tax revenue is collected separately from the Outpost Manager in Marks.
+
+Speak to the manager to access these services.
+
+<GuideImage
+  src="/images/barotrauma-home-and-harbor/outpost-manager-economic-services.webp"
+  alt="Outpost Manager dialogue showing trade and expedition options"
+  width={1440}
+  height={1030}
+  caption="Arrange trades with neighboring outposts or spend Wealth to send an expedition."
+/>
+
+### Collecting Taxes
+
+Choose the tax collection option when speaking to the Outpost Manager.
+
+The revenue depends on the settlement's Wealth and population. Do not expect a small outpost to immediately provide enough money to finance major submarine purchases.
+
+Your settlement needs time to develop productive workstations, generate surplus resources and support additional economic services.
+
+Corruption can also reduce its accumulated Wealth.
+
+### Trading with Other Outposts
+
+Use the manager's trade options to obtain supplies that your settlement cannot produce or to exchange surplus resources.
+
+This is particularly useful when you are facing a temporary shortage of food or other essential goods.
+
+The economy also affects prices at other settlements. Goods that are plentiful tend to be cheaper, while shortages can make the same goods more expensive.
+
+Before selling or exchanging a large quantity of supplies, consider how much your own population and workstations will need during the next few shifts.
+
+<h2 id="expeditions">
+  How Outpost Expeditions Work
+</h2>
+
+Speak to the Outpost Manager and select the expedition option. Check the displayed Wealth cost before confirming; an expedition can cost 15 Wealth.
+
+Follow its progress on the campaign map as the crew explores the route toward the nearest unvisited location.
+
+Expeditions can also account for unexpected resource gains in the outpost's history. If the log attributes newly acquired minerals to an expedition, do not count them as Mining workstation production.
+
+Expeditions are distinct from activating the ancient Shortcut Network. Once the network is active, use the campaign map to select a connected destination and choose **Take Shortcut** to return toward your outpost. If your base is not listed, check which entrances and destinations are available. See the <Link href="/barotrauma-home-and-harbor/descendants#unlock-shortcut-network">network requirements</Link> if it is still inactive.

@@ -131,6 +131,220 @@ export type GuideCluster = HomeImageFields & {
 
 export const guideClusters: GuideCluster[] = [
   {
+    title: "Barotrauma Home & Harbor",
+    game: "Barotrauma Home & Harbor",
+    href: "/barotrauma-home-and-harbor",
+    slug: "barotrauma-home-and-harbor",
+    kind: "game",
+    status: "active",
+    accent: "cyan",
+    archiveCategory: "Cozy, crafting, survival & systems",
+  
+    label:
+      "Walkthrough, Outpost Management, Research Tree & Descendants",
+  
+    eyebrow:
+      "Submarine Survival, Outpost Building & Campaign Exploration",
+  
+    hubStatus:
+      "Outpost Construction + Dweller Management + 28 Technologies + Descendants Missions + 4 Submarines",
+  
+    description:
+      "Claim and develop your own outpost, manage dwellers and resources, unlock advanced technologies, investigate the Descendants and prepare for the spacecraft project.",
+  
+    coverage: [
+      "Home & Harbor campaign progression, the free Companion Update, multiplayer DLC requirements and balancing submarine upgrades with outpost development",
+  
+      "Rescue and Claim, outpost ownership, Admin Module construction, Device Catalog, workstation installation, expansion and defensive facilities",
+  
+      "Dweller recruitment, job assignments, missing equipment, Work Shifts, resource production, automatic processing, food, electricity, oxygen and Happiness",
+  
+      "Outpost Wealth, taxes, trade, expeditions, resource history and troubleshooting inactive workstations",
+  
+      "Six research branches, 28 named technologies, Research Point costs, research facility requirements and technology priorities",
+  
+      "Construction Materials and Computer Systems, merchant locations, base prices, purchase limits and fabrication recipes",
+  
+      "Emergency Signal, Field Report, Dr. af Grann's apprentices, Shortcut Network, Alita the Firstborn, Submit Ideologues and Escalation",
+  
+      "Spacecraft project requirements, Rocket Bay Module, Guidance Unit in New Iapetus and the Solid Rocket Propellant lead at Tormsdale",
+  
+      "Four Descendant submarines, prices, tiers, recommended crew sizes, cargo capacities, Singularity Reactor controls and prosthetic limb replacement",
+    ],
+  
+    image:
+      "/images/barotrauma-home-and-harbor/descendants-knuckleduster-purchase.webp",
+    imageFit: "cover",
+    imagePosition: "center",
+    imagePadding: false,
+  
+    home: {
+      featuredHub: true,
+      featuredHubSpotlight: true,
+      featuredHubOrder: 98,
+      footerFeatured: true,
+    },
+  
+    pages: [
+      {
+        title:
+          "Barotrauma Home & Harbor Walkthrough & Guide",
+  
+        href: "/barotrauma-home-and-harbor",
+        type: "Guide Hub",
+  
+        description:
+          "Start Home & Harbor, claim and develop an outpost, unlock research and shortcuts, and follow the Descendants storyline to the spacecraft project.",
+  
+        image:
+          "/images/barotrauma-home-and-harbor/outpost-take-ownership.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          spotlightMeta:
+            "Campaign progression, outpost ownership, research priorities, Shortcut Network, spacecraft project, Singularity Reactor and prosthetics",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 1,
+        },
+      },
+  
+      {
+        title:
+          "Barotrauma Home & Harbor Outpost Guide",
+  
+        href: "/barotrauma-home-and-harbor/outpost",
+        type: "Guide",
+  
+        description:
+          "Claim an outpost, build the Admin Module, assign a manager, install devices, expand your base and prepare its defenses.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/barotrauma-home-and-harbor/outpost-admin-module-construction.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestOrder: 602,
+  
+          spotlightMeta:
+            "Rescue and Claim, Admin Module, Finish Module Construction, Device Catalog, Construction Materials and outpost defense",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 2,
+        },
+      },
+  
+      {
+        title:
+          "Barotrauma Home & Harbor Outpost Management Guide",
+  
+        href: "/barotrauma-home-and-harbor/outpost-economy",
+        type: "Systems",
+  
+        description:
+          "Fix inactive dwellers, manage Work Shifts, food, power, oxygen and happiness, and understand resource processing, trade, taxes and expeditions.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/barotrauma-home-and-harbor/outpost-resource-processing-settings.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestOrder: 603,
+  
+          spotlightMeta:
+            "Dweller recruitment, workstations, missing tools, automatic resource processing, Ethanol, Happiness, Wealth, taxes and expeditions",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 3,
+        },
+      },
+  
+      {
+        title:
+          "Barotrauma Home & Harbor Research Tree Guide",
+  
+        href: "/barotrauma-home-and-harbor/research-tree",
+        type: "Systems",
+  
+        description:
+          "Compare technology costs, earn Research Points, unlock advanced research, and find or craft Construction Materials and Computer Systems.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/barotrauma-home-and-harbor/research-power-grid-active-project.webp",
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 604,
+  
+          spotlightMeta:
+            "Six technology branches, 28 named technologies, Research Points, Sterile Facilities, Construction Materials, Computer Systems and Quantum Research",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 4,
+        },
+      },
+  
+      {
+        title:
+          "Barotrauma Home & Harbor Descendants Guide",
+  
+        href: "/barotrauma-home-and-harbor/descendants",
+        type: "Guide",
+  
+        description:
+          "Find the Descendants, follow the Shortcut Network objectives and Alita's missions through Escalation, locate spacecraft component objectives and compare submarines.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/barotrauma-home-and-harbor/descendants-knuckleduster-purchase.webp",
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 605,
+  
+          spotlightMeta:
+            "Emergency Signal, Field Report, Shortcut Network, Alita the Firstborn, Submit Ideologues, Escalation, Rocket Bay and four Descendant submarines",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 5,
+        },
+      },
+    ],
+  },
+  {
     title: "Hela: of Mice & Magic",
     game: "Hela: of Mice & Magic",
     href: "/hela-of-mice-and-magic",
