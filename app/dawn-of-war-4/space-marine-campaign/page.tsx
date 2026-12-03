@@ -18,7 +18,7 @@ const articleTitle =
 const articleDescription =
   "Rescue the Adeptus Mechanicus, destroy Necron installations and keep Lion El'Jonson alive during the final defense of the solar prism.";
 const jsonLdDescription =
-  "Follow Hammer Assault, Beachhead, Iron Allies, Foul Monuments, Grand Engagement, Frozen Dominion, Encirclement, Anomaly, Use Your Enemies, The Last Blood Raven and The Price of Victory.";
+  "Follow the Space Marine campaign through missions including Cold Front, Frozen Dominion, Encirclement, Tundra Raid, Anomaly, March of Sorrow and Use Your Enemies, then defend the solar prism in The Price of Victory.";
 
 const imageUrls = [
   `${siteUrl}/images/dawn-of-war-4/space-marine-campaign-hammer-assault.webp`,
@@ -27,9 +27,12 @@ const imageUrls = [
   `${siteUrl}/images/dawn-of-war-4/space-marine-campaign-solar-harvester.webp`,
   `${siteUrl}/images/dawn-of-war-4/space-marine-campaign-commander-revival.webp`,
   `${siteUrl}/images/dawn-of-war-4/space-marine-campaign-ctan-shard.webp`,
+  `${siteUrl}/images/dawn-of-war-4/space-marine-campaign-cold-front-mission.webp`,
   `${siteUrl}/images/dawn-of-war-4/space-marine-campaign-frozen-dominion.webp`,
   `${siteUrl}/images/dawn-of-war-4/space-marine-campaign-encirclement.webp`,
   `${siteUrl}/images/dawn-of-war-4/space-marine-campaign-anomaly-hostile-mechanicus.webp`,
+  `${siteUrl}/images/dawn-of-war-4/space-marine-campaign-march-of-sorrow-objectives.webp`,
+  `${siteUrl}/images/dawn-of-war-4/space-marine-campaign-march-of-sorrow-escape-patrolling-orks.webp`,
   `${siteUrl}/images/dawn-of-war-4/space-marine-campaign-use-your-enemies.webp`,
   `${siteUrl}/images/dawn-of-war-4/space-marine-campaign-last-blood-raven.webp`,
   `${siteUrl}/images/dawn-of-war-4/space-marine-campaign-lion-eljonson.webp`,
@@ -43,9 +46,12 @@ const toc = [
   { id: "iron-allies", label: "Iron Allies" },
   { id: "foul-monuments", label: "Foul Monuments" },
   { id: "grand-engagement", label: "Grand Engagement" },
+  { id: "cold-front", label: "Cold Front" },
   { id: "frozen-dominion", label: "Frozen Dominion" },
   { id: "encirclement", label: "Encirclement" },
+  { id: "tundra-raid", label: "Tundra Raid" },
   { id: "anomaly", label: "Anomaly" },
+  { id: "march-of-sorrow", label: "March of Sorrow" },
   { id: "use-your-enemies", label: "Use Your Enemies" },
   { id: "the-last-blood-raven", label: "The Last Blood Raven" },
   { id: "the-price-of-victory", label: "The Price of Victory" },
@@ -109,7 +115,7 @@ const jsonLd = {
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-12-01",
-      dateModified: "2026-12-01",
+      dateModified: "2026-12-03",
       articleSection: "Dawn of War 4 Guides",
       about: [
         {
@@ -160,7 +166,7 @@ export default function Page() {
           gameHref={gameHref}
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="December 1, 2026"
+          updatedAt="December 3, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

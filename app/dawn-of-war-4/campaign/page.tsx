@@ -18,7 +18,7 @@ const articleTitle =
 const articleDescription =
   "Follow the story in order, revisit unlocked missions, choose a difficulty and understand the victory conditions of each mission type.";
 const jsonLdDescription =
-  "Choose the campaign order, explore branching missions, replay unlocked battles, manage difficulty and saves, win the six mission types and play two-player co-op.";
+  "Find the recommended campaign order, compare branching Ork and Space Marine missions, unlock and replay battles, choose difficulty, understand the six mission types and play two-player co-op.";
 
 const imageUrls = [
   `${siteUrl}/images/dawn-of-war-4/campaign-race-rules.webp`,
@@ -103,7 +103,7 @@ const jsonLd = {
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-12-01",
-      dateModified: "2026-12-01",
+      dateModified: "2026-12-03",
       articleSection: "Dawn of War 4 Guides",
       about: [
         {
@@ -154,7 +154,7 @@ export default function Page() {
           gameHref={gameHref}
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="December 1, 2026"
+          updatedAt="December 3, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

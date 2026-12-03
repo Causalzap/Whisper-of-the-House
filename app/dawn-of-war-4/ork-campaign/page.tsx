@@ -18,7 +18,7 @@ const articleTitle =
 const articleDescription =
   "Develop Guzcutta's Waaagh!, find the crashed Rok, compete against Gorgutz, recruit Mekboyz and tame the Squigosaur.";
 const jsonLdDescription =
-  "Follow Guzcutta's route through Too Many Bosses, Da Race, A Dreadful Union, Shiny Gubbinz, Da Alpha Squig, Rainin' Loot and the final confrontation with Gorgutz.";
+  "Follow Guzcutta's campaign, recruit Mekboyz, tame the Squigosaur, collect Scrap in Rainin' Loot, capture rival Ork bases, build Gorkanauts and defeat Gorgutz.";
 
 const imageUrls = [
   `${siteUrl}/images/dawn-of-war-4/da-beastboss-waaagh-banners-complete.webp`,
@@ -27,9 +27,12 @@ const imageUrls = [
   `${siteUrl}/images/dawn-of-war-4/ork-campaign-scrap-deff-dreads.webp`,
   `${siteUrl}/images/dawn-of-war-4/ork-campaign-mega-armour-unlock.webp`,
   `${siteUrl}/images/dawn-of-war-4/ork-campaign-squigosaur-camps.webp`,
+  `${siteUrl}/images/dawn-of-war-4/ork-campaign-squigosaur-final-objective.webp`,
   `${siteUrl}/images/dawn-of-war-4/ork-campaign-squigosaur-unlock.webp`,
   `${siteUrl}/images/dawn-of-war-4/ork-campaign-maelstrom-objectives.webp`,
+  `${siteUrl}/images/dawn-of-war-4/ork-campaign-gorkanaut-base-capture.webp`,
   `${siteUrl}/images/dawn-of-war-4/ork-campaign-gorkanaut-unlock.webp`,
+  `${siteUrl}/images/dawn-of-war-4/ork-campaign-gorkanaut-production.webp`,
   `${siteUrl}/images/dawn-of-war-4/ork-campaign-gorgutz-final-assault.webp`,
 ];
 
@@ -106,7 +109,7 @@ const jsonLd = {
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-12-01",
-      dateModified: "2026-12-01",
+      dateModified: "2026-12-03",
       articleSection: "Dawn of War 4 Guides",
       about: [
         {
@@ -157,7 +160,7 @@ export default function Page() {
           gameHref={gameHref}
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="December 1, 2026"
+          updatedAt="December 3, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

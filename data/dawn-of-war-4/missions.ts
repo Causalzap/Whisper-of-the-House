@@ -1,7 +1,7 @@
 /**
  * Dawn of War IV — scoped campaign and mission index.
  * Baseline: Advance Access, 2026-12-01.
- * Data revision: V1.2 — Guzcutta and Space Marine objectives.
+ * Data revision: V1.3 — Ork capture and construction facts, alternate Space Marine missions (2026-12-03).
  *
  * Internal references:
  * - Supplied campaign materials and game UI.
@@ -452,7 +452,7 @@ export const dawnOfWar4Missions:
     ],
 
     reviewNote:
-      "Mission name from launch campaign index. Gameplay UI confirms the primary Squigosaur objective and four Beast Snagga camps as a secondary objective. Dialogue confirms the retreat mechanism and successful acquisition. The camps are not established as mandatory for victory.",
+      "Mission name from launch campaign index. Gameplay UI confirms Defeat the Squigosaur as the primary objective and four Beast Snagga camps as a secondary objective. The primary objective completes with the camp counter at 3/4 in the supplied run. Dialogue confirms retreat to camps and successful taming. Four camps are not required for primary completion; exact minimum camp count, retreat and recovery thresholds, and final-fight reset rules remain unconfirmed.",
   },
   {
     id: "da-hills",
@@ -487,6 +487,9 @@ export const dawnOfWar4Missions:
     name: "Huntin’ Humies",
     campaignId: "orks",
     reviewStatus: "reported",
+
+    reviewNote:
+      "The campaign story compilation describes intercepting retreating human forces, using recovered scrap to build defenses, and obtaining scrap for the warband. Exact objective UI, mission type and availability are unconfirmed; the edited chapter sequence is not a dependency graph.",
   },
   {
     id: "gorkanauts-for-lootin",
@@ -494,10 +497,17 @@ export const dawnOfWar4Missions:
     campaignId: "orks",
     guideHref:
       "/dawn-of-war-4/ork-campaign#gorkanauts-for-lootin",
-    reviewStatus: "reported",
+    reviewStatus: "cross-checked",
+
+    knownObjectives: [
+      objective(
+        "capture-either-enemy-base",
+        "Capture either enemy base",
+      ),
+    ],
 
     reviewNote:
-      "Dialogue confirms a completed Gorkanaut is presented to Guzcutta. Permanent production unlocks have not been established.",
+      "Loading UI confirms the mission name. Gameplay UI confirms Capture either enemy base as a primary objective, with Beast Snagga Hut and Scrap 'Eap capture notifications and new units available. Dialogue supports receiving a completed Gorkanaut after the first base and proceeding to the other base. The Gretchin Build Menu shows Gorkanaut (Super-Heavy Walker) costing 1000 Requisition and 120 Power in this mission. Exact second objective wording, three-unit secondary target, and permanent production unlock conditions remain unconfirmed.",
   },
   {
     id: "rok-hunt",
@@ -734,18 +744,19 @@ export const dawnOfWar4Missions:
     name: "Cold Front",
     campaignId: "space-marines",
     missionType: "Maelstrom",
-    reviewStatus: "reported",
+    guideHref:
+      "/dawn-of-war-4/space-marine-campaign#cold-front",
+    reviewStatus: "cross-checked",
 
     knownObjectives: [
       objective(
         "destroy-trans-dimensional-caches",
         "Destroy Trans-dimensional Caches before the Necrons reach their collection target",
-        10,
       ),
     ],
 
     reviewNote:
-      "Launch campaign guide reports a race to destroy ten Trans-dimensional Caches before the Necrons collect ten. Exact objective wording and difficulty-dependent conditions have not been checked against gameplay UI.",
+      "Mission selection UI confirms Cold Front and Maelstrom. Gameplay tutorial and battle dialogue support the cache race and a subsequent assault on the Necron edifice. The launch guide reports a target of ten caches for each side, but the exact counts and later objective wording have not been independently checked against gameplay UI. No fixed cache target is stored.",
   },
   {
     id: "frozen-dominion",
@@ -754,7 +765,7 @@ export const dawnOfWar4Missions:
     missionType: "Domination",
     guideHref:
       "/dawn-of-war-4/space-marine-campaign#frozen-dominion",
-    reviewStatus: "reported",
+    reviewStatus: "cross-checked",
 
     knownObjectives: [
       objective(
@@ -768,7 +779,7 @@ export const dawnOfWar4Missions:
     ],
 
     reviewNote:
-      "Gameplay UI confirms the strategic location objective and its completion. Dialogue and launch guides support the subsequent solar harvester objective. The separate Badge challenge for destroying the harvester before reinforcements arrive belongs to achievements.ts.",
+      "Mission selection UI confirms Frozen Dominion and Domination. Gameplay UI confirms the strategic location objective and its completion. Dialogue and launch guides support the subsequent solar harvester objective. The separate Badge challenge for destroying the harvester before reinforcements arrive belongs to achievements.ts. Cold Front and Frozen Dominion were shown at the same campaign stage; strict exclusion and cross-route dependencies remain unconfirmed.",
   },
   {
     id: "encirclement",
@@ -794,6 +805,8 @@ export const dawnOfWar4Missions:
     name: "Tundra Raid",
     campaignId: "space-marines",
     missionType: "Annihilation",
+    guideHref:
+      "/dawn-of-war-4/space-marine-campaign#tundra-raid",
     reviewStatus: "reported",
 
     knownObjectives: [
@@ -808,7 +821,7 @@ export const dawnOfWar4Missions:
     ],
 
     reviewNote:
-      "Objectives reported by the launch campaign guide. The no-additional-infantry challenge is a Badge condition rather than an established normal victory requirement.",
+      "The supplied alternate campaign run identifies Tundra Raid at completion and supports eliminating the Ork base before attacking the Necron edifice. The objective labels and Annihilation classification come from the launch campaign guide and have not been independently checked against mission UI. The observed order is not established as mandatory. The no-additional-infantry challenge is a separate Badge condition.",
   },
   {
     id: "anomaly",
@@ -834,21 +847,29 @@ export const dawnOfWar4Missions:
     name: "March of Sorrow",
     campaignId: "space-marines",
     missionType: "Gauntlet",
-    reviewStatus: "reported",
+    guideHref:
+      "/dawn-of-war-4/space-marine-campaign#march-of-sorrow",
+    reviewStatus: "cross-checked",
 
     knownObjectives: [
       objective(
         "cyrus-survival",
-        "Keep Cyrus alive",
+        "Cyrus must survive",
       ),
       objective(
         "escape-anomaly-zone",
-        "Escape the anomaly zone",
+        "Exit the anomaly zone",
+        1,
+      ),
+      objective(
+        "escape-patrolling-orks",
+        "Escape the patrolling Orks",
+        1,
       ),
     ],
 
     reviewNote:
-      "Mission and objectives reported by launch campaign indexes. Exact objective wording, encounter sequence and survival conditions have not been independently checked.",
+      "Mission selection and Victory UI confirm March of Sorrow, Gauntlet, and the three primary objectives. The 100/100 survival display does not establish a fixed health requirement. Gameplay shows limited reinforcement resources and no normal build menu, with a late Ork pursuit objective. The observed route proceeds from Anomaly to March of Sorrow and then The Last Blood Raven; this is not a proven exclusive or mandatory dependency.",
   },
   {
     id: "use-your-enemies",

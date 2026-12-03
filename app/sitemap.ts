@@ -1376,11 +1376,11 @@ const lastModifiedByPath: Partial<Record<SitemapPath, string>> = {
   '/hela-of-mice-and-magic/achievements': '2026-12-02',
 
   '/dawn-of-war-4': '2026-12-01',
-  '/dawn-of-war-4/campaign': '2026-12-01',
+  '/dawn-of-war-4/campaign': '2026-12-03',
   '/dawn-of-war-4/prologue': '2026-12-01',
   '/dawn-of-war-4/da-beastboss': '2026-12-01',
-  '/dawn-of-war-4/ork-campaign': '2026-12-01',
-  '/dawn-of-war-4/space-marine-campaign': '2026-12-01',
+  '/dawn-of-war-4/ork-campaign': '2026-12-03',
+  '/dawn-of-war-4/space-marine-campaign': '2026-12-03',
   '/dawn-of-war-4/last-stand': '2026-12-01',
   '/dawn-of-war-4/achievements': '2026-12-01',
 
