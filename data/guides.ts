@@ -130,6 +130,255 @@ export type GuideCluster = HomeImageFields & {
 };
 
 export const guideClusters: GuideCluster[] = [
+
+  {
+    title: "Quadrillion Carrots",
+    game: "Quadrillion Carrots",
+    href: "/quadrillion-carrots",
+    slug: "quadrillion-carrots",
+    kind: "game",
+    status: "active",
+    accent: "emerald",
+    archiveCategory: "Strategy, simulation, puzzle & discovery",
+
+    label:
+      "Walkthrough, Upgrades, Robots, Secrets & 32 Achievements",
+
+    eyebrow:
+      "First-Person Incremental Farming, Automation & Exploration",
+
+    hubStatus:
+      "Region Progression + Tools & Carrot Souls + 3 Robot Types + Hidden Pass + Barn Safe + 10 Figurines + 32 Achievements",
+
+    description:
+      "Harvest carrots, unlock new regions, choose equipment upgrades, automate collection and sales with robots, solve hidden puzzles, activate the portal, and reach The Great Gate.",
+
+    coverage: [
+      "Progression from the first 200 carrots in Skylight Field through Terraced Hills, The Clearing, Leaping Heights, The Maze, the Cave and The Great Gate",
+
+      "Field completion rewards, key unlocks, sales points, Local and Global Bonuses, Hidden Pass income bonus, missing carrots and Replant Lost Carrots",
+
+      "Equipment prices and upgrade priorities for the Pitchfork, Rake, Carrot Vacuum, Grenade Launcher, Beacon, Air Strike and Boomerang",
+
+      "Character upgrades, Automatic Boxing, Carrot Vision, Carrot Souls, Harvest Wave, Carrot Stream, Turbo Motor, Cluster Bombs, Instant Call, Cleanup Crew and Boomerang Barrage",
+
+      "Automation with Pluckers, Collectors and Haulers, robot repair costs, upgrade priorities, Propellers, Beacon upgrades, Instant Call and harvesting bottlenecks",
+
+      "Barn safe symbol combination, Hidden Pass, Mandrake capture, Ancient Stone activation, Mining Elevator, the giant carrot, Portal and final gate mechanisms",
+
+      "All ten carrot figurines with screenshots and location clues, including the Knight, King, Wizard, Astronaut and Ninja, plus tips for hitting Targets",
+
+      "All 32 Steam achievements with an interactive checklist, Carrot Dunk, Root Neutralized, hidden equipment, regional clearance, full upgrades and New Game Plus",
+    ],
+
+    image:
+      "/images/quadrillion-carrots/quadrillion-carrots-boomerang-location.webp",
+    imageFit: "cover",
+    imagePosition: "center",
+    imagePadding: false,
+
+    home: {
+      featuredHub: true,
+      featuredHubSpotlight: true,
+      featuredHubOrder: 99,
+      footerFeatured: true,
+    },
+
+    pages: [
+      {
+        title:
+          "Quadrillion Carrots Walkthrough & Guide",
+
+        href: "/quadrillion-carrots",
+        type: "Guide Hub",
+
+        description:
+          "Sell your first 200 carrots, unlock farming regions, collect keys, improve harvesting efficiency, activate the portal and reach The Great Gate.",
+
+        image:
+          "/images/quadrillion-carrots/quadrillion-carrots-starting-field.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          spotlightMeta:
+            "Skylight Field, region progression, keys, field bonuses, Hidden Pass, Ancient Stones, Portal, The Great Gate and New Game Plus",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 1,
+        },
+      },
+
+      {
+        title:
+          "Quadrillion Carrots Best Tools & Upgrades",
+
+        href: "/quadrillion-carrots/upgrades",
+        type: "Systems",
+
+        description:
+          "Compare equipment prices, choose useful character upgrades, unlock Turbo Motor and Automatic Boxing, and decide how to spend Carrot Souls.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/quadrillion-carrots/quadrillion-carrots-barn-tools.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 606,
+
+          spotlightMeta:
+            "Pitchfork, Rake, Carrot Vacuum, Grenade Launcher, Air Strike, Boomerang, Carrot Souls, Turbo Motor and Automatic Boxing",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 2,
+        },
+      },
+
+      {
+        title:
+          "Quadrillion Carrots Automation & Robots Guide",
+
+        href: "/quadrillion-carrots/automation",
+        type: "Systems",
+
+        description:
+          "Repair Pluckers, Collectors and Haulers, improve harvesting efficiency, install Propellers, upgrade the Beacon and move robots between fields.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/quadrillion-carrots/quadrillion-carrots-plucker-robot.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 607,
+
+          spotlightMeta:
+            "Plucker, Collector, Hauler, robot repair costs, upgrade priorities, Propellers, Beacon, Instant Call and automation bottlenecks",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 3,
+        },
+      },
+
+      {
+        title:
+          "Quadrillion Carrots Secrets & Puzzle Solutions",
+
+        href: "/quadrillion-carrots/secrets",
+        type: "Puzzle Help",
+
+        description:
+          "Solve the barn safe, discover Hidden Pass, catch Mandrakes, activate Ancient Stones, free the Mining Elevator and open the final gate.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/quadrillion-carrots/quadrillion-carrots-portal-open.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 608,
+
+          spotlightMeta:
+            "Barn safe code, Air Strike, Hidden Pass, Mandrakes, Ancient Stones, Carrot Souls, Mining Elevator, Boomerang, Portal and chained orbs",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 4,
+        },
+      },
+
+      {
+        title:
+          "Quadrillion Carrots Collectible Locations",
+
+        href: "/quadrillion-carrots/collectibles",
+        type: "Collectibles",
+
+        description:
+          "Identify all ten carrot figurines using screenshots and location clues, find overlooked collectibles, and learn how to hit distant Targets.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/quadrillion-carrots/quadrillion-carrots-astronaut-figurine.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 609,
+
+          spotlightMeta:
+            "10 carrot figurines, Goggles, Chef, Cowboy, Pirate, Detective, Knight, King, Wizard, Astronaut, Ninja, missing 9/10 and Targets",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 5,
+        },
+      },
+
+      {
+        title:
+          "Quadrillion Carrots Achievements Guide",
+
+        href: "/quadrillion-carrots/achievements",
+        type: "Achievements",
+
+        description:
+          "Track all 32 Steam achievements, complete special actions, sell every carrot, collect hidden tools and figurines, and finish the remaining upgrades.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/quadrillion-carrots/quadrillion-carrots-angry-robot.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 610,
+
+          spotlightMeta:
+            "32 Steam achievements, interactive checklist, Carrot Dunk, Root Neutralized, Iron Perfection, Gone with the Carrots, Weapons of Mass Digging and New Game Plus",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 6,
+        },
+      },
+    ],
+  },
+
   {
     title: "Barotrauma Home & Harbor",
     game: "Barotrauma Home & Harbor",

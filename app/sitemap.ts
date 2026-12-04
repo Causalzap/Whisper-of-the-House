@@ -1347,6 +1347,13 @@ const paths = [
 '/barotrauma-home-and-harbor/outpost-economy',
 '/barotrauma-home-and-harbor/research-tree',
 '/barotrauma-home-and-harbor/descendants',
+   
+'/quadrillion-carrots',
+'/quadrillion-carrots/upgrades',
+'/quadrillion-carrots/automation',
+'/quadrillion-carrots/secrets',
+'/quadrillion-carrots/collectibles',
+'/quadrillion-carrots/achievements',
      
 ] as const;
 
@@ -1355,6 +1362,13 @@ type SitemapPath = (typeof paths)[number];
 // Add a date only after a page receives a meaningful content update.
 // Do not use new Date() here: that would mark every deployment as a page update.
 const lastModifiedByPath: Partial<Record<SitemapPath, string>> = {
+  '/quadrillion-carrots': '2026-12-04',
+  '/quadrillion-carrots/upgrades': '2026-12-04',
+  '/quadrillion-carrots/automation': '2026-12-04',
+  '/quadrillion-carrots/secrets': '2026-12-04',
+  '/quadrillion-carrots/collectibles': '2026-12-04',
+  '/quadrillion-carrots/achievements': '2026-12-04',
+  
 '/barotrauma-home-and-harbor': '2026-12-03',
 '/barotrauma-home-and-harbor/outpost': '2026-12-03',
 '/barotrauma-home-and-harbor/outpost-economy': '2026-12-03',

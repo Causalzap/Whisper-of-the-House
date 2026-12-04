@@ -1,0 +1,555 @@
+
+import Link from "next/link";
+import Image from "next/image";
+import GuideTable from "@/components/GuideTable";
+import GuideQuickAnswer from "@/components/guides/GuideQuickAnswer";
+
+export const robotColumns = [
+  { key: "robot", label: "Robot" },
+  { key: "cost", label: "Early Repair Cost" },
+  { key: "role", label: "Job" },
+  { key: "requirement", label: "What It Needs" },
+];
+
+export const robotRows = [
+  {
+    robot: "Plucker",
+    cost: "450 coins",
+    role: "Pulls carrots out of the ground",
+    requirement: "Carrots that are still planted",
+  },
+  {
+    robot: "Collector",
+    cost: "450 coins",
+    role: "Collects loose carrots and packs them into boxes",
+    requirement: "Carrots uprooted by you or a Plucker",
+  },
+  {
+    robot: "Hauler",
+    cost: "1,000 coins",
+    role: "Carries carrot boxes to sales points",
+    requirement: "Carrot boxes and an accessible sales point",
+  },
+];
+
+export const robotUpgradeColumns = [
+  { key: "robot", label: "Robot" },
+  { key: "upgrade", label: "Upgrade" },
+  { key: "benefit", label: "Benefit" },
+];
+
+export const robotUpgradeRows = [
+  {
+    robot: "Plucker",
+    upgrade: "Pull Power",
+    benefit: "Uproots carrots more easily",
+  },
+  {
+    robot: "Plucker",
+    upgrade: "Amount Pulled",
+    benefit: "Pulls more carrots at once",
+  },
+  {
+    robot: "Plucker",
+    upgrade: "Pull Speed",
+    benefit: "Pulls carrots more frequently",
+  },
+  {
+    robot: "Plucker",
+    upgrade: "Move Speed",
+    benefit: "Moves between planted carrots faster",
+  },
+  {
+    robot: "Plucker",
+    upgrade: "Capacity",
+    benefit: "Covers more harvesting work before unloading",
+  },
+  {
+    robot: "Collector",
+    upgrade: "Move Speed",
+    benefit: "Reaches loose carrots faster",
+  },
+  {
+    robot: "Collector",
+    upgrade: "Capacity",
+    benefit: "Produces larger carrot boxes",
+  },
+  {
+    robot: "Collector",
+    upgrade: "Collect Speed",
+    benefit: "Picks up more carrots at once",
+  },
+  {
+  robot: "Hauler",
+  upgrade: "Move Speed",
+  benefit: "Travels between boxes and sales points faster. The first upgrade costs 125 coins and increases speed from 1.5 to 2 m/s.",
+},
+  {
+    robot: "Hauler",
+    upgrade: "Loading Speed",
+    benefit: "Loads boxes more quickly",
+  },
+  {
+    robot: "Hauler",
+    upgrade: "Capacity",
+    benefit: "Transports more boxes per trip",
+  },
+];
+
+export const beaconColumns = [
+  { key: "upgrade", label: "Upgrade" },
+  { key: "effect", label: "Effect" },
+  { key: "priority", label: "When It Helps" },
+];
+
+export const beaconRows = [
+  {
+    upgrade: "Number of Robots",
+    effect: "Starts at 2 robots. The first upgrade increases this to 3 and costs 95 coins. There are 8 upgrade levels.",
+    priority: "You have more robots than the beacon can currently summon",
+  },
+  {
+    upgrade: "Arrival Speed",
+    effect: "The first upgrade increases arrival speed from 6 to 6.5 m/s for 145 coins. There are 6 upgrade levels.",
+    priority: "Robots take too long to reach new fields",
+  },
+  {
+    upgrade: "Work Speed",
+    effect: "The first upgrade gives nearby Collectors +1 pickup count, Pluckers +1 pull count and Haulers +0.5 m/s movement speed. It costs 435 coins and has 5 upgrade levels.",
+    priority: "Several robots are working near the beacon",
+  },
+  {
+    upgrade: "Instant Call",
+    effect: "Teleports all active robots to the beacon. Requires all regular Beacon upgrades and 2 Carrot Souls.",
+    priority: "Moving robots between distant or underground areas",
+  },
+];
+
+export const bottleneckColumns = [
+  { key: "symptom", label: "What You See" },
+  { key: "bottleneck", label: "Bottleneck" },
+  { key: "action", label: "What to Do" },
+];
+
+export const bottleneckRows = [
+  {
+    symptom: "Most carrots are still planted",
+    bottleneck: "Uprooting",
+    action: "Improve Pluckers or help with the Pitchfork or Grenade Launcher",
+  },
+  {
+    symptom: "Loose carrots cover the ground",
+    bottleneck: "Collection",
+    action: "Improve Collector speed, capacity or numbers",
+  },
+  {
+    symptom: "Carrot boxes are piling up",
+    bottleneck: "Transportation",
+    action: "Improve Hauler capacity and loading speed",
+  },
+  {
+    symptom: "Robots spend too much time travelling",
+    bottleneck: "Distance",
+    action: "Unlock a nearby sales point or reposition the robots",
+  },
+  {
+    symptom: "Robots cannot reach the current field",
+    bottleneck: "Access",
+    action: "Carry them manually or use Instant Call",
+  },
+  {
+    symptom: "The field looks empty but its counter is unfinished",
+    bottleneck: "Unsold carrots",
+    action: "Check your inventory, remaining boxes and Collector cargo",
+  },
+];
+
+In Quadrillion Carrots, automated harvesting depends on three separate jobs: uprooting carrots, collecting them and delivering boxes to sales points.
+
+<GuideQuickAnswer title="Quick Answer">
+Buy the Pitchfork for 333 coins and repair a Collector for 450 coins. Add a Plucker and a Hauler when you want harvesting and sales to continue without your direct involvement.
+</GuideQuickAnswer>
+
+<h2 id="robot-types">Robot Types and Repair Costs</h2>
+
+Robots are scattered around the world in an inactive state. Approach one and pay its repair cost to put it back to work.
+
+There are three robot types, each responsible for a different part of harvesting.
+
+<GuideTable
+  columns={robotColumns}
+  rows={robotRows}
+/>
+
+These are early repair prices, not fixed prices for every robot. Later areas contain additional robots that can cost considerably more.
+
+For example, the Plucker and Collector inside the Maze each cost 1,000 coins. A Collector found in the Cave costs 3,000 coins.
+
+Robots can work alongside your own equipment, and you can repair multiple robots of the same type as you explore more regions.
+
+<h3 id="plucker">Plucker</h3>
+
+The Plucker removes carrots from the ground. It does not replace a Collector or a Hauler.
+
+<figure className="my-8">
+  <Image
+    src="/images/quadrillion-carrots/quadrillion-carrots-plucker-robot.webp"
+    alt="Repaired Plucker robot working in a carrot field"
+    width={1280}
+    height={720}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Place Pluckers in fields that still contain planted carrots.
+  </figcaption>
+</figure>
+
+A Plucker is useful when you want harvesting to continue while you explore, purchase upgrades or work in another part of the field.
+
+Its early harvesting speed can be much lower than that of a player using an upgraded Pitchfork. Do not expect a single unupgraded Plucker to clear a large field quickly.
+
+<h3 id="collector">Collector</h3>
+
+The Collector gathers carrots that have already been removed from the ground. It stores them internally and produces carrot boxes that can be sold.
+
+<figure className="my-8">
+  <Image
+    src="/images/quadrillion-carrots/quadrillion-carrots-collector-robot.webp"
+    alt="Collector robot gathering uprooted carrots and producing carrot boxes"
+    width={1280}
+    height={720}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Collectors handle loose carrots while you continue harvesting.
+  </figcaption>
+</figure>
+
+The Collector works particularly well with the Pitchfork. Instead of stopping after every patch to pick up loose carrots, you can continue digging while it follows the available harvest.
+
+When you repair a Collector before obtaining a Plucker, you will still need to uproot carrots yourself.
+
+Increasing Collector capacity makes each completed box contain more carrots. This also reduces the number of boxes your Haulers need to transport.
+
+<h3 id="hauler">Hauler</h3>
+
+The Hauler moves completed carrot boxes to sales points and sells their contents.
+
+<figure className="my-8">
+  <Image
+    src="/images/quadrillion-carrots/quadrillion-carrots-hauler-robot.webp"
+    alt="Hauler robot beside a carrot box in a harvested field"
+    width={1280}
+    height={720}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Haulers handle box deliveries, allowing the other robots to keep harvesting.
+  </figcaption>
+</figure>
+
+You do not need a Hauler immediately after repairing your first Collector. Carrying a few boxes to a nearby sales point is relatively easy.
+
+Once multiple Collectors begin producing boxes, or the nearest sales point is farther away, a Hauler becomes much more valuable.
+
+A Hauler has nothing to transport until a Collector or the player's Automatic Boxing upgrade produces a box.
+
+<h2 id="first-automation">How to Automate Your First Field</h2>
+
+The easiest way to begin automation is to let the robots handle collection before trying to replace your own harvesting work entirely.
+
+After reaching the barn, enter one of the available farming regions and locate a broken Collector.
+
+1. Purchase the Pitchfork for 333 coins.
+2. Save 450 coins to repair an early Collector.
+3. Unlock a convenient sales point.
+4. Use the Pitchfork to dig up carrots in a concentrated area.
+5. Let the Collector gather the loose carrots.
+6. Carry its completed boxes to the sales point.
+
+This setup removes much of the repetitive collection work without requiring a large initial investment.
+
+Clear adjacent rows instead of jumping between distant patches. Keeping loose carrots close together gives the Collector less travelling to do.
+
+Once you have enough money, repair a Plucker and a Hauler. The Plucker supplies loose carrots, the Collector packages them, and the Hauler completes the sale.
+
+All three stages can then operate while you focus on clearing another field or exploring.
+
+You can still harvest much faster by helping the robots with an upgraded tool. Full automation does not mean that standing idle is always the fastest way to finish a region.
+
+<h2 id="robot-upgrades">Best Robot Upgrades</h2>
+
+Press Tab and open the Robots upgrade menu. The upgrades are grouped into Plucker, Collector and Hauler categories. Choose the category responsible for the slowest part of your harvest.
+
+<figure className="my-8">
+  <Image
+    src="/images/quadrillion-carrots/quadrillion-carrots-robot-upgrades.webp"
+    alt="Robots upgrade menu showing Collector, Plucker and Hauler upgrades"
+    width={947}
+    height={465}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    The Robots menu has separate upgrade categories for all three robot types.
+  </figcaption>
+</figure>
+
+<GuideTable
+  columns={robotUpgradeColumns}
+  rows={robotUpgradeRows}
+/>
+
+<h3 id="collector-upgrade-priority">Start with the Collector</h3>
+
+When you are still actively digging with the Pitchfork, the Collector often deserves more investment than the Plucker.
+
+If the Collector can already pick up carrots as quickly as you uproot them, increasing its capacity allows it to produce larger boxes. This reduces the time spent carrying them to a sales point.
+
+If loose carrots begin accumulating, improve Collect Speed and Move Speed instead. A larger box does not solve a collection bottleneck if the robot cannot fill it quickly enough.
+
+As your harvesting output increases, repairing another Collector can also be worthwhile.
+
+<h3 id="plucker-upgrade-priority">When to Upgrade Pluckers</h3>
+
+Plucker upgrades become more useful when you intend to leave robots working independently.
+
+Improve Pull Power when carrots take several attempts to uproot. Amount Pulled and Pull Speed help once the robot is spending most of its time harvesting dense patches.
+
+If you are clearing a field yourself with the Grenade Launcher, the Pluckers may have relatively little work remaining. In that situation, investing in them produces less immediate benefit than improving the robots responsible for collecting and selling.
+
+<h3 id="hauler-upgrade-priority">Larger Boxes or More Haulers?</h3>
+
+Improving Collector capacity can help your Haulers without upgrading the Haulers themselves.
+
+For example, increasing the size of a carrot box from 200 to 400 doubles the number of carrots delivered by a single-box trip. A Hauler carrying the same number of boxes can therefore sell more carrots without making additional journeys.
+
+Later Collector capacity upgrades can produce boxes containing 1,000 carrots.
+
+Hauler capacity and loading speed become especially valuable once several large boxes are waiting to be delivered.
+
+Do not purchase additional Haulers simply because more are available. If your current Haulers are regularly waiting for boxes, improve the harvesting or collection stage first.
+
+<h2 id="automation-bottlenecks">Find the Slowest Part of Your Automation</h2>
+
+Look at the field before opening the upgrade menu. The position of the remaining carrots tells you which part of the production chain needs attention.
+
+<GuideTable
+  columns={bottleneckColumns}
+  rows={bottleneckRows}
+/>
+
+<h2 id="move-robots">How to Move Robots Between Fields</h2>
+
+Robots do not have to remain where you originally repaired them.
+
+Approach a working robot and hold the Carry interaction to pick it up. Take it to the next field and place it on accessible ground. If you see "Can't drop here", move to another spot before placing it.
+
+<figure className="my-8">
+  <Image
+    src="/images/quadrillion-carrots/quadrillion-carrots-collector-robot.webp"
+    alt="Collector robot displaying the hold-to-carry interaction"
+    width={713}
+    height={499}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Hold the Carry interaction to move a robot between fields.
+  </figcaption>
+</figure>
+
+This is useful when a robot:
+
+- Continues working in a distant field that you no longer want to prioritize.
+- Cannot find a path to a newly accessible area.
+- Remains above ground while you are harvesting inside the Cave.
+- Takes a long route around terrain or structures.
+
+Move only the robots needed for the current task. A Collector is useful after you have uprooted carrots, while a Hauler needs boxes to transport.
+
+If you are taking an entire workforce into a new region, unlock its sales points before expecting the Haulers to begin delivering boxes there.
+
+You can move robots manually throughout the game, but doing so becomes increasingly inconvenient as their numbers grow. The Beacon provides a better solution.
+
+<h2 id="propellers">How to Get and Use Propellers</h2>
+
+Some fields reward you with a Propeller instead of a permanent percentage bonus.
+
+Check the map for fields marked with a Propeller reward. Sell all the carrots belonging to that field to unlock the reward container.
+
+When the game displays **Propeller Available**, return to the container and collect it.
+
+<figure className="my-8">
+  <Image
+    src="/images/quadrillion-carrots/quadrillion-carrots-collector-propeller.webp"
+    alt="Installing a Propeller on a Collector robot in Quadrillion Carrots"
+    width={1280}
+    height={720}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Install the Propeller on a Collector to give it flight capability.
+  </figcaption>
+</figure>
+
+Carry the Propeller to a Collector and use the installation interaction. The Collector can then fly instead of relying entirely on ground movement.
+
+Propellers are useful in areas with slopes, elevated fields and terrain that slows normal Collector movement.
+
+**Propellers can only be installed on Collectors.** Do not try to attach one to a Plucker or Hauler.
+
+A flying Collector is still responsible for collecting and packaging carrots. It does not gain the Hauler's ability to transport completed boxes to sales points.
+
+Flight also does not guarantee that the robot can reach every underground or isolated area. For major regional transitions, use manual transportation or Instant Call.
+
+<h2 id="beacon">Beacon and Instant Call</h2>
+
+The Beacon costs 5,000 coins at the barn.
+
+Unlike your harvesting tools, it is used to reposition robots and improve their work around a chosen location.
+
+Select the Beacon, move to the field you want to work on and place it using the action button.
+
+The standard Beacon summons 2 active robots at a time. Upgrade Number of Robots if you want more of your workforce to travel to its position.
+
+<figure className="my-8">
+  <Image
+    src="/images/quadrillion-carrots/quadrillion-carrots-beacon-upgrades.webp"
+    alt="Number of Robots upgrade increasing the Beacon's summon count from two to three"
+    width={1280}
+    height={720}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Upgrade the Beacon to summon more robots and improve their work near it.
+  </figcaption>
+</figure>
+
+<GuideTable
+  columns={beaconColumns}
+  rows={beaconRows}
+/>
+
+<figure className="my-8">
+  <Image
+    src="/images/quadrillion-carrots/quadrillion-carrots-beacon-work-speed.webp"
+    alt="Beacon Work Speed upgrade showing additional Collector pickup count, Plucker pull count and Hauler movement speed"
+    width={899}
+    height={506}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Work Speed provides additional bonuses to robots working near the beacon.
+  </figcaption>
+</figure>
+
+Place the Beacon close to the area where you are actively harvesting. Its Work Speed upgrade helps nearby robots, while its summoning upgrades reduce the time spent gathering your workforce.
+
+If the robots cannot physically reach the Beacon, increasing Arrival Speed alone will not necessarily solve the problem.
+
+<h3 id="instant-call">How to Unlock Instant Call</h3>
+
+Instant Call changes the Beacon from a travel destination into a teleportation tool.
+
+To unlock it:
+
+1. Purchase the Beacon for 5,000 coins.
+2. Max out Number of Robots (8 levels), Arrival Speed (6 levels) and Work Speed (5 levels).
+3. Obtain 2 Carrot Souls by capturing Mandrakes and activating Ancient Stones.
+4. Purchase Instant Call.
+
+<figure className="my-8">
+  <Image
+    src="/images/quadrillion-carrots/quadrillion-carrots-instant-call.webp"
+    alt="Instant Call upgrade requiring a fully upgraded Beacon and two Carrot Souls"
+    width={1280}
+    height={720}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Instant Call is particularly useful when relocating robots into the Cave.
+  </figcaption>
+</figure>
+
+Once unlocked, placing the Beacon teleports your active robots to its location.
+
+You can enter the Cave on your own, place the Beacon and bring your workforce underground without carrying each robot through the elevator separately.
+
+It also makes returning to the surface or moving between distant fields much easier.
+
+Instant Call is worth considering before spending all your Carrot Souls on harvesting abilities. The more robots you have, the more time you can save by moving them together.
+
+Compare its value with Turbo Motor and the other special abilities in the <Link href="/quadrillion-carrots/upgrades">tools and upgrades guide</Link>.
+
+<h2 id="automatic-boxing">Using Automatic Boxing with Haulers</h2>
+
+With <Link href="/quadrillion-carrots/upgrades#automatic-boxing">Automatic Boxing</Link>, the final Inventory upgrade costing 2,000 coins, you can produce carrot boxes without a Collector.
+
+Combine it with the Turbo Motor Vacuum to uproot, collect and package carrots while Haulers deliver your boxes. Assign Collectors to other patches where loose carrots still need to be gathered.
+
+<h2 id="robots-not-working">Robots Not Working or Getting Stuck</h2>
+
+A robot standing still does not necessarily mean something is broken. It may have completed its available task or be waiting for another robot to supply the next stage.
+
+<h3 id="collector-not-working">Collector Is Not Picking Up Carrots</h3>
+
+Check whether the carrots are still planted.
+
+A Collector cannot pull them out of the ground. Use a digging tool or place a Plucker nearby to provide loose carrots.
+
+If loose carrots are available but the Collector is working elsewhere, carry it into the current field or summon it with the Beacon.
+
+<h3 id="hauler-not-working">Hauler Is Not Selling Boxes</h3>
+
+Check that a carrot box is available and that there is an unlocked sales point the robot can reach.
+
+If the Hauler is travelling to a distant sales point, unlock a closer one where possible.
+
+Some fields are separated by terrain that makes transportation slow. Moving the robots or using the Beacon can help them begin working in a more convenient location.
+
+<h3 id="robots-in-maze">Robots Keep Getting Lost in the Maze</h3>
+
+The Maze is more difficult for robots to navigate than an open field.
+
+You may notice robots travelling around walls, leaving the maze or repeatedly moving between different passages instead of finishing a nearby patch.
+
+If this happens, move some of your workforce to the surrounding open fields and clear the maze passages yourself.
+
+A Grenade Launcher helps with uprooting, while a Vacuum makes it easier to collect the carrots without relying on robots to navigate every passage.
+
+You can return any remaining boxes manually if the Haulers are taking too long.
+
+<h3 id="robots-in-cave">Robots Will Not Enter the Cave</h3>
+
+Collectors with Propellers and ordinary ground robots can both have difficulty reaching underground areas.
+
+Before obtaining Instant Call, carry the robots you need into the Cave manually. A few Collectors and Haulers are enough if you are handling most of the uprooting yourself.
+
+After unlocking Instant Call, enter the Cave and place your Beacon to teleport the active robots underground.
+
+Make sure you also unlock an underground sales point so the Haulers have somewhere to deliver their boxes.
+
+<h3 id="remaining-carrots">Robots Are Idle but the Field Is Not Complete</h3>
+
+A field can look completely empty while its carrot counter still shows an unfinished amount.
+
+The remaining carrots may already be:
+
+- Inside your inventory.
+- Stored inside a Collector.
+- Packed into a box somewhere in the field.
+- Being transported by a Hauler.
+- Scattered outside the main harvesting area.
+
+A Collector may still hold a partial load even though there are no loose carrots nearby. Carry it to a sales point and sell its remaining contents.
+
+Check for boxes before assuming that individual carrots have disappeared. If several hundred carrots are missing from the counter, an unsold box is often worth looking for first.
+
+If neither your inventory nor the robots contain the remaining carrots, use <Link href="/quadrillion-carrots#missing-carrots">Carrot Vision or Replant Lost Carrots</Link> to recover the missing harvest.
+
+<h2 id="iron-perfection">Fully Upgrade All Robot Types</h2>
+
+The **Iron Perfection** achievement requires you to fully upgrade all robot types.
+
+Complete the Plucker, Collector and Hauler upgrade categories in the Robots menu. Repairing additional robots does not replace these upgrades.
+
+Track the remaining unlocks with the <Link href="/quadrillion-carrots/achievements">achievement checklist</Link>.
