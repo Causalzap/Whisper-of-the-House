@@ -62,7 +62,7 @@ export const questPriorityRows = [
 
 export const questGiverColumns = [
   { key: "giver", label: "Quest Giver" },
-  { key: "storyCount", label: "Story Quests Covered" },
+  { key: "storyCount", label: "One-Time Quests" },
   { key: "focus", label: "Main Questline Focus" },
   { key: "priority", label: "When to Prioritize" },
 ];
@@ -98,17 +98,17 @@ export const questGiverDetails = [
 export const questGiverRows = questGiverDetails.map((entry) => ({
   ...entry,
   storyCount: String(
-    hungerStoryQuests.filter(
-      (quest) => quest.questGiver === entry.giver
-    ).length
+    hungerOneTimeQuests.filter(
+  (quest) => quest.questGiver === entry.giver
+).length
   ),
 }));
 
 export const questChainColumns = [
-  { key: "order", label: "Sequence" },
+  { key: "order", label: "Quest Order" },
   { key: "quest", label: "Quest" },
   { key: "objective", label: "Main Objective" },
-  { key: "location", label: "Known Expedition Map" },
+  { key: "location", label: "Expedition Map / Search Area" },
   { key: "prerequisites", label: "Known Prerequisites" },
 ];
 
@@ -195,23 +195,23 @@ export const expeditionPlanningRows = [
   {
     map: "Sarlat Farm",
     objectives:
-      "Making Dough, Gunline Fort investigation, Garnier's Farmhouse, Chapel of Weeping Virgins, and early material collection.",
+      "Mapping the Front, A Gift for the Giver, Returning Home, Pushing Back the Shadows, A Walk in the Woods, and An Aristocratic Vice.",
     preparation:
-      "Check active collection quests and location objectives before departing.",
+      "Bring a Bronze Key for the farmhouse if needed. Collect Flour and check medical containers along your route.",
   },
   {
     map: "Jacques Bridge",
     objectives:
-      "The Gavroche Family, Remains of the Day, camp supplies, and later Jacques Folly objectives.",
+      "The Gavroche Family, Remains of the Day, Seeing Clearly, Sleeping Eye Mill, An Unusual Necklace, Call to the Fallen, and Eat the Messenger.",
     preparation:
-      "Check the correct destination, location requirements, and any necessary keys.",
+      "Check Chicken Coops, camp supplies, and medical containers. Bring a Jacques Folly Key only when your planned objectives require the dungeon.",
   },
   {
     map: "Sombre Forest",
     objectives:
-      "Along the Watchtowers, later investigations, military locations, and The Pit objectives.",
+      "Along the Watchtowers, A Sombre Revelation, Sweet Sylvette, and later objectives involving The Pit.",
     preparation:
-      "Plan a manageable route and allow enough time for extraction.",
+      "Collect Charcoal and Thick Branches while visiting active quest locations. Check the required dungeon access before entering.",
   },
 ];
 
@@ -220,6 +220,7 @@ export const repeatableQuestColumns = [
   { key: "giver", label: "Quest Giver" },
   { key: "frequency", label: "Frequency" },
   { key: "objective", label: "Main Objective" },
+  { key: "items", label: "Required Supplies" },
 ];
 
 export const repeatableQuestRows = hungerRepeatableQuests.map(
@@ -236,6 +237,25 @@ export const repeatableQuestRows = hungerRepeatableQuests.map(
       quest.status === "needs-review"
         ? "Check the current Quest Journal."
         : quest.objectives.join(" "),
+    items:
+      quest.status === "needs-review"
+        ? "Check current requirements"
+        : [
+            (quest.requiredItems ?? [])
+              .map((requirement) => {
+                const item = getHungerItem(requirement.itemId);
+
+                return `${requirement.quantity} × ${
+                  item?.name ?? "Unknown item"
+                }`;
+              })
+              .join(", "),
+            quest.itemRequirementsComplete === false
+              ? "Additional items may be required"
+              : "",
+          ]
+            .filter(Boolean)
+            .join("; ") || "—",
   })
 );
 
@@ -325,51 +345,13 @@ to complete every quest in a fixed sequence.
   rows={questPriorityRows}
 />
 
-### Start With A Warm Welcome
+### Which Early Quests Should You Combine?
 
-Speak to Eloise and complete her introductions at the Château.
+After completing A Warm Welcome, accept Still Alive from Louis and Making Dough from Eloise.
 
-<GuideImage
-  src="/images/hunger/hunger-a-warm-welcome-quest.webp"
-  alt="HUNGER Eloise offering the A Warm Welcome quest at the Chateau"
-  width={932}
-  height={680}
-  caption="Speak to Eloise and select A Warm Welcome to begin your progression."
-/>
+Collect 10 Flour and begin saving five Fresh Eggs for Gardon's Gambit. If Remains of the Day is active and you are departing for Jacques Bridge, you can also investigate Piro's Convoy during the same Expedition.
 
-Meet the required residents, then return to Eloise to finish the
-quest and unlock Expeditions.
-
-Once you can depart, check the other NPCs for available objectives
-before preparing your first loadout.
-
-### Complete Your First Successful Expedition
-
-Louis' Still Alive quest requires a successful extraction.
-
-Do not make your first Expedition unnecessarily complicated by trying
-to complete every available exploration objective.
-
-Returning alive allows you to finish this task while bringing back
-materials that may help with other early quests.
-
-### Unlock Professions Early
-
-Complete Making Dough to unlock gathering and crafting professions. This is an important early progression milestone because it allows you to develop trades while completing later Expeditions.
-
-### Work Toward the Cauldron
-
-Continue Eloise's progression after unlocking professions.
-
-Her later objectives introduce location investigations, supply
-collection, and a favor involving Mr Sweet before the final Cauldron
-progression milestone.
-
-Crossing The Threshold is an important target because its rewards
-include the Silver Pocket.
-
-You can progress Louis, Piro, Mr Sweet, and Reynauld alongside
-Eloise instead of leaving their available tasks untouched.
+Complete Making Dough to unlock [professions](/hunger/professions), then continue [Eloise's questline toward the Cauldron](/hunger/eloise-quests) while progressing the other residents' tasks.
 
 </section>
 
@@ -472,32 +454,63 @@ into investigations concerning his family.
   rows={louisQuestRows}
 />
 
-### Should You Prioritize Louis Alongside Eloise?
+### Where Can You Find Fresh Eggs for Gardon's Gambit?
 
-Yes, particularly when you are still developing your equipment supply
-and storage capacity.
+Collect five Fresh Eggs from Chicken Coops. The area around Piro's Convoy in Jacques Bridge is worth checking, especially if you are also completing Remains of the Day.
 
-Still Alive can be completed through your first successful
-Expedition, while Gardon's Gambit introduces a material collection
-requirement.
+### How Do You Complete A Friend In Need?
 
-Louis' later investigations become more location-specific, eventually
-including objectives associated with Jacques Folly.
+Speak to Eloise about Little Pierre, then return to Louis. Complete this conversation before preparing for A Gift for the Giver.
 
-Do not enter a dungeon solely because a later quest mentions it.
-Confirm that the corresponding objective is active and that you have
-the necessary access requirements.
+### Where Is the Red Ribbon for A Gift for the Giver?
 
-### What If You Cannot Find Louis' Next Quest?
+Travel to Garnier's Farmhouse in Sarlat Farm. Enter the farmhouse and follow the staircase upstairs to the bedroom.
 
-Check whether you have completed the current family investigation
-and submitted its objectives.
+Bring a Bronze Key for the locked farmhouse rooms. Keep a Gold Key available if you have one, and check the lock on the bedroom door before spending either key. Look for the Red Ribbon on the cabinet among the decorative objects and use the Take the Red Ribbon interaction.
 
-Several later quests involve clues, conversations, and visits to
-specific locations rather than simple material deliveries.
+Return to Louis with the ribbon. You can combine this visit with Mapping the Front if both quests are active.
 
-If the next task is unavailable, review the remaining objectives
-before spending another Expedition searching the same area.
+### How Do You Complete Child's Play?
+
+Bring Louis two Thick Branches. Search Kindling Piles in Sombre Forest while collecting Charcoal for Last Embers or visiting the watchtowers.
+
+### Where Is Louis' Family Home in Returning Home?
+
+Search Louis' family home in Sarlat Village. Look for the entrance near the wooden cart, enter the house, and follow the staircase down into the cellar.
+
+Inspect the crumpled letter in the lower room. Check that the investigation objective has updated before leaving.
+
+### How Do You Complete Sleeping Eye Mill?
+
+Travel to the watermill east of Jacques Bridge and investigate three clues:
+
+- Inspect the body.
+- Read the note.
+- Examine the banner.
+
+Do not leave after finding only one or two clues. Complete all three investigations and return to Louis.
+
+### Where Is the Locket in A Sombre Revelation?
+
+Follow the shoreline in Sombre Forest until you reach the Abandoned Boat near the rocky bank.
+
+Search both the boat and its immediate surroundings. You need Louis' Mother's Locket and Louis' Mother's Note.
+
+Finding the locket alone does not complete the investigation. Check both objectives before heading to extraction.
+
+### What Do You Need for The Last Prisoner?
+
+After speaking to Reynauld during The Black Swordsman, prepare for an Expedition into Jacques Folly.
+
+Bring a Jacques Folly Key and search the dungeon's prison cells for three objectives:
+
+- Louis' Father's Ring.
+- Louis' Sister's Handkerchief.
+- Louis' Father's Note.
+
+Finding the father's remains is only part of the investigation. Make sure you have completed all three recovery objectives before returning to Louis.
+
+For storage upgrades obtained through Louis' progression, see [how to expand your Stash](/hunger/items-to-keep#stash-expansion).
 
 </section>
 
@@ -513,16 +526,31 @@ more specific investigations and personal favors.
   rows={mrSweetQuestRows}
 />
 
-### Which Mr Sweet Quests Can You Prepare for Early?
+### How Do You Complete Sweet Lubrication and A Long Boy?
 
-Sweet Lubrication requires Tavern Wine and Thin Mead.
+Save three Tavern Wine and three Thin Mead for Sweet Lubrication. Search barrels and distilleries in settlements rather than consuming every drink you find.
 
-These items can look like ordinary consumables, so check your
-remaining quest requirements before using them.
+For A Long Boy, reserve one Longboy pistol. Check Reynauld's merchant stock before committing to another Expedition solely to find the weapon.
 
-A Long Boy requires the Longboy pistol. Check available merchants
-and your stored equipment before entering another Expedition solely
-to search for one.
+### Where Is Mr Sweet's Woodland Retreat?
+
+For A Walk in the Woods, search the woodland south of the Chapel of Weeping Virgins in Sarlat Farm.
+
+Follow the rocky woodland paths until you reach the camp identified as Mr Sweet's Woodland Residence. Approach the camp until the location objective updates.
+
+### Where Is the Necklace in An Unusual Necklace?
+
+Enter The Gentle Hand Inn on Jacques Bridge and search its bedroom areas.
+
+Look for the body hanging near a window and use the Search Corpse interaction to recover the Agarwood Necklace.
+
+Check both the location and necklace objectives before leaving the inn.
+
+### Where Is Bishop Marais' Diary in An Aristocratic Vice?
+
+Enter the Chapel of Weeping Virgins near Sarlat Village.
+
+Look along the wooden benches on the right side of the chapel. Find the diary and use the Examine the Diary interaction, then return to Mr Sweet.
 
 ### Is A Touch of Bribery Part of Mr Sweet's Main Questline?
 
@@ -534,7 +562,7 @@ progression.
   rows={briberyQuestRows}
 />
 
-This story quest is required for Down From Mount Sinai. Its availability is associated with Eloise's later progression rather than a simple continuation of Mr Sweet's numbered quest sequence.
+Complete Pushing Back the Shadows in Eloise's questline to progress toward A Touch of Bribery. Finishing this favor is required before Down From Mount Sinai becomes available.
 
 If it has not appeared, continue your unfinished Eloise objectives and return to Mr Sweet. See [where to find the three requested items](/hunger/eloise-quests#a-touch-of-bribery) once the quest becomes available.
 
@@ -553,33 +581,48 @@ samples, and specimens obtained from the Hunger.
   rows={piroQuestRows}
 />
 
-### Where Should You Start Piro's Questline?
+### Where Is Piro's Missing Convoy in Remains of the Day?
 
-Begin with Remains of the Day, which requires locating Piro's missing
-convoy on Jacques Bridge.
+Travel to Jacques Bridge and search south of Fort Sang Rouge, near the eastern side of High Fort Path.
 
-Jacques Bridge is the name of the Expedition region, not necessarily
-the exact position of the objective.
+Look for the woodland campsite containing tents, supply carts, and a campfire. Approach the site until Piro's Convoy appears and the discovery objective updates.
 
-Do not limit your search to the bridge structure itself. Read the
-quest description and investigate the relevant area of the region.
+### Where Is Piro's Lens in Seeing Clearly?
 
-### Do You Need to Find Piro's Lens for Seeing Clearly?
+Return to the area around Piro's Convoy. Search the cave beneath the cliffs east of the campsite, before reaching Overrun Rearguard.
 
-Check the current objectives of Seeing Clearly in your Quest Journal.
+Follow the lantern-lit passage into the cave and look for small piles of debris on the ground. Use the Search rat's nest interaction when it appears.
 
-If finding Piro's Lens is not listed as a separate requirement, follow the remaining investigation objectives instead of searching for an additional item.
+Recover Piro's Lens and check that both the cave investigation and lens objectives are complete before returning to Piro.
 
-### Should You Collect Research Materials Before Piro Requests Them?
+### What Items Do You Need for Under the Skin?
 
-Ordinary materials such as medical components and creature trophies
-can be useful for later Piro quests.
+Collect the following supplies:
 
-However, a field sample or a location-specific research objective
-may require an interaction during the appropriate Expedition.
+- 1 Sealed Bloodbag.
+- 5 Seamstress Needles.
+- 1 Silver Dish.
+- 1 Glass Vial.
 
-Collect ordinary materials when practical, but wait until the
-relevant quest is active before attempting a specific investigation.
+Search medical camps such as Camp Lazaret and Outskirts Quarantine Camp for medical supplies. Seamstress Needles can also be found when looting defeated Hunger.
+
+A Crude Bloodbag is not a substitute for the required Sealed Bloodbag.
+
+### Where Are the Three Springs in Testing the Waters?
+
+Collect one water sample from each Expedition map:
+
+- **Sombre Forest:** Search the area near Constantius Tower.
+- **Sarlat Farm:** Follow the river south of Sarlat Village and search along its eastern bank.
+- **Jacques Bridge:** Look east of Piro's Convoy, before reaching Overrun Rearguard.
+
+Approach the spring and use its Collect sample interaction. Check that the corresponding objective has updated before leaving the region.
+
+### Which Research Materials Can You Collect in Advance?
+
+Keep ordinary medical ingredients and monster trophies needed for later quests. Do not confuse these materials with location-specific samples, diaries, or other investigation objectives.
+
+Check the [required quest item quantities](/hunger/items-to-keep#quest-items-to-keep) before selling research materials.
 
 </section>
 
@@ -596,36 +639,42 @@ equipment.
   rows={reynauldQuestRows}
 />
 
-### How Should You Approach Along the Watchtowers?
+### Where Are the Four Towers in Along the Watchtowers?
 
-Along the Watchtowers requires locating four named towers in
-Sombre Forest:
+All four watchtowers are in Sombre Forest:
 
-- Constantius.
-- Galerius.
-- Maximian.
-- Diocletian.
+- **Diocletian:** In the northwest, beyond the ravine north of Westway Stables.
+- **Galerius:** In the northern part of the forest, east of Annecy Road.
+- **Constantius:** On the eastern bluff overlooking the basin.
+- **Maximian:** In the southwestern forest, beyond Pale Quarry.
 
-Check the towers already recorded in your Quest Journal before
-planning another Expedition.
+Approach each tower until its individual location objective updates. Merely seeing the tower from a distance is not enough.
 
-Do not assume that seeing a tower from a distance is sufficient.
-Approach the required location and check whether the corresponding
-objective updates.
+Plan your route according to your spawn point and the remaining Expedition time. After extracting, check which objectives remain completed before planning another visit.
 
-If you have already completed part of the task, prioritize your
-remaining towers rather than revisiting every location unnecessarily.
+### Where Can You Find Heavy Ammunition for Bearing Arms?
 
-### Which Reynauld Quests Need Additional Preparation?
+Bring Reynauld 10 Heavy Ammunition.
 
-Bearing Arms is an ammunition collection task, while later objectives
-involve specific military locations and dungeon investigations.
+Search Munitions Crates during Expeditions or check Piro's available merchant stock. If you can purchase the remaining ammunition at the Château, you may be able to complete the quest without another run.
 
-Check whether the current quest requires a material delivery,
-location visit, interaction, or access to a restricted area.
+### Where Is the Signal Horn in Call to the Fallen?
 
-For objectives involving The Pit, confirm your access requirements
-and prepare for the Expedition before attempting the investigation.
+Travel to Fort Sang Rouge in Jacques Bridge.
+
+Pass through the outer encampment and enter the fortress. Follow the stairs toward the ramparts, locate the entrance to the keep, and climb to its uppermost level.
+
+Use the signal horn on the roof to complete the objective.
+
+### Where Is the Dispatch Rider in Eat the Messenger?
+
+Explore Bellefontaine Village and Jacques Bridge, then follow the northern bank of the river westward from the bridge.
+
+Search the rocky shoreline and reeds for the rider's remains. Use the Examine the remains of the Dispatch Rider interaction before returning to Reynauld.
+
+### Which Later Reynauld Quests Require Dungeon Access?
+
+The Shako takes you into The Pit in Sombre Forest. Bring The Pit Key and prepare for the dungeon before attempting the investigation.
 
 </section>
 
@@ -715,15 +764,29 @@ prioritize returning safely once the objective is finished.
 
 ## How Do Daily, Weekly, and Monthly Quests Work in HUNGER?
 
-Repeatable quests provide additional objectives alongside the
-main story progression.
+The five quest givers offer 32 daily quests, 12 weekly quests, and seven monthly quests.
 
-They can involve delivering materials, collecting trophies, or
-hunting particular enemies.
+Check the quantities before accepting delivery tasks. Some repeatable quests require supplies at several locations, while others involve investigations or combat rather than material deliveries.
 
-The following list covers selected repeatable quests offered by the
-five main NPCs. Check the currently available tasks before planning
-an Expedition around them.
+### Why Are Repeatable Quests Not Available Yet?
+
+If a quest giver is not offering repeatable tasks, continue their story progression.
+
+Useful milestones to work toward are:
+
+- **Eloise:** The Gavroche Family.
+- **Louis:** A Gift for the Giver.
+- **Mr Sweet:** A Walk in the Woods.
+- **Piro:** Testing the Waters.
+- **Reynauld:** Call to the Fallen.
+
+Check the NPC again after submitting these quests.
+
+Timed quest progression also requires completing seven Daily Quests in a row to unlock Weekly Quests, followed by four consecutive Weekly Quests to unlock Monthly Quests.
+
+Check the remaining time in your Quest Journal and submit each task before its deadline.
+
+### Daily, Weekly, and Monthly Quest List
 
 <GuideTable
   columns={repeatableQuestColumns}
@@ -811,20 +874,6 @@ After extracting:
   caption="The Quest Completed notification confirms that the quest has been completed."
 />
 
-### Why Has the Next Quest Not Unlocked?
-
-First, confirm that the previous quest has actually been submitted.
-
-If it has, check whether another NPC's quest is required or whether
-additional objectives remain unfinished.
-
-This is especially important during Eloise's later progression, when
-a task involving Mr Sweet can become relevant.
-
-Do not rely only on the order in which quests appear in a list.
-The current Quest Journal and available NPC interactions determine
-which objectives you can progress.
-
 </section>
 
 <section id="quest-problems" className="scroll-mt-24">
@@ -839,15 +888,5 @@ extraction, or final submission.
   columns={questProblemColumns}
   rows={questProblemRows}
 />
-
-When an objective requires a specific item, compare its exact name
-with the item you have collected.
-
-Similarly, when a quest mentions an Expedition region, check whether
-the actual objective is a particular camp, building, or landmark
-within that region.
-
-Avoid repeating the same Expedition without first identifying which
-requirement remains unfinished.
 
 </section>

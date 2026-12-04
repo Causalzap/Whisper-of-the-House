@@ -11,21 +11,21 @@ const siteUrl = "https://www.whisperofthehouse.com";
 const pageUrl = `${siteUrl}/hunger`;
 
 const metadataTitle =
-  "HUNGER Walkthrough & Beginner Guide: Quests and Progression";
+  "HUNGER Walkthrough & Guide";
 
 const metadataDescription =
-  "Start HUNGER with a complete beginner guide covering quests, classes, extraction, professions, items to keep, Masteries, Prestige, and the Cauldron unlock.";
+  "Plan your first HUNGER Expedition, choose a Living, complete quests, spend Mastery Points, unlock the Cauldron, and decide when to Prestige.";
 
 const articleTitle =
-  "HUNGER Walkthrough & Beginner Guide: How Do You Progress?";
+  "HUNGER Walkthrough & Guide";
 
 const articleDescription =
-  "Choose your first Living, survive Expeditions, complete quests, unlock professions, manage equipment, develop Masteries, and progress toward the Cauldron.";
+  "Choose your first Living, prepare for Expeditions, complete early quests, develop Masteries, recover lost equipment, and work toward the Cauldron and Prestige.";
 
 const jsonLdDescription =
-  "Learn how to progress in HUNGER from your first Expedition through character development, quests, extraction, equipment management, professions, Masteries, dungeons, and Cauldron access.";
+  "Progress through HUNGER from your first Expedition to professions, quest progression, Mastery choices, equipment recovery, Cauldron access, dungeons, and Prestige.";
 
-const modifiedAt = "2026-11-29";
+const modifiedAt = "2026-12-04";
 
 const imageUrls = [
   `${siteUrl}/images/hunger/hunger-mastery-tree-overview.webp`,
@@ -149,7 +149,7 @@ export default function HungerPage() {
     <>
       <Header />
 
-      <main>
+      <div>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -164,7 +164,8 @@ export default function HungerPage() {
           gameHref="/hunger"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="November 29, 2026"
+          hideCurrentTitleInBreadcrumb
+          updatedAt="December 4, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >
@@ -176,7 +177,7 @@ export default function HungerPage() {
           heading="Looking for another game after HUNGER?"
           description="Discover more extraction games, dark fantasy adventures, survival games, and cooperative experiences that match your preferred playstyle."
         />
-      </main>
+      </div>
 
       <Footer />
     </>

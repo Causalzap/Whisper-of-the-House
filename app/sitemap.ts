@@ -1355,7 +1355,7 @@ type SitemapPath = (typeof paths)[number];
 // Add a date only after a page receives a meaningful content update.
 // Do not use new Date() here: that would mark every deployment as a page update.
 const lastModifiedByPath: Partial<Record<SitemapPath, string>> = {
-  '/barotrauma-home-and-harbor': '2026-12-03',
+'/barotrauma-home-and-harbor': '2026-12-03',
 '/barotrauma-home-and-harbor/outpost': '2026-12-03',
 '/barotrauma-home-and-harbor/outpost-economy': '2026-12-03',
 '/barotrauma-home-and-harbor/research-tree': '2026-12-03',
@@ -1396,13 +1396,13 @@ const lastModifiedByPath: Partial<Record<SitemapPath, string>> = {
   '/dawn-of-war-4/last-stand': '2026-12-01',
   '/dawn-of-war-4/achievements': '2026-12-01',
 
-  '/hunger': '2026-11-29',
-  '/hunger/quests': '2026-11-29',
-  '/hunger/eloise-quests': '2026-11-29',
-  '/hunger/items-to-keep': '2026-11-29',
-  '/hunger/extraction': '2026-11-29',
-  '/hunger/professions': '2026-11-29',
-  '/hunger/best-classes': '2026-11-29',
+  '/hunger': '2026-12-04',
+  '/hunger/quests': '2026-12-04',
+  '/hunger/eloise-quests': '2026-12-04',
+  '/hunger/items-to-keep': '2026-12-04',
+  '/hunger/extraction': '2026-12-04',
+  '/hunger/professions': '2026-12-04',
+  '/hunger/best-classes': '2026-12-04',
 
   '/am-i-nima': '2026-11-28',
   '/am-i-nima/word-combinations': '2026-11-28',

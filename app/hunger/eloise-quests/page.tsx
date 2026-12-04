@@ -14,18 +14,18 @@ const metadataTitle =
   "HUNGER Eloise Quest Guide: Cauldron Unlock & All 7 Book Locations";
 
 const metadataDescription =
-  "Complete Eloise's quests in HUNGER, find Flour, Charcoal, medical supplies, the red Votive Candle, and all seven Down From Mount Sinai books to reach the Cauldron.";
+  "Unlock the Cauldron in HUNGER by progressing Eloise and Louis together. Prepare quest materials and keys, and find all seven Down From Mount Sinai books.";
 
 const articleTitle =
   "HUNGER Eloise Quest Guide: How Do You Unlock the Cauldron?";
 
 const articleDescription =
-  "Follow Eloise's questline from A Warm Welcome to Crossing The Threshold, find all seven books, prepare the required keys, and obtain the Silver Pocket.";
+  "Follow Eloise's questline, combine compatible Louis quests, prepare materials and keys, find the seven books, and complete Crossing The Threshold for the Silver Pocket.";
 
 const jsonLdDescription =
-  "Follow Eloise's quest progression in HUNGER, including Making Dough, The Gavroche Family, Last Embers, Mapping the Front, Bare Necessities, A Touch of Bribery, Down From Mount Sinai book locations, Crossing The Threshold, and the Silver Pocket reward.";
+  "Follow Eloise's questline in HUNGER with compatible Louis quests, material requirements, key preparation, all seven Down From Mount Sinai book locations, and the Crossing The Threshold quest for Cauldron access and Silver Pocket.";
 
-const modifiedAt = "2026-11-29";
+const modifiedAt = "2026-12-04";
 
 const imageUrls = [
   `${siteUrl}/images/hunger/hunger-down-from-mount-sinai-objectives.webp`,
@@ -37,6 +37,13 @@ const imageUrls = [
   `${siteUrl}/images/hunger/hunger-red-votive-candle.webp`,
   `${siteUrl}/images/hunger/hunger-a-touch-of-bribery.webp`,
   `${siteUrl}/images/hunger/hunger-crossing-the-threshold-quest.webp`,
+  `${siteUrl}/images/hunger/hunger-census-of-1806-location.webp`,
+  `${siteUrl}/images/hunger/hunger-course-in-agriculture-rozier-location.webp`,
+  `${siteUrl}/images/hunger/hunger-catechisme-christian-doctrine-location.webp`,
+  `${siteUrl}/images/hunger/hunger-spirit-of-the-laws-location.webp`,
+  `${siteUrl}/images/hunger/hunger-natural-history-buffon-location.webp`,
+  `${siteUrl}/images/hunger/hunger-codex-medicamentarius-location.webp`,
+  `${siteUrl}/images/hunger/hunger-course-in-civil-architecture-rondelet-location.webp`,
 ];
 
 const toc = [
@@ -181,7 +188,7 @@ export default function HungerEloiseQuestsPage() {
     <>
       <Header />
 
-      <main>
+      <div>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -196,13 +203,13 @@ export default function HungerEloiseQuestsPage() {
           gameHref="/hunger"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="November 29, 2026"
+          updatedAt="December 4, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >
           <HungerEloiseQuestsContent />
         </GuideArticlePage>
-      </main>
+      </div>
 
       <Footer />
     </>

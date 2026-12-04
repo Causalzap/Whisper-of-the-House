@@ -14,22 +14,21 @@ const metadataTitle =
   "HUNGER Quest Guide: Quest Order, NPCs & Progression";
 
 const metadataDescription =
-  "Find the HUNGER quest order for Eloise, Louis, Mr Sweet, Piro, and Reynauld. Check prerequisites, required items, Expedition maps, repeatable quests, and progression problems.";
+  "Find 99 HUNGER quests across five NPCs, with quest order, prerequisites, key locations, and daily, weekly, and monthly requirements.";
 
 const articleTitle =
   "HUNGER Quest Guide: Which Quests Should You Complete First?";
 
 const articleDescription =
-  "Follow the five NPC questlines, understand prerequisite objectives, combine quests on the same Expedition map, and resolve missing or unfinished tasks.";
+  "Follow the five NPC questlines, find key objectives, check prerequisites and required supplies, and combine quests on the same Expedition map.";
 
 const jsonLdDescription =
-  "Follow quest progression in HUNGER for Eloise, Louis, Mr Sweet, Piro, and Reynauld. Check known quest prerequisites, required materials, map objectives, daily and weekly quests, quest turn-ins, and progression after death.";
+  "Browse 99 HUNGER quests for Eloise, Louis, Mr Sweet, Piro, and Reynauld, including story objectives, important locations, quest prerequisites, repeatable quest supplies, and turn-in requirements.";
 
-const modifiedAt = "2026-11-29";
+const modifiedAt = "2026-12-04";
 
 const imageUrls = [
   `${siteUrl}/images/hunger/hunger-early-quest-progression.webp`,
-  `${siteUrl}/images/hunger/hunger-a-warm-welcome-quest.webp`,
   `${siteUrl}/images/hunger/hunger-expedition-quest-tracker.webp`,
   `${siteUrl}/images/hunger/hunger-quest-completed.webp`,
 ];
@@ -172,7 +171,7 @@ export default function HungerQuestsPage() {
     <>
       <Header />
 
-      <main>
+      <div>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -187,13 +186,13 @@ export default function HungerQuestsPage() {
           gameHref="/hunger"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="November 29, 2026"
+          updatedAt="December 4, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >
           <HungerQuestsContent />
         </GuideArticlePage>
-      </main>
+      </div>
 
       <Footer />
     </>

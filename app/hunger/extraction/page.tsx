@@ -14,18 +14,18 @@ const metadataTitle =
   "HUNGER Extraction Guide: Balloons, Red Smoke & Lockbox";
 
 const metadataDescription =
-  "Learn how to extract in HUNGER, find extraction points, use balloons, understand red smoke and extraction timers, unlock hidden exits, and protect items with a Lockbox.";
+  "Find HUNGER extraction balloons, use the 30-second timer with your team, understand red smoke, unlock hidden exits, and protect loot in a Lockbox.";
 
 const articleTitle =
   "HUNGER Extraction Guide: How Do You Extract and Keep Your Loot?";
 
 const articleDescription =
-  "Find available extraction points, complete balloon departures, understand Deadsmoke and death penalties, and protect valuable items with the Lockbox.";
+  "Find an available balloon, complete the shared extraction timer, respond to Deadsmoke, and protect valuable loot with a Lockbox.";
 
 const jsonLdDescription =
-  "Learn how extraction works in HUNGER, including Expedition maps, balloon availability, the 30-second extraction timer, Deadsmoke, hidden extraction points, death penalties, Hidden Sherpa, and Lockbox protection.";
+  "Learn how to extract in HUNGER, including balloon availability, shared countdown progress, Deadsmoke, death penalties, hidden exits, and Lockbox options such as Silver Pocket, Charon's Oyster, Hidden Sherpa, and Arms Dealer.";
 
-const modifiedAt = "2026-11-29";
+const modifiedAt = "2026-12-04";
 
 const imageUrls = [
   `${siteUrl}/images/hunger/hunger-extraction-balloon.webp`,
@@ -167,7 +167,7 @@ export default function HungerExtractionPage() {
     <>
       <Header />
 
-      <main>
+      <div>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -182,13 +182,13 @@ export default function HungerExtractionPage() {
           gameHref="/hunger"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="November 29, 2026"
+          updatedAt="December 4, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >
           <HungerExtractionContent />
         </GuideArticlePage>
-      </main>
+      </div>
 
       <Footer />
     </>

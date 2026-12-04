@@ -14,18 +14,18 @@ const metadataTitle =
   "HUNGER Items to Keep: Quest Items, Loot & Stash Guide";
 
 const metadataDescription =
-  "Find which items to keep or sell in HUNGER, check quest material quantities, save valuable keys and crafting supplies, and learn how to increase Stash size.";
+  "Find HUNGER quest item quantities and loot sources, including daily, weekly, and monthly requirements. Save useful keys, sell surplus, and expand your Stash.";
 
 const articleTitle =
   "HUNGER Items to Keep: What Should You Save, Sell or Store?";
 
 const articleDescription =
-  "Reserve materials for unfinished quests, compare loot value, keep useful crafting ingredients and replacement equipment, and expand your Stash.";
+  "Find materials for current and upcoming quests, choose which loot to keep or sell, reserve useful keys, and expand your Stash with compatible equipment.";
 
 const jsonLdDescription =
-  "Learn which items to keep in HUNGER, including quest material requirements, daily and weekly deliveries, crafting ingredients, valuable keys, medicines, equipment, loot values, and Stash capacity upgrades.";
+  "Check quest material quantities, suggested loot sources, daily, weekly and monthly quest supplies, key preparation, crafting ingredients, sale value, and Stash expansion in HUNGER.";
 
-const modifiedAt = "2026-11-29";
+const modifiedAt = "2026-12-04";
 
 const imageUrls = [
   `${siteUrl}/images/hunger/hunger-quest-item-indicator.webp`,
@@ -168,7 +168,7 @@ export default function HungerItemsToKeepPage() {
     <>
       <Header />
 
-      <main>
+      <div>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -183,13 +183,13 @@ export default function HungerItemsToKeepPage() {
           gameHref="/hunger"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="November 29, 2026"
+          updatedAt="December 4, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >
           <HungerItemsToKeepContent />
         </GuideArticlePage>
-      </main>
+      </div>
 
       <Footer />
     </>

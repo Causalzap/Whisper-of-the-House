@@ -14,18 +14,18 @@ const metadataTitle =
   "HUNGER Professions Guide: Best Combinations & Crafting";
 
 const metadataDescription =
-  "Unlock professions in HUNGER, compare all nine gathering and crafting professions, choose the best combinations, level your trades, and learn new recipes.";
+  "Compare nine HUNGER professions, find trainers in the Outer Ramparts and Cauldron, choose useful combinations, and check rank costs and recipe requirements.";
 
 const articleTitle =
   "HUNGER Professions Guide: Which Professions Should You Choose?";
 
 const articleDescription =
-  "Complete Making Dough, learn complementary gathering and crafting professions, develop trade skills, unlock recipes, and produce useful equipment and supplies.";
+  "Unlock the nine gathering and crafting professions, choose complementary trades, find your trainers, and check skill ranks, training fees, and recipe requirements.";
 
 const jsonLdDescription =
-  "Compare HUNGER professions, including Scavenger, Naturalist, Conservator, Metallurgist, Outfitter, Cook, Physician, Artificer, and Gunsmith. Learn how profession slots, training ranks, gathering requirements, recipes, and crafting progression work.";
+  "Compare all nine professions in HUNGER, their gathering and crafting combinations, trainers in the Outer Ramparts and Cauldron, five training ranks, resource requirements, and early crafting recipes.";
 
-const modifiedAt = "2026-11-29";
+const modifiedAt = "2026-12-04";
 
 const imageUrls = [
   `${siteUrl}/images/hunger/hunger-professions-overview.webp`,
@@ -164,7 +164,7 @@ export default function HungerProfessionsPage() {
     <>
       <Header />
 
-      <main>
+      <div>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -179,13 +179,13 @@ export default function HungerProfessionsPage() {
           gameHref="/hunger"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="November 29, 2026"
+          updatedAt="December 4, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >
           <HungerProfessionsContent />
         </GuideArticlePage>
-      </main>
+      </div>
 
       <Footer />
     </>

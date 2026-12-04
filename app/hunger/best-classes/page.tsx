@@ -14,18 +14,18 @@ const metadataTitle =
   "HUNGER Best Classes: All 6 Living, Abilities & Solo Picks";
 
 const metadataDescription =
-  "Compare all six HUNGER classes, including Eva, Hugo, Gabriel, Serine, Marie, and Otto. Find the best Living for solo play, PvP, PvE, and team compositions.";
+  "Compare all six HUNGER Living and their 18 abilities. Choose a class for solo, PvP, PvE, or team play, and learn how to unlock characters and shared abilities.";
 
 const articleTitle =
   "HUNGER Best Classes: Which Living Should You Choose?";
 
 const articleDescription =
-  "Compare character abilities, choose a Living for solo or team Expeditions, unlock additional Psyche Seeds, and develop character combinations through Prestige.";
+  "Compare the six Living, find abilities and team combinations that suit your playstyle, and unlock more characters with Psyche Seeds and Prestige.";
 
 const jsonLdDescription =
-  "Compare Eva, Hugo, Gabriel, Serine, Marie, and Otto in HUNGER, including their Passive, Tactical, and Ultimate abilities, solo recommendations, PvP and PvE strengths, duo and trio compositions, Psyche Seeds, and shared character abilities.";
+  "Compare Eva, Hugo, Gabriel, Serine, Marie, and Otto in HUNGER, their 18 abilities, solo and team recommendations, character unlocks, and cross-character abilities through Prestige.";
 
-const modifiedAt = "2026-11-29";
+const modifiedAt = "2026-12-04";
 
 const imageUrls = [
   `${siteUrl}/images/hunger/hunger-eva-abilities.webp`,
@@ -169,7 +169,7 @@ export default function HungerBestClassesPage() {
     <>
       <Header />
 
-      <main>
+      <div>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -184,13 +184,13 @@ export default function HungerBestClassesPage() {
           gameHref="/hunger"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="November 29, 2026"
+          updatedAt="December 4, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >
           <HungerBestClassesContent />
         </GuideArticlePage>
-      </main>
+      </div>
 
       <Footer />
     </>
