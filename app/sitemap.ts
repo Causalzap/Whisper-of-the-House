@@ -1354,6 +1354,20 @@ const paths = [
 '/quadrillion-carrots/secrets',
 '/quadrillion-carrots/collectibles',
 '/quadrillion-carrots/achievements',
+
+'/dumpster-gang',
+'/dumpster-gang/welcome-to-the-gang',
+'/dumpster-gang/working-on-the-farm',
+'/dumpster-gang/back-to-school',
+'/dumpster-gang/time-to-clock-in',
+'/dumpster-gang/a-rainy-robbery',
+'/dumpster-gang/campfire-capers',
+'/dumpster-gang/snow-day',
+'/dumpster-gang/cut-the-power',
+'/dumpster-gang/behind-enemy-lines',
+'/dumpster-gang/belly-of-the-beast',
+'/dumpster-gang/hats',
+'/dumpster-gang/achievements',
      
 ] as const;
 
@@ -1362,13 +1376,27 @@ type SitemapPath = (typeof paths)[number];
 // Add a date only after a page receives a meaningful content update.
 // Do not use new Date() here: that would mark every deployment as a page update.
 const lastModifiedByPath: Partial<Record<SitemapPath, string>> = {
+  '/dumpster-gang': '2026-12-05',
+  '/dumpster-gang/welcome-to-the-gang': '2026-12-05',
+  '/dumpster-gang/working-on-the-farm': '2026-12-05',
+  '/dumpster-gang/back-to-school': '2026-12-05',
+  '/dumpster-gang/time-to-clock-in': '2026-12-05',
+  '/dumpster-gang/a-rainy-robbery': '2026-12-05',
+  '/dumpster-gang/campfire-capers': '2026-12-05',
+  '/dumpster-gang/snow-day': '2026-12-05',
+  '/dumpster-gang/cut-the-power': '2026-12-05',
+  '/dumpster-gang/behind-enemy-lines': '2026-12-05',
+  '/dumpster-gang/belly-of-the-beast': '2026-12-05',
+  '/dumpster-gang/hats': '2026-12-05',
+  '/dumpster-gang/achievements': '2026-12-05',
+  
   '/quadrillion-carrots': '2026-12-04',
   '/quadrillion-carrots/upgrades': '2026-12-04',
   '/quadrillion-carrots/automation': '2026-12-04',
   '/quadrillion-carrots/secrets': '2026-12-04',
   '/quadrillion-carrots/collectibles': '2026-12-04',
   '/quadrillion-carrots/achievements': '2026-12-04',
-  
+
 '/barotrauma-home-and-harbor': '2026-12-03',
 '/barotrauma-home-and-harbor/outpost': '2026-12-03',
 '/barotrauma-home-and-harbor/outpost-economy': '2026-12-03',

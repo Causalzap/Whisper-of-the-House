@@ -130,6 +130,300 @@ export type GuideCluster = HomeImageFields & {
 };
 
 export const guideClusters: GuideCluster[] = [
+  {
+    title: "Dumpster Gang",
+    game: "Dumpster Gang",
+    href: "/dumpster-gang",
+    slug: "dumpster-gang",
+    kind: "game",
+    status: "active",
+    accent: "emerald",
+    archiveCategory: "RPG, action, builds & combat",
+    label: "Walkthrough, Hats, Challenges & 27 Achievements",
+    eyebrow: "Solo & Co-op Raccoon Heists",
+    hubStatus: "10 Main Missions + Solo & Co-op + 30 Optional Challenges + 13 Hat Abilities + 27 Achievements",
+    description: "Complete jobs across houses, farms, schools, offices and downtown, solve mission obstacles, compare hat abilities, earn Golden Vouchers and track all 27 Steam achievements.",
+    coverage: [
+      "Ten main missions from Welcome to the Gang through Belly of the Beast, with solo and co-op objectives, tools, locked rooms and escape routes",
+      "House and farm jobs covering coffee, lawn mower access, barn keys, milk, gold bars, trumpets, canned beans, guard dog friendship and roasted marshmallows",
+      "School and office jobs covering frogs, pizza, dodgeball, keycards, robot vacuums, vending machines, volcano experiments, fire alarms and server objectives",
+      "Downtown missions covering caged raccoons, Tire Wrench, spare boots, life savings, Jimothy, the underground vault, Teddy Bear and final confrontation with John",
+      "Shinies, Dumpster Dive, six-stamp Golden Vouchers, 13 hat abilities, body types, item collections and hideout decorations",
+      "All 30 optional challenge requirements, time limits, 27 Steam achievements with an interactive checklist, unique items, cosmetic collections, bonus missions and the hidden crown requirement"
+    ],
+    image: "/images/dumpster-gang/dumpster-gang-house-lawn-mower.webp",
+    imageFit: "cover",
+    imagePosition: "center",
+    imagePadding: false,
+    home: {
+      featuredHub: true,
+      featuredHubSpotlight: true,
+      featuredHubOrder: 100,
+      footerFeatured: true
+    },
+    pages: [
+      {
+        title: "Dumpster Gang Walkthrough & Guide",
+        href: "/dumpster-gang",
+        type: "Guide Hub",
+        description: "Find all ten main missions in Dumpster Gang, learn how jobs, tools and co-op work, and choose routes for optional challenges, hats and achievements.",
+        image: "/images/dumpster-gang/dumpster-gang-house-lawn-mower.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+        home: {
+          spotlightMeta: "Mission progression, solo and co-op objectives, tools, stamina, Shinies, hideout decorations, bonus missions, hats and achievements"
+        },
+        archive: {
+          showInCollections: true,
+          order: 1
+        }
+      },
+      {
+        title: "Dumpster Gang Welcome to the Gang Walkthrough",
+        href: "/dumpster-gang/welcome-to-the-gang",
+        type: "Walkthrough",
+        description: "Complete Welcome to the Gang in Dumpster Gang: clog toilets, brew coffee, reach the lawn mower shed and tackle the nine-minute and alarm challenges.",
+        date: "Updated recently",
+        image: "/images/dumpster-gang/dumpster-gang-coffee-maker-pot-tin.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+        home: {
+          latest: true,
+          latestOrder: 611,
+          latestFeatured: true,
+          spotlightMeta: "Trash cans, garden, basketball, clogged toilets, coffee maker, lawn mower shed, alarm and soccer challenge"
+        },
+        archive: {
+          showInCollections: true,
+          order: 2
+        }
+      },
+      {
+        title: "Dumpster Gang Working on the Farm Walkthrough",
+        href: "/dumpster-gang/working-on-the-farm",
+        type: "Walkthrough",
+        description: "Find the barn key, collect eggs and chickens, fill a bucket with milk, steal the pumpkin and tackle the horseshoe and trap challenges in Dumpster Gang.",
+        date: "Updated recently",
+        image: "/images/dumpster-gang/dumpster-gang-farm-fill-bucket-milk.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+        home: {
+          latest: true,
+          latestOrder: 612,
+          spotlightMeta: "Chickens, eggs, barn key, milk bucket, farmer’s bed, pumpkin, horseshoes and mouse traps"
+        },
+        archive: {
+          showInCollections: true,
+          order: 3
+        }
+      },
+      {
+        title: "Dumpster Gang Back to School Walkthrough",
+        href: "/dumpster-gang/back-to-school",
+        type: "Walkthrough",
+        description: "Find the school frogs, reach the bathrooms, make pizza and tackle dodgeball, trophies and optional challenges in Dumpster Gang Back to School.",
+        date: "Updated recently",
+        image: "/images/dumpster-gang/dumpster-gang-school-pizza-ingredients-oven.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+        home: {
+          latest: true,
+          latestOrder: 613,
+          spotlightMeta: "Homework, frogs, bathrooms, pizza, dodgeball, school trophies, chewed gum and optional challenges"
+        },
+        archive: {
+          showInCollections: true,
+          order: 4
+        }
+      },
+      {
+        title: "Dumpster Gang Time to Clock In Walkthrough",
+        href: "/dumpster-gang/time-to-clock-in",
+        type: "Walkthrough",
+        description: "Find office keycards, collect robot vacuums, steal the manager’s portrait, get vending machine snacks and locate the hiding gnome in Dumpster Gang.",
+        date: "Updated recently",
+        image: "/images/dumpster-gang/dumpster-gang-office-managers-portrait.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+        home: {
+          latest: true,
+          latestOrder: 614,
+          spotlightMeta: "Keycards, robot vacuums, manager’s office, portrait, vending machine snacks, hiding gnome and 14-minute challenge"
+        },
+        archive: {
+          showInCollections: true,
+          order: 5
+        }
+      },
+      {
+        title: "Dumpster Gang A Rainy Robbery Walkthrough",
+        href: "/dumpster-gang/a-rainy-robbery",
+        type: "Walkthrough",
+        description: "Find garden gnomes, open the safe for gold bars, reach the trumpet room and tackle the loot and coffee challenges in Dumpster Gang A Rainy Robbery.",
+        date: "Updated recently",
+        image: "/images/dumpster-gang/dumpster-gang-rainy-gold-bar.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+        home: {
+          latest: true,
+          latestOrder: 615,
+          spotlightMeta: "Garden gnomes, screwdriver, trumpet, safe, drill, gold bars, televisions, gamer computer and coffee"
+        },
+        archive: {
+          showInCollections: true,
+          order: 6
+        }
+      },
+      {
+        title: "Dumpster Gang Campfire Capers Walkthrough",
+        href: "/dumpster-gang/campfire-capers",
+        type: "Walkthrough",
+        description: "Unlock the basement, open cans of beans, befriend the guard dog, roast marshmallows and check the optional challenges in Dumpster Gang Campfire Capers.",
+        date: "Updated recently",
+        image: "/images/dumpster-gang/dumpster-gang-campfire-beans-can-opener.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+        home: {
+          latest: true,
+          latestOrder: 616,
+          spotlightMeta: "Basement key, cans of beans, guard dog, marshmallow bags, campfire and optional challenges"
+        },
+        archive: {
+          showInCollections: true,
+          order: 7
+        }
+      },
+      {
+        title: "Dumpster Gang Snow Day Walkthrough",
+        href: "/dumpster-gang/snow-day",
+        type: "Walkthrough",
+        description: "Find musical instruments, complete the volcano experiment and trigger the wall fire alarms to set off the sprinklers in Dumpster Gang Snow Day.",
+        date: "Updated recently",
+        image: "/images/dumpster-gang/dumpster-gang-snow-day-fire-alarm-glass.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+        home: {
+          latest: true,
+          latestOrder: 617,
+          spotlightMeta: "Musical instruments, principal’s office, soda and mints, volcano experiment, lab skeleton, snowballs and fire alarms"
+        },
+        archive: {
+          showInCollections: true,
+          order: 8
+        }
+      },
+      {
+        title: "Dumpster Gang Cut the Power Walkthrough",
+        href: "/dumpster-gang/cut-the-power",
+        type: "Walkthrough",
+        description: "Destroy electrical panels, pry open the second-floor entrance, fill cups with water and use Splash Water on the servers in Dumpster Gang Cut the Power.",
+        date: "Updated recently",
+        image: "/images/dumpster-gang/dumpster-gang-power-server-room.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+        home: {
+          latest: true,
+          latestOrder: 618,
+          spotlightMeta: "Electrical panels, Pry Open Door, cups, sinks, water dispensers, Splash Water, servers and motion sensor challenge"
+        },
+        archive: {
+          showInCollections: true,
+          order: 9
+        }
+      },
+      {
+        title: "Dumpster Gang Behind Enemy Lines Walkthrough",
+        href: "/dumpster-gang/behind-enemy-lines",
+        type: "Walkthrough",
+        description: "Explore John’s Pest Control, free caged raccoons, steal van wheels, tackle the life savings objective and learn about Jimothy in Dumpster Gang.",
+        date: "Updated recently",
+        image: "/images/dumpster-gang/dumpster-gang-behind-enemy-lines-caged-raccoons.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+        home: {
+          latest: true,
+          latestOrder: 619,
+          spotlightMeta: "John’s Pest Control, caged raccoons, Tire Wrench, spare boots, life savings, mousetraps and Jimothy"
+        },
+        archive: {
+          showInCollections: true,
+          order: 10
+        }
+      },
+      {
+        title: "Dumpster Gang Belly of the Beast Walkthrough",
+        href: "/dumpster-gang/belly-of-the-beast",
+        type: "Walkthrough",
+        description: "Open the final vault, collect the Teddy Bear, defeat John Exterminator and check the final mission’s three optional challenges in Dumpster Gang.",
+        date: "Updated recently",
+        image: "/images/dumpster-gang/dumpster-gang-belly-teddy-bear.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+        home: {
+          latest: true,
+          latestOrder: 620,
+          spotlightMeta: "Vault, Use Lighter, Pry Open Door, Teddy Bear, Defeat John Exterminator and final challenge requirements"
+        },
+        archive: {
+          showInCollections: true,
+          order: 11
+        }
+      },
+      {
+        title: "Dumpster Gang Hats & Unlock Guide",
+        href: "/dumpster-gang/hats",
+        type: "Systems",
+        description: "Compare Dumpster Gang hat abilities, learn how to earn Shinies and Golden Vouchers, unlock cosmetics and choose equipment for your next mission.",
+        date: "Updated recently",
+        image: "/images/dumpster-gang/dumpster-gang-dumpster-dive-loyalty-card.webp",
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+        home: {
+          latest: true,
+          latestOrder: 621,
+          latestFeatured: true,
+          spotlightMeta: "13 hat abilities, Fedora, Flower Hat, Sailor Hat, Shinies, Dumpster Dive, Golden Vouchers and body types"
+        },
+        archive: {
+          showInCollections: true,
+          order: 12
+        }
+      },
+      {
+        title: "Dumpster Gang Achievements Guide",
+        href: "/dumpster-gang/achievements",
+        type: "Achievements",
+        description: "Track all 27 Dumpster Gang Steam achievements, check 30 optional mission challenges, and plan item, cosmetic, bonus mission and crown achievements.",
+        date: "Updated recently",
+        image: "/images/dumpster-gang/dumpster-gang-welcome-to-the-gang-challenges.webp",
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+        home: {
+          latest: true,
+          latestOrder: 622,
+          latestFeatured: true,
+          spotlightMeta: "27 Steam achievements, interactive checklist, 30 optional challenges, 10 and 50 unique items, cosmetics, bonus missions and crown requirement"
+        },
+        archive: {
+          showInCollections: true,
+          order: 13
+        }
+      }
+    ]
+  },
 
   {
     title: "Quadrillion Carrots",
