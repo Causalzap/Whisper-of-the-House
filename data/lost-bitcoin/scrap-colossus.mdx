@@ -1,0 +1,553 @@
+import Link from "next/link";
+import Image from "next/image";
+import GuideTable from "@/components/GuideTable";
+import GuideQuickAnswer from "@/components/guides/GuideQuickAnswer";
+
+import {
+  factoryProducerNames,
+  getFactoryMaterialName,
+  hasExactFactoryRecipe,
+} from "@/data/lost-bitcoin/factory-products";
+
+import {
+  getForgeProjectRequirements,
+  estimateForgeProductMinutes,
+} from "@/data/lost-bitcoin/forge-projects";
+
+import {
+  getLostBitcoinUpgrade,
+} from "@/data/lost-bitcoin/upgrades";
+
+export const requirements =
+  getForgeProjectRequirements("scrap-colossus");
+
+export const requiredGoods = requirements.reduce(
+  (sum, requirement) => sum + requirement.quantity,
+  0
+);
+
+export const unlockPrice =
+  getLostBitcoinUpgrade("scrap-colossus")
+    ?.firstLevelCostCoins;
+
+export const unlockBudget =
+  unlockPrice == null
+    ? "the price shown in the shop"
+    : `around ${unlockPrice.toLocaleString("en-US")} coins`;
+
+export const materialColumns = [
+  { key: "material", label: "Required Product" },
+  { key: "quantity", label: "Quantity" },
+  { key: "machine", label: "Machine" },
+];
+
+export const materialRows = requirements.map(
+  ({ product, quantity }) => ({
+    material: product.name,
+    quantity: quantity.toLocaleString("en-US"),
+    machine:
+      factoryProducerNames[product.recipe.machineId],
+  })
+);
+
+export const deviceRequirements = requirements.filter(
+  ({ product }) =>
+    product.recipe.machineId === "device-plant"
+);
+
+export const deviceColumns = [
+  { key: "product", label: "Device" },
+  { key: "ingredients", label: "Required Ingredients" },
+  { key: "quantity", label: "Quantity Needed" },
+];
+
+export const deviceRows = deviceRequirements.map(
+  ({ product, quantity }) => ({
+    product: product.name,
+    ingredients: product.recipe.inputs
+      .map(({ materialId, quantity }) =>
+        quantity === null
+          ? getFactoryMaterialName(materialId)
+          : `${quantity} × ${getFactoryMaterialName(
+              materialId
+            )}`
+      )
+      .join(" + "),
+    quantity: quantity.toLocaleString("en-US"),
+  })
+);
+
+export const exactDeviceRequirements =
+  deviceRequirements.filter(
+    ({ productId, product }) =>
+      (productId === "mini-excavator" ||
+        productId === "arcade-machine") &&
+      hasExactFactoryRecipe(product)
+  );
+
+export const reserveColumns = [
+  { key: "material", label: "Product" },
+  { key: "direct", label: "Direct Forge Delivery" },
+  {
+    key: "devices",
+    label: "Extra for Excavators and Arcades",
+  },
+  { key: "subtotal", label: "Subtotal" },
+];
+
+export const reserveRows = requirements
+  .filter(
+    ({ product }) =>
+      product.recipe.machineId !== "device-plant"
+  )
+  .map(({ productId, product, quantity }) => {
+    if (exactDeviceRequirements.length !== 2) {
+      return {
+        material: product.name,
+        direct: quantity.toLocaleString("en-US"),
+        devices: "—",
+        subtotal: "—",
+      };
+    }
+
+    const additional = exactDeviceRequirements.reduce(
+      (sum, device) => {
+        const recipe = device.product.recipe;
+        const input = recipe.inputs.find(
+          (item) => item.materialId === productId
+        );
+
+        if (!input) return sum;
+
+        if (
+          input.quantity === null ||
+          recipe.outputQuantity === null
+        ) {
+          throw new Error("Incomplete device recipe");
+        }
+
+        return (
+          sum +
+          Math.ceil(
+            device.quantity / recipe.outputQuantity
+          ) *
+            input.quantity
+        );
+      },
+      0
+    );
+
+    return {
+      material: product.name,
+      direct: quantity.toLocaleString("en-US"),
+      devices: additional.toLocaleString("en-US"),
+      subtotal: (quantity + additional).toLocaleString(
+        "en-US"
+      ),
+    };
+  });
+
+export const timingColumns = [
+  { key: "product", label: "Device" },
+  { key: "quantity", label: "Quantity" },
+  { key: "minutes", label: "One Plant (Min)" },
+];
+
+export const deviceTimes = deviceRequirements.map(
+  ({ productId, product, quantity }) => ({
+    product: product.name,
+    quantity: quantity.toLocaleString("en-US"),
+    minutes: estimateForgeProductMinutes(
+      productId,
+      quantity,
+      1
+    ),
+  })
+);
+
+export const timingRows = deviceTimes.map(
+  ({ product, quantity, minutes }) => ({
+    product,
+    quantity,
+    minutes:
+      minutes === null
+        ? "—"
+        : minutes.toLocaleString("en-US"),
+  })
+);
+
+export const serialMinutes = deviceTimes.every(
+  ({ minutes }) => minutes !== null
+)
+  ? deviceTimes.reduce(
+      (sum, row) => sum + (row.minutes ?? 0),
+      0
+    )
+  : null;
+
+export const parallelMinutes = deviceTimes.every(
+  ({ minutes }) => minutes !== null
+)
+  ? Math.max(
+      ...deviceTimes.map(({ minutes }) => minutes ?? 0)
+    )
+  : null;
+
+Scrap Colossus automates large-scale excavation in Lost Bitcoin, but getting it to work requires a substantial factory investment.
+
+If you have already built the Maw, keep its production lines intact. Many of the same components are needed for the Colossus.
+
+<GuideQuickAnswer title="Quick Answer">
+Purchase the Scrap Colossus upgrade, select its project at the Tool forge, and deliver all five required products. Assemble the robot at the workbench when the materials are complete.
+
+If you cannot find the finished Colossus afterward, check your hotbar. Select the robot and place it in the scrap heap to begin automatic collection.
+</GuideQuickAnswer>
+
+<h2 id="unlock-scrap-colossus">
+  How to Unlock the Scrap Colossus
+</h2>
+
+Look for Scrap Colossus in the shop and budget {unlockBudget} for the upgrade. Check the displayed price and any remaining prerequisite upgrades before making the purchase.
+
+The purchase unlocks the manufacturing project rather than completing it.
+
+Return to the factory deck and open the Tool forge. Under the project selection, choose **Scrap Colossus** instead of Maw.
+
+Before committing to construction, make sure your factory can produce Sheet metal, Plastic plates, Body, Head, and the required Device plant products.
+
+If your factory is still limited to basic scrap processing, establish the necessary production lines using the <Link href="/lost-bitcoin/factory">factory guide</Link> before spending most of your money on the Colossus.
+
+<h2 id="scrap-colossus-materials">
+  Scrap Colossus Material Requirements
+</h2>
+
+The Tool forge requires five different products, totaling <strong>{requiredGoods.toLocaleString("en-US")} directly delivered goods</strong>.
+
+<GuideTable
+  columns={materialColumns}
+  rows={materialRows}
+/>
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-scrap-colossus-recipe.webp"
+    alt="Scrap Colossus project in the Tool forge showing the five required factory products"
+    width={509}
+    height={401}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Select Scrap Colossus and check the delivery counter for each of its five required products.
+  </figcaption>
+</figure>
+
+The Sheet metal and Plastic plates requirements are much larger than those of the individual Maw stages.
+
+However, the advanced devices are often the more demanding part of the project. They require multiple processing stages before their ingredients reach the Device plant.
+
+You also need more Sheet metal and Plastic plates than the forge's direct delivery counters suggest. Both materials are consumed elsewhere in the production chain.
+
+<h2 id="device-plant-recipes">
+  Mini Excavator, Arcade Machine, and Mini-Bot Recipes
+</h2>
+
+All three advanced devices are manufactured at the Device plant.
+
+<GuideTable
+  columns={deviceColumns}
+  rows={deviceRows}
+/>
+
+The quantities shown beside ingredients are the amounts consumed for each production operation. Ingredients without quantities identify the required components.
+
+Each Device plant produces its selected design. You can use one plant and change its product as each requirement is completed, or build separate plants to manufacture several devices simultaneously.
+
+### Mini Excavator
+
+Reserve Metal ingots before they reach the Rolling mill. Both Body production and Mini excavator manufacturing need ingots, so converting all of them into Sheet metal will leave these machines without a required ingredient.
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-factory-mini-excavator-recipe.webp"
+    alt="Device plant Mini excavator recipe requiring Body, Sheet metal, and Metal ingots"
+    width={514}
+    height={381}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Mini excavator production needs a separate supply of Metal ingots.
+  </figcaption>
+</figure>
+
+### Arcade Machine
+
+Keep a direct supply of Plastic plates available for Arcade machines. If every plate enters the Extruder, the factory can produce printed components but cannot complete this device.
+
+### Mini-Bot
+
+Mini-Bots share Body components with Mini excavators and Heads with Arcade machines.
+
+If you are manufacturing all three devices simultaneously, divide the assembly output between their respective Device plants. Redirect the remaining components whenever one device requirement is complete.
+
+<h2 id="production-material-budget">
+  How Much Sheet Metal and Plastic Do You Really Need?
+</h2>
+
+The Tool forge requires Sheet metal and Plastic plates as direct deliveries. Your Device plants consume additional quantities of those same products.
+
+Assuming you manufacture all the required Mini excavators and Arcade machines from scratch, reserve the following amounts for those two recipes and the direct forge deliveries.
+
+<GuideTable
+  columns={reserveColumns}
+  rows={reserveRows}
+/>
+
+This is a partial material budget, not the complete cost of manufacturing the Colossus.
+
+It excludes the Sheet metal consumed by Mini-Bot production, the materials used to manufacture Body and Head, and all the Filament needed for printed components.
+
+The distinction matters when your Sheet metal delivery counter reaches 1,500. You may have completed that particular requirement, but the Rolling mill still needs to supply the Assembly plants and Device plants.
+
+The same applies to Plastic plates. Even after delivering 600 to the forge, you still need plastic for unfinished Arcade machines and for the Filament used by your printers.
+
+<h2 id="colossus-factory-layout">
+  Factory Layout for the Scrap Colossus
+</h2>
+
+The most useful layout change is to give intermediate goods multiple destinations.
+
+Your Rolling mill, Extruder, and Assembly plants should not feed only one finished product. Several of their outputs are shared across the Colossus requirements.
+
+### Metal Production
+
+Divide your metal production after the Smelter.
+
+Metal ingots need to reach:
+
+- The Rolling mill for Sheet metal.
+- The Assembly plant producing Body.
+- The Device plant producing Mini excavators.
+
+Next, divide the Sheet metal output between the Tool forge, Head manufacturing, and the three advanced device recipes.
+
+Reserve enough space for these branches. A production line originally designed only to sell Sheet metal can otherwise become difficult to expand.
+
+### Plastic Production
+
+The Melt press should supply both direct Plastic plates and the Extruder.
+
+Plastic plates have three important destinations during Colossus construction:
+
+- The Tool forge.
+- Arcade machine production.
+- The Extruder for Filament.
+
+Use the Filament supply to run printers producing Tracks and Robot eyes.
+
+You can adjust the distribution as the project progresses. For example, completing the direct Plastic plates requirement frees more of the Melt press output for Arcade machines and printed parts.
+
+### Body and Head Production
+
+Keep the two Assembly plant recipes available:
+
+- **Metal ingots + Tracks → Body**
+- **Sheet metal + Robot eyes → Head**
+
+Body is used by Mini excavators and Mini-Bots. Head is used by Arcade machines and Mini-Bots.
+
+When producing several devices simultaneously, divide these components between their receiving plants.
+
+If one device requirement is already complete, redirect its remaining components to the unfinished devices rather than allowing finished products to accumulate at the forge.
+
+<h2 id="colossus-production-time">
+  How Long Does It Take to Build the Scrap Colossus?
+</h2>
+
+At a production speed of 7.5 seconds per finished device, a continuously supplied Device plant can produce eight devices per minute.
+
+<GuideTable
+  columns={timingColumns}
+  rows={timingRows}
+/>
+
+{serialMinutes !== null && parallelMinutes !== null && (
+  <p>
+    Using one Device plant to manufacture the three
+    products consecutively requires approximately{" "}
+    <strong>{serialMinutes} minutes</strong> of
+    uninterrupted device production. Using three
+    separate plants, one for each product, reduces
+    that theoretical time to{" "}
+    <strong>{parallelMinutes} minutes</strong>.
+  </p>
+)}
+
+Neither estimate includes manufacturing the upstream ingredients, delivering goods to the Tool forge, or assembling the completed robot.
+
+In practice, the Assembly plants and 3D printers can be the limiting factor. Adding more Device plants will accomplish little if they are all waiting for Body or Head components.
+
+### Should You Build More Device Plants?
+
+A second or third Device plant is useful when your existing plant runs continuously and its ingredients are accumulating nearby.
+
+If the machine regularly waits for materials, spend your money on the missing production capacity instead.
+
+For example, an Arcade machine line that receives enough Heads and Sheet metal but keeps running out of Plastic plates needs additional plastic production, not another Device plant.
+
+Check the machine's current production rate and incoming materials before expanding.
+
+<h2 id="finish-colossus-production">
+  What to Do When a Material Requirement Is Complete
+</h2>
+
+The Colossus project is large enough that different requirements will finish at different times.
+
+Use each completed requirement as an opportunity to increase production elsewhere.
+
+When Mini excavators are finished, stop sending Body and Metal ingots into their Device plant. Redirect Body components toward Mini-Bots and reserve the ingots for further metal processing.
+
+When Arcade machines are complete, redirect their Heads toward Mini-Bot production if that requirement is still unfinished.
+
+Once Mini-Bots are complete, inspect the remaining direct Sheet metal and Plastic plates counters before changing the underlying metal and plastic production lines.
+
+Do not allow completed devices to continue filling the conveyors leading to the Tool forge. Move surplus goods toward a Loading dock or remove them from the obstructed route.
+
+<h2 id="assemble-scrap-colossus">
+  How to Assemble the Scrap Colossus
+</h2>
+
+Once all five material counters are complete, return to the Tool forge and enter the assembly activity.
+
+Like the Maw, the Colossus must be put together manually before you can use it.
+
+Follow the workbench prompts to fit the chassis, arms, head, and remaining components.
+
+When prompted to install the rocket backpack, press the Left Mouse Button to fit it. Use the supplied tools for fastening and welding, then continue until assembly is complete.
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-scrap-colossus-assembly.webp"
+    alt="Scrap Colossus assembly at the workbench with the rocket backpack installation prompt"
+    width={698}
+    height={539}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Left-click to fit the rocket backpack when prompted during assembly.
+  </figcaption>
+</figure>
+
+Do not return to the shop to purchase the Colossus again. The manufacturing project and workbench assembly are what turn the original purchase into a usable robot.
+
+Building it also satisfies the **Colossus** achievement requirement.
+
+<h2 id="deploy-scrap-colossus">
+  How to Deploy the Scrap Colossus
+</h2>
+
+After assembly, check your hotbar rather than searching the factory deck for a full-sized robot.
+
+The finished Colossus must be placed before it starts working.
+
+1. Select Scrap Colossus from your hotbar.
+2. Return to an area of the heap containing plenty of scrap.
+3. Place the Colossus at a suitable location.
+4. Let it assemble itself into its working form and begin collecting.
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-scrap-colossus-deployment.webp"
+    alt="Green Scrap Colossus placement preview inside the scrap heap"
+    width={876}
+    height={591}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Position the Colossus in the heap before confirming its placement.
+  </figcaption>
+</figure>
+
+Deploy the Colossus in an area with plenty of remaining scrap, then continue excavating elsewhere while it works.
+
+Scrap collected by the Colossus now counts toward heap clearance immediately, even before its next rocket delivery.
+
+If the scrap counter is incorrect in a save created before the December 5, 2026 update, install the latest game update and reload the save.
+
+<h3 id="colossus-stats">
+  Scrap Colossus Capacity and Collection Range
+</h3>
+
+In robot mode, the Colossus collects scrap within
+10 metres of itself. In jet mode, it clears an
+entire lane.
+
+Its tank holds up to 2,000 pieces of scrap. When
+the tank is full, it sends the contents directly
+to the furnace by rocket.
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-scrap-colossus-stats.webp"
+    alt="Scrap Colossus interface showing its collection range, tank capacity, and valuable finds compartment"
+    width={533}
+    height={454}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Check the Colossus tank, operating status, and
+    valuable finds stored at the furnace.
+  </figcaption>
+</figure>
+
+USB sticks, crates, safes, and golden pieces are
+delivered to a separate compartment at the furnace,
+which holds up to 500 finds.
+
+Use **Empty** to retrieve the stored items or
+**To the backpack** to transfer them into your
+inventory.
+
+If you are searching for the Bitcoin wallet,
+remember to check this compartment regularly.
+
+<h3 id="colossus-jet-mode">
+  Scrap Colossus Jet Mode
+</h3>
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-scrap-colossus-jet-mode.webp"
+    alt="Scrap Colossus flying in jet mode through the scrapyard"
+    width={638}
+    height={430}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Jet mode allows the Colossus to clear an
+    entire lane of scrap.
+  </figcaption>
+</figure>
+
+<h3 id="colossus-not-appearing">
+  Why Is the Scrap Colossus Not Appearing?
+</h3>
+
+If assembly is complete but the robot is missing, check your hotbar. Select Scrap Colossus and place it in the heap.
+
+If you have already deployed it, check the surrounding area. The Colossus can transform and move away from its original placement.
+
+If its status reads **"Waiting, you are in the way"**, move away from the robot so it can resume collection.
+
+<h2 id="colossus-worth-it">
+  Is the Scrap Colossus Worth Building?
+</h2>
+
+The Colossus is particularly useful when large sections of the heap remain untouched and your factory already produces advanced components efficiently.
+
+It provides autonomous scrap collection while you continue using your own vacuum, exploring deeper sections, or looking for valuable finds.
+
+The main drawback is the manufacturing investment. Even after paying for the shop unlock, the project needs substantial factory output before it contributes anything to your excavation.
+
+If your main problem is still slow manual collection, completing the <Link href="/lost-bitcoin/the-maw">Maw</Link> and improving your vacuum may provide a more immediate benefit.
+
+For a player pursuing the Colossus achievement or large-scale heap clearance, the robot gives the factory a worthwhile long-term manufacturing goal. If the only remaining objective is to find the Bitcoin wallet, consider whether further excavation and searching would be more useful than starting another large construction project.

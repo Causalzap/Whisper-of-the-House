@@ -1,0 +1,641 @@
+import Link from "next/link";
+import Image from "next/image";
+import GuideTable from "@/components/GuideTable";
+import GuideQuickAnswer from "@/components/guides/GuideQuickAnswer";
+
+import {
+  lostBitcoinRobotParts,
+} from "@/data/lost-bitcoin/usb-systems";
+
+import {
+  getLostBitcoinUpgrade,
+} from "@/data/lost-bitcoin/upgrades";
+
+export const searchColumns = [
+  { key: "upgrade", label: "Upgrade" },
+  { key: "cost", label: "Starting Cost (Coins)" },
+  { key: "use", label: "What It Helps You Find" },
+];
+
+export const readerColumns = [
+  { key: "upgrade", label: "Upgrade" },
+  { key: "cost", label: "Starting Cost (Coins)" },
+  { key: "use", label: "Effect" },
+];
+
+export const formatUsbUpgradeCost = (upgrade) => {
+  if (
+    upgrade.firstLevelCostCoins === null ||
+    upgrade.costStatus === "conflict" ||
+    upgrade.costStatus === "unknown"
+  ) {
+    return "Check shop";
+  }
+
+  return `${
+    upgrade.costStatus === "supported" ? "~" : ""
+  }${upgrade.firstLevelCostCoins.toLocaleString("en-US")}`;
+};
+
+export const makeUsbUpgradeRows = (entries) =>
+  entries.map(([id, use]) => {
+    const upgrade = getLostBitcoinUpgrade(id);
+
+    if (!upgrade) {
+      throw new Error(`Unknown Lost Bitcoin upgrade: ${id}`);
+    }
+
+    return {
+      upgrade: upgrade.name,
+      cost: formatUsbUpgradeCost(upgrade),
+      use,
+    };
+  });
+
+export const searchRows = makeUsbUpgradeRows([
+  [
+    "x-ray-pulse",
+    "Find buried crates.",
+  ],
+  [
+    "pulse-range",
+    "Search a larger area with each pulse.",
+  ],
+  [
+    "pulse-battery",
+    "Reduce the waiting time between scans.",
+  ],
+  [
+    "stick-finder",
+    "Add USB sticks to the X-ray search.",
+  ],
+  [
+    "wreck-finder",
+    "Locate buried wrecks.",
+  ],
+  [
+    "safe-finder",
+    "Locate buried safes.",
+  ],
+  [
+    "gold-finder",
+    "Locate valuable golden pieces.",
+  ],
+]);
+
+export const readerRows = makeUsbUpgradeRows([
+  [
+    "multi-reader",
+    "Read several USB sticks at the computer at the same time.",
+  ],
+  [
+    "stick-bundle",
+    "Handle and insert multiple USB sticks together.",
+  ],
+  [
+    "stick-refill",
+    "Automatically supply the reader from your backpack.",
+  ],
+  [
+    "stick-luck",
+    "Reduce empty results and improve the chance of larger prizes.",
+  ],
+  [
+    "scan-streak",
+    "Reward consecutive USB readings.",
+  ],
+]);
+
+export const robotPartColumns = [
+  { key: "part", label: "Robot Part" },
+  { key: "weight", label: "Approx. Weight" },
+];
+
+export const robotPartRows =
+  lostBitcoinRobotParts.map((part) => ({
+    part: part.name,
+    weight: `~${part.referenceWeightKg} kg`,
+  }));
+
+export const robotUpgradeRows = makeUsbUpgradeRows([
+  [
+    "bigger-bin",
+    "Increase the robot's scrap carrying capacity.",
+  ],
+  [
+    "robot-hydraulics",
+    "Allow the robot to collect heavier objects.",
+  ],
+  [
+    "finds-mat",
+    "Increase the space available for valuable finds.",
+  ],
+  [
+    "stick-scanner",
+    "Allow the robot to read USB sticks at the computer.",
+  ],
+  [
+    "turbo-scan",
+    "Improve scanning speed and handle encrypted sticks.",
+  ],
+]);
+
+export const storageColumns = [
+  { key: "system", label: "Collection System" },
+  { key: "location", label: "Where to Check" },
+  { key: "action", label: "What to Do" },
+];
+
+export const storageRows = [
+  {
+    system: "Manual collection",
+    location: "Backpack or held items",
+    action: "Take unread sticks to the computer.",
+  },
+  {
+    system: "Repaired robot",
+    location: "Finds mat near its work area",
+    action: "Retrieve its finds or use Stick scanner.",
+  },
+  {
+    system: "Scrap miner",
+    location: "USB compartment",
+    action: "Retrieve sticks collected through Stick collector.",
+  },
+  {
+    system: "Factory crane",
+    location: "Vault",
+    action: "Remove stored finds before the vault fills.",
+  },
+  {
+    system: "Stick dispatch",
+    location: "Stick station",
+    action: "Collect sticks transferred from the vault.",
+  },
+  {
+    system: "Scrap Colossus",
+    location: "Compartment at the furnace",
+    action: "Use Empty or To the backpack.",
+  },
+  {
+    system: "Stick guard",
+    location: "Around the furnace outlet",
+    action: "Recover sticks ejected instead of burned.",
+  },
+];
+
+export const resultColumns = [
+  { key: "result", label: "Reading Result" },
+  { key: "meaning", label: "What It Means" },
+];
+
+export const resultRows = [
+  {
+    result: "Empty",
+    meaning: "The stick contains no coin reward.",
+  },
+  {
+    result: "Coin reward",
+    meaning: "An ordinary stick has paid out coins.",
+  },
+  {
+    result: "Lucky hit",
+    meaning: "A particularly valuable ordinary USB reward.",
+  },
+  {
+    result: "Encrypted / Access denied",
+    meaning: "The stick requires decryption or further reading.",
+  },
+  {
+    result: "Bitcoin stick found",
+    meaning: "The real wallet has been discovered.",
+  },
+];
+
+Finding the real Bitcoin stick is the main objective in Lost Bitcoin, but most of the USB sticks buried in the scrapyard contain ordinary coin rewards or nothing at all.
+
+The important distinction is that you cannot identify the wallet just by looking at an ordinary USB stick. You need to recover it without destroying it and check its contents at the computer.
+
+<GuideQuickAnswer title="Quick Answer">
+Purchase **Stick guard** to protect USB sticks and **Stick finder** to reveal them with the X-ray pulse. The genuine Bitcoin stick stands out from ordinary USB markers.
+
+Search deeper areas and buried wrecks, recover the marked stick, and read it at the computer to unlock **Wallet Found**. You do not need to clear the entire heap first.
+</GuideQuickAnswer>
+
+<h2 id="find-the-real-bitcoin">
+  How to Find the Real Bitcoin Stick
+</h2>
+
+If you are still collecting surface trash, concentrate on improving your tools before spending all your time searching for the wallet. Reaching deeper sections gives you access to more valuable finds and the large buried wrecks.
+
+The following search route gives you a useful direction without requiring you to remove every piece of scrap in the junkyard.
+
+1. Collect and read the USB sticks you encounter during normal excavation.
+2. Purchase Stick guard before routinely burning large mixed loads.
+3. Improve your collection tools until you can reach the deeper sections of the heap.
+4. Unlock Stick finder and Wreck finder.
+5. Search the deep wrecks and collect loose USB sticks inside them.
+6. Check the computer and any automated storage systems for unread sticks.
+
+Finding the Bitcoin wallet and completely clearing the heap are different objectives. You do not need to wait for the remaining scrap counter to reach zero before reading the real stick.
+
+<h3 id="bitcoin-wreck-locations">
+  Where to Search for the Bitcoin Wallet
+</h3>
+
+The four large wrecks in the deeper sections are useful places to prioritize:
+
+- Plane
+- Submarine
+- Tank
+- Rocket
+
+Use Wreck finder to locate these structures instead of digging toward arbitrary points in the heap.
+
+Once you expose a wreck, clear enough surrounding scrap to reach its exterior. Use the Cutting torch to create an opening if the structure is sealed.
+
+Search accessible compartments and collect any loose USB sticks before moving to the next wreck. Scan again as you expose more of the surrounding area.
+
+The Sailing ship is worth exploring for its own rewards, but do not spend all your wallet-searching time there while the deeper wrecks remain unexplored.
+
+Avoid relying on a single coordinate or assuming that the wallet must be in the first wreck you enter.
+
+<h3 id="identify-real-bitcoin-stick">
+  How to Tell If You Found the Real Bitcoin
+</h3>
+
+Ordinary USB sticks and the real wallet stick have the same general appearance.
+
+Purchase Stick finder for 1,000,000 coins to reveal USB sticks with the X-ray pulse. The genuine Bitcoin stick stands out from ordinary USB markers, helping you identify which stick to investigate first.
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-stick-finder.webp"
+    alt="Stick finder upgrade showing that the genuine Bitcoin stick stands out during X-ray scans"
+    width={288}
+    height={172}
+    className="h-auto max-w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Stick finder helps distinguish the real Bitcoin stick from ordinary USB sticks.
+  </figcaption>
+</figure>
+
+A large ordinary coin reward does not necessarily mean you have found the wallet.
+
+Reading the genuine Bitcoin stick triggers the **Wallet Found** achievement and the YOU DID IT! screen. You can select **Keep playing** afterward to continue excavating, building equipment, and completing achievements.
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-wallet-found.webp"
+    alt="Lost Bitcoin completion screen showing a Bitcoin reward of 50 million coins and the Keep playing option"
+    width={692}
+    height={540}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Finding the wallet completes the main objective without requiring every upgrade or a completely cleared heap.
+  </figcaption>
+</figure>
+
+<h2 id="read-usb-sticks">
+  How to Read USB Sticks
+</h2>
+
+Bring recovered USB sticks to the computer on the main platform rather than taking them directly to the furnace.
+
+Pick up a stick or retrieve one from your backpack, then insert it into an available reader socket. Wait for the computer to finish processing it before moving on to the next one.
+
+Collect several sticks during an excavation trip and read them when you return. Unlock Multi-reader to process multiple sticks simultaneously.
+
+<GuideTable
+  columns={resultColumns}
+  rows={resultRows}
+/>
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-usb-reader-results.webp"
+    alt="USB reader displaying Lucky hit and coin rewards while processing multiple USB sticks"
+    width={655}
+    height={544}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Ordinary USB sticks can reward coins without containing the Bitcoin wallet.
+  </figcaption>
+</figure>
+
+Empty sticks are normal. Even after upgrading Stick luck, some readings can still produce no reward.
+
+Do not confuse an ordinary Lucky hit with Wallet Found. Both can produce valuable results, but only the real wallet stick satisfies the game's main objective.
+
+<h3 id="encrypted-usb-sticks">
+  Encrypted USB Sticks and Cracked
+</h3>
+
+An encrypted USB stick may display Access denied during reading. Wait for the computer's final result before treating the stick as unsuccessful.
+
+Successfully decrypting an encrypted USB stick at the computer unlocks **Cracked**.
+
+If you have repaired the robot, Turbo scan allows it to crack encrypted sticks automatically.
+
+<h2 id="protect-usb-sticks">
+  How to Stop USB Sticks From Being Burned
+</h2>
+
+The furnace is useful for earning coins, but an unread USB stick should never be treated as ordinary scrap.
+
+Purchase **Stick guard** to prevent USB sticks from being destroyed in the furnace. With this upgrade, the furnace ejects them instead of burning them.
+
+You should still retrieve the ejected sticks. Protecting them from destruction does not automatically read their contents.
+
+Be especially careful when unloading your backpack. Double-tapping F releases its contents, which can include USB sticks and other valuable objects.
+
+Empty the backpack near the computer or another safe collection area before returning to the furnace.
+
+<h3 id="finds-vacuum">
+  Does Finds Vacuum Collect USB Sticks?
+
+</h3>
+
+Finds vacuum automatically puts robot repair parts and cat shelter components into your backpack, but it does not stash USB sticks.
+
+Cat food enters the vacuum tank as ordinary scrap. You can switch Finds vacuum off through its upgrade node in the shop.
+
+Use Stick guard to protect USB sticks when burning collected scrap.
+
+<h3 id="burned-bitcoin-stick">
+  What Happens If You Burn the Real Bitcoin Stick?
+</h3>
+
+Burning the actual wallet stick unlocks the hidden achievement **All for Nothing**.
+
+If you want to find the wallet normally, avoid deliberately testing this achievement on your main playthrough. Protect unread sticks and continue reading them at the computer.
+
+For the complete list of challenge achievements, including finding the wallet without buying the Elevator, see the <Link href="/lost-bitcoin/achievements">Lost Bitcoin achievements guide</Link>.
+
+<h2 id="usb-search-upgrades">
+  Best Upgrades for Finding USB Sticks
+</h2>
+
+X-ray pulse is worth purchasing early because it helps you find crates while your collection tools are still relatively weak.
+
+Stick finder becomes more important when you want to search specifically for USB sticks rather than uncovering them during ordinary excavation.
+
+<GuideTable
+  columns={searchColumns}
+  rows={searchRows}
+/>
+
+Prices marked with a tilde are approximate starting costs. Check the shop for the actual price and prerequisite levels.
+
+Use the X-ray pulse with **Q** while exploring.
+
+### Stick Finder or Wreck Finder?
+
+Choose Stick finder when you want to locate USB sticks hidden among scrap you can already remove.
+
+Choose Wreck finder when you have reached deeper sections but cannot locate the large structures buried there.
+
+Both upgrades become useful during a dedicated wallet search: one locates the structure you want to explore, while the other helps find individual USB sticks.
+
+If a wreck remains inaccessible, prioritize the tools needed to reach and enter it. The <Link href="/lost-bitcoin/upgrades">upgrade guide</Link> explains which tools are useful against heavy scrap, vehicles, and buried structures.
+
+<h2 id="usb-reader-upgrades">
+  How to Read USB Sticks Faster
+</h2>
+
+The first reader is sufficient when you only recover a few USB sticks at a time. It becomes inconvenient once you return from deeper excavation with a nearly full backpack.
+
+Several upgrades reduce the manual work involved in reading large batches.
+
+<GuideTable
+  columns={readerColumns}
+  rows={readerRows}
+/>
+
+Multi-reader adds one computer socket per upgrade level, increasing the number of available sockets from one to four when fully upgraded. Stick bundle lets you insert several held USB sticks together.
+
+Combine these upgrades when returning from the heap with large batches of unread sticks.
+
+Stick refill reduces the need to take another stick out of your backpack whenever a reader becomes available.
+
+Stick luck serves a different purpose. It improves the distribution of ordinary coin rewards rather than increasing the number of sticks you can physically process.
+
+If you are searching for the real wallet, prioritize reading more of the sticks you have already collected instead of spending all your money improving the value of ordinary rewards.
+
+<h2 id="crates-and-safes">
+  How to Open Crates and Safes
+</h2>
+
+Crates and safes can contain useful finds, including USB sticks, robot repair parts, keys, and other rewards.
+
+They are particularly valuable early in the game because a single useful find can help pay for your next collection or search upgrade.
+
+### Crates
+
+Use X-ray pulse to locate buried crates. Remove enough surrounding scrap to reach them, then open them using the available interaction.
+
+Collect everything worth keeping before moving on. Keys found in crates are useful for opening safes, and robot repair parts are needed to assemble the small robot on the platform.
+
+Do not throw unopened crates into the furnace just to make room in your inventory. You will lose the contents.
+
+### Safes and Keys
+
+Safes can be opened using keys obtained from crates.
+
+If you have found a safe but do not have a key, keep it somewhere accessible and continue searching for crates.
+
+Later, the Cutting torch provides another way to open safes without needing their keys. Use it to cut open the safe, then collect the items inside.
+
+Doing this unlocks **No Key Needed**.
+
+Safe finder is useful when you specifically need rewards found in safes instead of spending time opening every ordinary crate.
+
+<h2 id="robot-parts">
+  How to Find All Robot Parts
+</h2>
+
+The small robot on the platform is one of the most useful helpers for recovering valuable finds. Before it can work, you need to locate its missing repair parts.
+
+Search crates and safes while progressing through the heap.
+
+There are five different repair components:
+
+<GuideTable
+  columns={robotPartColumns}
+  rows={robotPartRows}
+/>
+
+Robot tracks weigh 24 kg. If your Carry strength is below that amount, upgrade it before trying to retrieve the tracks.
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-robot-tracks.webp"
+    alt="Robot tracks recovered from a crate, weighing 24 kg and exceeding the player's current carry strength"
+    width={664}
+    height={519}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Increase your Carry strength if a robot part is too heavy to collect.
+  </figcaption>
+</figure>
+
+Keep all recovered repair parts away from the furnace.
+
+The Robot head, Robot tracks, and other repair components are different from the manufactured Head, Body, and Tracks products used in the factory.
+
+You cannot replace a missing repair component by manufacturing an ordinary factory part.
+
+### How to Build the Robot Early
+
+X-ray pulse is a useful early investment if you want to assemble the robot before purchasing a large number of automated collection upgrades.
+
+Search for nearby crates, recover the components, and return them to the robot's assembly location on the platform.
+
+If one of the heavier parts cannot be picked up, purchase the necessary Carry strength rather than leaving it somewhere you may struggle to find again.
+
+Fit the recovered components at the robot's assembly location. Continue until all five have been installed and the robot becomes operational.
+
+Assembling it unlocks the **Little Buddy** achievement.
+
+Keep every repair component away from the furnace. Burning one unlocks the hidden **Oops** achievement instead of helping you complete the robot.
+
+<h2 id="robot-usb-automation">
+  How to Make the Robot Collect and Read USB Sticks
+</h2>
+
+After assembly, the small robot can collect scrap and recover valuable finds.
+
+Check the area where it leaves its finds. A USB stick recovered by the robot still needs to reach the computer unless you have unlocked automatic scanning.
+
+<GuideTable
+  columns={readerColumns}
+  rows={robotUpgradeRows}
+/>
+
+Unlock **Stick scanner**, open the robot's interface, and select **Scans sticks** to make it read USB sticks at the computer.
+
+The robot processes USB sticks in the following order:
+
+1. USB sticks it has collected itself.
+2. Loose USB sticks piled beside the Stick station.
+3. USB sticks stored inside the Stick station.
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-robot-scan-sticks.webp"
+    alt="Robot interface showing Works here and Scans sticks modes, including USB reading priorities"
+    width={537}
+    height={239}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Select Scans sticks to make the robot process recovered USB sticks.
+  </figcaption>
+</figure>
+
+If the robot is following you or collecting ordinary scrap instead of reading sticks, check its active mode.
+
+Turbo scan makes the robot scan four times as fast and allows it to crack encrypted USB sticks.
+
+Do not confuse this repaired robot with the factory-produced Mini-Bot or the giant Scrap Colossus. They serve different purposes.
+
+<h2 id="automated-usb-collection">
+  Where Automatically Collected USB Sticks Go
+</h2>
+
+As your collection systems become more advanced, a USB stick may reach storage without ever entering your own backpack.
+
+If you are trying to find the wallet, periodically check the systems that recover valuable objects for you.
+
+<GuideTable
+  columns={storageColumns}
+  rows={storageRows}
+/>
+
+<h3 id="factory-vault">
+  Factory Vault and Stick Station
+</h3>
+
+Cranes can collect USB sticks together with ordinary scrap. A Vault intercepts valuable finds and stops them from continuing directly into a Loading dock.
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-factory-vault-output.webp"
+    alt="Lost Bitcoin Vault showing storage for USB sticks, crates, safes, and golden pieces"
+    width={1920}
+    height={1080}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Check the Vault for USB sticks collected by your cranes.
+  </figcaption>
+</figure>
+
+Press **E** at the Vault to retrieve its contents. If its storage fills completely, the connected conveyor stops until you make room.
+
+Stick station provides another place to store USB sticks. With Stick dispatch, the Vault can send sticks to a placed station instead of keeping all of them in its own storage.
+
+Check the station as well as the Vault when looking for unread drives.
+
+For conveyor connections and factory storage setup, see the <Link href="/lost-bitcoin/factory">factory automation guide</Link>.
+
+<h3 id="scrap-miner-usb">
+  Scrap Miner USB Compartment
+</h3>
+
+The Stick collector upgrade allows Scrap miners to collect USB sticks in their own storage compartment.
+
+These sticks are separate from the compressed scrap cubes produced by the miner.
+
+Inspect that compartment when collecting the miner's output. If several miners are working in different areas, check each one rather than assuming all recovered sticks have reached the platform.
+
+Collector drones do not transport valuable finds such as USB sticks, crates, safes, or robot repair parts. They are not a replacement for the miner's stick collection system.
+
+<h3 id="colossus-usb">
+  Scrap Colossus Finds Compartment
+</h3>
+
+The Scrap Colossus sends its recovered valuables to a compartment at the furnace.
+
+USB sticks, crates, safes, and golden pieces can accumulate there while the robot continues excavating.
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-scrap-colossus-stats.webp"
+    alt="Scrap Colossus interface showing the separate compartment for valuable finds at the furnace"
+    width={533}
+    height={454}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Retrieve collected USB sticks using Empty or To the backpack.
+  </figcaption>
+</figure>
+
+Open the Colossus interface and use **Empty** or **To the backpack** to recover stored items.
+
+Take the unread USB sticks to the computer before returning to the heap.
+
+You do not need to construct the <Link href="/lost-bitcoin/scrap-colossus">Scrap Colossus</Link> solely to find the wallet, but if you have already built it, its compartment is an important place to check.
+
+<h2 id="bitcoin-not-found">
+  What to Check If You Still Cannot Find Bitcoin
+</h2>
+
+If you have explored much of the heap without finding the wallet, stop clearing random sections and check where recovered USB sticks may have accumulated.
+
+- Read every remaining stick in your backpack and around the computer.
+- Inspect the small robot's finds mat and selected working mode.
+- Retrieve USB sticks from your Scrap miners.
+- Check the Vault and Stick station if your factory is running.
+- Empty the Scrap Colossus compartment if you have built it.
+- Recover any sticks previously ejected by the furnace.
+- Return to unexplored compartments inside the deep wrecks and use Stick finder again.
+
+Pay particular attention to places where automatic collection has been working while you were occupied with manufacturing or exploring another section.
+
+The wallet may already have been recovered without being read.

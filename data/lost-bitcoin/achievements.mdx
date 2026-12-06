@@ -1,0 +1,474 @@
+import Link from "next/link";
+import Image from "next/image";
+import GuideTable from "@/components/GuideTable";
+import ProgressChecklist from "@/components/tools/ProgressChecklist";
+
+import {
+  lostBitcoinAchievementChecklistItems,
+  lostBitcoinAchievementCount,
+  getLostBitcoinAchievement,
+} from "@/data/checklists/lost-bitcoin/achievements";
+
+import {
+  lostBitcoinWrecks,
+  lostBitcoinTrophies,
+  lostBitcoinCatShelterParts,
+} from "@/data/lost-bitcoin/collectibles";
+
+export const wreckColumns = [
+  { key: "wreck", label: "Wreck" },
+  { key: "achievement", label: "Achievement" },
+  { key: "requirement", label: "Requirement" },
+];
+
+export const wreckRows = lostBitcoinWrecks.map(
+  (wreck) => ({
+    wreck: wreck.name,
+    achievement:
+      getLostBitcoinAchievement(wreck.achievementId)?.name ??
+      wreck.name,
+    requirement: wreck.entryCondition,
+  })
+);
+
+export const trophyColumns = [
+  { key: "trophy", label: "Trophy" },
+  { key: "effect", label: "Bonus" },
+];
+
+export const trophyEffectLabels = {
+  "usb-income": "USB stick income",
+  "crate-safe-income": "Coins from crates and safes",
+  "drone-speed": "Drone speed",
+  "carry-strength": "Carry strength",
+  "furnace-income": "Furnace income",
+};
+
+export const trophyRows = lostBitcoinTrophies.map(
+  (trophy) => ({
+    trophy: trophy.name,
+    effect: trophyEffectLabels[trophy.effect],
+  })
+);
+
+Lost Bitcoin has **{lostBitcoinAchievementCount} Steam achievements**, ranging from burning your first piece of scrap to constructing the Maw, adopting the stray cat, discovering the Bitcoin wallet, and clearing the entire junkyard.
+
+Before purchasing the Elevator, decide whether you want to attempt By Hand in your current playthrough. The achievement requires finding Bitcoin without ever buying that upgrade, so following the normal factory progression will rule it out for that run.
+
+Finding the wallet does not require clearing the entire heap. You can continue playing afterward to complete the remaining exploration, manufacturing, and cleanup achievements.
+
+<h2 id="achievement-checklist">
+  Lost Bitcoin Achievement Checklist
+</h2>
+
+<ProgressChecklist
+  storageKey="lost-bitcoin-achievements-guide"
+  title="Lost Bitcoin — 44 Achievements"
+  description="Track your achievements, search unlock requirements, and filter unfinished goals. Your checklist progress is saved in this browser."
+  items={lostBitcoinAchievementChecklistItems}
+  shareText="I'm tracking all 44 Lost Bitcoin achievements on Whisper of the House."
+/>
+
+The checklist includes all four hidden achievements. Mark each achievement after unlocking it in Steam. Global completion percentages change over time, so use your own unlock progress when deciding which tasks remain.
+
+<h2 id="special-challenges">
+  By Hand and Better Together
+</h2>
+
+### By Hand — Find Bitcoin Without the Elevator
+
+**By Hand requires finding the Bitcoin stick without ever purchasing the Elevator.** It is not enough to buy the Elevator and simply avoid using it.
+
+You will need to develop your personal collection and search tools instead of relying on factory manufacturing.
+
+- Upgrade the vacuum and Magnet to handle increasingly heavy scrap.
+- Improve the Grappling hook to maintain a reliable return route.
+- Purchase X-ray pulse and the relevant search upgrades.
+- Use Stick finder to distinguish the genuine Bitcoin stick from ordinary USB sticks.
+- Return to the computer and read the wallet.
+
+The factory, Maw, and Scrap Colossus are not suitable progression targets for this challenge because normal access to factory manufacturing requires the Elevator.
+
+If you have already purchased the Elevator, complete your remaining achievements normally and attempt By Hand in a separate playthrough.
+
+The <Link href="/lost-bitcoin/usb-sticks">Bitcoin and USB guide</Link> explains how to identify the real wallet during excavation.
+
+### Better Together
+
+Start or join a multiplayer session with a friend.
+
+The achievement requires playing together rather than simply opening your game to multiplayer.
+
+You can complete it during an ordinary progression run while working toward other achievements.
+
+<h2 id="furnace-economy">
+  Furnace, Earnings, and Ember Streak Achievements
+</h2>
+
+Most furnace and earnings achievements unlock naturally as your collection tools improve.
+
+- **First Embers:** Burn your first piece of scrap.
+- **First Thousand:** Earn 1,000 coins.
+- **Gold Rush:** Burn a golden piece.
+- **Scrap Dealer:** Burn 1,000 pieces.
+- **Scrap King:** Burn 10,000 pieces.
+- **Millionaire:** Earn 1,000,000 coins in total.
+
+Millionaire tracks total earnings rather than requiring you to keep one million coins unspent. Continue purchasing useful upgrades as your income increases.
+
+Look for golden pieces early. Their value can help pay for the vacuum and other upgrades that make the larger burning milestones much easier.
+
+### Full Blaze — Burn 46 Pieces in One Ember Streak
+
+Full Blaze requires **46 pieces in a single ember streak**, not 46 pieces burned across several separate deliveries.
+
+Prepare a sufficiently large vacuum load before returning to the furnace. Aim the discharge into the furnace opening and keep the pieces flowing without unnecessary interruptions.
+
+If your streak ends before reaching the required count, improve the part of the delivery process that is limiting it.
+
+A larger Vacuum tank lets you prepare more scrap for one attempt. Blowout speed and Multi-nozzle can help deliver the load more quickly. Furnace mouth and Auto hopper are useful if pieces keep landing outside the furnace.
+
+For upgrade prices and purchase priorities, see the <Link href="/lost-bitcoin/upgrades">Lost Bitcoin upgrades guide</Link>.
+
+<h2 id="usb-treasure">
+  USB, Treasure, and Hidden Furnace Achievements
+</h2>
+
+Collecting USB sticks, opening crates, and recovering safes contributes toward several achievements at once. Keep valuable finds separate from ordinary scrap until you have finished using them.
+
+### Data Dealer and Lucky Hit
+
+Read 25 USB sticks at the computer for **Data Dealer**.
+
+Empty sticks and ordinary coin rewards are part of the normal reading process. Continue collecting and reading sticks instead of discarding them based on their appearance.
+
+**Lucky Hit** requires receiving the lucky-hit result from a USB stick. A larger number of readings gives you more opportunities to encounter this result.
+
+Multi-reader is useful when you regularly return with several unread sticks.
+
+### Cracked
+
+Cracked unlocks after successfully decrypting an encrypted USB stick at the computer.
+
+An ordinary coin reward does not satisfy this condition. Look for encrypted sticks while opening treasure containers and exploring deeper areas.
+
+If an encrypted stick produces Access denied, do not destroy it or treat that message as a successful decryption. Resolve its reading before moving on.
+
+### Jackpot! and Treasure Hunter
+
+**Jackpot!** requires finding the golden jackpot inside a crate or safe.
+
+The reward is not guaranteed from every container, so keep opening them during normal excavation.
+
+**Treasure Hunter** requires opening 100 crates. Safes and crates are different container types, so do not rely exclusively on safe hunting to complete this goal.
+
+Use X-ray pulse to locate crates that would otherwise remain buried.
+
+### No Key Needed
+
+Purchase the Cutting torch and use it to cut open a safe.
+
+You do not need to find a matching key for this achievement. The required action is opening the safe with the torch itself.
+
+Retrieve its contents afterward.
+
+### Who Needs What's Inside? — Hidden Achievement
+
+This achievement requires burning an unopened crate.
+
+Choose a crate you are willing to sacrifice and put it directly into the furnace without opening it first.
+
+Do not use this method for ordinary treasure collection. Burning the crate means giving up whatever was inside, including potentially useful repair parts or keys.
+
+### Wallet Found
+
+Use Stick finder to search for the real Bitcoin stick. Its X-ray marker stands out from ordinary USB markers.
+
+Retrieve the genuine stick and read it at the computer.
+
+The completion screen allows you to continue playing, so you can return to manufacturing, collecting trophies, and clearing the remaining heap.
+
+### All for Nothing — Hidden Achievement
+
+All for Nothing requires burning the genuine Bitcoin stick rather than reading it.
+
+Ordinary USB sticks do not count.
+
+Stick guard prevents USB sticks from burning. If you are starting a run specifically for All for Nothing, leave this upgrade unpurchased.
+
+Use Stick finder to identify the genuine Bitcoin stick, then burn it in the furnace instead of reading it at the computer.
+
+Attempt this challenge in a separate save if you want to protect your normal progression. Do not rely on being able to recover the same Bitcoin stick afterward.
+
+<h2 id="robot-cat">
+  Robot and Cat Achievements
+</h2>
+
+The robot and cat have different completion requirements. The robot needs its missing mechanical parts, while the cat needs a finished shelter and enough trust to move in.
+
+### Little Buddy
+
+Find the five missing robot repair components and return them to the robot's assembly location.
+
+Crates are particularly useful for finding these parts. Use X-ray pulse early if you want to complete the robot before investing heavily in other automated collection systems.
+
+Some parts are too heavy for your starting Carry strength. Robot tracks weigh 24 kg, so improve your lifting ability if you cannot retrieve them.
+
+Complete the assembly to unlock Little Buddy.
+
+The manufactured Body, Head, and Mini-Bot products from your factory cannot replace the missing repair components.
+
+### Oops — Hidden Achievement
+
+Oops requires burning a robot repair part in the furnace.
+
+This is the opposite of the action needed for Little Buddy. Do not sacrifice a component needed to complete your current robot unless you are deliberately attempting the hidden achievement.
+
+Keep useful repair parts away from your normal scrap deliveries.
+
+### New Friend — How to Get the Cat
+
+The stray cat needs both a place to live and enough trust to move in. Completing only the shelter does not automatically satisfy New Friend.
+
+Start by checking the cat shelter and identifying its missing components.
+
+You need the following five parts:
+
+<ul>
+  {lostBitcoinCatShelterParts.map((part) => (
+    <li key={part.id}>{part.name}</li>
+  ))}
+</ul>
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-cat-shelter-parts.webp"
+    alt="Unfinished cat shelter showing all five missing components in Lost Bitcoin"
+    width={1118}
+    height={592}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Check the unfinished shelter to see which components you still need to find.
+  </figcaption>
+</figure>
+
+Search safes for the missing shelter parts. Keys obtained from crates let you open safes, while the Cutting torch provides another way to retrieve their contents.
+
+Bring each recovered component to the shelter and attach it to the appropriate place.
+
+Merely carrying a component in your backpack does not count as installing it. If the shelter still reports a missing item, check whether you have actually attached that part.
+
+### How to Earn the Cat's Trust
+
+Save cat food and tuna while excavating. Set the food down where the stray cat can reach it, then move away and give it room to eat. In multiplayer, make sure the other players also keep their distance.
+
+Tuna is particularly useful for gaining trust. Continue feeding the cat while collecting the five shelter components.
+
+Be careful with Inferno drones. Once this upgrade is purchased, drones can collect and burn cat food even when their burning option is switched off. Keep the food you intend to use away from automated collection.
+
+New Friend unlocks when the cat trusts you and moves into its completed shelter. The adopted cat also grants a 5% coin bonus.
+
+### New Arrival — How to Get the Kitten
+
+After the cat moves into its completed shelter, continue playing for around 40 minutes while working on your other achievements.
+
+When the cat brings its kitten, you unlock New Arrival and receive an additional 5% coin bonus. You do not need to build another shelter.
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-cat-and-kitten.webp"
+    alt="The adopted cat and its kitten together in Lost Bitcoin"
+    width={545}
+    height={406}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    The cat can bring its kitten after moving into the completed shelter.
+  </figcaption>
+</figure>
+
+<h2 id="exploration-trophies">
+  Exploration, Wreck Diver, and Trophy Hunter
+</h2>
+
+Several exploration achievements require physically reaching a location. Detecting a buried structure with the scanner or removing scrap near it is not the same as entering it.
+
+### Digging Deeper, Through the Graveyard, and Rock Bottom
+
+Digging Deeper unlocks when you reach the third layer of the heap.
+
+For Through the Graveyard, continue beyond the ordinary vehicle layer until you reach the oil layer.
+
+Rock Bottom requires standing on the floor of the junkyard at **98 metres** below the surface.
+
+Make sure you actually reach the floor rather than stopping on scrap suspended above it.
+
+Improve your collection and movement tools as necessary to keep a usable route back to the surface.
+
+### Kaboom and Crash Pilot
+
+Kaboom requires blowing up your first vehicle using the appropriate explosive tool.
+
+Crash Pilot requires taking apart a light aircraft in the vehicle graveyard.
+
+These ordinary vehicles are different from the large buried wrecks associated with the exploration achievements. Dismantling a small aircraft does not replace entering the large plane wreck for Crash Landing.
+
+### Wreck Diver — All Five Wrecks
+
+There are five wreck-entry achievements.
+
+<GuideTable
+  columns={wreckColumns}
+  rows={wreckRows}
+/>
+
+Use Wreck finder to locate buried structures as you progress through the heap.
+
+For a sealed wreck, clear enough surrounding scrap to reach its exterior and use the Cutting torch to make an accessible opening.
+
+Enter the structure physically before moving on to the next wreck.
+
+The sailing ship can be approached earlier than the deeper wrecks. As you progress, keep track of which large structures you have already entered instead of relying on the number of ordinary vehicles you have dismantled.
+
+If you are planning to use Wreck vacuum for large-scale clearance, complete the relevant entry achievements first. This avoids making your remaining exploration tasks more difficult by clearing the structures you still need to visit.
+
+Wreck Diver unlocks once you have entered all five wrecks.
+
+### Trophy Hunter — Collect All Five Trophies
+
+The five trophies belong in the cabinet on the surface.
+
+<GuideTable
+  columns={trophyColumns}
+  rows={trophyRows}
+/>
+
+Purchase Trophy finder to include trophies in your searches.
+
+Bring each recovered trophy back to the cabinet and place it in its appropriate display position.
+
+Use the cabinet to check which trophies are missing. Finding five trophies and placing all five in the cabinet are separate actions.
+
+Collecting a trophy does not necessarily require entering one particular wreck. Continue scanning the surrounding heap rather than assuming every trophy is inside a separate vehicle or structure.
+
+Each trophy grants a different bonus. Displaying all five in the cabinet unlocks an additional **5% collection bonus**.
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-all-five-trophies.webp"
+    alt="Completed Lost Bitcoin trophy cabinet showing five of five trophies and the additional five percent bonus"
+    width={900}
+    height={585}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Place all five trophies in the cabinet to unlock Trophy Hunter and the collection bonus.
+  </figcaption>
+</figure>
+
+### Fireproof — Hidden Achievement
+
+Throw one of the trophies into the furnace.
+
+Unlike ordinary scrap and unopened treasure containers, the trophy survives and comes back out.
+
+Retrieve it afterward and return it to the cabinet if you have not finished Trophy Hunter.
+
+You only need to perform this action with one trophy.
+
+<h2 id="factory-upgrades">
+  Factory and Manufacturing Achievements
+</h2>
+
+Factory progression contributes toward four major achievements, but buying equipment from the shop is not always enough to unlock them.
+
+### Production Line
+
+Sell your first goods at the Loading dock.
+
+Unlock the factory deck and establish a transport route that delivers collected or processed goods to the dock.
+
+You do not need an advanced manufacturing system for the first sale. A basic Crane and conveyor arrangement is enough to begin, provided goods reach the selling destination.
+
+Follow the <Link href="/lost-bitcoin/factory">factory automation guide</Link> if your machines are not delivering anything to the Loading dock.
+
+### Little Bots
+
+Little Bots requires selling your first manufactured Mini-Bot.
+
+The Device plant combines Body, Head, and Sheet metal to produce this device.
+
+Build the necessary Assembly plants and printed-part supply lines, then manufacture a Mini-Bot and send it to a Loading dock.
+
+Delivering a Mini-Bot to the Tool forge does not count as selling it. If all your devices are currently supplying the Maw or Scrap Colossus, divert at least one finished Mini-Bot to a selling route.
+
+### The Maw
+
+Complete all three stages of the Maw:
+
+1. Widemouth.
+2. Giant tank.
+3. Tube mail.
+
+Each stage requires its own factory goods and manual assembly at the workbench.
+
+The achievement is not complete when you purchase the Tool forge or deliver the first project's materials.
+
+Use the <Link href="/lost-bitcoin/the-maw">Maw manufacturing guide</Link> for the three material lists, production changes, and assembly sequence.
+
+### Colossus
+
+Purchase the Scrap Colossus upgrade, complete its manufacturing project, and assemble the robot at the Tool forge.
+
+Buying the shop upgrade alone does not satisfy the achievement.
+
+The <Link href="/lost-bitcoin/scrap-colossus">Scrap Colossus guide</Link> covers the full material requirements and ways to produce its advanced devices.
+
+Once the robot has been assembled, check your hotbar to deploy it into the heap.
+
+### Bought It All
+
+Bought It All requires every upgrade in the shop to reach its highest level.
+
+An upgrade branch is not necessarily complete just because every currently visible upgrade has been purchased. Some nodes become available only after buying their prerequisites or completing other tasks.
+
+Work through the shop branches systematically. Return to them after completing the Maw, assembling the small robot, and purchasing the advanced excavation tools.
+
+Check upgrades added by newer game updates if the achievement remains incomplete.
+
+Do not begin a Bought It All run while trying to preserve By Hand. Buying every upgrade conflicts with the requirement to leave the Elevator unpurchased.
+
+<h2 id="heap-cleanup">
+  Heap Cleanup and Spotless
+</h2>
+
+The cleanup milestones track overall progress through the junkyard.
+
+- **A Dent:** Burn 1% of the heap.
+- **A Tenth:** Burn 10% of the heap.
+- **Half Gone:** Burn 50% of the heap.
+- **Spotless:** Clear the entire heap without leaving a single piece.
+
+These achievements require much more extensive excavation than Wallet Found.
+
+Use increasingly powerful collection tools as the heap becomes deeper. Later upgrades such as Vehicle vacuum, Black hole shot, and Sky beam become useful when ordinary collection is no longer efficient enough to clear large areas.
+
+The Scrap Colossus and other automated collection systems can continue working while you search for remaining objects.
+
+### Why Is Spotless Not Unlocking?
+
+If the heap looks empty but the remaining scrap counter is still above zero, update the game and reload your save first. The December 5, 2026 updates corrected several scrap counter problems, including scrap held by the Colossus.
+
+If the counter remains above zero, check the following:
+
+1. Inspect the bottom of the heap and the edges of excavated areas for isolated pieces.
+2. Check beneath the factory deck for overlooked scrap.
+3. Let your Collector drones finish their remaining work. Once fewer than 2,000 pieces remain, they can also collect loose scrap from the factory deck.
+4. Inspect Scrap miners that still contain compressed cubes and collect their remaining output if necessary.
+
+Scrap collected by the Colossus now counts as cleared immediately. Manufactured factory goods no longer prevent the counter from reaching zero once the heap itself is empty.
+
+Do not dismantle a working factory solely because processed goods remain on its conveyor belts.
+
+Spotless unlocks when the entire heap is cleared, not when you find Bitcoin or reach the bottom.

@@ -1,0 +1,773 @@
+import Link from "next/link";
+import GuideTable from "@/components/GuideTable";
+import GuideQuickAnswer from "@/components/guides/GuideQuickAnswer";
+
+import {
+  getLostBitcoinUpgrade,
+  lostBitcoinReferenceLevels,
+} from "@/data/lost-bitcoin/upgrades";
+
+export const upgradeColumns = [
+  { key: "upgrade", label: "Upgrade" },
+  { key: "cost", label: "Starting Cost (Coins)" },
+  { key: "purpose", label: "When to Buy" },
+];
+
+export const formatUpgradePrice = (upgrade) => {
+  if (
+    upgrade.firstLevelCostCoins === null ||
+    upgrade.costStatus === "conflict" ||
+    upgrade.costStatus === "unknown"
+  ) {
+    return "Check shop";
+  }
+
+  const prefix =
+    upgrade.costStatus === "supported" ? "~" : "";
+
+  return `${prefix}${upgrade.firstLevelCostCoins.toLocaleString(
+    "en-US"
+  )}`;
+};
+
+export const makeUpgradeRows = (entries) =>
+  entries.map(([id, purpose]) => {
+    const upgrade = getLostBitcoinUpgrade(id);
+
+    if (!upgrade) {
+      throw new Error(`Unknown Lost Bitcoin upgrade: ${id}`);
+    }
+
+    return {
+      upgrade: upgrade.name,
+      cost: formatUpgradePrice(upgrade),
+      purpose,
+    };
+  });
+
+export const earlyUpgradeRows = makeUpgradeRows([
+  [
+    "backpack",
+    "Carry several small pieces and valuable finds.",
+  ],
+  [
+    "scrap-vacuum",
+    "Replace slow, individual scrap collection.",
+  ],
+  [
+    "furnace-efficiency",
+    "Increase the coins earned from each burned piece.",
+  ],
+  [
+    "suction-power",
+    "When ordinary scrap is too heavy for the vacuum.",
+  ],
+  [
+    "vacuum-tank",
+    "When the tank fills before you finish collecting.",
+  ],
+  [
+    "blowout-speed",
+    "When unloading takes too long.",
+  ],
+  [
+    "multi-nozzle",
+    "When a larger tank needs faster discharge.",
+  ],
+  [
+    "golden-vacuum",
+    "When valuable golden pieces are difficult to collect.",
+  ],
+  [
+    "grappling-hook",
+    "Before excavating pits that are difficult to climb.",
+  ],
+  [
+    "stick-guard",
+    "Before bulk collection makes accidental USB burning more likely.",
+  ],
+    [
+    "carry-strength",
+    "Buy only when manual lifting limits access to valuable finds.",
+  ],
+  [
+    "furnace-mouth",
+    "When discharged scrap frequently misses the furnace opening.",
+  ],
+  [
+    "auto-hopper",
+    "When loose scrap accumulates around the furnace.",
+  ],
+  [
+    "ember-streak",
+    "When large uninterrupted loads make sustained burning worthwhile.",
+  ],
+]);
+
+export const furnaceColumns = [
+  { key: "level", label: "Level" },
+  { key: "cost", label: "Upgrade Cost (Coins)" },
+  { key: "yield", label: "Furnace Yield" },
+];
+
+export const furnaceRows =
+  lostBitcoinReferenceLevels.furnaceEfficiency.levels.map(
+    ({ level, costCoins, yieldMultiplier }) => ({
+      level: level.toString(),
+      cost: `~${costCoins.toLocaleString("en-US")}`,
+      yield: `×${yieldMultiplier.toFixed(2)}`,
+    })
+  );
+
+export const furnaceEarlyBudget =
+  lostBitcoinReferenceLevels.furnaceEfficiency.levels.reduce(
+    (sum, level) => sum + level.costCoins,
+    0
+  );
+
+export const toolRows = makeUpgradeRows([
+  [
+    "muscles",
+    "When manual lifting strength becomes a limitation.",
+  ],
+  [
+    "magnet",
+    "When heavier magnetic scrap blocks progress.",
+  ],
+  [
+    "magnet-capacity",
+    "When the magnet fills too quickly.",
+  ],
+  [
+    "magnet-strength",
+    "When individual metal pieces are too heavy.",
+  ],
+  [
+    "magnet-radius",
+    "When collecting scattered metal takes too long.",
+  ],
+  [
+    "hydraulic-muscles",
+    "When heavy rubble exceeds your manual lifting ability.",
+  ],
+  [
+    "eddy-current-coil",
+    "When non-ferrous metals remain after magnetic collection.",
+  ],
+  [
+    "turbo-vacuum",
+    "When heavy scrap and rubble exceed the normal vacuum's capability.",
+  ],
+]);
+
+export const mobilityRows = makeUpgradeRows([
+  [
+    "grappling-hook",
+    "Return to the surface from deeper excavations.",
+  ],
+  [
+    "grappling-hook-speed",
+    "Reduce the time spent travelling between loads.",
+  ],
+  [
+    "grappling-hook-reach",
+    "Reach distant surfaces and higher points.",
+  ],
+  [
+    "pit-lift",
+    "Use a repeated route between the surface and a deep pit.",
+  ],
+  [
+    "jetpack",
+    "Gain vertical movement in deeper or awkward spaces.",
+  ],
+  [
+    "head-lamp",
+    "Improve visibility underground.",
+  ],
+  [
+    "daylight",
+    "Illuminate the heap at any depth after completing Head lamp upgrades.",
+  ],
+]);
+
+export const searchRows = makeUpgradeRows([
+  [
+    "x-ray-pulse",
+    "Find buried crates and begin collecting robot parts.",
+  ],
+  [
+    "pulse-range",
+    "Search a larger area with each scan.",
+  ],
+  [
+    "pulse-battery",
+    "Reduce the waiting time between scans.",
+  ],
+  [
+    "trophy-finder",
+    "Search for trophies instead of clearing random areas.",
+  ],
+  [
+    "wreck-finder",
+    "Locate large buried wrecks.",
+  ],
+  [
+    "safe-finder",
+    "Find buried safes.",
+  ],
+  [
+    "gold-finder",
+    "Locate valuable golden pieces.",
+  ],
+  [
+    "stick-finder",
+    "Search specifically for USB sticks.",
+  ],
+]);
+
+export const automationRows = makeUpgradeRows([
+  [
+    "collector-drone",
+    "Transport scrap while you continue excavating.",
+  ],
+  [
+    "drone-load",
+    "Increase transport capacity after investing in drones.",
+  ],
+  [
+    "scrap-miner",
+    "Collect and compress scrap in a productive excavation area.",
+  ],
+  [
+    "miner-hydraulics",
+    "When the miner cannot handle heavier pieces.",
+  ],
+  [
+    "miner-reach",
+    "Cover more scrap without repositioning the miner.",
+  ],
+  [
+    "miner-speed",
+    "Increase collection speed when the miner has enough accessible scrap.",
+  ],
+  [
+    "press-chamber",
+    "Reduce repeated collection trips by packing more scrap into each cube.",
+  ],
+  [
+    "cube-store",
+    "Keep the miner working while finished cubes accumulate.",
+  ],
+  [
+    "stick-collector",
+    "Collect USB sticks in a separate miner compartment.",
+  ],
+]);
+
+export const lateUpgradeRows = makeUpgradeRows([
+  [
+    "cutting-torch",
+    "Open safes without keys and enter large wrecks.",
+  ],
+  [
+    "torch-speed",
+    "Reduce the time spent cutting.",
+  ],
+  [
+    "explosive-charge",
+    "Break ordinary vehicles into collectible pieces.",
+  ],
+  [
+    "vehicle-vacuum",
+    "Collect vehicles without breaking each one into smaller pieces.",
+  ],
+  [
+    "oil-pump",
+    "Extract oil from deeper sections of the heap.",
+  ],
+  [
+    "black-hole-shot",
+    "Remove scrap across a much larger area.",
+  ],
+  [
+    "black-hole",
+    "Improve vacuum collection after completing the Maw.",
+  ],
+  [
+    "tube-mail-turbo",
+    "Continue vacuuming with fewer interruptions from tank transfers.",
+  ],
+  [
+    "wreck-vacuum",
+    "Collect wreck material during large-scale clearance.",
+  ],
+  [
+    "triple-shot",
+    "Increase black-hole clearing capability.",
+  ],
+  [
+    "giant-holes",
+    "Increase the area affected by black holes.",
+  ],
+  [
+    "sky-beam",
+    "Clear large sections of the remaining heap from above.",
+  ],
+]);
+
+export const decisionColumns = [
+  { key: "problem", label: "Current Problem" },
+  { key: "upgrade", label: "Upgrade to Consider" },
+];
+
+export const decisionRows = [
+  {
+    problem: "Collecting every piece by hand",
+    upgrade: "Scrap vacuum",
+  },
+  {
+    problem: "The vacuum fills almost immediately",
+    upgrade: "Vacuum tank",
+  },
+  {
+    problem: "Most nearby pieces are too heavy",
+    upgrade: "Suction power, Magnet, or a heavier collection tool",
+  },
+  {
+    problem: "Returning to the furnace takes too long",
+    upgrade: "Grappling hook, Pit lift, or Maw progression",
+  },
+  {
+    problem: "Scrap lands around the furnace",
+    upgrade: "Furnace mouth or Auto hopper",
+  },
+  {
+    problem: "Burning takes longer than collecting",
+    upgrade: "Blowout speed or Multi-nozzle",
+  },
+  {
+    problem: "Finding crates and valuables is difficult",
+    upgrade: "X-ray pulse and relevant search upgrades",
+  },
+  {
+    problem: "Drones make frequent trips with small loads",
+    upgrade: "Drone load",
+  },
+  {
+    problem: "Miners cannot reach or collect nearby scrap",
+    upgrade: "Miner reach or Miner hydraulics",
+  },
+  {
+    problem: "Vehicles block further excavation",
+    upgrade: "Explosive charge or Vehicle vacuum",
+  },
+  {
+    problem: "Clearing ordinary scrap is no longer fast enough",
+    upgrade: "Black hole shot and later area-clearing upgrades",
+  },
+];
+
+The most useful upgrade in Lost Bitcoin is the one that removes your current collection bottleneck. Early on, that usually means replacing individual scrap collection with the vacuum. Later, the problem shifts to heavier materials, travel time, automation, and access to buried valuables.
+
+You do not need to max out every branch of the skill tree before progressing. Some inexpensive upgrades remain useful for most of the game, while others only become worthwhile after you reach deeper sections of the heap.
+
+<GuideQuickAnswer title="Best Upgrades to Buy First">
+Start with **Backpack (40 coins) and Scrap vacuum (200 coins)**. Upgrade Furnace efficiency while improving Suction power and Vacuum tank.
+
+Buy Grappling hook before digging deep pits. Then prioritize X-ray pulse if you want to find robot parts and valuable crates, or save for Magnet if heavy metal is blocking your progress.
+</GuideQuickAnswer>
+
+<h2 id="best-early-upgrades">
+  Best Early-Game Upgrades
+</h2>
+
+Start by looking for golden pieces near the surface. They can provide enough money to move beyond the opening hand-collection stage much sooner than burning only ordinary trash.
+
+Collect and burn accessible pieces until you can afford the first Backpack and Scrap vacuum upgrades.
+
+<GuideTable
+  columns={upgradeColumns}
+  rows={earlyUpgradeRows}
+/>
+
+Prices marked with a tilde are approximate starting costs. Higher levels, prerequisite purchases, and multiplayer price settings can change the amount you need to spend.
+
+### Backpack and Scrap Vacuum
+
+The first Backpack gives you four storage places. Press **F** to stash pieces and double-tap F to empty its contents.
+
+It is useful for small objects, USB sticks, and valuable finds, but the Scrap vacuum is the better investment for clearing large quantities of ordinary trash.
+
+The vacuum collects loose pieces into its tank. Return to the furnace and use the right mouse button to discharge the contents.
+
+Once you have the vacuum, avoid spending too much on manual Carry strength unless you frequently need to retrieve objects that your tools cannot collect.
+
+### Suction Power vs Vacuum Tank
+
+These upgrades solve different problems.
+
+**Suction power** allows the vacuum to collect heavier pieces. Buy it when nearby objects remain in place because they are too heavy.
+
+**Vacuum tank** increases how much you can collect before unloading. Buy it when your tank fills quickly but you can already collect most of the surrounding scrap.
+
+If neither weight nor capacity is a problem, improve Blowout speed or save for a new collection tool.
+
+There is little benefit in carrying a larger tank if most of the objects around you cannot enter it.
+
+<h2 id="make-money-fast">
+  How to Make Money Fast in Lost Bitcoin
+</h2>
+
+Furnace efficiency and access to more valuable scrap are the foundations of a strong early economy.
+
+Avoid spending all your money on collection upgrades while leaving the furnace at its starting efficiency. Every successful trip becomes more profitable when the furnace pays more for the same scrap.
+
+### Furnace Efficiency
+
+The first few levels are inexpensive compared with the cost of most major tools.
+
+<GuideTable
+  columns={furnaceColumns}
+  rows={furnaceRows}
+/>
+
+The first five levels cost approximately{" "}
+<strong>{furnaceEarlyBudget.toLocaleString("en-US")} coins</strong>{" "}
+in total and raise furnace yield to ×1.75.
+
+At that multiplier, scrap worth 1,000 coins before
+Furnace efficiency would return 1,750 coins, before
+any other bonuses.
+
+Buy the cheaper levels early, but do not delay a
+major tool purchase just to complete the next
+expensive efficiency upgrade.
+
+If your current collection tool produces very little scrap per trip, improving collection capacity may increase your income more than another furnace multiplier. Likewise, if a new tool lets you reach a much richer section of the heap, saving for that tool may be the better decision.
+
+### Golden Pieces
+
+Golden pieces are especially useful while your normal income is still low.
+
+Look for their distinctive shine and listen for the sound of nearby valuables. Collect accessible pieces by hand and take them to the furnace.
+
+The Gold vacuum upgrade allows the vacuum to collect golden pieces, but the pieces still need to be within its collection capability. If a heavy golden object will not enter the vacuum, check Suction power before assuming that Gold vacuum is not working.
+
+Do not buy several Carry strength upgrades just to retrieve one heavy golden piece when you are already close to purchasing a more useful collection upgrade.
+
+### Ember Streak and Faster Unloading
+
+Ember streak rewards sustained burning, making large uninterrupted vacuum loads more valuable.
+
+Blowout speed and Multi-nozzle help when emptying the tank takes too long or when the furnace cannot maintain a useful burning sequence.
+
+Furnace mouth makes deliveries more forgiving. Auto hopper collects scrap that lands near the furnace, reducing the need to pick up pieces that missed its opening.
+
+Buy these according to what actually happens during unloading.
+
+If every piece already enters the furnace and your trips are short, another furnace-mouth upgrade is less important than improving your collection tool or saving for Magnet.
+
+<h2 id="vacuum-vs-magnet">
+  Vacuum vs Magnet: Which Is Better?
+</h2>
+
+The Scrap vacuum and Magnet are complementary tools. Buying Magnet does not make the vacuum obsolete.
+
+<GuideTable
+  columns={upgradeColumns}
+  rows={toolRows}
+/>
+
+### When to Use the Vacuum
+
+Use the vacuum when you are surrounded by many loose objects, particularly pieces that are not suitable for magnetic collection.
+
+It becomes more effective as its tank size, suction capability, and unloading speed improve.
+
+Gold vacuum expands the types of valuable pieces you can collect, while Turbo vacuum helps you deal with heavier materials later in the game.
+
+If you are mainly clearing light mixed trash, continuing to improve the vacuum can be more useful than rushing an expensive magnet upgrade.
+
+### When to Use the Magnet
+
+Magnet is worth buying when heavier metal objects begin to block your excavation.
+
+Hold the left mouse button to pull compatible scrap toward the magnet, then release it to discharge the collected pieces.
+
+Its three main upgrade decisions are straightforward:
+
+- Increase **Magnet capacity** when you reach the item limit too quickly.
+- Increase **Magnet strength** when individual objects are too heavy.
+- Increase **Magnet radius** when you spend too much time moving between scattered pieces.
+
+A large collection radius cannot compensate for insufficient lifting strength.
+
+If copper or other non-ferrous pieces remain after clearing the magnetic scrap, Eddy current coil expands the types of metal the Magnet can collect.
+
+### Use Both Tools Before Returning to the Furnace
+
+The Magnet and vacuum can carry separate collections of scrap.
+
+Fill the Magnet with suitable metal, switch to the vacuum to collect other accessible pieces, and return to the furnace with both loads.
+
+This is particularly useful during the transition from light surface trash to heavier metal scrap, when neither tool alone can efficiently collect everything in an area.
+
+Later upgrades change how often you need to return, but using both tools is a useful way to increase the value of each early excavation trip.
+
+<h2 id="movement-upgrades">
+  Best Movement Upgrades for Deeper Excavation
+</h2>
+
+A profitable load is not particularly useful if you cannot return to the furnace efficiently.
+
+<GuideTable
+  columns={upgradeColumns}
+  rows={mobilityRows}
+/>
+
+### Grappling Hook
+
+The Grappling hook is one of the most useful early movement purchases.
+
+Look toward the surface or another suitable point and hold **R** to pull yourself toward it.
+
+Buy reach upgrades when the hook cannot reach a useful target. Buy speed upgrades when the hook already reaches your destination but travelling takes too long.
+
+You can also release and use the hook again to continue climbing through a deeper excavation.
+
+### Pit Lift and Jetpack
+
+A Pit lift is useful when you repeatedly travel between the surface and the same deep excavation. It gives you a more consistent return route.
+
+The Jetpack provides upward thrust and helps when suitable grappling points are difficult to reach.
+
+These upgrades are more valuable as pits become deeper. There is no need to prioritize an expensive movement upgrade while ordinary jumping and the Grappling hook still provide a quick return to the surface.
+
+The Pit lift is different from the Elevator that unlocks the factory deck.
+
+### Head Lamp and Daylight
+
+When darkness makes it difficult to identify scrap and locate valuables, invest in Head lamp upgrades.
+
+Completing all five Head lamp levels unlocks **Daylight**, which illuminates the heap even at great depth. It can be switched on or off through its skill-tree node.
+
+This is particularly useful when you are trying to distinguish small finds from surrounding scrap in a deep excavation.
+
+<h2 id="search-upgrades">
+  Best Search Upgrades
+</h2>
+
+If your objective is finding the Bitcoin wallet rather than clearing every piece of trash, search upgrades deserve a larger share of your budget.
+
+The first X-ray pulse is especially useful because it helps you find buried crates before investing heavily in automated collection.
+
+<GuideTable
+  columns={upgradeColumns}
+  rows={searchRows}
+/>
+
+Use the X-ray pulse with **Q** while exploring the heap.
+
+An effective alternative to rushing Collector drone is to buy X-ray pulse early and search for crates containing the small robot's missing parts. Once assembled, the robot provides another form of assistance while you continue excavating.
+
+This approach is useful when nearby crates are accessible with your existing tools. If the detected crates are surrounded by scrap you cannot remove, improve collection capability before spending more on scan range.
+
+### Range vs Scan Cooldown
+
+Buy Pulse range when your scans cover too little of the surrounding heap.
+
+Buy Pulse battery when you frequently finish moving toward the detected finds before another scan becomes available.
+
+A larger scan area is less useful if most of the highlighted objects are beyond your current excavation capability.
+
+For USB hunting, Stick finder and the reader upgrades become more relevant as you move into richer sections of the heap. Keep valuable sticks separate from scrap intended for the furnace.
+
+Stick guard is particularly important before large-scale collection, as it prevents USB sticks from being destroyed by the furnace.
+
+For the full collection, protection, and reading process, see the <Link href="/lost-bitcoin/usb-sticks">Lost Bitcoin USB guide</Link>.
+
+<h2 id="automation-upgrades">
+  Collector Drone vs Scrap Miner
+</h2>
+
+Both Collector drone and Scrap miner offer automation, but they solve different parts of the collection process.
+
+<GuideTable
+  columns={upgradeColumns}
+  rows={automationRows}
+/>
+
+### Collector Drone
+
+Collector drones transport scrap from the area where you are excavating.
+
+Their main advantage is reducing the amount of material you must personally carry back to the surface.
+
+A single early drone can be helpful, but its initial transport capacity is limited. If you are already collecting large vacuum loads manually, spending heavily on drone upgrades may not produce an immediate improvement.
+
+Drone load requires Collector drone level 2.
+
+The first two Collector drone levels cost around 11,000 coins in total at standard prices. The first Drone load upgrade costs another 30,000 coins, so improving drone capacity is a considerably larger investment than buying your first drone.
+
+Collector drones transport ordinary scrap rather than valuable finds such as USB sticks, crates, safes, and robot parts.
+
+### Scrap Miner
+
+A Scrap miner works in a selected area, collecting nearby compatible scrap and pressing it into cubes.
+
+Unlike a transport drone, it can gather material from its surroundings rather than simply helping move a load that you have already collected.
+
+Place it where there is enough suitable scrap to keep it working. If you leave it beside an already cleared area, speed and storage upgrades cannot create more material for it to process.
+
+Choose the next miner upgrade according to its limitation:
+
+- Miner reach when usable scrap lies outside its collection area.
+- Miner hydraulics when nearby pieces are too heavy.
+- Miner speed when the miner has enough accessible material but collects it slowly.
+- Press chamber or Cube store when retrieving finished cubes becomes inconvenient.
+
+Stick collector adds a separate compartment for USB sticks. Remember to retrieve those finds rather than treating every collected item as ordinary scrap.
+
+### Which Automation Should You Buy First?
+
+Choose Collector drone when carrying scrap is the main interruption to your excavation.
+
+Choose Scrap miner when you want a particular area to be worked on while you excavate somewhere else.
+
+If money is tight and neither automated system can handle the material you are currently encountering, buy the appropriate personal collection upgrade first.
+
+Automation works best when it supports an existing productive excavation rather than replacing a collection system that has not yet become effective.
+
+<h2 id="factory-investment">
+  When Should You Unlock the Factory?
+</h2>
+
+The factory becomes worthwhile when you have a reliable way to earn money and can afford more than just its initial access upgrade.
+
+The Elevator unlocks the factory deck. You will still need machines and conveyors to turn crane collection into automatic sales or manufacturing.
+
+Start considering the <Link href="/lost-bitcoin/factory">factory</Link> when:
+
+- You want an additional income stream while excavating.
+- You can afford basic production machines without delaying an urgently needed collection tool.
+- You want to manufacture equipment that cannot be obtained through ordinary shop purchases.
+
+A basic selling arrangement can begin generating income before you build advanced machinery.
+
+Do not purchase every factory upgrade at once. Buy the machines needed for your next product or equipment project.
+
+<h3 id="maw-or-colossus">
+  Should You Build the Maw or Scrap Colossus First?
+</h3>
+
+For improving your own collection speed, the Maw is generally the more useful manufacturing target.
+
+Widemouth expands suction, Giant tank increases capacity, and Tube mail automatically sends full vacuum loads to the furnace.
+
+Tube mail is especially valuable when travel and unloading have become a significant part of each excavation trip.
+
+The <Link href="/lost-bitcoin/the-maw">Maw manufacturing guide</Link> explains the three projects and their material requirements.
+
+Scrap Colossus is a much larger investment. Buying its shop upgrade only unlocks the manufacturing project; it does not immediately give you an autonomous robot.
+
+Consider building the <Link href="/lost-bitcoin/scrap-colossus">Scrap Colossus</Link> after your factory can reliably manufacture advanced components and there is still a substantial amount of scrap left to clear.
+
+If your immediate objective is finding the wallet, further search capability or access to deeper wrecks may be more useful than beginning another large manufacturing project.
+
+<h2 id="late-game-upgrades">
+  Best Late-Game Upgrades
+</h2>
+
+Deeper excavation introduces obstacles that cannot be solved simply by increasing the capacity of your existing tools.
+
+The next purchase should match the material or structure blocking your progress.
+
+<GuideTable
+  columns={upgradeColumns}
+  rows={lateUpgradeRows}
+/>
+
+### Cutting Torch
+
+The Cutting torch becomes useful when you encounter locked safes or large wrecks.
+
+It allows you to open safes without finding their keys and cut openings into wreck structures.
+
+This gives it value even when your main collection tools are already strong. If you intend to search buried wrecks for valuables, it is often a more useful purchase than another ordinary capacity upgrade.
+
+Torch speed becomes worthwhile when cutting is taking a significant amount of time.
+
+### Vehicle Graveyard
+
+Ordinary vehicles introduce a different collection problem from loose heavy scrap.
+
+Explosive charge breaks vehicles into smaller pieces that can then be collected with suitable tools.
+
+Vehicle vacuum is a later option that removes the need to break every vehicle into separate fragments.
+
+Do not confuse a normal vehicle with one of the large buried wrecks. Cutting torch and Wreck vacuum serve different purposes from ordinary vehicle collection.
+
+If you are still relying on a normal Magnet or vacuum, additional capacity alone will not necessarily allow you to collect complete vehicles.
+
+### Oil Layer
+
+When excavation reaches the oil layer, Oil pump becomes relevant.
+
+The pump extracts oil, providing oil drums that can be transported and used by the factory's Refinery.
+
+Invest in oil handling when it is actually obstructing deeper excavation or when you want to use oil as another production input.
+
+Do not prioritize oil-processing machinery while your current objective is still clearing ordinary surface or metal scrap.
+
+### Black Hole vs Black Hole Shot
+
+Black hole improves the vacuum itself after you
+complete the Maw. Budget around 60 million coins
+for this major upgrade. It improves collection
+speed, tank capacity, strength, and reach.
+
+Black hole shot is a different upgrade, costing
+around 24 million coins. It gives the vacuum a
+charged area-clearing attack instead of simply
+improving its normal suction.
+
+Prioritize Black hole when ordinary vacuum
+collection is too slow. Choose Black hole shot
+when you need to remove large groups of scrap
+across a wider area.
+
+Tube mail turbo requires the completed Maw and
+Black hole shot. It transfers full tanks in a
+way that allows suction to continue.
+
+### Giant Holes, Triple Shot, and Sky Beam
+
+These upgrades are most useful for extensive late-game clearing.
+
+Triple shot and Giant holes improve your black-hole clearing capabilities, while Sky beam provides another way to remove large amounts of remaining scrap.
+
+Their prices are considerably higher than the earlier collection tools.
+
+They are more attractive when you already have a strong economy and still need to remove a large section of the heap.
+
+Finding the Bitcoin wallet and clearing the entire scrapyard are different objectives. You do not need to purchase every expensive clearance upgrade just to pursue the wallet.
+
+<h2 id="upgrade-bottlenecks">
+  Which Upgrade Should You Buy Next?
+</h2>
+
+When several shop upgrades are affordable, identify which part of your current excavation cycle is costing the most time.
+
+<GuideTable
+  columns={decisionColumns}
+  rows={decisionRows}
+/>
+
+Once Tube mail automatically transfers full loads,
+movement and unloading upgrades become less important
+for routine scrap collection.
+
+Prioritize the tools that can handle the next
+material layer, then invest in search or large-scale
+clearance according to your remaining objective.

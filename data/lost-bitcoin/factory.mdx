@@ -1,0 +1,729 @@
+import Link from "next/link";
+import Image from "next/image";
+import GuideTable from "@/components/GuideTable";
+import GuideQuickAnswer from "@/components/guides/GuideQuickAnswer";
+
+import {
+  lostBitcoinFactoryProducts,
+  factoryProducerNames,
+  getFactoryMaterialName,
+  getFactoryProductsPerMinute,
+} from "@/data/lost-bitcoin/factory-products";
+
+import {
+  lostBitcoinFactoryMachines,
+  getFactoryMachineUnlock,
+  getFactoryUnlock,
+} from "@/data/lost-bitcoin/factory-machines";
+
+import {
+  getForgeProjectRequirements,
+} from "@/data/lost-bitcoin/forge-projects";
+
+export const controlColumns = [
+  { key: "action", label: "Action" },
+  { key: "control", label: "Control" },
+];
+
+export const controlRows = [
+  { action: "Open build menu", control: "Q" },
+  { action: "Place a building", control: "Left Mouse Button" },
+  { action: "Rotate during placement", control: "R" },
+  { action: "Move a building", control: "V" },
+  { action: "Demolish", control: "G" },
+  { action: "Return to tools", control: "B" },
+  { action: "Inspect a machine", control: "Left Mouse Button" },
+];
+
+export const accessColumns = [
+  { key: "upgrade", label: "Shop Upgrade" },
+  { key: "cost", label: "Starting Cost (Coins)" },
+  { key: "purpose", label: "Purpose" },
+];
+
+export const accessRows = [
+  {
+    id: "elevator",
+    purpose: "Access the factory deck.",
+  },
+  {
+    id: "deck-section",
+    purpose: "Expand the available building area.",
+  },
+  {
+    id: "crane-license",
+    purpose: "Increase the number of cranes you can build.",
+  },
+].map((entry) => {
+  const upgrade = getFactoryUnlock(entry.id);
+
+  return {
+    upgrade: upgrade?.name ?? entry.id,
+    cost:
+      upgrade?.firstLevelCostCoins == null
+        ? "Check shop"
+        : `~${upgrade.firstLevelCostCoins.toLocaleString("en-US")}`,
+    purpose: entry.purpose,
+  };
+});
+
+export const layoutColumns = [
+  { key: "material", label: "Material" },
+  { key: "route", label: "Processing Route" },
+  { key: "output", label: "Main Output" },
+];
+
+export const layoutRows = [
+  {
+    material: "Metal",
+    route: "Shredder → Smelter → Rolling mill",
+    output: "Metal ingots and Sheet metal",
+  },
+  {
+    material: "Plastic",
+    route: "Shredder → Melt press → Extruder → 3D printer",
+    output: "Plastic plates, Filament, and printed goods",
+  },
+  {
+    material: "Other",
+    route: "Vault → Loading dock",
+    output: "Stored valuables and automatic sales",
+  },
+];
+
+export const recipeColumns = [
+  { key: "product", label: "Product" },
+  { key: "machine", label: "Machine" },
+  { key: "ingredients", label: "Input Materials" },
+  { key: "value", label: "Listed Value (Coins)" },
+  { key: "rate", label: "Items / Min" },
+];
+
+export const recipeRows = lostBitcoinFactoryProducts.map(
+  (product) => {
+    const rate = getFactoryProductsPerMinute(product);
+
+    return {
+      product: product.name,
+      machine: factoryProducerNames[product.recipe.machineId],
+      ingredients: product.recipe.inputs
+        .map((input) => {
+          const name = getFactoryMaterialName(input.materialId);
+
+          if (product.recipe.inputMode === "feed") {
+            return `${name} (machine supply)`;
+          }
+
+          return input.quantity === null
+            ? name
+            : `${input.quantity} × ${name}`;
+        })
+        .join(" + "),
+      value:
+        product.listedPriceCoins === null ||
+        product.listedPriceStatus === "conflict" ||
+        product.listedPriceStatus === "unknown"
+          ? "—"
+          : `${
+              product.listedPriceStatus === "supported" ? "~" : ""
+            }${product.listedPriceCoins.toLocaleString("en-US")}`,
+      rate:
+        rate === null
+          ? "—"
+          : rate.toLocaleString("en-US"),
+    };
+  }
+);
+
+export const logisticsColumns = [
+  { key: "building", label: "Building" },
+  { key: "function", label: "Function" },
+  { key: "use", label: "When to Use It" },
+];
+
+export const logisticsRows = [
+  {
+    building: "Sorting gate",
+    function: "Separates goods by material category.",
+    use: "Send metal, plastic, and other items to different destinations.",
+  },
+  {
+    building: "Splitter",
+    function: "Distributes goods between connected outputs.",
+    use: "Divide products between sales and manufacturing.",
+  },
+  {
+    building: "Merger",
+    function: "Combines multiple incoming routes.",
+    use: "Feed several cranes or machines into one conveyor.",
+  },
+  {
+    building: "Crossing",
+    function: "Allows two routes to intersect.",
+    use: "Connect intersecting lines within limited floor space.",
+  },
+  {
+    building: "Conveyor bridge",
+    function: "Raises one route above another.",
+    use: "Carry materials across an existing conveyor line.",
+  },
+];
+
+export const machineColumns = [
+  { key: "machine", label: "Building" },
+  { key: "unlock", label: "Shop Access" },
+  { key: "cost", label: "Build Cost (Coins)" },
+  { key: "function", label: "Function" },
+];
+
+export const machineRows = lostBitcoinFactoryMachines.map(
+  (machine) => {
+    const unlock = getFactoryMachineUnlock(machine.id);
+
+    return {
+      machine: machine.name,
+      unlock:
+        !unlock
+          ? "Check shop"
+          : unlock.id === "elevator"
+            ? "Factory access"
+            : unlock.firstLevelCostCoins === null ||
+                unlock.costStatus === "conflict" ||
+                unlock.costStatus === "unknown"
+              ? unlock.name
+              : `${unlock.name} (~${unlock.firstLevelCostCoins.toLocaleString(
+                  "en-US"
+                )})`,
+      cost:
+        machine.id === "conveyor-bridge" &&
+        machine.observedBuildCost
+          ? `${machine.observedBuildCost.coins.toLocaleString(
+              "en-US"
+            )} (2-cell preview)`
+          : machine.buildCostCoins === null ||
+              machine.buildCostStatus === "conflict" ||
+              machine.buildCostStatus === "unknown"
+            ? "—"
+            : `${
+                machine.buildCostStatus === "supported" ? "~" : ""
+              }${machine.buildCostCoins.toLocaleString("en-US")}`,
+      function: machine.description,
+    };
+  }
+);
+
+export const widemouthColumns = [
+  { key: "material", label: "Required Product" },
+  { key: "quantity", label: "Quantity" },
+];
+
+export const widemouthRows = getForgeProjectRequirements(
+  "widemouth"
+).map(({ productId, quantity }) => ({
+  material: getFactoryMaterialName(productId),
+  quantity: quantity.toLocaleString("en-US"),
+}));
+
+export const troubleshootingColumns = [
+  { key: "problem", label: "Problem" },
+  { key: "cause", label: "Likely Cause" },
+  { key: "solution", label: "What to Do" },
+];
+
+export const troubleshootingRows = [
+  {
+    problem: "Crane cannot be placed",
+    cause: "The crane cannot reach the heap, or the position is obstructed.",
+    solution: "Move it toward a suitable deck edge and leave sufficient clearance.",
+  },
+  {
+    problem: "Scrap piles up beneath a crane",
+    cause: "The drop point has no usable transport route.",
+    solution: "Connect its output to an unobstructed conveyor.",
+  },
+  {
+    problem: "Sorting gate stops",
+    cause: "An assigned exit is missing or blocked.",
+    solution: "Check the material assignments and outgoing belts.",
+  },
+  {
+    problem: "Shredder rejects scrap",
+    cause: "The incoming material does not match the selected mode.",
+    solution: "Set the shredder to metal or plastic as appropriate.",
+  },
+  {
+    problem: "The collection line stops at the Vault",
+    cause: "All storage places are occupied.",
+    solution: "Press E to retrieve the stored finds.",
+  },
+  {
+    problem: "Vault no longer connects to a belt",
+    cause: "Its shelf-side setting has changed.",
+    solution: "Realign the conveyor with the new belt position.",
+  },
+  {
+    problem: "Goods stop between machines",
+    cause: "Misaligned entrances, exits, or conveyor directions.",
+    solution: "Rotate or move the building and reconnect the route.",
+  },
+  {
+    problem: "Assembly plant waits",
+    cause: "One of its two ingredients is missing.",
+    solution: "Supply both the printed part and the required metal product.",
+  },
+  {
+    problem: "Device plant runs below full speed",
+    cause: "At least one of the three ingredients is arriving too slowly.",
+    solution: "Increase supply of the missing ingredient.",
+  },
+  {
+    problem: "Goods accumulate at the Tool forge",
+    cause: "The current project no longer needs that product.",
+    solution: "Redirect the excess to another machine or Loading dock.",
+  },
+  {
+    problem: "Incoming belts remain full",
+    cause: "Downstream machines cannot process the incoming supply.",
+    solution: "Increase processing capacity before adding another crane.",
+  },
+  {
+    problem: "No factory income",
+    cause: "Goods are not reaching a Loading dock.",
+    solution: "Trace the selling route and clear its obstruction.",
+  },
+];
+
+The factory in Lost Bitcoin gives you two ways to use the scrap collected from the heap: sell it for automatic income or turn it into manufactured goods. Those goods eventually become the components for the Maw and Scrap Colossus.
+
+A small factory with correctly connected machines is more useful than a large one that keeps getting blocked. Start with a working collection route, then expand into metal and plastic production as you unlock the necessary buildings.
+
+<GuideQuickAnswer title="Quick Answer">
+Unlock the **Elevator** and place a Crane near the edge of the factory deck. Connect it to a Vault and Loading dock to begin earning money without carrying scrap yourself.
+
+For manufacturing, add a Sorting gate and separate metal from plastic. Keep valuable finds on a route that passes through the Vault before reaching a Loading dock.
+</GuideQuickAnswer>
+
+<h2 id="unlock-factory">
+  How to Unlock the Factory
+</h2>
+
+Purchase the Elevator from the shop to reach the factory deck above the scrapyard. The initial building area is enough for a small collection system and basic production machines.
+
+<GuideTable
+  columns={accessColumns}
+  rows={accessRows}
+/>
+
+The costs are approximate starting budgets. Check the shop before purchasing, especially when buying additional licenses or deck expansions.
+
+Press **Q** on the factory deck to open the build menu.
+
+<GuideTable
+  columns={controlColumns}
+  rows={controlRows}
+/>
+
+Place your first Crane along an edge where it can reach the heap. Connect its drop point to a conveyor before building the rest of the production line.
+
+Additional cranes require licenses and sufficient placement space. You do not need three cranes to start, and there is little benefit in expanding collection until your existing machines can handle the incoming scrap.
+
+<h2 id="beginner-factory-layout">
+  Beginner Factory Layout
+</h2>
+
+The simplest factory is a direct selling route:
+
+**Crane → Conveyor belt → Vault → Loading dock**
+
+The Crane brings up scrap, the Vault intercepts valuable finds, and ordinary goods continue to the Loading dock for sale.
+
+Once this route works, replace the direct selling arrangement with separate metal and plastic processing branches.
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-beginner-factory-layout.webp"
+    alt="Compact Lost Bitcoin factory with metal and plastic machines surrounding a central Tool forge"
+    width={1920}
+    height={1080}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Separate manufacturing lines feed a central Tool forge, with Loading docks available for excess goods.
+  </figcaption>
+</figure>
+
+A practical expanded factory combines scrap from multiple cranes using a Merger before sending it into a Sorting gate.
+
+<GuideTable
+  columns={layoutColumns}
+  rows={layoutRows}
+/>
+
+Build the factory in the following order:
+
+1. Establish a working Crane and selling route.
+2. Add a Sorting gate with separate material outputs.
+3. Connect a metal Shredder, Smelter, and Rolling mill.
+4. Build the plastic processing line as you unlock its machines.
+5. Add a Tool forge and divert the required products into it.
+6. Expand crane supply and processing capacity when necessary.
+
+Leave space beside the intermediate machines. Later projects need Metal ingots, Plastic plates, and Filament directly, so converting everything into the last product in each line makes future expansion more difficult.
+
+<h2 id="sorting-gate">
+  How to Use the Sorting Gate
+</h2>
+
+The Sorting gate directs incoming goods according to their material category.
+
+Click the gate to configure the destination for each type. One possible arrangement sends plastic left, metal forward, and other goods right, but the correct directions depend on where your machines are positioned.
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-factory-sorting-gate.webp"
+    alt="Overhead view of connected factory conveyors and the material sorting area"
+    width={1920}
+    height={1080}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Give each material category an unobstructed conveyor leading to its destination.
+  </figcaption>
+</figure>
+
+A configured exit still needs a connected conveyor. If goods cannot leave the gate, check the assigned category, the belt direction, and the receiving machine.
+
+USB sticks, crates, safes, and golden pieces count as **Other**. You can place the Vault before the Sorting gate or on the Other branch, provided those finds cannot bypass it and reach the Loading dock.
+
+<h3 id="crane-filters">
+  When to Use Crane Filters
+</h3>
+
+The Crane filter upgrade becomes useful when you need more of one material than another.
+
+A mixed collection route works well for a small factory. Separate metal and plastic cranes make it easier to supply advanced manufacturing without constantly changing the main sorting system.
+
+If the plastic machines are running empty while the metal line is already full, direct more collection toward plastic rather than increasing general scrap supply.
+
+<h2 id="vault">
+  How to Protect USB Sticks and Other Finds
+</h2>
+
+The Vault stores four categories of valuable crane finds:
+
+- USB sticks
+- Crates
+- Safes
+- Golden pieces
+
+Ordinary scrap continues through the machine.
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-factory-vault-output.webp"
+    alt="Vault interface showing storage capacity, four types of valuable finds, and shelf-side settings"
+    width={1920}
+    height={1080}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Check the occupied storage places and retrieve valuable finds before the Vault fills up.
+  </figcaption>
+</figure>
+
+Press **E** at the Vault to retrieve its contents. The stored items emerge from the opening beneath its shelves.
+
+**A full Vault stops the conveyor until you free some storage space.** Check its capacity if the cranes and processing machines suddenly stop receiving new goods.
+
+The Left and Right settings change the shelf position and belt arrangement. After switching sides, make sure the conveyor still connects correctly.
+
+Bigger vault upgrades increase the available storage space, but the stored finds still need to be collected.
+
+<h2 id="metal-production">
+  How to Produce Metal Ingots and Sheet Metal
+</h2>
+
+Configure a Shredder for metal and connect it to the metal supply.
+
+The production chain is:
+
+**Metal scrap → Shredder → Metal shavings → Smelter → Metal ingots → Rolling mill → Sheet metal**
+
+The Smelter converts shavings into ingots. The Rolling mill processes those ingots into Sheet metal.
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-factory-metal-production.webp"
+    alt="Metal processing machines with sheet metal on the connected conveyor"
+    width={1920}
+    height={1080}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    The Rolling mill supplies Sheet metal for manufacturing or sale.
+  </figcaption>
+</figure>
+
+For your first manufacturing project, most of the metal production can be directed toward Sheet metal.
+
+Keep room for a branch after the Smelter. Metal ingots are also needed for Body and Mini excavator production, so you will eventually want some ingots to bypass the Rolling mill.
+
+<h2 id="plastic-production">
+  How to Produce Plastic Plates and Filament
+</h2>
+
+Use a second Shredder configured for plastic.
+
+**Plastic scrap → Shredder → Plastic flakes → Melt press → Plastic plates → Extruder → Filament**
+
+The Melt press produces Plastic plates. The Extruder converts those plates into Filament, which supplies the 3D printer.
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-factory-plastic-production.webp"
+    alt="Splitter connecting plastic processing machines and a route toward the Tool forge"
+    width={1920}
+    height={1080}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Split the Plastic plates between direct manufacturing demand and further processing.
+  </figcaption>
+</figure>
+
+Place a Splitter after the Melt press when you need both Plastic plates and printed goods.
+
+Send one output toward the Tool forge and the other into the Extruder. A connected 3D printer can then produce Rubber ducks while the forge continues receiving Plastic plates.
+
+The same arrangement remains useful later when the printer changes to Tracks or Robot eyes.
+
+<h2 id="factory-recipes">
+  Lost Bitcoin Factory Recipes
+</h2>
+
+Use the recipe table to find the machine that produces an item and the materials needed to make it.
+
+<GuideTable
+  columns={recipeColumns}
+  rows={recipeRows}
+/>
+
+Ingredient names without quantities identify the required material types rather than exact batch sizes. A dash indicates that a fixed value or production rate is not listed.
+
+Prices marked with a tilde are approximate. The Value displayed by a running machine can differ from the listed product price, so inspect the machine when comparing selling routes.
+
+Production rates assume uninterrupted material supply.
+
+<h3 id="3d-printer">
+  3D Printer
+</h3>
+
+The 3D printer uses Filament to manufacture its selected design.
+
+Rubber duck is useful for the first Maw project, while Tracks and Robot eyes supply more advanced assembly recipes. Additional designs become available through shop upgrades.
+
+Select the required product on the printer instead of replacing its entire supply line.
+
+If two different printed parts are needed at the same time, use separate printers or alternate their production according to which part is missing.
+
+<h3 id="assembly-plant">
+  Assembly Plant
+</h3>
+
+The Assembly plant combines a printed part with a metal product.
+
+**Body requires Metal ingots and Tracks. Head requires Sheet metal and Robot eyes.**
+
+Both ingredients must reach the machine. Increasing Tracks production will not improve Body output if the machine is waiting for Metal ingots.
+
+These manufactured components are different from the robot repair parts scattered around the scrapyard.
+
+<h3 id="device-plant">
+  Device Plant
+</h3>
+
+The Device plant combines three ingredients into Mini excavator, Arcade machine, or Mini-Bot.
+
+The ingredients arrive through its left, right, and rear inputs. Their individual side assignments do not matter.
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-factory-arcade-machine-recipe.webp"
+    alt="Device plant interface showing the Arcade machine recipe, input rates, and available blueprints"
+    width={523}
+    height={386}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Compare the required input rates with the machine's current output.
+  </figcaption>
+</figure>
+
+All three displayed device designs take 7.5 seconds per finished item, giving a theoretical output of eight items per minute at that pace.
+
+An Arcade machine requires one Head, one Plastic plates, and one Sheet metal. At full pace, a single Device plant therefore needs eight of each ingredient every minute.
+
+Mini excavator also consumes one of each required input per finished item: Body, Sheet metal, and Metal ingots.
+
+Mini-Bot uses Head, Body, and Sheet metal.
+
+Before adding another Device plant, check whether the existing assembly and printing machines can supply the extra demand.
+
+<h2 id="tool-forge-supply">
+  How to Supply the Tool Forge
+</h2>
+
+Unlike a Loading dock, the Tool forge consumes manufactured goods to complete equipment projects. It receives goods from the left, right, and rear.
+
+The first Maw project, Widemouth, is a useful manufacturing target for a beginner factory.
+
+<GuideTable
+  columns={widemouthColumns}
+  rows={widemouthRows}
+/>
+
+Your metal line supplies Sheet metal. The plastic line supplies Plastic plates and Filament, with the latter feeding a printer configured for Rubber ducks.
+
+Split finished products between the forge and Loading docks if you want the factory to continue generating income during construction.
+
+Check the project's remaining requirements regularly. When one product reaches its target, redirect any unnecessary production before it blocks the input.
+
+After the required goods have arrived, complete the assembly at the bench.
+
+The <Link href="/lost-bitcoin/the-maw">Maw manufacturing guide</Link> covers all three projects and the equipment you receive from them.
+
+The <Link href="/lost-bitcoin/scrap-colossus">Scrap Colossus</Link> uses the same manufacturing systems but also requires substantial production of advanced devices.
+
+<h2 id="conveyor-connections">
+  Conveyor Connections and Factory Logistics
+</h2>
+
+Some adjacent processing machines can transfer goods directly without an additional conveyor between them. Their entrances and exits must line up.
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-factory-machine-connections.webp"
+    alt="Overhead view of adjacent connected metal processing machines"
+    width={1920}
+    height={1080}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Align a machine's output with the next machine's entrance.
+  </figcaption>
+</figure>
+
+After connecting two machines, watch whether the first processed item reaches the next input. Add a conveyor if the buildings do not transfer goods directly.
+
+<GuideTable
+  columns={logisticsColumns}
+  rows={logisticsRows}
+/>
+
+<h3 id="splitter-and-merger">
+  Splitter and Merger
+</h3>
+
+A Splitter distributes incoming products among connected outputs. With two working exits, products can alternate between those routes.
+
+Use one after a processing machine when part of its output must continue to manufacturing and the rest should be sold.
+
+A Merger combines incoming lines instead. It is useful when several cranes supply the same sorting system.
+
+Neither building increases production capacity by itself. The receiving conveyor and processing machines still need to handle the combined supply.
+
+<h3 id="conveyor-bridge">
+  Conveyor Bridge and Crossing
+</h3>
+
+A Conveyor bridge allows a belt route to pass above an existing line.
+
+Place its on-ramp first, then position the off-ramp on the other side. Use **R** to rotate the building during placement.
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-factory-conveyor-bridge.webp"
+    alt="Conveyor bridge off-ramp placement preview spanning two factory cells"
+    width={1920}
+    height={1080}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Leave enough space for both ramps and their conveyor connections.
+  </figcaption>
+</figure>
+
+A Crossing offers another way to connect intersecting routes on the same floor level. Align the incoming and outgoing belts, then test both routes before using the intersection for an important production line.
+
+<h2 id="machine-costs">
+  Factory Machines and Building Costs
+</h2>
+
+Unlocking a machine in the shop and placing it on the factory deck are separate expenses.
+
+For example, purchasing access to the 3D printer costs around 30,000 coins, followed by a building cost of around 20,000 coins for each printer placed.
+
+<GuideTable
+  columns={machineColumns}
+  rows={machineRows}
+/>
+
+Costs marked with a tilde are approximate planning values. The bridge price shown is for a two-cell placement example.
+
+Shop prices in the table refer to initial access rather than the cumulative cost of all prerequisite upgrades or additional blueprints. Buildings that share the same unlock do not require that upgrade to be purchased again.
+
+Keep enough money for the conveyors, extra deck sections, and licenses needed to connect your new machinery.
+
+<h2 id="refinery">
+  How to Use the Refinery
+</h2>
+
+The Refinery becomes useful when you have collected full oil drums from deeper in the heap.
+
+It can produce plastic or fuel. Load a full drum using **E**, select the desired output, and connect that output to a manufacturing or selling route.
+
+A drum supplies the operating machine rather than representing a separate ingredient for every finished canister.
+
+The Refinery is not needed for your initial metal and plastic factory or the first Maw project.
+
+<h2 id="factory-income">
+  How to Make More Money With the Factory
+</h2>
+
+The Loading dock automatically sells incoming goods. You can sell raw scrap, intermediate products, or finished devices.
+
+More advanced products have higher listed values, but their production requires additional machines and ingredients. Compare the amount of goods actually sold per minute before replacing a simpler line.
+
+A compact three-crane factory with basic metal and plastic processing can generate around 3,200 coins per minute while also supplying a forge project. Actual earnings depend on the machines, upgrades, material supply, and how much production is diverted away from sales.
+
+To maintain income during manufacturing:
+
+- Keep at least one usable selling route.
+- Divert unnecessary intermediate products to a Loading dock.
+- Switch finished project supplies back to sales when they are no longer needed.
+- Increase the production of goods that your existing machines can sell consistently.
+
+Avoid sending every product into the Tool forge. Equipment projects consume materials without generating the immediate income needed to pay for factory expansion.
+
+<h2 id="factory-not-working">
+  Why Is Your Factory Not Working?
+</h2>
+
+When production stops, locate the first item that is no longer moving. Check the next machine or conveyor rather than immediately buying more upgrades.
+
+<GuideTable
+  columns={troubleshootingColumns}
+  rows={troubleshootingRows}
+/>
+
+<h3 id="production-bottlenecks">
+  Fix Production Bottlenecks
+</h3>
+
+An empty machine input and a blocked machine output require different solutions.
+
+If scrap is accumulating before the Shredder, your collection system is already supplying more than the processing line can handle. Increase processing capacity or introduce another line instead of adding another Crane.
+
+If the Device plant keeps waiting for Plastic plates while Heads and Sheet metal are available, divert plates away from unnecessary printing or sales until the missing ingredient reaches the machine.
+
+When a manufacturing requirement reaches its target, redirect that finished product elsewhere. Continuing to feed a completed requirement can block materials needed by another part of the factory.

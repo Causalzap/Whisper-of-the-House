@@ -1368,6 +1368,14 @@ const paths = [
 '/dumpster-gang/belly-of-the-beast',
 '/dumpster-gang/hats',
 '/dumpster-gang/achievements',
+
+'/lost-bitcoin',
+'/lost-bitcoin/factory',
+'/lost-bitcoin/the-maw',
+'/lost-bitcoin/scrap-colossus',
+'/lost-bitcoin/upgrades',
+'/lost-bitcoin/usb-sticks',
+'/lost-bitcoin/achievements',
      
 ] as const;
 
@@ -1376,6 +1384,14 @@ type SitemapPath = (typeof paths)[number];
 // Add a date only after a page receives a meaningful content update.
 // Do not use new Date() here: that would mark every deployment as a page update.
 const lastModifiedByPath: Partial<Record<SitemapPath, string>> = {
+  '/lost-bitcoin': '2026-12-06',
+  '/lost-bitcoin/factory': '2026-12-06',
+  '/lost-bitcoin/the-maw': '2026-12-06',
+  '/lost-bitcoin/scrap-colossus': '2026-12-06',
+  '/lost-bitcoin/upgrades': '2026-12-06',
+  '/lost-bitcoin/usb-sticks': '2026-12-06',
+  '/lost-bitcoin/achievements': '2026-12-06',
+  
   '/dumpster-gang': '2026-12-05',
   '/dumpster-gang/welcome-to-the-gang': '2026-12-05',
   '/dumpster-gang/working-on-the-farm': '2026-12-05',
@@ -1389,7 +1405,7 @@ const lastModifiedByPath: Partial<Record<SitemapPath, string>> = {
   '/dumpster-gang/belly-of-the-beast': '2026-12-05',
   '/dumpster-gang/hats': '2026-12-05',
   '/dumpster-gang/achievements': '2026-12-05',
-  
+
   '/quadrillion-carrots': '2026-12-04',
   '/quadrillion-carrots/upgrades': '2026-12-04',
   '/quadrillion-carrots/automation': '2026-12-04',

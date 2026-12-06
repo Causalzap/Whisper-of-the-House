@@ -131,6 +131,293 @@ export type GuideCluster = HomeImageFields & {
 
 export const guideClusters: GuideCluster[] = [
   {
+    title: "Lost Bitcoin",
+    game: "Lost Bitcoin",
+    href: "/lost-bitcoin",
+    slug: "lost-bitcoin",
+    kind: "game",
+    status: "active",
+    accent: "amber",
+    archiveCategory: "Strategy, simulation, puzzle & discovery",
+
+    label:
+      "Walkthrough, Factory, Upgrades, Bitcoin & 44 Achievements",
+
+    eyebrow:
+      "First-Person Excavation, Incremental Progression & Factory Automation",
+
+    hubStatus:
+      "Heap Progression + 19 Factory Machines + 17 Products + 3 Maw Stages + Scrap Colossus + Bitcoin Wallet + 44 Achievements",
+
+    description:
+      "Excavate the junkyard, choose useful upgrades, automate factory production, manufacture the Maw and Scrap Colossus, recover the Bitcoin wallet, and track all 44 Steam achievements.",
+
+    coverage: [
+      "Opening progression through Backpack, Scrap vacuum, golden pieces, Furnace efficiency, Grappling hook, buried crates and heavier scrap",
+
+      "Upgrade priorities covering Vacuum and Magnet, Suction power, Carry strength, Collector drones, Scrap miners, X-ray pulse, movement tools and late-game clearance abilities",
+
+      "Factory automation with 19 machines, 17 products, building costs, production recipes, Crane, Sorting gate, Vault, conveyors, Loading dock and manufacturing bottlenecks",
+
+      "All three Maw manufacturing stages, Widemouth, Giant tank and Tube mail, including material requirements, Mini-Bot production, assembly and factory expansion",
+
+      "Scrap Colossus manufacturing, direct material requirements, Mini excavator, Arcade machine, Mini-Bot, parallel production, assembly, deployment and valuable finds storage",
+
+      "Bitcoin wallet searches using Stick finder, USB protection with Stick guard, computer reading, encrypted sticks, robot repair parts, automatic scanning and recovered USB storage",
+
+      "Deep excavation through heavy rubble, non-ferrous metals, Vehicle graveyard, Oil layer, Explosive charge, Oil pump, Drum launcher, Black hole shot and Sky beam",
+
+      "All 44 Steam achievements with an interactive checklist, four hidden achievements, By Hand, five wrecks, five trophies, cat shelter, New Arrival and Spotless",
+    ],
+
+    image:
+      "/images/lost-bitcoin/lost-bitcoin-beginner-factory-layout.webp",
+
+    imageFit: "cover",
+    imagePosition: "center",
+    imagePadding: false,
+
+    home: {
+      featuredHub: true,
+      featuredHubSpotlight: true,
+      featuredHubOrder: 101,
+      footerFeatured: true,
+    },
+
+    pages: [
+      {
+        title:
+          "Lost Bitcoin Walkthrough & Guide",
+
+        href: "/lost-bitcoin",
+        type: "Guide Hub",
+
+        description:
+          "Progress through Lost Bitcoin from your first scrap collection to the Bitcoin wallet, with factory tips, deep-layer tools, wreck exploration, and cleanup.",
+
+        image:
+          "/images/lost-bitcoin/lost-bitcoin-beginner-factory-layout.webp",
+
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          spotlightMeta:
+            "Early progression, Vacuum and Magnet, factory automation, the Maw, Vehicle graveyard, Oil layer, Bitcoin wallet, Scrap Colossus and endgame cleanup",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 1,
+        },
+      },
+
+      {
+        title:
+          "Lost Bitcoin Factory & Automation Guide",
+
+        href: "/lost-bitcoin/factory",
+        type: "Systems",
+
+        description:
+          "Build an automated factory in Lost Bitcoin, connect machines, sort scrap, protect USB sticks, find crafting recipes, and fix production bottlenecks.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/lost-bitcoin/lost-bitcoin-beginner-factory-layout.webp",
+
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 623,
+
+          spotlightMeta:
+            "19 factory machines, 17 products, Crane, Sorting gate, Vault, metal and plastic production, conveyors, Loading dock and factory troubleshooting",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 2,
+        },
+      },
+
+      {
+        title:
+          "Lost Bitcoin The Maw Guide",
+
+        href: "/lost-bitcoin/the-maw",
+        type: "Systems",
+
+        description:
+          "Build all three Maw stages in Lost Bitcoin, from Widemouth and Giant tank to Tube mail, with material requirements, production chains, and assembly steps.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/lost-bitcoin/lost-bitcoin-maw-tube-mail-completed.webp",
+
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestOrder: 624,
+
+          spotlightMeta:
+            "Widemouth, Giant tank, Tube mail, Tool forge, 1,650 direct material deliveries, Mini-Bot production and manual assembly",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 3,
+        },
+      },
+
+      {
+        title:
+          "Lost Bitcoin Scrap Colossus Guide",
+
+        href: "/lost-bitcoin/scrap-colossus",
+        type: "Systems",
+
+        description:
+          "Build and deploy the Scrap Colossus in Lost Bitcoin with material requirements, device recipes, production planning, assembly steps, and troubleshooting.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/lost-bitcoin/lost-bitcoin-scrap-colossus-assembly.webp",
+
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 625,
+
+          spotlightMeta:
+            "2,660 direct material deliveries, Mini excavator, Arcade machine, Mini-Bot, parallel production, assembly, robot mode, jet mode and finds compartment",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 4,
+        },
+      },
+
+      {
+        title:
+          "Lost Bitcoin Best Upgrades & Skill Tree",
+
+        href: "/lost-bitcoin/upgrades",
+        type: "Systems",
+
+        description:
+          "Find the best upgrades in Lost Bitcoin, compare vacuum and magnet tools, earn coins faster, and choose the right upgrades for deeper exploration.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/lost-bitcoin/lost-bitcoin-sky-beam.webp",
+
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 626,
+
+          spotlightMeta:
+            "Early upgrade order, Furnace efficiency, Gold vacuum, Magnet, Grappling hook, Collector drone, Scrap miner, Black hole, Black hole shot and Sky beam",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 5,
+        },
+      },
+
+      {
+        title:
+          "Lost Bitcoin USB Guide: How to Find Bitcoin",
+
+        href: "/lost-bitcoin/usb-sticks",
+        type: "Guide",
+
+        description:
+          "Find the Bitcoin wallet in Lost Bitcoin, protect and read USB sticks, search buried wrecks, open safes, and automate collection with the robot.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/lost-bitcoin/lost-bitcoin-wallet-found.webp",
+
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 627,
+
+          spotlightMeta:
+            "Stick finder, genuine Bitcoin marker, Stick guard, Multi-reader, encrypted USB sticks, five robot parts, Scans sticks, Turbo scan and automated USB storage",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 6,
+        },
+      },
+
+      {
+        title:
+          "Lost Bitcoin Achievements Guide",
+
+        href: "/lost-bitcoin/achievements",
+        type: "Achievements",
+
+        description:
+          "Unlock all 44 Lost Bitcoin achievements with an interactive checklist, hidden achievement requirements, cat shelter tips, trophies, and cleanup help.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/lost-bitcoin/lost-bitcoin-all-five-trophies.webp",
+
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 628,
+
+          spotlightMeta:
+            "44 Steam achievements, interactive checklist, four hidden achievements, By Hand, All for Nothing, Little Buddy, Trophy Hunter, New Friend, New Arrival and Spotless",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 7,
+        },
+      },
+    ],
+  },
+  {
     title: "Dumpster Gang",
     game: "Dumpster Gang",
     href: "/dumpster-gang",

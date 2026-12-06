@@ -1,0 +1,506 @@
+import Link from "next/link";
+import Image from "next/image";
+import GuideTable from "@/components/GuideTable";
+import GuideQuickAnswer from "@/components/guides/GuideQuickAnswer";
+
+import {
+  factoryProducerNames,
+  getFactoryProduct,
+  getFactoryMaterialName,
+} from "@/data/lost-bitcoin/factory-products";
+
+import {
+  getForgeProjectRequirements,
+  getCombinedForgeRequirements,
+} from "@/data/lost-bitcoin/forge-projects";
+
+export const materialColumns = [
+  { key: "material", label: "Required Product" },
+  { key: "quantity", label: "Quantity" },
+  { key: "machine", label: "Production Machine" },
+];
+
+export const widemouthRows = getForgeProjectRequirements(
+  "widemouth"
+).map(({ productId, quantity }) => ({
+  material: getFactoryMaterialName(productId),
+  quantity: quantity.toLocaleString("en-US"),
+  machine:
+    factoryProducerNames[
+      getFactoryProduct(productId).recipe.machineId
+    ],
+}));
+
+export const giantTankRows = getForgeProjectRequirements(
+  "giant-tank"
+).map(({ productId, quantity }) => ({
+  material: getFactoryMaterialName(productId),
+  quantity: quantity.toLocaleString("en-US"),
+  machine:
+    factoryProducerNames[
+      getFactoryProduct(productId).recipe.machineId
+    ],
+}));
+
+export const tubeMailRows = getForgeProjectRequirements(
+  "tube-mail"
+).map(({ productId, quantity }) => ({
+  material: getFactoryMaterialName(productId),
+  quantity: quantity.toLocaleString("en-US"),
+  machine:
+    factoryProducerNames[
+      getFactoryProduct(productId).recipe.machineId
+    ],
+}));
+
+export const assemblyColumns = [
+  { key: "product", label: "Product" },
+  { key: "ingredients", label: "Ingredients" },
+  { key: "machine", label: "Machine" },
+];
+
+export const assemblyRows = [
+  "tracks",
+  "robot-eyes",
+  "body",
+  "head",
+  "mini-bot",
+].map((id) => {
+  const product = getFactoryProduct(id);
+
+  if (!product) {
+    throw new Error(`Unknown factory product: ${id}`);
+  }
+
+  return {
+    product: product.name,
+    ingredients: product.recipe.inputs
+      .map((input) =>
+        getFactoryMaterialName(input.materialId)
+      )
+      .join(" + "),
+    machine:
+      factoryProducerNames[product.recipe.machineId],
+  };
+});
+
+export const totalMaterialColumns = [
+  { key: "material", label: "Product" },
+  { key: "quantity", label: "Total Required" },
+];
+
+export const combinedRequirements =
+  getCombinedForgeRequirements([
+    "widemouth",
+    "giant-tank",
+    "tube-mail",
+  ]);
+
+export const totalMaterialRows =
+  combinedRequirements.map(({ productId, quantity }) => ({
+    material: getFactoryMaterialName(productId),
+    quantity: quantity.toLocaleString("en-US"),
+  }));
+
+export const totalMawGoods =
+  combinedRequirements.reduce(
+    (total, requirement) => total + requirement.quantity,
+    0
+  );
+
+export const stageTransitionColumns = [
+  { key: "stage", label: "Completed Project" },
+  { key: "keep", label: "Keep Producing" },
+  { key: "change", label: "Change or Add" },
+];
+
+export const stageTransitionRows = [
+  {
+    stage: "Widemouth",
+    keep: "Sheet metal and Filament",
+    change:
+      "Replace Rubber duck production with Tracks and add Body assembly.",
+  },
+  {
+    stage: "Giant tank",
+    keep: "Body, Tracks, Sheet metal, and Filament",
+    change:
+      "Add Robot eyes, Head, and Mini-Bot production. Restore direct Plastic plates delivery.",
+  },
+  {
+    stage: "Tube mail",
+    keep: "Useful metal, plastic, and device production",
+    change:
+      "Redirect finished project supplies to sales or Scrap Colossus manufacturing.",
+  },
+];
+
+Building the Maw changes how you collect scrap in Lost Bitcoin, eventually removing the need to return to the furnace after every full load.
+
+The main challenge is manufacturing its components. Keep your metal and plastic production lines flexible, because each stage requires a different combination of factory goods.
+
+<GuideQuickAnswer title="Quick Answer">
+Unlock the Tool forge and complete its three Maw projects in order: **Widemouth → Giant tank → Tube mail**.
+
+Deliver the required goods for each stage, then assemble the upgrade at the workbench. Completing Tube mail lets the vacuum send its full tank to the furnace without another trip back to the surface.
+</GuideQuickAnswer>
+
+<h2 id="unlock-the-maw">
+  How to Unlock the Maw
+</h2>
+
+You need access to the factory deck before you can start building the Maw.
+
+Purchase the Elevator and unlock Tool forge in the Factory branch of the shop. Building the Tool forge costs 5,000 coins, separate from its shop unlock.
+
+Place it where your metal and plastic production lines can reach its inputs.
+
+For the first stage, your factory needs to produce three goods:
+
+- Sheet metal
+- Plastic plates
+- Rubber duck
+
+The required machinery includes Shredders, a Smelter, Rolling mill, Melt press, Extruder, and 3D printer.
+
+You do not need to unlock every advanced factory machine before beginning Widemouth. Assembly plants and Device plants become important during the later stages.
+
+If you have not established metal and plastic production yet, start with the <Link href="/lost-bitcoin/factory">Lost Bitcoin factory setup</Link>.
+
+<h3 id="tool-forge-inputs">
+  How the Tool Forge Works
+</h3>
+
+Open the Tool forge interface and select the Maw project.
+
+The forge accepts manufactured goods from its left, right, and rear. Its project screen displays the required products and how many have already arrived.
+
+Click any required product to see its production chain. This is particularly useful when the forge begins requesting items you have not manufactured before.
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-maw-widemouth-recipe.webp"
+    alt="Tool forge Widemouth project showing the required sheet metal, plastic plates, and rubber ducks"
+    width={531}
+    height={435}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Each product has its own delivery counter. A completed requirement does not need any more of that item.
+  </figcaption>
+</figure>
+
+Goods the forge does not currently need wait in front of it. If one of your requirements is complete, redirect that production before the waiting items obstruct another supply route.
+
+Leave room around all three inputs so you can change which products reach the forge between stages.
+
+<h2 id="widemouth">
+  Stage 1: Widemouth
+</h2>
+
+Widemouth gives the vacuum a wider, stronger suction cone. It makes collecting large groups of nearby scrap much easier than working with the original narrow suction area.
+
+<GuideTable
+  columns={materialColumns}
+  rows={widemouthRows}
+/>
+
+All three products can be made using the basic metal and plastic processing lines.
+
+### Set Up Sheet Metal Production
+
+Connect your metal supply to the following machines:
+
+**Shredder → Smelter → Rolling mill → Tool forge**
+
+The Shredder produces Metal shavings, which the Smelter turns into Metal ingots. The Rolling mill converts those ingots into Sheet metal.
+
+During Widemouth construction, you can direct most of this line toward the forge. Keep the machines in place after finishing the project because Giant tank requires more Sheet metal.
+
+### Produce Plastic Plates and Rubber Ducks Together
+
+Both remaining requirements depend on plastic.
+
+Use the Melt press to produce Plastic plates, then divide its output with a Splitter.
+
+- One route delivers Plastic plates directly to the Tool forge.
+- The other route feeds the Extruder to produce Filament.
+- Send the Filament into a 3D printer configured for Rubber ducks.
+- Connect the printed ducks to an available forge input.
+
+The important detail is the position of the Splitter. If you place it after the Extruder, you will already have converted the Plastic plates into Filament.
+
+Once the forge has received enough Plastic plates, you can direct more of the plastic production toward Rubber ducks.
+
+Likewise, if the Rubber duck requirement finishes first, stop sending excess ducks into the forge and concentrate on the remaining plates.
+
+### Assemble Widemouth
+
+When all three material counters reach their required amounts, return to the Tool forge and complete the assembly at the bench.
+
+Widemouth increases how much scrap the vacuum can collect from the area in front of you, but it does not remove the need to empty its tank. This is why the next project becomes useful almost immediately: a wider suction area can fill the existing tank much faster.
+
+Keep your metal and plastic machines running for Giant tank.
+
+<h2 id="giant-tank">
+  Stage 2: Giant Tank
+</h2>
+
+Giant tank increases the vacuum's storage capacity, allowing you to collect more scrap before unloading.
+
+This stage introduces manufactured Body components. You will need an Assembly plant as well as the existing metal and plastic production machines.
+
+<GuideTable
+  columns={materialColumns}
+  rows={giantTankRows}
+/>
+
+You can reuse nearly everything built for Widemouth. The main changes are how you distribute Metal ingots and Filament.
+
+### How to Make Body Components
+
+Body is a factory product made at the Assembly plant.
+
+Its two ingredients are:
+
+- Metal ingots
+- Tracks
+
+Tracks come from a 3D printer using Filament.
+
+Unlock the Assembly plant and any required printing designs through the factory upgrades. You can inspect locked recipes in the production chain to see which shop upgrade is still needed.
+
+Change an existing Rubber duck printer to Tracks and connect it to the Assembly plant.
+
+The complete dependency is:
+
+**Plastic plates → Filament → Tracks**
+
+**Metal ingots + Tracks → Assembly plant → Body**
+
+These are manufactured robot components, not the loose repair parts used to build the small robot in the scrapyard.
+
+### Divide Metal Ingots Before the Rolling Mill
+
+Your original metal line probably sends every Metal ingot into the Rolling mill. That worked for Widemouth but leaves nothing for Body manufacturing.
+
+Add a Splitter after the Smelter.
+
+Send one branch into the Rolling mill to continue making Sheet metal. Connect the other branch to the Assembly plant.
+
+This lets you produce the two metal-dependent requirements simultaneously without dismantling the existing factory.
+
+### Reserve Filament for the Forge
+
+Giant tank also requires Filament as a finished delivery item.
+
+Do not send all of it into the printer making Tracks.
+
+Split the Extruder's output so some Filament reaches the Tool forge directly while the rest supplies Tracks production.
+
+If the Assembly plant is waiting for Tracks, prioritize the printer until it has a steady supply. If Body production is complete but the forge still needs Filament, divert the Extruder output directly into the project.
+
+Check the three counters rather than relying on a fixed distribution throughout the entire stage.
+
+### Finish the Giant Tank
+
+After the forge receives all required Sheet metal, Filament, and Body components, assemble the upgrade at the workbench.
+
+You can now spend longer collecting scrap before returning to the furnace.
+
+Do not remove your Body production line. The final Maw stage needs Mini-Bots, which require both Body and Head components.
+
+<h2 id="tube-mail">
+  Stage 3: Tube Mail
+</h2>
+
+Tube mail removes the repeated journey between your excavation area and the furnace. When the vacuum tank fills, its contents are automatically sent back for burning.
+
+It is the final Maw project and requires the most developed factory of the three stages.
+
+<GuideTable
+  columns={materialColumns}
+  rows={tubeMailRows}
+/>
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-maw-tube-mail-recipe.webp"
+    alt="Tube mail project showing the requirements of 240 plastic plates, 90 Mini-Bots, and 120 Heads"
+    width={771}
+    height={491}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Tube mail requires direct Head deliveries as well as completed Mini-Bots.
+  </figcaption>
+</figure>
+
+The extra challenge here is that Head is both a project requirement and an ingredient for Mini-Bots.
+
+If you route every Head directly into the forge, Mini-Bot production will eventually stop. If you send every Head into the Device plant, the forge's direct Head counter will remain incomplete.
+
+Plan those two destinations separately.
+
+<h3 id="make-mini-bots">
+  How to Make Mini-Bots
+</h3>
+
+Mini-Bots require three finished components: Head, Body, and Sheet metal.
+
+The production chain uses three different types of manufacturing machines.
+
+<GuideTable
+  columns={assemblyColumns}
+  rows={assemblyRows}
+/>
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-factory-mini-bot-production-chain.webp"
+    alt="Factory production chain showing how Tracks and Robot eyes become Body and Head components before Mini-Bot assembly"
+    width={891}
+    height={490}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    The Device plant combines Body, Head, and Sheet metal into Mini-Bots.
+  </figcaption>
+</figure>
+
+You already have Tracks and Body production from Giant tank. Preserve that line and add the machinery needed for Robot eyes and Head.
+
+A practical expansion follows this order:
+
+1. Continue manufacturing Tracks from Filament.
+2. Keep supplying Tracks and Metal ingots to the Assembly plant producing Body.
+3. Unlock the required Robot eyes and Head production options.
+4. Configure another 3D printer to produce Robot eyes.
+5. Send Robot eyes and Sheet metal into an Assembly plant configured for Head.
+6. Unlock and build a Device plant.
+7. Connect Body, Head, and Sheet metal to its three inputs.
+8. Select Mini-Bot production and connect the finished devices to the Tool forge.
+
+The three Device plant ingredients can arrive from any of its left, right, or rear inputs. They do not have to use fixed sides.
+
+If Mini-Bot is locked in the production menu, purchase the required Device plant upgrade before expanding the supply lines.
+
+<h3 id="tube-mail-material-distribution">
+  Supply All Three Tube Mail Requirements
+</h3>
+
+Once Mini-Bots are being manufactured, your factory still needs to deliver Plastic plates and Head directly to the forge.
+
+Make three adjustments to the previous production layout.
+
+**First, reserve Plastic plates before the Extruder.**
+
+Tracks and Robot eyes both depend on Filament, so the printers can consume a large part of the plastic supply. Maintain a separate route from the Melt press to the forge.
+
+**Second, divide Head production between two destinations.**
+
+Use a Splitter after the Head Assembly plant. One route supplies the forge, and the other supplies the Device plant.
+
+**Third, keep supplying Sheet metal to both assembly and device production.**
+
+Head and Mini-Bot manufacturing both depend on Sheet metal. Even though Tube mail does not request Sheet metal directly, you still need a functioning Rolling mill.
+
+This is why the earlier metal production line should remain in place throughout the entire Maw project.
+
+<h3 id="mini-bot-production-time">
+  How Long Does Mini-Bot Production Take?
+</h3>
+
+A Device plant running at 7.5 seconds per Mini-Bot can produce eight finished devices per minute when all required ingredients are continuously available.
+
+At that rate, producing 90 Mini-Bots takes approximately 11 minutes and 15 seconds on one machine.
+
+That is only the device manufacturing time. It does not include manufacturing Body and Head, producing Sheet metal, transporting the parts, or assembling the Maw.
+
+Check the Device plant's actual production rate before buying another one. If it spends most of its time waiting for ingredients, a second Device plant will not fix the shortage.
+
+Increase the supply of whichever component keeps running out.
+
+<h2 id="maw-assembly">
+  How to Assemble the Maw
+</h2>
+
+Delivering the required materials is only the manufacturing portion of each project. You must still assemble the upgrade at the Tool forge's workbench.
+
+When the forge reports that all parts are in, press **E** at the Tool forge and select **Put together**.
+
+Follow the highlighted assembly prompts to fit parts, drive screws, weld components, and switch on the equipment as required.
+
+Continue until the stage completion notification appears. Receiving all the materials alone does not install the upgrade.
+
+<figure className="my-8">
+  <Image
+    src="/images/lost-bitcoin/lost-bitcoin-maw-tube-mail-completed.webp"
+    alt="Completed Maw vacuum on the assembly bench with the Tube mail finished notification"
+    width={663}
+    height={458}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    The final confirmation reads "Maw stage 3: Tube mail is finished!"
+  </figcaption>
+</figure>
+
+Completing all three stages also satisfies **The Maw** achievement requirement.
+
+<h2 id="total-maw-materials">
+  Total Materials Required for the Maw
+</h2>
+
+Across its three stages, the Tool forge requires <strong>{totalMawGoods.toLocaleString("en-US")} finished goods</strong> in total.
+
+<GuideTable
+  columns={totalMaterialColumns}
+  rows={totalMaterialRows}
+/>
+
+These are the goods delivered directly to the forge.
+
+The actual factory production requirement is higher because some of these products are also ingredients for other products. For example, the Body and Head components used to manufacture Mini-Bots are additional to the Body and Head deliveries listed above.
+
+The same applies to Sheet metal, Plastic plates, and Filament consumed by intermediate manufacturing.
+
+Do not stop production simply because your direct delivery counter has been completed. First check whether another machine still needs that product.
+
+<h2 id="reuse-maw-production-lines">
+  How to Reuse the Factory Between Maw Stages
+</h2>
+
+Keep your basic metal and plastic processing lines running throughout the Maw projects. Change their output destinations as each stage finishes.
+
+<GuideTable
+  columns={stageTransitionColumns}
+  rows={stageTransitionRows}
+/>
+
+<h2 id="maw-production-stuck">
+  Why Is the Maw Not Being Completed?
+</h2>
+
+Open the Tool forge and identify which material counter is incomplete.
+
+- **Giant tank is missing Filament:** Divert some Filament directly to the forge instead of sending everything into the Tracks printer.
+- **Tube mail is missing Heads or Mini-Bots:** Check that Head production supplies both the forge and the Device plant.
+- **Goods are stuck at the forge:** Remove or redirect products that have already reached their required quantities.
+- **All materials are delivered:** Press E and complete the manual assembly.
+
+For general conveyor and machine problems, check the <Link href="/lost-bitcoin/factory#factory-not-working">factory troubleshooting steps</Link>.
+
+<h2 id="use-the-completed-maw">
+  Using the Completed Maw
+</h2>
+
+After Tube mail is installed, test the vacuum by collecting enough scrap to fill its tank. The full load should travel directly to the furnace instead of requiring a manual return trip.
+
+The three stages work together: wider suction collects scrap faster, the larger tank holds more of it, and automatic delivery removes the repeated unloading journey.
+
+The Maw does not remove the vacuum's material restrictions. Heavier scrap and vehicles still require additional tool upgrades.
+
+After completing the Maw, check the Tools branch of the shop for further vacuum upgrades, including Black hole and Tube mail turbo. The latter also requires Black hole shot.
+
+If you want to expand into autonomous large-scale collection, retain your Body, Head, and Mini-Bot production lines for the <Link href="/lost-bitcoin/scrap-colossus">Scrap Colossus</Link>. That project uses many of the same manufactured goods and requires substantially more factory output.
