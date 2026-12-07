@@ -131,6 +131,189 @@ export type GuideCluster = HomeImageFields & {
 
 export const guideClusters: GuideCluster[] = [
   {
+    title: "Rayman Legends Retold",
+    game: "Rayman Legends Retold",
+    href: "/rayman-legends-retold",
+    slug: "rayman-legends-retold",
+    kind: "game",
+    status: "active",
+    accent: "purple",
+    archiveCategory: "RPG, action, builds & combat",
+
+    label:
+      "Walkthrough, Hidden Chests, Fairy Radiance & 50 Achievements",
+
+    eyebrow:
+      "Platforming, Guardian Battles & Collectibles",
+
+    hubStatus:
+      "6 Realms + 5 Guardians + 15 Key & Fragment Locations + 6 Hidden Chests + 50 Achievements",
+
+    description:
+      "Explore six realms, free the five Guardians, unlock Fairy Radiance, defeat the Dread Beast, find hidden chests and work toward all 50 Steam achievements.",
+
+    coverage: [
+      "World progression, Guardian encounters, Teensie Gates, Lums and Quick Navigation",
+
+      "Fairy Blaze, Murphy, Dragon Rides, musical stages, Invaded levels and accessibility options",
+
+      "All 15 key and fragment locations, six hidden chests, timed treasure hunts and costume rewards",
+
+      "Land of the Livid Dead, five platforming levels, Fairy Radiance and the Dread Beast encounter",
+
+      "All 50 Steam achievements, hidden requirements, collection rewards, Kung Foot Evo and Cave of Trials",
+    ],
+
+    image:
+      "/images/rayman-legends-retold/rayman-retold-first-guardian-progression-choice.webp",
+
+    imageFit: "cover",
+    imagePosition: "center",
+    imagePadding: false,
+
+    home: {
+      featuredHub: true,
+      featuredHubSpotlight: true,
+      featuredHubOrder: 102,
+      footerFeatured: true,
+    },
+
+    pages: [
+      {
+        title:
+          "Rayman Legends Retold Walkthrough & Guide",
+
+        href: "/rayman-legends-retold",
+
+        type: "Guide Hub",
+
+        description:
+          "Progress through all six realms, free the five Guardians, unlock Fairy Radiance, and find hidden chests, music stages, and challenges.",
+
+        image:
+          "/images/rayman-legends-retold/rayman-retold-first-guardian-progression-choice.webp",
+
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          spotlightMeta:
+            "Six realms, five Guardians, Teensie Gates, Dragon Rides, music stages and post-game goals",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 1,
+        },
+      },
+
+      {
+        title:
+          "Rayman Legends Retold All Hidden Keys & Chests Locations",
+
+        href: "/rayman-legends-retold/secret-chests",
+
+        type: "Collectibles",
+
+        description:
+          "Find all six hidden chests in Rayman Legends Retold, locate Golden Keys and key fragments, and unlock the Treasure Hunt achievement.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/rayman-legends-retold/rayman-retold-mount-elysium-chest.webp",
+
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestOrder: 631,
+          latestFeatured: true,
+
+          spotlightMeta:
+            "15 key and fragment locations, six chests, timed routes, costume rewards and Treasure Hunt",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 2,
+        },
+      },
+
+      {
+        title:
+          "Rayman Legends Retold Achievements & Trophy Guide",
+
+        href: "/rayman-legends-retold/achievements",
+
+        type: "Achievements",
+
+        description:
+          "Track all 50 Rayman Legends Retold achievements, including hidden trophies, Teensies, medals, dragon rides, Kung Foot, and special unlock requirements.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/rayman-legends-retold/rayman-retold-invaded-teensie-rescue.webp",
+
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestOrder: 630,
+          latestFeatured: true,
+
+          spotlightMeta:
+            "50 Steam achievements, checklist, hidden objectives, Invaded levels, music rewards, Kung Foot Evo and Cave of Trials",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 3,
+        },
+      },
+
+      {
+        title:
+          "Rayman Legends Retold Land of the Livid Dead Walkthrough",
+
+        href: "/rayman-legends-retold/land-of-the-livid-dead",
+
+        type: "Walkthrough",
+
+        description:
+          "Unlock Land of the Livid Dead, master Fairy Radiance, clear its five platforming levels, and defeat the Dread Beast in Rayman Legends Retold.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/rayman-legends-retold/rayman-retold-livid-dead-entrance.webp",
+
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestOrder: 629,
+
+          spotlightMeta:
+            "Guardian unlocks, Fairy Radiance, five platforming levels, charged attacks and Dread Beast",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 4,
+        },
+      },
+    ],
+  },
+  {
     title: "Lost Bitcoin",
     game: "Lost Bitcoin",
     href: "/lost-bitcoin",
