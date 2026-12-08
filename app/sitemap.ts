@@ -1381,6 +1381,11 @@ const paths = [
 '/rayman-legends-retold/secret-chests',
 '/rayman-legends-retold/achievements',
 '/rayman-legends-retold/land-of-the-livid-dead',
+
+'/unharvest',
+'/unharvest/stage-3',
+'/unharvest/achievements',
+'/unharvest/collectibles',
      
 ] as const;
 
@@ -1389,6 +1394,12 @@ type SitemapPath = (typeof paths)[number];
 // Add a date only after a page receives a meaningful content update.
 // Do not use new Date() here: that would mark every deployment as a page update.
 const lastModifiedByPath: Partial<Record<SitemapPath, string>> = {
+
+  '/unharvest': '2026-12-08',
+  '/unharvest/stage-3': '2026-12-08',
+  '/unharvest/achievements': '2026-12-08',
+  '/unharvest/collectibles': '2026-12-08',
+  
   '/rayman-legends-retold': '2026-12-07',
 '/rayman-legends-retold/secret-chests': '2026-12-07',
 '/rayman-legends-retold/achievements': '2026-12-07',

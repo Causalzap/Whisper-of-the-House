@@ -130,6 +130,198 @@ export type GuideCluster = HomeImageFields & {
 };
 
 export const guideClusters: GuideCluster[] = [
+
+  {
+    title: "Unharvest",
+    game: "Unharvest",
+    href: "/unharvest",
+    slug: "unharvest",
+    kind: "game",
+    status: "active",
+    accent: "purple",
+    archiveCategory: "Strategy, simulation, puzzle & discovery",
+
+    label:
+      "Walkthrough, Rebirth, Collectibles & 20 Achievements",
+
+    eyebrow:
+      "Atmospheric Incremental Game, Exploration & Permanent Upgrades",
+
+    hubStatus:
+      "3 Stages + 10 Rebirth Upgrades + City Tablets + Farm Papers + Cosmos Stars + 20 Steam Achievements",
+
+    description:
+      "Clear the City and Farm, overcome the Cosmos timer, choose permanent Rebirth upgrades, summon Cosmic Entity, discover hidden collectibles, and unlock all 20 Steam achievements.",
+
+    coverage: [
+      "Complete three-stage walkthrough through the City, Farm and Cosmos, including upgrade priorities, field clearing and the Requiem ending",
+
+      "City progression with Plants per Wither, Wither Cooldown, Spores, Spread Chance, Spread Range, Hold to Wither and movement upgrades",
+
+      "Farm progression with Rats, Max Rats, Blight, Critical Wither, Locusts, Auto Wither and Dash",
+
+      "Stage 3 progression through the ten-minute timer, Rebirth Points, +0 and N more requirements, golden flowers and Despair farming",
+
+      "Ten permanent Rebirth upgrades including Remnant, Abundance, Eclipse, Bounty, Offering, Echo, Siege, Restless, Dawnless and Veal'thuun",
+
+      "Late-game clearing strategies using Fever, Echo, Cosmic Entity, Siege and Rats to remove scattered plants",
+
+      "Three City tablets, seven Farm papers and ten identified Cosmos Star names, with collectible pictures, landmarks and location tips",
+
+      "All 20 Steam achievements, including Communion, Full Bloom, Breathe, Abyss, Stardust, Fever Dream, Reflection and Requiem",
+    ],
+
+    image:
+      "/images/unharvest/unharvest-golden-flowers.webp",
+
+    imageFit: "cover",
+    imagePosition: "center",
+    imagePadding: false,
+
+    home: {
+      featuredHub: true,
+      featuredHubSpotlight: true,
+      featuredHubOrder: 103,
+      footerFeatured: true,
+    },
+
+    pages: [
+      {
+        title:
+          "Unharvest Walkthrough & Guide",
+
+        href: "/unharvest",
+
+        type: "Guide Hub",
+
+        description:
+          "Follow the City, Farm and Cosmos in order, choose useful upgrades, unlock Rats and Locusts, overcome the Rebirth timer and reach Requiem.",
+
+        image:
+          "/images/unharvest/unharvest-golden-flowers.webp",
+
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          spotlightMeta:
+            "City, Farm, Cosmos, Spores, Rats, Blight, Locusts, Auto Wither, Dash, Rebirth and Requiem",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 1,
+        },
+      },
+
+      {
+        title:
+          "Unharvest Stage 3 & Rebirth Guide",
+
+        href: "/unharvest/stage-3",
+
+        type: "Systems",
+
+        description:
+          "Earn Rebirth Points, understand +0 and N more, compare permanent upgrades, overcome the timer, unlock Cosmic Entity and clear the Cosmos.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/unharvest/unharvest-rebirth-points-upgrade-requirement.webp",
+
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 634,
+
+          spotlightMeta:
+            "Ten-minute timer, Rebirth Points, +0, N more, Remnant, Abundance, Eclipse, Fever, Echo, Veal'thuun, Siege and Dawnless",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 2,
+        },
+      },
+
+      {
+        title:
+          "Unharvest Achievements Guide",
+
+        href: "/unharvest/achievements",
+
+        type: "Achievements",
+
+        description:
+          "Check all 20 Steam achievement requirements, complete special interactions, unlock Reflection and Fever Dream, and reach the million-Despair milestone.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/unharvest/unharvest-breathe-rest-location.webp",
+
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 633,
+
+          spotlightMeta:
+            "20 Steam achievements, Communion, Full Bloom, Breathe, Abyss, Stardust, Fever Dream, Reflection, Cosmic Entity, Ashes and Despair",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 3,
+        },
+      },
+
+      {
+        title:
+          "Unharvest Collectibles & Star Locations",
+
+        href: "/unharvest/collectibles",
+
+        type: "Collectibles",
+
+        description:
+          "Identify City tablets, Farm papers and Cosmos Stars using collectible pictures, surrounding landmarks, location tips and advice on avoiding missed items.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/unharvest/unharvest-cosmos-rapture-location.webp",
+
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 632,
+
+          spotlightMeta:
+            "Three City tablets, seven Farm papers, ten identified Star names, Judgement, Abyss, Rapture, Famine, Harvest and Regrowth",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 4,
+        },
+      },
+    ],
+  },
+
   {
     title: "Rayman Legends Retold",
     game: "Rayman Legends Retold",
