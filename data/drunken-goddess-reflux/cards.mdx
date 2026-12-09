@@ -1,0 +1,642 @@
+import GuideTable from "@/components/GuideTable";
+import {
+  attackCardColumns,
+  attackCardRows,
+  blessingComparisonColumns,
+  blessingComparisonRows,
+  cardOverviewColumns,
+  cardOverviewRows,
+  cardRequirementColumns,
+  cardRequirementRows,
+  cursedSoulRows,
+  deceptionColumns,
+  deceptionRows,
+  defensiveColumns,
+  defensiveRows,
+  generatedCardColumns,
+  generatedCardRows,
+  growthSoulColumns,
+  growthSoulRows,
+  informationCardColumns,
+  informationCardRows,
+  kissColumns,
+  kissRows,
+  resourceColumns,
+  resourceRows,
+  soulColumns,
+  soulPriorityColumns,
+  soulPriorityRows,
+  soulRankColumns,
+  soulRankRows,
+  soulRows,
+  specialLiquorColumns,
+  specialLiquorRows,
+  temporarySoulRows,
+  transformationColumns,
+  transformationRows,
+} from "@/data/drunken-goddess-reflux/guide-tables";
+
+import CardSoulFinder from "@/components/tools/drunken-goddess-reflux/CardSoulFinder";
+import OverkillCalculator from "@/components/tools/drunken-goddess-reflux/OverkillCalculator";
+
+Winning consistently in Drunken Goddess Reflux depends on managing two numbers at the same time: your current Intoxication and the amount you can still take before reaching your limit.
+
+The strongest Drunken Deception cards become more effective as your Intoxication rises. However, a powerful hand is useless if you cannot survive the next glass.
+
+Demon's Blessing and Bell of Confusion are useful for Overkill victories, while Check and Breakthrough help you avoid dangerous glasses. Pukey Kiss redirects your Intoxication gain for the current turn to Femme.
+
+<h2 id="card-list">
+  Drunken Deception Card List
+</h2>
+
+There are ten playable Drunken Deception cards and two cards created by other effects: Demon's Liver and Bad Buzz. The latter two modify Intoxication gain while they remain in your hand.
+
+<GuideTable
+  columns={cardOverviewColumns}
+  rows={cardOverviewRows}
+/>
+
+<CardSoulFinder />
+
+Your cards come from the glasses you drink. Unlocking new liquor through the Seven Deadly Sins expands the effects you can draw during a match.
+
+After locking in a drink combination, the glasses are shuffled and their contents are hidden. Play your cards before selecting a glass.
+
+You can use multiple cards during the same turn, provided each card's Required Intoxication is met.
+
+Cards that end the preparation phase must come last. Use Check and other glass-modifying effects before Double-Fist, Bell of Confusion, Breakthrough or Pukey Kiss.
+
+<h2 id="required-intoxication">
+  Required Intoxication and Card Levels
+</h2>
+
+Required Intoxication is a minimum activation threshold, not a resource that you spend when playing the card.
+
+For example, a card requiring 10 Intoxication becomes available once your current value reaches 10. Playing it does not automatically remove those 10 points.
+
+Higher-level effects have two requirements:
+
+- You must have strengthened the corresponding card.
+- Your current Intoxication must meet the requirement for that level.
+
+<GuideTable
+  columns={cardRequirementColumns}
+  rows={cardRequirementRows}
+/>
+
+These are normal activation thresholds. Femme's Deception and temporary soul effects can change the requirements during a match.
+
+\* Pukey Kiss uses a relative threshold. Treat the Max − values as a reference; the actual number displayed on your card determines whether you can play it.
+
+<h3 id="upgrade-value">
+  Why an Upgraded Card Still Uses Its Lower-Level Effect
+</h3>
+
+Suppose you have strengthened Demon's Blessing to Lv.MAX, but your current Intoxication is 24. You can activate Lv.2 at 22, not Lv.3 at 34 or MAX at 46.
+
+Your maximum matters as much as your unlocked rank. Under ordinary rules, reaching the limit means losing, so a fixed threshold of 46 needs a maximum of at least 47. If your maximum is 35, you are 12 points short of even being able to reach that threshold safely.
+
+A higher soul rank cannot solve that shortage. First increase the maximum or use an effect that changes the activation requirement. Even when a tier becomes reachable, you still need to draw the card and build enough Intoxication to use it.
+
+<h2 id="soul-unlocks">
+  Seven Deadly Sins: Souls, Liquor and Cards
+</h2>
+
+The seven Sin Souls are the main way to expand your available special drinks.
+
+After winning a match, explore the bar and examine glowing objects. A soul may offer you a new ability in exchange for coins.
+
+Purchasing the first soul introduces its associated House Special drink. When you later drink that liquor during a match, you obtain its corresponding Drunken Deception card during the next draw phase.
+
+<GuideTable
+  columns={soulColumns}
+  rows={soulRows}
+/>
+
+![Envious Soul I unlocks Leviavit and its associated Resetting Shot card for 50 coins.](/images/drunken-goddess-reflux/drunken-goddess-reflux-envious-soul.webp)
+
+Buying a soul does not guarantee that its drink appears in the very next combination.
+
+When searching for a particular liquor:
+
+1. Check the displayed drink combination before locking it in.
+2. Use Change if your desired liquor is missing.
+3. Select Lock In when a suitable combination appears.
+4. After the shuffle, use Check if necessary to identify the glass.
+5. Drink the required liquor yourself.
+
+If Femme drinks it instead, you miss that opportunity to obtain the corresponding card.
+
+<h3 id="soul-upgrades">
+  How Soul Upgrades Work
+</h3>
+
+All seven Sin Soul families progress from I through V. The first purchase unlocks the associated liquor, while II, III and IV unlock stronger effects of its card. The effect still depends on your current Intoxication.
+
+<GuideTable columns={soulRankColumns} rows={soulRankRows} />
+
+At the listed price of 50 coins per soul, unlocking a new House Special and raising its card to MAX costs 200 coins in total. Soul V costs another 50 and improves that liquor's availability for the next round; it is not a fifth card effect or a permanent drop-rate increase.
+
+If your maximum is still too low for the higher tier, buy a more immediately useful effect before paying for the next rank. If drawing enough copies is the problem, the temporary Soul V benefit may be worth more to you than another change of the drink combination.
+
+<h3 id="lost-and-virtue-souls">
+  Lost Souls, Virtue Souls and Key Souls
+</h3>
+
+Lost Souls strengthen three basic cards together: Check, Double-Fist and Cool Off. Lost Soul I opens Lv.2, II opens Lv.3 and III opens MAX. Each costs 50 coins. Their combined price is 150 coins for the complete three-card upgrade path.
+
+The Virtue Souls increase Max Intoxication by 5 each. They become available during exploration as the story advances. The two key souls are free and increase maximum hand size by one each; this is distinct from increasing the number of cards you start a match with.
+
+<GuideTable columns={growthSoulColumns} rows={growthSoulRows} />
+
+For a fixed activation threshold of 46 and a maximum of 35, three +5 purchases would raise the maximum to 50. At the listed prices, that is 150 coins if all three souls are available. In contrast, spending 50 coins on the next Greedy Soul alone cannot make an unreachable tier playable. Do not buy every virtue just to increase a number: decide which threshold you actually need, and remember that a larger maximum also moves the usual Pukey Kiss requirement upward.
+
+<h3 id="one-round-souls">
+  One-Round Souls
+</h3>
+
+These four souls give a temporary benefit for the next round. Unlike a card upgrade, their value depends on what you intend to do immediately afterward.
+
+<GuideTable columns={growthSoulColumns} rows={temporarySoulRows} />
+
+Blessed Soul can open a stronger effect earlier by lowering its requirement, while Drunkard's Soul gives you more room to reach it. For a simple fixed threshold of 46, a reduction of 3 would bring it to 43 before other modifiers. Check the displayed requirement if several effects are active.
+
+Miser's Soul costs 50 coins. If it doubles the coins you would otherwise gain, you need to earn more than 50 ordinary coins in that round for the extra earnings to exceed its price. Intolerant Soul is most useful when you expect to reroll repeatedly, rather than when you normally accept the first combination.
+
+<h3 id="lustful-soul">
+  Lustful Soul and Asmoretto
+</h3>
+
+Lustful Soul I does not appear through the ordinary early-game unlock sequence.
+
+First, obtain an Overkill victory in story Level 3 or later. Visit Femme's room behind the bar when she withdraws after the match.
+
+After your first One Night visit, Lustful Soul I becomes available during bar exploration. Purchasing it introduces Asmoretto, which provides Pukey Kiss when you drink it.
+
+You only need the initial Lustful Soul purchase to begin the normal Goddess Fragment route. Additional upgrades are optional for that objective.
+
+<h3 id="envious-soul">
+  Envious Soul and Leviavit
+</h3>
+
+Envious Soul I becomes available after you have unlocked four other Sin Souls.
+
+Its drink, Leviavit, produces Resetting Shot. If you frequently end up with cards that do not fit the current drink combination, this soul gives you another way to recover a usable hand.
+
+Look for glowing objects during exploration rather than repeatedly searching a single location. The soul's appearance is what matters.
+
+<h2 id="hells-liquor">
+  Hell's Liquor and Special Drink Effects
+</h2>
+
+The drink pool contains two ordinary liquors, Water, Hellspirytus, seven Sin Soul unlocks and Astaquila. The table lists their base strengths and the special card obtained when you drink the relevant liquor yourself.
+
+<GuideTable columns={specialLiquorColumns} rows={specialLiquorRows} />
+
+The ABV values shown during a showdown can differ after a card or rule changes them. Use those live values for your next selection. The dash in the card column means no associated House Special card is listed, not that drinking the liquor cannot contribute to the ordinary draw.
+
+Water has a base ABV of −3, unlike a zero-strength drink. It can reduce your incoming total, but do not assume that all penalties, reductions and rule multipliers resolve in a particular order. Read the effective gain before planning a borderline selection.
+
+Hellspirytus starts at 9. The basic Demon's Blessing multiplier turns an unmodified Hellspirytus into 18; a Lv.3 multiplier turns it into 36. Mammotreau starts at 5 and unlocks Demon's Blessing when you drink it. The liquor that supplies your multiplier does not have to be the glass you eventually strengthen.
+
+Astaquila is variable: the rule halves Femme's current Intoxication and uses that reduced number as the drink's strength. At a starting value of 40, that means 20 before any other effect. Its listed story range is Level 3–5, but further conditions can affect whether the rule appears. If it is missing, try after obtaining the Goddess Fragment with Femme at least halfway to her maximum.
+
+<h2 id="information-cards">
+  Check, Resetting Shot and Breakthrough
+</h2>
+
+Information and control cards become increasingly important as the difference between a safe drink and a losing drink grows smaller.
+
+<GuideTable
+  columns={informationCardColumns}
+  rows={informationCardRows}
+/>
+
+<h3 id="check">
+  Check
+</h3>
+
+Check lets you inspect a glass after the drinks have been shuffled.
+
+Its value depends on the combination you accepted.
+
+If the accepted combination contains two ABV 1 pours and one ABV 5 pour, revealing the 5 tells you that the other two are both 1. If Check reveals a 1 instead, you have found a low-strength glass without knowing which of the remaining two is the stronger one.
+
+When both outcomes leave you enough tolerance, save the card for locating a particular House Special or a later finishing turn.
+
+Use Check to answer a specific question:
+
+- Which glass can I safely take?
+- Which glass should I strengthen?
+- Which two glasses should I leave for Femme?
+- Which glass should I destroy?
+
+When several cards depend on the contents of a glass, use Check before making those decisions.
+
+<h3 id="resetting-shot">
+  Resetting Shot
+</h3>
+
+Resetting Shot exchanges your current cards for others from the same pool. Do not rely on it to bypass a missing Soul unlock.
+
+It is most valuable when your current hand cannot influence the upcoming selection. A hand filled with unusable attack cards is a good reason to consider exchanging them.
+
+Before using Resetting Shot, activate any non-terminal cards whose effects you still need. For example, if Check can identify a dangerous glass, obtain that information before exchanging the rest of your hand.
+
+Do not reroll a hand that already contains the components of a reliable winning combination simply because another card might be stronger.
+
+<h3 id="breakthrough">
+  Breakthrough
+</h3>
+
+Breakthrough destroys a selected glass and lets you avoid drinking during that turn.
+
+Use it when the remaining drinks are dangerous enough to threaten your current Intoxication limit.
+
+It can also protect you from a glass you previously strengthened with Demon's Blessing if your original attack plan no longer works.
+
+Higher levels provide Check cards, improving your ability to make informed selections later.
+
+Breakthrough is especially valuable when your remaining tolerance is too small to safely attempt a random selection.
+
+<h2 id="attack-cards">
+  Demon's Blessing, Bell of Confusion and Double-Fist
+</h2>
+
+These three cards offer different ways to control how much Intoxication reaches Femme.
+
+Demon's Blessing changes the strength of a drink. Bell of Confusion changes how many glasses Femme may drink. Double-Fist changes which glasses you take yourself.
+
+<GuideTable
+  columns={attackCardColumns}
+  rows={attackCardRows}
+/>
+
+<h3 id="demons-blessing">
+  Demon's Blessing
+</h3>
+
+Demon's Blessing is particularly effective because it scales with the ABV already present in a glass.
+
+<GuideTable
+  columns={blessingComparisonColumns}
+  rows={blessingComparisonRows}
+/>
+
+The same multiplier creates a larger absolute increase when applied to a stronger drink.
+
+At Lv.3, multiplying a glass with ABV 3 produces 12, an increase of 9. Applying the same effect to ABV 9 produces 36, an increase of 27.
+
+When preparing a finishing turn, identify a suitable target with Check before multiplying it.
+
+Avoid strengthening a glass you might still be forced to take yourself.
+
+Multiple Demon's Blessing cards can be applied to the same glass. This allows you to create much stronger finishing drinks than a single multiplier would produce.
+
+The displayed ABV caps at 99.
+
+<h3 id="bell-of-confusion">
+  Bell of Confusion
+</h3>
+
+Bell of Confusion is powerful when you have one safe glass available for yourself and two strong glasses for Femme.
+
+The main benefit of upgrading Bell of Confusion is reliability. The Lv.1 effect succeeds only half the time, whereas the MAX effect removes its normal failure chance.
+
+Even with the strongest effect, you still need a safe glass for yourself and enough combined ABV in the other two glasses to reach your target.
+
+Use Bell of Confusion after all necessary glass inspection and modification effects. It moves the turn directly into glass selection.
+
+<h3 id="double-fist">
+  Double-Fist
+</h3>
+
+Double-Fist lets you select two glasses, leaving the remaining one for Femme under the normal three-glass rules.
+
+This is a useful alternative to Bell of Confusion when you have created one exceptionally strong drink.
+
+Consider a combination with effective ABV values of 2, 3 and 30.
+
+If you can identify the 30-point glass, Double-Fist allows you to take the two weaker glasses and leave the strongest one for Femme.
+
+Your combined gain would be 5 before additional reductions or rule changes. The important calculation is whether you can survive the total from both glasses, not whether you can survive each individually.
+
+Higher-level Double-Fist effects introduce a chance to halve ABV. Treat that reduction as an additional benefit rather than relying on it to survive an otherwise losing selection.
+
+Like other cards that move directly into glass selection, Double-Fist should be played after your preparation effects.
+
+<h2 id="heaven-or-hell">
+  Heaven or Hell
+</h2>
+
+Heaven or Hell transforms a selected glass into either Water or Hellspirytus through a coin flip.
+
+It serves two different purposes:
+
+- Creating a low-risk drink when your remaining tolerance is small.
+- Creating a stronger target for Demon's Blessing.
+
+<GuideTable
+  columns={transformationColumns}
+  rows={transformationRows}
+/>
+
+Its upgrades change the coin flip speed. These percentages describe the speed of the flip, not a guaranteed probability of receiving Water or Hellspirytus.
+
+If you obtain Hellspirytus, check whether the resulting glass is suitable for your attack plan before applying additional multipliers.
+
+A Water result can still be useful even when you were hoping for an offensive glass. Keep it available for your own selection and strengthen another drink instead.
+
+<h2 id="defensive-cards">
+  Cool Off, Doping and Demon's Liver
+</h2>
+
+A defensive card should be judged by how much it improves your next selection, not simply by how much Intoxication it removes.
+
+<h3 id="cool-off">
+  Cool Off
+</h3>
+
+Cool Off trades future tolerance for an immediate reduction. Its four effects differ in how much maximum Intoxication they remove.
+
+<GuideTable columns={defensiveColumns} rows={defensiveRows} />
+
+\* The distance gained is the current reduction minus the maximum reduction, assuming you have enough current Intoxication for the full reduction. If the active card displays different values, use those instead.
+
+Suppose your current value is 19/27. The basic effect changes it to 11/24. Your distance from the losing threshold grows from 8 to 13, so your immediate breathing room improves by 5 rather than 8.
+
+There is also a sequencing problem. If Cool Off lowers your current Intoxication below the requirement of another card, that card may no longer be available. Activate any necessary preparation effects that require the higher value first.
+
+Repeated use can weaken your maximum and lead to SELF-POLLUTION. For the ending's specific objective, follow the [SELF-POLLUTION route](/drunken-goddess-reflux/endings#self-pollution); do not plan on a fixed three-use trigger.
+
+<h3 id="doping">
+  Doping and Demon's Liver
+</h3>
+
+Doping draws one Demon's Liver card for each glass you have already drunk. It is not a promise of a new Liver every time you drink a future glass. Its effective level determines the level of the generated cards, and a crowded hand can affect what you retain.
+
+Demon's Liver and Bad Buzz are both two-turn effects. The former reduces the gain from drinking, while the latter increases it.
+
+<GuideTable columns={generatedCardColumns} rows={generatedCardRows} />
+
+Doping's levels use the same reductions as the corresponding Liver level: 1, 2, 3 and 4. Beelzebourbon supplies Doping, and Gluttonous Soul II–IV unlock its stronger effects.
+
+With a single active Lv.2 Liver and a normal ABV 5 glass, the gain would be 3 if no other modifier applies. With a single Lv.2 Bad Buzz instead, it would be 7. That four-point difference can turn a safe drink into a loss.
+
+Do not assume multiple effects simply add together or that their duration starts at the same instant. Read the cards remaining in your hand and the game's effective gain, particularly when a negative-ABV drink or another rule is involved.
+
+<h2 id="pukey-kiss">
+  Pukey Kiss
+</h2>
+
+Pukey Kiss redirects the Intoxication you would gain during the current turn to Femme Soule. It does not remove your previously accumulated Intoxication.
+
+The normal unlock route is Lustful Soul I followed by drinking Asmoretto. Lustful Souls II, III and IV unlock the stronger versions.
+
+![Pukey Kiss Lv.1 effect and Required Intoxication.](/images/drunken-goddess-reflux/drunken-goddess-reflux-pukey-kiss-card.webp)
+
+<GuideTable columns={kissColumns} rows={kissRows} />
+
+\* The relative requirements are normal reference values, not a substitute for the number on your current card. Higher levels replace the next hand with the listed Checks rather than adding Checks to an otherwise normal draw.
+
+Pukey Kiss ends your card preparation immediately. Use Check and any Demon's Blessing effects you need first, then activate it and select a strong glass.
+
+Suppose you have 41/45 Intoxication, the displayed card requirement is satisfied and Femme needs another 12 points to lose. A normal 12-point gain would exceed your limit. With Pukey Kiss active, the redirected gain alone can meet her threshold without adding those points to your existing Intoxication, assuming no other rule changes the result.
+
+At Lv.1, your hand will be empty after the next draw. That cost makes a planned finishing turn preferable to using the card for a small attack with no follow-up.
+
+Winning a match after using Pukey Kiss also allows you to obtain the Goddess Fragment. It does not have to deliver the finishing blow. For the full three-key route, see the [Goddess Fragment walkthrough](/drunken-goddess-reflux#goddess-fragment).
+
+<h2 id="best-cards">
+  Best Cards and Soul Upgrade Priorities
+</h2>
+
+Choose a soul according to the bottleneck in your current matches: identifying safe glasses, getting a stronger finishing drink, reaching a card's requirement or finding enough copies to execute a combination.
+
+<GuideTable
+  columns={soulPriorityColumns}
+  rows={soulPriorityRows}
+/>
+
+<h3 id="early-game">
+  Early Game: Reliable Victories Before Expensive Upgrades
+</h3>
+
+Check is valuable almost immediately because of its low activation requirement.
+
+Use it to avoid taking the strongest drink blindly. Breakthrough is another useful early unlock because its basic effect remains accessible without accumulating much Intoxication.
+
+Demon's Blessing is worth unlocking once you can comfortably reach its basic requirement of 10.
+
+Lost Soul I is worth considering once you can reach the relevant Lv.2 thresholds, because it strengthens all three basic cards for one purchase. If your maximum is too low even for those thresholds, a Virtue Soul may be the better use of 50 coins.
+
+<h3 id="mid-game">
+  Mid Game: Build Toward Overkill
+</h3>
+
+Story Level 3 introduces an additional reason to control the size of your finishing hit: an Overkill victory can open Femme's room.
+
+Greedy Soul and Slothful Soul work well together for this objective.
+
+Demon's Blessing increases the value of a glass, while Bell of Confusion can make Femme receive both glasses left on the table.
+
+Strengthening Bell of Confusion improves its reliability, but its higher levels share the relatively demanding activation thresholds of Demon's Blessing.
+
+If you cannot activate those stronger effects yet, a basic multiplier combined with a well-planned Double-Fist selection may be more practical.
+
+Keep enough coins for Lustful Soul I once you have access to Femme's room.
+
+<h3 id="late-game">
+  Late Game: Concentrate Your Damage
+</h3>
+
+Femme's increasing Intoxication limit makes small, isolated attacks less efficient in later story matches.
+
+Rather than spending every Demon's Blessing as soon as you draw it, consider saving enough cards for a substantial finishing turn.
+
+Two high-level multipliers applied to the same glass can produce a much larger increase than using them separately on weak drinks.
+
+Pukey Kiss provides another way to change the balance of a long match, especially when you have accumulated enough Intoxication to activate it.
+
+Use defensive and information cards to preserve the hand needed for your finishing combination.
+
+<h2 id="overkill">
+  How to Calculate Overkill
+</h2>
+
+Under the normal match rules, Femme loses when her Intoxication reaches her maximum, provided you remain below your own limit.
+
+An Overkill victory requires Femme to finish at least 10 points above her maximum while you remain below your own limit.
+
+If both of you reach your limits, the normal result is a draw rather than an Overkill victory.
+
+The calculations are:
+
+- Normal victory target = Femme's Max Intoxication.
+- Overkill target = Femme's Max Intoxication + 10.
+- Intoxication still needed = Target − Femme's current Intoxication.
+
+For your own survival, the next effective increase must remain strictly below the distance to your maximum. Reaching your limit exactly still counts as losing under the normal rules.
+
+<OverkillCalculator />
+
+<h3 id="overkill-example">
+  Worked Overkill Example
+</h3>
+
+Suppose your current Intoxication is 35/45 and Femme is at 61/78.
+
+A normal victory requires another 17 points of Intoxication on Femme. An Overkill requires another 27.
+
+Your own next drink must add fewer than 10 points if no other effects modify your total.
+
+Now suppose you have identified a glass currently showing ABV 7 and your Demon's Blessing is sufficiently upgraded:
+
+- Lv.2 multiplies it by 3, producing ABV 21.
+- Lv.3 multiplies it by 4, producing ABV 28.
+- Lv.MAX would multiply it by 5, but its normal requirement is 46.
+
+At your current Intoxication of 35, Lv.3 is enough to produce an Overkill if Femme drinks that glass and you survive.
+
+The MAX upgrade is unnecessary for this particular finishing turn.
+
+This is why the correct card level depends on the target, not simply on which effect has the highest multiplier.
+
+<h3 id="normal-win-vs-overkill">
+  When an Ordinary Victory Is Better
+</h3>
+
+Do not spend your strongest cards or excessive coins trying to force Overkill on every match.
+
+If you only need another story victory, reaching Femme's ordinary losing threshold is normally sufficient.
+
+Last Call is an exception. When this rule requires an Overkill, aim for at least 10 points above Femme's maximum instead of stopping at the normal victory threshold.
+
+Save the additional preparation for room visits, bonus coins or situations where a larger finishing hit is necessary because of an active rule.
+
+An unnecessary risk can cost more time than the Overkill bonus saves.
+
+<h2 id="card-combos">
+  Strong Card Combinations
+</h2>
+
+The most useful combinations manipulate the table before committing either character to their drinks.
+
+<h3 id="blessing-bell-combo">
+  Check + Demon's Blessing + Bell of Confusion
+</h3>
+
+Use this combination when two glasses can together deliver enough Intoxication to finish Femme.
+
+1. Identify the drink you can safely take.
+2. Strengthen one of the other glasses using Demon's Blessing.
+3. Use any additional preparation effects.
+4. Activate Bell of Confusion last.
+5. Take your safe glass.
+
+If the Bell succeeds, Femme receives both remaining glasses. Compare their combined effective gain with her Overkill target before committing.
+
+This is particularly useful when neither of those glasses individually reaches the Overkill target, but their combined values do.
+
+Before activating the Bell, check its current level and failure chance.
+
+<h3 id="blessing-double-fist-combo">
+  Check + Demon's Blessing + Double-Fist
+</h3>
+
+This combination works well when you have one strong glass and two comparatively weak ones.
+
+Identify the strongest glass and apply your multipliers to it. Use Double-Fist to take the other two.
+
+For example, two Lv.3 Demon's Blessing effects applied to a glass with ABV 5 produce 80 before additional modifiers.
+
+If your two remaining glasses are worth 2 and 3, their combined unmodified gain is only 5.
+
+This concentrates the attack into one glass instead of depending on Bell of Confusion to make Femme drink twice.
+
+Make sure you can identify both glasses you need and survive their combined value.
+
+<h3 id="99-abv">
+  How to Reach 99 ABV
+</h3>
+
+Stacking two MAX-level Demon's Blessing cards produces a combined multiplier of 25. A starting ABV of at least 4 is mathematically enough to reach the displayed cap of 99. Two Lv.3 effects can reach it from a starting value of at least 7.
+
+Once a positive glass reaches 99, another multiplication offers no further increase to its displayed ABV. For the actual Steam objective and specific drink choices, see the [99 achievement guide](/drunken-goddess-reflux/achievements#99-achievement).
+
+<h2 id="femmes-deception">
+  Femme's Deception and Rule Changes
+</h2>
+
+Femme normally introduces a new rule after drinking three glasses. Later matches may have two active rules, and Double or Triple can speed up the next change.
+
+The 15 rules below cover changes to drinks, card use and the outcome of a turn. Story Level 5 refers to 99 Showdowns in Hell. A level being listed does not guarantee the rule can appear immediately; some require additional progress or unlocks.
+
+<GuideTable columns={deceptionColumns} rows={deceptionRows} />
+
+\* Change costs are listed prices before other effects alter spending. They are the fees for replacing a rule, not the price of playing a card under Trick Tax. Read the current displayed price before buying a change.
+
+<h3 id="double-and-triple">
+  When Double and Triple Are Helpful
+</h3>
+
+A multiplier rule can help a prepared attack but ruin a previously safe drink. Under Triple, an unmodified ABV 5 pour becomes 15. A player with only 10 points until the losing threshold cannot safely take that increase without further protection.
+
+Both rules also affect coins, so compare the displayed fee with the benefit of replacing the rule. Do not multiply an ABV or price again if the game has already applied the modifier.
+
+<h3 id="brain-fog">
+  How to Handle Brain Fog
+</h3>
+
+Brain Fog adds 20 to card activation requirements. For example, normal Lv.1 Demon's Blessing needs 10; under Brain Fog alone the corresponding requirement becomes 30. If your maximum is 30 or less, reaching that threshold without losing is ordinarily impossible.
+
+Check whether a lower tier is still available before paying to change the rule. Limit can instead restrict you to one card type even when all your thresholds are satisfied. Read which type is allowed; do not start a finishing combination that requires an unavailable second type.
+
+Trick Tax introduces an additional coin cost for using cards. Budget for the actual displayed costs instead of assuming that meeting the Intoxication requirement is enough.
+
+<h3 id="hangover">
+  Hangover and Bad Buzz
+</h3>
+
+Hangover replaces a random card in your hand with Bad Buzz. The new card increases the Intoxication you receive per glass and can also remove an important piece of a finishing combination.
+
+Check what remains in your hand and include the penalty in your own safety margin. In late matches, Femme's Blessing can also lower your maximum by 10 if your drink is not stronger than hers. Comparing only the old maximum is then not enough.
+
+Demon's Decree reverses Femme's normal gain from a drink, and Last Call requires an Overkill rather than an ordinary victory. A normal positive-ABV finishing calculation is not reliable under every active rule. Check the actual rules and consider paying to replace one if it blocks your planned win.
+
+Receiving Bad Buzz also unlocks a Steam achievement. See the [achievements guide](/drunken-goddess-reflux/achievements#bad-buzz) for the task.
+
+<h2 id="cursed-souls">
+  Cursed Souls
+</h2>
+
+Cursed Souls appear in the restroom mirror after defeats that leave you able to continue. Collect them in order, with a candle remaining when you lose.
+
+<GuideTable columns={growthSoulColumns} rows={cursedSoulRows} />
+
+Each costs only 10 coins and adds a free drink Change per turn as well as increasing the maximum. That makes them attractive for a difficult match, especially if you regularly pay for extra rerolls. Their listed maximum increases sum to 25 if all three are applied additively; check your actual maximum rather than assuming all bonuses persist after restarting.
+
+The third purchase is also a story decision: holding all three changes the door ending. If you want both outcomes, complete [RIVEDER LE STELLE](/drunken-goddess-reflux/endings#riveder-le-stelle) before swallowing Cursed Soul III.
+
+<h2 id="coins">
+  How to Spend Coins Efficiently
+</h2>
+
+Coins are earned during turns, through victories and draws, from excess discarded cards and by finding the black bunny during exploration.
+
+Overkill victories provide an additional reward.
+
+You can spend these coins to obtain souls, change drink combinations and replace Femme's rules.
+
+The first drink Change of each turn is normally free. Cursed Souls and Intolerant Soul can increase the number of free changes, so use those opportunities before paying for extra rerolls.
+
+<GuideTable
+  columns={resourceColumns}
+  rows={resourceRows}
+/>
+
+Once you unlock a useful offensive card, you do not need to purchase every available soul immediately.
+
+A smaller set of effects that you can consistently activate may be more valuable than a collection of upgraded cards that rarely contribute to your matches.
+
+If you plan to complete [99 Showdowns in Hell](/drunken-goddess-reflux/endings#a-toast-to-hell), reserve some coins for round skips, which cost 80 coins per round.

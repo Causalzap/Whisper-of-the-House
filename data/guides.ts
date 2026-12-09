@@ -130,7 +130,200 @@ export type GuideCluster = HomeImageFields & {
 };
 
 export const guideClusters: GuideCluster[] = [
+  {
+    title: "Drunken Goddess Reflux",
+    game: "Drunken Goddess Reflux",
+    href: "/drunken-goddess-reflux",
+    slug: "drunken-goddess-reflux",
+    kind: "game",
+    status: "active",
+    accent: "rose",
+    archiveCategory: "Story, endings, horror & route locks",
 
+    label:
+      "Walkthrough, Cards, Souls, 11 Endings & 35 Achievements",
+
+    eyebrow:
+      "Card Strategy, Russian Roulette & Branching Story",
+
+    hubStatus:
+      "4 Story Levels + 12 Cards + 12 Liquors + 54 Souls + 15 Special Rules + 11 Endings + 35 Achievements",
+
+    description:
+      "Win showdowns against Femme Soule, recover the Silver and Golden Keys, obtain the Goddess Fragment, compare card and soul upgrades, unlock all 11 endings, and track all 35 Steam achievements.",
+
+    coverage: [
+      "Story progression through four levels, early showdown decisions, Intoxication management, permanent player levels, candles and starting hand upgrades",
+
+      "Silver Key and Golden Key acquisition, recovered keys, the locked door, Femme's room, One Night visits and the Goddess Fragment",
+
+      "All 12 Drunken Deception cards, four effect levels, activation requirements, card combinations, Demon's Blessing, Bell of Confusion, Cool Off and Pukey Kiss",
+
+      "All 12 liquors, base ABV values, House Special unlocks, 54 Souls, upgrade costs, Lost Souls, Virtue Souls and temporary effects",
+
+      "Card & Soul Finder with interactive entity search, related cards and liquors, effect comparisons and upgrade recommendations",
+
+      "Overkill Calculator with card activation thresholds, ABV multipliers, combined drink values, victory requirements and player survival margins",
+
+      "15 Femme's Deception rules, including Double, Triple, Brain Fog, Hangover, Last Call and strategies for handling difficult rule combinations",
+
+      "All 11 endings, three Cursed Souls, three Pandora's Box paintings, true and happy ending choices, Continue decisions and an interactive Ending Route Planner",
+
+      "99 Showdowns in Hell, post-story progression, round skips and A TOAST TO HELL",
+
+      "All 35 Steam achievements with an interactive checklist, 14 hidden achievements, special liquor unlocks, 99 ABV, Bad Buzz and ending requirements",
+    ],
+
+    image:
+      "/images/drunken-goddess-reflux/drunken-goddess-reflux-silver-key-mirror.webp",
+
+    imageFit: "cover",
+    imagePosition: "center",
+    imagePadding: false,
+
+    home: {
+      featuredHub: true,
+      featuredHubSpotlight: true,
+      featuredHubOrder: 104,
+      footerFeatured: true,
+    },
+
+    pages: [
+      {
+        title:
+          "Drunken Goddess Reflux Walkthrough & Guide",
+
+        href: "/drunken-goddess-reflux",
+
+        type: "Guide Hub",
+
+        description:
+          "Follow the four story levels, recover the Silver and Golden Keys, obtain the Goddess Fragment, and choose the true or happy ending.",
+
+        image:
+          "/images/drunken-goddess-reflux/drunken-goddess-reflux-silver-key-mirror.webp",
+
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          spotlightMeta:
+            "Four story levels, Intoxication, candles, Silver Key, Golden Key, Goddess Fragment, Femme's room and final choices",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 1,
+        },
+      },
+
+      {
+        title:
+          "Drunken Goddess Reflux Cards & Souls Guide",
+
+        href: "/drunken-goddess-reflux/cards",
+
+        type: "Systems",
+
+        description:
+          "Compare card effects, search 93 entities, choose soul upgrades, check activation requirements and calculate Overkill combinations.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/drunken-goddess-reflux/drunken-goddess-reflux-match-interface.webp",
+
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 637,
+
+          spotlightMeta:
+            "12 cards, 12 liquors, 54 Souls, 15 rules, Card & Soul Finder, Upgrade Advisor, Overkill Calculator, Pukey Kiss and Demon's Blessing",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 2,
+        },
+      },
+
+      {
+        title:
+          "Drunken Goddess Reflux Endings Guide",
+
+        href: "/drunken-goddess-reflux/endings",
+
+        type: "Endings",
+
+        description:
+          "Find the conditions for all 11 endings, plan your next route, locate the three paintings, recover the Goddess Fragment and unlock 99 Showdowns in Hell.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/drunken-goddess-reflux/drunken-goddess-reflux-final-glass-choice.webp",
+
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 636,
+
+          spotlightMeta:
+            "11 endings, Ending Route Planner, COCYTUS, LUSSURIA, SELF-POLLUTION, PANDORA'S BOX, GODDESS REGAINED, PARADISE LOST and A TOAST TO HELL",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 3,
+        },
+      },
+
+      {
+        title:
+          "Drunken Goddess Reflux Achievements Guide",
+
+        href: "/drunken-goddess-reflux/achievements",
+
+        type: "Achievements",
+
+        description:
+          "Track all 35 Steam achievements, including 14 hidden achievements, special liquor unlocks, 99 ABV, Bad Buzz and ending requirements.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/drunken-goddess-reflux/drunken-goddess-reflux-goddess-fragment.webp",
+
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 635,
+
+          spotlightMeta:
+            "35 Steam achievements, 14 hidden achievements, interactive checklist, Astaquila, 99 ABV, Bad Buzz, Goddess Fragment, DELIRIUM and Flat Broke",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 4,
+        },
+      },
+    ],
+  },
   {
     title: "Unharvest",
     game: "Unharvest",

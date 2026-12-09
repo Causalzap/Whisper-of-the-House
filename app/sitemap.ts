@@ -1387,6 +1387,10 @@ const paths = [
 '/unharvest/achievements',
 '/unharvest/collectibles',
      
+'/drunken-goddess-reflux',
+'/drunken-goddess-reflux/cards',
+'/drunken-goddess-reflux/endings',
+'/drunken-goddess-reflux/achievements',
 ] as const;
 
 type SitemapPath = (typeof paths)[number];
@@ -1394,7 +1398,11 @@ type SitemapPath = (typeof paths)[number];
 // Add a date only after a page receives a meaningful content update.
 // Do not use new Date() here: that would mark every deployment as a page update.
 const lastModifiedByPath: Partial<Record<SitemapPath, string>> = {
-
+  '/drunken-goddess-reflux': '2026-12-09',
+  '/drunken-goddess-reflux/cards': '2026-12-09',
+  '/drunken-goddess-reflux/endings': '2026-12-09',
+  '/drunken-goddess-reflux/achievements': '2026-12-09',
+  
   '/unharvest': '2026-12-08',
   '/unharvest/stage-3': '2026-12-08',
   '/unharvest/achievements': '2026-12-08',
