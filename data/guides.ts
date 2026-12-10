@@ -131,6 +131,318 @@ export type GuideCluster = HomeImageFields & {
 
 export const guideClusters: GuideCluster[] = [
   {
+    title: "Warframe: Tau",
+    game: "Warframe",
+    href: "/warframe-tau",
+    slug: "warframe-tau",
+    kind: "game",
+    status: "active",
+    accent: "cyan",
+    archiveCategory: "RPG, action, builds & combat",
+
+    label:
+      "Tau Walkthrough, Brysko, Damage, Fornax & Prime Legends",
+
+    eyebrow:
+      "Update 45 — Tau Quest, Regional Progression & Equipment",
+
+    hubStatus:
+      "Tau Quest + Brysko + Tau Damage + Fornax Ante + Kullervo Prime + 3 Weapons + Perita + Spy Vaults",
+
+    description:
+      "Follow the Tau quest, earn one million Chips, farm Brysko and new weapons, unlock Fornax Ante upgrades, combine Tau damage, explore Perita, and find Prime relics.",
+
+    coverage: [
+      "Tau quest progression through Jeldrin & Zoff, Warframe Signature scans, the Void Leak, Rustgarden defense, one million Chips, Raspos and the Hunra rematch",
+
+      "Brysko blueprint locations, regional Bounty rewards, Standing purchases, Foundry recipes and crafting materials",
+
+      "Tau damage and status, Bind, Marrow, Rend, seven Sensate Mods, physical damage Mod combinations and Ante bonuses",
+
+      "Fornax Alliance Standing, Portau Cards, regional Bounties, all 15 Ante challenges and their upgrade choices, plus Ringway travel and Mayhem objectives",
+
+      "Kullervo Prime, Rauta Prime and Vitrica Prime relic locations, drop rates, refinement choices and crafting requirements",
+
+      "Vondar, Rain & Shine and Dabormu blueprint rewards, Standing prices, weapon stats, Mastery Rank and shared crafting materials",
+
+      "Perita node progression, Cleaving Glaive Standing, six Rare Specimens, 22 Prime Legends relics, Glaive Prime and Distilled Lashali",
+
+      "Fornax Spy vault layouts, Jackpot Bot symbol codes, Parazon terminals, orb and vent routes, alarm recovery and Dabormu reward chances",
+
+      "Fornax Informer unlock and investigation rules, Hokra Brothers Arcane rewards and Tau Omnia Fissures",
+    ],
+
+    image:
+      "/images/warframe-tau/warframe-tau-fornax-three-hubs.webp",
+    imageFit: "cover",
+    imagePosition: "center",
+    imagePadding: false,
+
+    home: {
+      featuredHub: true,
+      featuredHubSpotlight: true,
+      featuredHubOrder: 105,
+      footerFeatured: true,
+    },
+
+    pages: [
+      {
+        title:
+          "Warframe Tau Walkthrough & Guide",
+
+        href: "/warframe-tau",
+        type: "Guide Hub",
+
+        description:
+          "Follow the Tau quest, tackle the Void Leak, defend Rustgarden, earn one million Chips, and unlock Fornax and Perita.",
+
+        image:
+          "/images/warframe-tau/warframe-tau-quest-start.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          spotlightMeta:
+            "Tau quest, Void Leak, Rustgarden defense, one million Chips, Raspos, Fornax Informer and post-quest progression",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 1,
+        },
+      },
+
+      {
+        title:
+          "Warframe Brysko Farm Guide",
+
+        href: "/warframe-tau/brysko-farm",
+        type: "Guide",
+
+        description:
+          "Find Brysko’s blueprint and components, compare Fornax Bounty drop rates, buy missing parts with Standing, and check every crafting material.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/warframe-tau/warframe-brysko-neuroptics-bounties.webp",
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 644,
+
+          spotlightMeta:
+            "Neuroptics, Systems, Chassis, Bounty drop rates, Standing exchange, crafting costs and Distilled Lashali",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 2,
+        },
+      },
+
+      {
+        title:
+          "Warframe Tau Damage Guide",
+
+        href: "/warframe-tau/tau-damage",
+        type: "Systems",
+
+        description:
+          "Create Bind, Marrow and Rend with Tau and physical damage Mods. Find Sensate Mod pairings, enemy drops and status effects.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/warframe-tau/warframe-tau-quest-start.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 643,
+
+          spotlightMeta:
+            "Tau status, Bind, Marrow, Rend, seven Sensate Mods, physical damage Mod combinations and Ante bonuses",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 3,
+        },
+      },
+
+      {
+        title:
+          "Warframe Fornax Standing & Ante Guide",
+
+        href: "/warframe-tau/fornax",
+        type: "Systems",
+
+        description:
+          "Earn Fornax Alliance Standing, exchange Portau Cards, complete Bounties, and choose upgrades from all 15 Fornax Ante challenges.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/warframe-tau/warframe-fornax-ante-upgrades.webp",
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestOrder: 639,
+
+          spotlightMeta:
+            "Fornax Alliance ranks, Portau Cards, Bounties, 15 Ante challenges, 30 upgrade choices, Mayhem and Arcanes",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 4,
+        },
+      },
+
+      {
+        title:
+          "Warframe Kullervo Prime Relics & Farming Guide",
+
+        href: "/warframe-tau/kullervo-prime",
+        type: "Guide",
+
+        description:
+          "Find Kullervo Prime, Rauta Prime and Vitrica Prime relics, compare farming rotations and refinement chances, and check crafting requirements.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/warframe-tau/warframe-tau-quest-start.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 642,
+
+          spotlightMeta:
+            "Kullervo Prime, Rauta Prime, Vitrica Prime, 11 relics, farming rotations, refinement and crafting recipes",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 5,
+        },
+      },
+
+      {
+        title:
+          "Warframe Tau Weapons & Farming Guide",
+
+        href: "/warframe-tau/weapons",
+        type: "Guide",
+
+        description:
+          "Farm Vondar, Rain & Shine and Dabormu, compare blueprint drop rates and Standing prices, and check their crafting materials, stats and MR.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/warframe-tau/warframe-rain-and-shine-standing-offerings.webp",
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestOrder: 640,
+
+          spotlightMeta:
+            "Vondar, Rain & Shine, Dabormu, blueprint rotations, Standing prices, Mastery Rank and crafting materials",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 6,
+        },
+      },
+
+      {
+        title:
+          "Warframe Perita Guide",
+
+        href: "/warframe-tau/perita",
+        type: "Guide",
+
+        description:
+          "Unlock Perita missions in order, earn Cleaving Glaive Standing, find Rare Specimens and Prime Legends relics, and collect Distilled Lashali.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/warframe-tau/warframe-perita-first-mission.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestOrder: 638,
+
+          spotlightMeta:
+            "Olivine to Garnet, Cleaving Glaive, six Rare Specimens, 22 Prime Legends relics, Glaive Prime and Distilled Lashali",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 7,
+        },
+      },
+
+      {
+        title:
+          "Warframe Fornax Spy Vaults Guide",
+
+        href: "/warframe-tau/fornax-spy",
+        type: "Puzzle Help",
+
+        description:
+          "Find Jackpot Bot codes, use the Parazon on matching symbol terminals, follow three vault layouts, and check Dabormu reward chances.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/warframe-tau/warframe-fornax-spy-symbol-puzzle.webp",
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 641,
+
+          spotlightMeta:
+            "Three vault layouts, Jackpot Bot symbol codes, Parazon terminals, orb and vent routes, alarm recovery and Dabormu drops",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 8,
+        },
+      },
+    ],
+  },
+  {
     title: "Drunken Goddess Reflux",
     game: "Drunken Goddess Reflux",
     href: "/drunken-goddess-reflux",

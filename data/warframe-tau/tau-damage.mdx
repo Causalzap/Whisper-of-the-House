@@ -1,0 +1,525 @@
+import Link from "next/link";
+import GuideTable from "@/components/GuideTable";
+
+export const damageCombinationColumns = [
+  { key: "damage", label: "Damage Type" },
+  { key: "combination", label: "Combination" },
+  { key: "effect", label: "Status Effect" },
+  { key: "stacks", label: "Base Stack Limit", align: "center" },
+];
+
+export const damageCombinationRows = [
+  {
+    damage: "Tau",
+    combination: "Tau Mod without an IPS combination",
+    effect: "Increases enemy vulnerability to status effects.",
+    stacks: "10",
+  },
+  {
+    damage: "Bind",
+    combination: "Tau + Impact",
+    effect: "Pulls nearby enemies toward a defeated target.",
+    stacks: "10",
+  },
+  {
+    damage: "Marrow",
+    combination: "Tau + Puncture",
+    effect: "Redirects incoming damage to affected enemies.",
+    stacks: "8",
+  },
+  {
+    damage: "Rend",
+    combination: "Tau + Slash",
+    effect: "Provides chances to generate Health and Energy Orbs.",
+    stacks: "10",
+  },
+];
+
+export const modPairingColumns = [
+  { key: "weapon", label: "Weapon Type" },
+  { key: "tau", label: "Tau Mod" },
+  { key: "bind", label: "For Bind" },
+  { key: "marrow", label: "For Marrow" },
+  { key: "rend", label: "For Rend" },
+];
+
+export const modPairingRows = [
+  {
+    weapon: "Rifle",
+    tau: "Sensate Rounds",
+    bind: "Rupture",
+    marrow: "Piercing Hit",
+    rend: "Sawtooth Clip",
+  },
+  {
+    weapon: "Shotgun",
+    tau: "Sensate Shell",
+    bind: "Disruptor",
+    marrow: "Flechette",
+    rend: "Shredder",
+  },
+  {
+    weapon: "Pistol",
+    tau: "Sensate Shot",
+    bind: "Concussion Rounds",
+    marrow: "No Return",
+    rend: "Razor Shot",
+  },
+  {
+    weapon: "Melee",
+    tau: "Sensate Strike",
+    bind: "Heavy Trauma",
+    marrow: "Sundering Strike",
+    rend: "Jagged Edge",
+  },
+  {
+    weapon: "Beast Claws",
+    tau: "Sensate Claws",
+    bind: "Brute Conditioning",
+    marrow: "Disabling Conditioning",
+    rend: "Precision Conditioning",
+  },
+  {
+    weapon: "Archgun",
+    tau: "Sensate Barrel",
+    bind: "Comet Blast",
+    marrow: "Quasar Drill",
+    rend: "Zodiac Shred",
+  },
+  {
+    weapon: "Archmelee",
+    tau: "Sensate Edge",
+    bind: "Meteor Crash",
+    marrow: "Nebula Bore",
+    rend: "Astral Slash",
+  },
+];
+
+export const sensateModColumns = [
+  { key: "mod", label: "Mod" },
+  { key: "weapon", label: "Equipment" },
+  { key: "bonus", label: "Max Rank Tau Damage", align: "center" },
+  { key: "enemy", label: "Enemy Drops" },
+];
+
+export const sensateModRows = [
+  {
+    mod: "Sensate Rounds",
+    weapon: "Rifle",
+    bonus: "+90%",
+    enemy: "Drowner Clotholyst",
+  },
+  {
+    mod: "Sensate Shell",
+    weapon: "Shotgun",
+    bonus: "+90%",
+    enemy: "Drowner Stevidact, Aerofolis, Aeroglabe, Aerospira",
+  },
+  {
+    mod: "Sensate Shot",
+    weapon: "Pistol",
+    bonus: "+90%",
+    enemy: "Drowner Raknolyst",
+  },
+  {
+    mod: "Sensate Strike",
+    weapon: "Melee",
+    bonus: "+90%",
+    enemy: "Drowner Clotholyst",
+  },
+  {
+    mod: "Sensate Claws",
+    weapon: "Beast Claws",
+    bonus: "+90%",
+    enemy: "Drowner Clotholyst, Raknolyst, Stevidact, Aerofolis, Aeroglabe, Aerospira",
+  },
+  {
+    mod: "Sensate Barrel",
+    weapon: "Archgun",
+    bonus: "+120%",
+    enemy: "Drowner Raknolyst",
+  },
+  {
+    mod: "Sensate Edge",
+    weapon: "Archmelee",
+    bonus: "+120%",
+    enemy: "Drowner Stevidact, Aerofolis, Aeroglabe, Aerospira",
+  },
+];
+
+export const dropChanceColumns = [
+  { key: "mod", label: "Target Mod" },
+  { key: "pool", label: "Mod Roll", align: "right" },
+  { key: "conditional", label: "Within Mod Pool", align: "right" },
+  { key: "actual", label: "Base Chance per Kill", align: "right" },
+];
+
+export const dropChanceRows = [
+  {
+    mod: "Sensate Rounds",
+    pool: "3%",
+    conditional: "4.31%",
+    actual: "0.1293%",
+  },
+  {
+    mod: "Sensate Shell",
+    pool: "3%",
+    conditional: "4.31%",
+    actual: "0.1293%",
+  },
+  {
+    mod: "Sensate Shot",
+    pool: "3%",
+    conditional: "4.31%",
+    actual: "0.1293%",
+  },
+  {
+    mod: "Sensate Strike",
+    pool: "3%",
+    conditional: "4.31%",
+    actual: "0.1293%",
+  },
+  {
+    mod: "Sensate Barrel",
+    pool: "3%",
+    conditional: "4.31%",
+    actual: "0.1293%",
+  },
+  {
+    mod: "Sensate Edge",
+    pool: "3%",
+    conditional: "4.31%",
+    actual: "0.1293%",
+  },
+  {
+    mod: "Sensate Claws — Clotholyst",
+    pool: "3%",
+    conditional: "0.54%",
+    actual: "0.0162%",
+  },
+  {
+    mod: "Sensate Claws — Raknolyst and the four Shell/Edge enemies",
+    pool: "3%",
+    conditional: "0.72%",
+    actual: "0.0216%",
+  },
+];
+
+export const ipsModColumns = [
+  { key: "mod", label: "Mod" },
+  { key: "weapon", label: "Equipment" },
+  { key: "effect", label: "Updated Stats" },
+];
+
+export const ipsModRows = [
+  {
+    mod: "Crash Course",
+    weapon: "Rifle",
+    effect: "+180% Impact, +60% Damage",
+  },
+  {
+    mod: "Full Contact",
+    weapon: "Shotgun",
+    effect: "+180% Impact, +60% Damage",
+  },
+  {
+    mod: "Pummel",
+    weapon: "Pistol",
+    effect: "+180% Impact, +60% Damage",
+  },
+  {
+    mod: "Collision Force",
+    weapon: "Melee",
+    effect: "+180% Impact, +60% Melee Damage",
+  },
+  {
+    mod: "Primed Heavy Trauma",
+    weapon: "Melee",
+    effect: "+275% Impact",
+  },
+  {
+    mod: "Accelerated Blast",
+    weapon: "Shotgun",
+    effect: "+90% Puncture, +60% Fire Rate",
+  },
+  {
+    mod: "Fanged Fusillade",
+    weapon: "Rifle",
+    effect: "+180% Slash, +45% Status Duration",
+  },
+  {
+    mod: "Sweeping Serration",
+    weapon: "Shotgun",
+    effect: "+180% Slash, +45% Status Duration",
+  },
+  {
+    mod: "Maim",
+    weapon: "Pistol",
+    effect: "+180% Slash, +45% Status Duration",
+  },
+  {
+    mod: "Buzz Kill",
+    weapon: "Melee",
+    effect: "+180% Slash, +45% Status Duration",
+  },
+];
+
+export const anteBonusColumns = [
+  { key: "upgrade", label: "Final Upgrade" },
+  { key: "hub", label: "Fornax Hub" },
+  { key: "effect", label: "Effect" },
+];
+
+export const anteBonusRows = [
+  {
+    upgrade: "Big Bind",
+    hub: "Elder Rustgarden",
+    effect: "Increases the maximum Bind stack count by 2.",
+  },
+  {
+    upgrade: "Marrow Contagion",
+    hub: "Manifold 90-BF",
+    effect: "Each Marrow stack beyond eight has a 10% chance to spread to enemies within 7 meters.",
+  },
+  {
+    upgrade: "Bloody Rend",
+    hub: "Lastbloom Lounge",
+    effect: "Doubles the Energy Orb drop chance from enemies affected by Rend.",
+  },
+];
+
+export const damageChoiceColumns = [
+  { key: "goal", label: "Your Main Goal" },
+  { key: "damage", label: "Damage Type" },
+  { key: "reason", label: "Why Choose It?" },
+];
+
+export const damageChoiceRows = [
+  {
+    goal: "Apply multiple status effects",
+    damage: "Tau",
+    reason: "Increases enemy vulnerability to further status effects.",
+  },
+  {
+    goal: "Clear groups of enemies",
+    damage: "Bind",
+    reason: "Brings nearby targets together after a kill.",
+  },
+  {
+    goal: "Improve survivability",
+    damage: "Marrow",
+    reason: "Redirects a portion of incoming damage.",
+  },
+  {
+    goal: "Support ability-heavy builds",
+    damage: "Rend",
+    reason: "Helps generate Health and Energy Orbs.",
+  },
+];
+
+Warframe's Tau damage combines with Impact to create **Bind**, Puncture to create **Marrow**, and Slash to create **Rend**.
+
+Equip a Sensate Mod and the corresponding physical damage Mod on a weapon with base physical damage. Innate Impact, Puncture, or Slash damage alone will not create these combinations.
+
+<h2 id="tau-damage">
+  How Tau Damage Works
+</h2>
+
+Tau Status makes enemies more vulnerable to subsequent status effects. Each stack increases their Status Chance Vulnerability by 10%, up to a maximum of 10 stacks and a 100% bonus.
+
+This makes ordinary Tau damage useful when your loadout relies on applying multiple status effects. You can apply Tau with one weapon and follow up with another that inflicts the statuses you need.
+
+Caliban's abilities, Venato Prime, and Haalvu could already inflict Tau damage before Update 45. The seven Sensate Mods now extend Tau damage to a wider range of weapons.
+
+Keep Tau uncombined if your main goal is to increase enemy vulnerability to status effects.
+
+<h2 id="damage-combinations">
+  Tau Damage Combinations: Bind, Marrow and Rend
+</h2>
+
+<GuideTable
+  columns={damageCombinationColumns}
+  rows={damageCombinationRows}
+/>
+
+### Bind — Enemy Grouping
+
+When an enemy affected by Bind dies, it pulls nearby enemies toward its body. The base pull radius is 5 meters, increasing by 1 meter per stack, with a normal limit of 10 stacks.
+
+Bind works well with area-of-effect weapons, wide melee attacks, and abilities that spread damage between enemies.
+
+Since the pull requires a kill, Bind is less useful against isolated bosses or enemies that take a long time to defeat.
+
+### Marrow — Damage Redirection
+
+Marrow redirects a portion of the damage received by the character or companion that applied it.
+
+The initial redirection value is 15%, with a normal limit of eight stacks. Total redirection across affected enemies is capped at 80%.
+
+Unlike Bind, Marrow provides value while its targets are still alive. It is therefore worth considering when enemies survive long enough to continue attacking you.
+
+Marrow tracks each character's redirection separately. For example:
+
+- If you apply Marrow, a portion of the damage you receive is redirected.
+- If your Beast Companion applies Marrow, its incoming damage is redirected.
+- If both of you apply Marrow to the same enemy, that enemy can receive redirected damage from both of you.
+
+A squadmate applying Marrow does not automatically grant you their damage redirection benefit. If personal survivability is your goal, make sure your own equipment can apply the status.
+
+### Rend — Health and Energy Orb Generation
+
+Each Rend stack provides a 20% Health Orb drop chance and a 5% Energy Orb drop chance. Rend normally stacks up to 10 times.
+
+Rend is useful for ability-heavy Warframes and builds that benefit from orb pickups. Equilibrium, for example, allows both orb types to contribute to your resource economy.
+
+Choose a weapon that can apply Rend consistently. Poor status application may make the additional orb drops insufficient to justify the two Mod slots.
+
+<h2 id="how-to-combine-tau-damage">
+  How to Create Bind, Marrow and Rend
+</h2>
+
+Start with a weapon that has physical damage, then open its Upgrade screen in the Arsenal.
+
+1. Choose the Sensate Mod that matches the weapon's category.
+2. Equip a compatible Impact, Puncture, or Slash Mod.
+3. Check the damage breakdown in the Arsenal to see whether the intended combination has formed.
+
+Use one physical damage Mod at first. This makes it easier to identify the combination before adding other damage Mods to the build.
+
+### Tau Mod Pairings by Weapon Type
+
+The following table gives a straightforward Mod pairing for each of the seven equipment categories. Use the Sensate Mod from the second column together with the Mod listed under your desired damage type.
+
+<GuideTable
+  columns={modPairingColumns}
+  rows={modPairingRows}
+/>
+
+These are examples of suitable Mod pairings, not a requirement to use these exact Mods in every build. Other compatible physical damage Mods can also be considered.
+
+### Creating Tau Combinations on Beast Claws
+
+Beast Companions use Conditioning Mods rather than the ordinary physical damage Mods available to your weapons.
+
+- **Brute Conditioning:** Converts base physical damage to Impact.
+- **Disabling Conditioning:** Converts base physical damage to Puncture.
+- **Precision Conditioning:** Converts base physical damage to Slash.
+
+Equip Sensate Claws with one of these Conditioning Mods. The three Conditioning Mods cannot be equipped together.
+
+Brute Conditioning and Disabling Conditioning are available from The Business in Fortuna, Venus. Precision Conditioning is available from Master Teasonai in Cetus, Earth.
+
+These pairings apply to Beast Claws, not robotic companion weapons.
+
+### Why Is My Tau Damage Not Combining?
+
+The most common mistake is equipping a Tau Mod without a separate physical damage Mod.
+
+For example, a weapon with high innate Puncture damage does not automatically gain Marrow when you install Sensate Rounds.
+
+Check the following before changing the rest of your build:
+
+- The weapon has compatible base physical damage.
+- The Sensate Mod matches its equipment category.
+- A corresponding physical damage Mod is equipped.
+- The intended combination appears in the Arsenal damage breakdown.
+
+Weapons such as **Haalvu and Grimoire** lack base physical damage and cannot use this combination mechanic.
+
+If your build contains several physical damage Mods and does not produce the result you expect, simplify the setup to a single physical damage Mod and the appropriate Sensate Mod before adding the others back.
+
+Tau damage also cannot be rolled as a Riven Mod attribute.
+
+<h2 id="sensate-mods">
+  All Seven Sensate Mods and Where to Get Them
+</h2>
+
+Sensate Mods drop from enemies in Fornax missions and Bounties. To access this region, complete the Tau quest and select the Tau system from Navigation.
+
+If you have not reached Fornax yet, follow the <Link href="/warframe-tau">Tau walkthrough</Link> to unlock the new Star Chart.
+
+<GuideTable
+  columns={sensateModColumns}
+  rows={sensateModRows}
+/>
+
+You do not need to target seven different enemy types to collect the seven Mods.
+
+Clotholysts can drop both rifle and melee Tau Mods, Raknolysts can drop pistol and Archgun Tau Mods, and the four other listed enemies can drop shotgun and Archmelee Tau Mods.
+
+Sensate Claws is considerably rarer than the other six Mods. Drowner Raknolysts, Stevidacts, Aerofolis, Aeroglabes, and Aerospiras have a slightly higher base drop chance for Sensate Claws than Drowner Clotholysts.
+
+### Sensate Mod Drop Chances
+
+The percentages displayed in Warframe's enemy drop tables are not always the chance of receiving an item from each kill.
+
+For the enemies listed below, there is first a 3% chance to roll a Mod reward. The individual Mod probability is then applied within that reward pool.
+
+<GuideTable
+  columns={dropChanceColumns}
+  rows={dropChanceRows}
+  caption="Base probabilities per eligible enemy kill, before additional loot effects."
+/>
+
+For example, the base chance of a Drowner Clotholyst dropping Sensate Rounds is calculated as:
+
+**3% × 4.31% = 0.1293%.**
+
+That corresponds to approximately one Sensate Rounds drop per 773 eligible kills on average. It is not a guaranteed reward after 773 kills, and kills against unrelated enemies do not count toward that estimate.
+
+The listed Sensate Claws probabilities also explain why you may obtain several other Tau Mods before finding it.
+
+### Which Missions Should You Farm?
+
+Run Fornax Survival if your main goal is sustained enemy kills. Alternatively, complete Fornax Bounties to collect Sensate Mods while working toward Brysko components and regional Standing.
+
+For Sensate farming, prioritize the number of eligible enemies you encounter rather than mission completion speed alone. A fast mission with few Clotholysts will do little for your chances of obtaining Sensate Rounds.
+
+<h2 id="ips-mod-changes">
+  How the IPS Mod Rework Affects Tau Builds
+</h2>
+
+Impact, Puncture, and Slash Mods also received improvements in Update 45.
+
+Previously, dedicating a Mod slot to physical damage often meant sacrificing another important part of the build. Several of these Mods now provide stronger damage bonuses or additional effects.
+
+The table below highlights useful examples at maximum rank.
+
+<GuideTable
+  columns={ipsModColumns}
+  rows={ipsModRows}
+/>
+
+The Impact options are particularly interesting when you want to create Bind without relying on a Mod that only increases physical damage.
+
+For Marrow, Accelerated Blast offers a Puncture option that also increases shotgun fire rate.
+
+Some updated Puncture Mods increase the maximum number of Puncture Status stacks. Do not assume that this automatically raises the Marrow stack limit. In Update 45, Piercing Caliber's additional Marrow stack functionality is not yet active.
+
+Physical damage bonuses on Riven Mods also received a 1.5× increase. Existing Rivens with Impact, Puncture, or Slash are worth reviewing before investing in a new configuration.
+
+<h2 id="fornax-bonuses">
+  Fornax Ante Bonuses for Bind, Marrow and Rend
+</h2>
+
+Each of the three Fornax hubs has a final Ante upgrade associated with one of the combined Tau damage types.
+
+<GuideTable
+  columns={anteBonusColumns}
+  rows={anteBonusRows}
+/>
+
+These are regional bonuses that apply during Fornax missions and Bounties. They are not permanent global improvements to the three damage types.
+
+If you intend to spend a lot of time farming Fornax, completing the corresponding Ante challenges can make your chosen combination more useful. The <Link href="/warframe-tau/fornax">Fornax Standing and Ante guide</Link> explains how to unlock these upgrades.
+
+<h2 id="choosing-tau-damage">
+  Which Tau Damage Type Should You Use?
+</h2>
+
+<GuideTable
+  columns={damageChoiceColumns}
+  rows={damageChoiceRows}
+/>
+
+You can spread these effects across your loadout rather than forcing one weapon to handle every task. Before replacing two Mods, consider whether the new status effect solves an actual weakness in your build.

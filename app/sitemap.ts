@@ -1391,6 +1391,16 @@ const paths = [
 '/drunken-goddess-reflux/cards',
 '/drunken-goddess-reflux/endings',
 '/drunken-goddess-reflux/achievements',
+
+'/warframe-tau',
+'/warframe-tau/brysko-farm',
+'/warframe-tau/tau-damage',
+'/warframe-tau/fornax',
+'/warframe-tau/kullervo-prime',
+'/warframe-tau/weapons',
+'/warframe-tau/perita',
+'/warframe-tau/fornax-spy',
+
 ] as const;
 
 type SitemapPath = (typeof paths)[number];
@@ -1398,6 +1408,15 @@ type SitemapPath = (typeof paths)[number];
 // Add a date only after a page receives a meaningful content update.
 // Do not use new Date() here: that would mark every deployment as a page update.
 const lastModifiedByPath: Partial<Record<SitemapPath, string>> = {
+  '/warframe-tau': '2026-12-10',
+  '/warframe-tau/brysko-farm': '2026-12-10',
+  '/warframe-tau/tau-damage': '2026-12-10',
+  '/warframe-tau/fornax': '2026-12-10',
+  '/warframe-tau/kullervo-prime': '2026-12-10',
+  '/warframe-tau/weapons': '2026-12-10',
+  '/warframe-tau/perita': '2026-12-10',
+  '/warframe-tau/fornax-spy': '2026-12-10',
+
   '/drunken-goddess-reflux': '2026-12-09',
   '/drunken-goddess-reflux/cards': '2026-12-09',
   '/drunken-goddess-reflux/endings': '2026-12-09',
