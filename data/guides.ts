@@ -131,6 +131,194 @@ export type GuideCluster = HomeImageFields & {
 
 export const guideClusters: GuideCluster[] = [
   {
+    title: "Abyssal Lapidary",
+    game: "Abyssal Lapidary",
+    href: "/abyssal-lapidary",
+    slug: "abyssal-lapidary",
+    kind: "game",
+    status: "active",
+    accent: "purple",
+    archiveCategory: "Cozy, crafting, survival & systems",
+  
+    label:
+      "Ore Database, Merchants, Progression & 31 Achievements",
+  
+    eyebrow:
+      "Occult Gem Cutting, Jewellery Crafting & Shopkeeping",
+  
+    hubStatus:
+      "9 Licence Tiers + Mineral Database + Merchant Supply Channels + Jewellery + Hidden Puzzles + 31 Achievements",
+  
+    description:
+      "Run Vermilion House, extract valuable gemstones, compare mineral properties, find ore suppliers, complete commissions, unlock new licences, craft jewellery and discover hidden mysteries.",
+  
+    coverage: [
+      "Opening shop progression, first ore processing, Collector commissions, Reputation, Shop Allure, guild dues and all nine licence tiers",
+  
+      "Mineral properties including Gem Grade, Hardness, Toughness, Transmitted Colour, mineral types and specimen values",
+  
+      "Ore processing with Point Chisel, Hand Drill, Precision Chisel, Hardness and Toughness modes, Stress Nodules, etching and polishing",
+  
+      "Ore merchants, supply channels, Speculation, Schedule Uncertainty, Mineral Ledger progress and known mineral acquisition methods",
+  
+      "Mineral Hunter Regular Catalogue and Special Leads, including Phosphophyllite, Hushstone, Broodstone, Chromophage and rare gemstone orders",
+  
+      "Gem faceting, Flow, jewellery crafting, gemstone value contributions, auctions, shop upgrades and daily Indulgences",
+  
+      "Reserve Fund drawer solution, Mental Overload, Awareness recovery, Corrupted and Quickened ore, anomaly photography and relic extraction",
+  
+      "Gold Licence locked rooms, Colossal Atlas acquisition, Oliver's investigation and Diamond Point Cut requirements for the Unity Stele",
+  
+      "All 31 Steam achievement requirements, including four hidden achievements, Fragile and Fair, King of Counterfeits, Your Own Doing and both ending requirements",
+    ],
+  
+    image:
+      "/images/abyssal-lapidary/abyssal-lapidary-stress-nodule.webp",
+  
+    imageFit: "cover",
+    imagePosition: "center",
+    imagePadding: false,
+  
+    home: {
+      featuredHub: true,
+      featuredHubSpotlight: true,
+      featuredHubOrder: 106,
+      footerFeatured: true,
+    },
+  
+    pages: [
+      {
+        title:
+          "Abyssal Lapidary Guide",
+  
+        href: "/abyssal-lapidary",
+        type: "Guide Hub",
+  
+        description:
+          "Process ore, earn money, complete commissions, upgrade licences, craft jewellery, manage Awareness and solve the Reserve Fund puzzle.",
+  
+        image:
+          "/images/abyssal-lapidary/abyssal-lapidary-stress-nodule.webp",
+  
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          spotlightMeta:
+            "Vermilion House, ore processing, Reserve Fund, licence progression, commissions, Flow, jewellery, Mental Overload, Colossal Atlas and Unity Stele",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 1,
+        },
+      },
+  
+      {
+        title:
+          "Abyssal Lapidary Ore List & Mineral Database",
+  
+        href: "/abyssal-lapidary/ore-list",
+        type: "Systems",
+  
+        description:
+          "Compare mineral types, gem grades, hardness, toughness, transmitted colours, special effects and known mineral suppliers.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/abyssal-lapidary/abyssal-lapidary-mineral-topaz.webp",
+  
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 647,
+  
+          spotlightMeta:
+            "26 mineral and host rock property records, Gem Grade, Hardness, Toughness, Advanced Resistances, Phosphophyllite, Hushstone, Chromophage and Broodstone",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 2,
+        },
+      },
+  
+      {
+        title:
+          "Abyssal Lapidary Merchants & Mineral Sources",
+  
+        href: "/abyssal-lapidary/merchants",
+        type: "Systems",
+  
+        description:
+          "Find known mineral suppliers, compare merchant supply channels, arrange appointments, unlock Mineral Ledgers and order rare gemstones.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/abyssal-lapidary/abyssal-lapidary-jademonger-turquoise.webp",
+  
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 646,
+  
+          spotlightMeta:
+            "Crystalmonger, Terracotta Trader, Jademonger, Archaeologist, Inside Man, Mineral Hunter, Supply Channels, Regular Catalogue and Special Leads",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 3,
+        },
+      },
+  
+      {
+        title:
+          "Abyssal Lapidary Achievements Guide",
+  
+        href: "/abyssal-lapidary/achievements",
+        type: "Achievements",
+  
+        description:
+          "Check all 31 Steam achievement requirements, including licence milestones, mineral collection, jewellery challenges and hidden story achievements.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/abyssal-lapidary/abyssal-lapidary-mineral-phosphophyllite.webp",
+  
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 645,
+  
+          spotlightMeta:
+            "31 Steam achievements, four hidden achievements, Reserve Fund, Fragile and Fair, King of Counterfeits, Your Own Doing, Colossal Atlas and ending requirements",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 4,
+        },
+      },
+    ],
+  },
+  {
     title: "Warframe: Tau",
     game: "Warframe",
     href: "/warframe-tau",

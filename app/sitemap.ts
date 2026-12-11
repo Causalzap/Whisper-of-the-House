@@ -1401,6 +1401,10 @@ const paths = [
 '/warframe-tau/perita',
 '/warframe-tau/fornax-spy',
 
+'/abyssal-lapidary',
+'/abyssal-lapidary/ore-list',
+'/abyssal-lapidary/merchants',
+'/abyssal-lapidary/achievements',
 ] as const;
 
 type SitemapPath = (typeof paths)[number];
@@ -1408,6 +1412,11 @@ type SitemapPath = (typeof paths)[number];
 // Add a date only after a page receives a meaningful content update.
 // Do not use new Date() here: that would mark every deployment as a page update.
 const lastModifiedByPath: Partial<Record<SitemapPath, string>> = {
+  '/abyssal-lapidary': '2026-12-11',
+  '/abyssal-lapidary/ore-list': '2026-12-11',
+  '/abyssal-lapidary/merchants': '2026-12-11',
+  '/abyssal-lapidary/achievements': '2026-12-11',
+  
   '/warframe-tau': '2026-12-10',
   '/warframe-tau/brysko-farm': '2026-12-10',
   '/warframe-tau/tau-damage': '2026-12-10',
