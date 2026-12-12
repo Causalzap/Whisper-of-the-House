@@ -1,46 +1,20 @@
 // app/guides/page.tsx
-'use client';
 
 import Layout from '../../components/Layout';
 import Link from 'next/link';
-import { useEffect } from 'react';
+import GuideAnchorScroll from './GuideAnchorScroll';
 import type { Metadata } from 'next';
 
+export const metadata: Metadata = {
+  title: 'Whisper of the House Guide: Progression, Secrets & Luna',
+  description: 'Start with the beginner guide, follow the progression walkthrough, find hidden secrets and see how to help Luna in Whisper of the House.',
+  alternates: { canonical: 'https://www.whisperofthehouse.com/guides' },
+};
+
 export default function GuidesPage() {
-  // 平滑滚动效果
-  useEffect(() => {
-    const handleSmoothScroll = (e: Event) => {
-      const target = e.target as HTMLElement;
-      const anchor = target.closest('a[href^="#"]') as HTMLAnchorElement;
-      
-      if (anchor) {
-        e.preventDefault();
-        const targetId = anchor.getAttribute('href');
-        
-        if (targetId && targetId !== '#') {
-          const targetElement = document.querySelector(targetId);
-          
-          if (targetElement) {
-            window.scrollTo({
-              top: targetElement.getBoundingClientRect().top + window.pageYOffset - 120,
-              behavior: 'smooth',
-            });
-            
-            // 更新URL哈希
-            window.history.pushState(null, '', targetId);
-          }
-        }
-      }
-    };
-
-    document.addEventListener('click', handleSmoothScroll);
-    return () => {
-      document.removeEventListener('click', handleSmoothScroll);
-    };
-  }, []);
-
   return (
     <Layout>
+      <GuideAnchorScroll />
       <div className="min-h-screen bg-gradient-to-b from-gray-900 to-purple-900">
         {/* Hero Section */}
         <section className="relative py-20 px-4 bg-gradient-to-br from-purple-900 via-purple-800 to-gray-900">

@@ -11,7 +11,7 @@ const hubUrl = `${siteUrl}/dimraeth`;
 const pageUrl = `${hubUrl}/builds`;
 
 const metadataTitle =
-  "Dimraeth Builds Guide: Shadow DoT & Bleed Brawler";
+  "Dimraeth Builds: Shadow DoT & Minotaur Bleed Brawler";
 
 const metadataDescription =
   "Build a stronger Dimraeth character with tested Shadow DoT and Bleed Brawler routes, attribute priorities, gear sets, status loops, and skill swaps.";

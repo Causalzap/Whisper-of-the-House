@@ -80,7 +80,7 @@ export const metadata: Metadata = {
     description: metadataDescription,
     siteName: "Whisper of the House",
     publishedTime: "2026-12-04",
-    modifiedTime: "2026-12-04",
+    modifiedTime: "2026-12-12",
     images: [
       {
         url: imageUrls[0],
@@ -133,7 +133,7 @@ const jsonLd = {
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-12-04",
-      dateModified: "2026-12-04",
+      dateModified: "2026-12-12",
       articleSection: "Quadrillion Carrots Guides",
       about: [
         {
@@ -194,7 +194,7 @@ export default function Page() {
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           hideCurrentTitleInBreadcrumb
-          updatedAt="December 4, 2026"
+          updatedAt="December 12, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

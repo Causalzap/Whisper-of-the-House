@@ -1478,12 +1478,12 @@ const lastModifiedByPath: Partial<Record<SitemapPath, string>> = {
   '/dumpster-gang/hats': '2026-12-05',
   '/dumpster-gang/achievements': '2026-12-05',
 
-  '/quadrillion-carrots': '2026-12-04',
+  '/quadrillion-carrots': '2026-12-12',
   '/quadrillion-carrots/upgrades': '2026-12-04',
   '/quadrillion-carrots/automation': '2026-12-04',
-  '/quadrillion-carrots/secrets': '2026-12-04',
-  '/quadrillion-carrots/collectibles': '2026-12-04',
-  '/quadrillion-carrots/achievements': '2026-12-04',
+  '/quadrillion-carrots/secrets': '2026-12-12',
+  '/quadrillion-carrots/collectibles': '2026-12-12',
+  '/quadrillion-carrots/achievements': '2026-12-12',
 
 '/barotrauma-home-and-harbor': '2026-12-03',
 '/barotrauma-home-and-harbor/outpost': '2026-12-03',
@@ -1706,7 +1706,8 @@ const lastModifiedByPath: Partial<Record<SitemapPath, string>> = {
   '/dont-starve-together/shrouded-queen': '2026-10-25',
 
   '/moon-sweepers': '2026-10-24',
-  '/moon-sweepers/automation': '2026-10-24',
+  '/happys-humble-burger-cult/quota-overtime-closeout-guide': '2026-12-12',
+  '/moon-sweepers/automation': '2026-12-12',
   '/moon-sweepers/achievements': '2026-10-24',
 
   '/cyberpunk-2077': '2026-10-23',

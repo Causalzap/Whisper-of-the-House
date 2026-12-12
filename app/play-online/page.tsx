@@ -8,6 +8,7 @@ import { ALL_GAMES } from '@/lib/games';
 
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://www.whisperofthehouse.com/play-online' },
   title: 'Play Home Design Small House Online',
   description: 'Play Home Design Small House and other cozy games directly in your browser. No downloads needed. Plus, get expert tips and strategies.',
 };

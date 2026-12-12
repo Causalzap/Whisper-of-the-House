@@ -11,10 +11,10 @@ const siteUrl = "https://www.whisperofthehouse.com";
 const gameUrl = `${siteUrl}/quadrillion-carrots`;
 const pageUrl = `${gameUrl}/collectibles`;
 
-const metadataTitle = "Quadrillion Carrots Collectible Locations";
+const metadataTitle = "Quadrillion Carrots Collectibles: All 10 Figurine Locations";
 
 const metadataDescription =
-  "Find all 10 carrot figurines in Quadrillion Carrots with screenshots, location clues, and tips for spotting hidden figurines and shooting Targets.";
+  "Find all 10 carrot figurines by appearance and landmark. Check the barn display at 9/10 and tell the collection apart from the separate Targets counter.";
 
 const articleDescription =
   "Identify all ten carrot figurines by their appearances and surrounding landmarks, including collectibles hidden in The Maze, Cave Field 3, Hidden Pass, and The Clearing.";
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     description: metadataDescription,
     siteName: "Whisper of the House",
     publishedTime: "2026-12-04",
-    modifiedTime: "2026-12-04",
+    modifiedTime: "2026-12-12",
     images: [
       {
         url: imageUrls[0],
@@ -132,7 +132,7 @@ const jsonLd = {
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-12-04",
-      dateModified: "2026-12-04",
+      dateModified: "2026-12-12",
       articleSection: "Quadrillion Carrots Guides",
       about: [
         {
@@ -192,7 +192,7 @@ export default function Page() {
           gameHref="/quadrillion-carrots"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="December 4, 2026"
+          updatedAt="December 12, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

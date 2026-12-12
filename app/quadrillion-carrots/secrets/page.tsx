@@ -11,10 +11,10 @@ const siteUrl = "https://www.whisperofthehouse.com";
 const gameUrl = `${siteUrl}/quadrillion-carrots`;
 const pageUrl = `${gameUrl}/secrets`;
 
-const metadataTitle = "Quadrillion Carrots Secrets & Puzzle Solutions";
+const metadataTitle = "Quadrillion Carrots Safe Code, Hidden Pass & Secrets";
 
 const metadataDescription =
-  "Solve the Quadrillion Carrots barn safe, find Hidden Pass, catch Mandrakes, activate Ancient Stones, unlock the portal, and open the final gate.";
+  "Read the four pipe symbols in your save and use field numbers to open the barn safe. Find Hidden Pass, activate the Ancient Stones and open the final gate.";
 
 const articleDescription =
   "Find hidden equipment and areas in Quadrillion Carrots, solve the four-symbol barn safe, obtain Carrot Souls, free the Mining Elevator, and release the chained orbs at The Great Gate.";
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     description: metadataDescription,
     siteName: "Whisper of the House",
     publishedTime: "2026-12-04",
-    modifiedTime: "2026-12-04",
+    modifiedTime: "2026-12-12",
     images: [
       {
         url: imageUrls[0],
@@ -134,7 +134,7 @@ const jsonLd = {
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-12-04",
-      dateModified: "2026-12-04",
+      dateModified: "2026-12-12",
       articleSection: "Quadrillion Carrots Guides",
       about: [
         {
@@ -202,7 +202,7 @@ export default function Page() {
           gameHref="/quadrillion-carrots"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="December 4, 2026"
+          updatedAt="December 12, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

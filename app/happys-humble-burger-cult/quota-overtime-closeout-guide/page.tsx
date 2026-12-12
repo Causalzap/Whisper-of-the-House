@@ -14,7 +14,7 @@ const imageUrls = [
   `${siteUrl}/images/happys-humble-burger-cult/happys-humble-burger-cult-quota-met-clock-out-prompt.webp`,
   `${siteUrl}/images/happys-humble-burger-cult/happys-humble-burger-cult-overtime-order-timer.webp`,
   `${siteUrl}/images/happys-humble-burger-cult/happys-humble-burger-cult-closeout-duty-list.webp`,
-  `${siteUrl}/images/happys-humble-burger-cult/happys-humble-burger-cult-closeout-target-map.webp`,
+  `${siteUrl}/images/happys-humble-burger-cult/happys-humble-burger-cult-closeout-duty-list-map.webp`,
   `${siteUrl}/images/happys-humble-burger-cult/happys-humble-burger-cult-closeout-grease-highlight.webp`,
   `${siteUrl}/images/happys-humble-burger-cult/happys-humble-burger-cult-escape-elevator-prompt.webp`,
 ];
@@ -206,7 +206,7 @@ const jsonLd = {
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-07-19",
-      dateModified: "2026-07-19",
+      dateModified: "2026-12-12",
       about: [
         {
           "@type": "VideoGame",
@@ -337,7 +337,7 @@ export default function Page() {
           gameHref="/happys-humble-burger-cult/"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="July 19, 2026"
+          updatedAt="December 12, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

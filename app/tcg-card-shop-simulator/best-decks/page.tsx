@@ -11,7 +11,7 @@ const hubUrl = `${siteUrl}/tcg-card-shop-simulator`;
 const pageUrl = `${hubUrl}/best-decks`;
 
 const metadataTitle =
-  "Best Decks in TCG Card Shop Simulator";
+  "TCG Card Shop Simulator Best Decks: 3 Tetramon Builds";
 
 const metadataDescription =
   "Try tested Tetramon decks built around Wolan burst, discard and Mentos, or Shield and Fire, with substitutions and tournament play tips.";
@@ -145,7 +145,7 @@ const jsonLd = {
         "@id": pageUrl,
       },
       headline:
-        "Best Decks in TCG Card Shop Simulator",
+        "TCG Card Shop Simulator Best Decks: 3 Tetramon Builds",
       description: articleDescription,
       image: imageUrls,
       inLanguage: "en",
@@ -235,7 +235,7 @@ export default function Page() {
         />
 
         <GuideArticlePage
-          title="Best Decks in TCG Card Shop Simulator"
+          title="TCG Card Shop Simulator Best Decks: 3 Tetramon Builds"
           description="Start with Wolan Evolution Burst for the most proven tournament setup, use Discard and Mentos for a combo-heavy deck, or add Shield support when fast openings are ending matches before your damage comes online."
           gameTitle="TCG Card Shop Simulator"
           gameHref="/tcg-card-shop-simulator"

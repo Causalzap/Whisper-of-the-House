@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title:
     "Farever Beginner Guide: What to Do First, Mounts, Codeex, Weapons & Map",
   description:
-    "The complete Farever beginner hub! Master Codeex, weapons, mounts, & fast travel. Plus: first dungeon orbs, salvage tips, and easy FPS/disconnect fixes.",
+    "Plan your first hour in Farever. Choose a starting class, get a free mount, level the Codeex and decide what to salvage before your first dungeon.",
   alternates: {
     canonical: pageUrl,
   },

@@ -301,7 +301,7 @@ export default function Page() {
         />
 
         <GuideArticlePage
-          title="BOMBANANA Guide: Diagnose the Run Before You Retry"
+          title="BOMBANANA Manual & Co-op Guide: Roles and Levels"
           description="I start with what actually broke—rule, live state, relay, or attention—then move to the solver, module guide, role fix, Chaos response, or Campaign checkpoint that matches the problem."
           gameTitle="BOMBANANA"
           gameHref="/bombanana"
