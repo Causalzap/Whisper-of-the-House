@@ -5,7 +5,7 @@ import GuideArticlePage from "@/components/guides/GuideArticlePage";
 import BestBeginnerCharactersContent from "@/data/the-binding-of-isaac-rebirth/best-beginner-characters.mdx";
 
 const siteUrl = "https://www.whisperofthehouse.com";
-const pageUrl = `${siteUrl}/the-binding-of-isaac-rebirth/best-beginner-characters/`;
+const pageUrl = `${siteUrl}/the-binding-of-isaac-rebirth/best-beginner-characters`;
 
 const imageUrls = [
   `${siteUrl}/images/the-binding-of-isaac-rebirth/the-binding-of-isaac-rebirth-dlc-fresh-save-isaac.webp`,

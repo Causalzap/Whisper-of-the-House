@@ -7,8 +7,7 @@ import BeyondTheMarginsContent from "@/data/crimson-desert/beyond-the-margins.md
 
 const siteUrl = "https://www.whisperofthehouse.com";
 const baseGameUrl = `${siteUrl}/crimson-desert`;
-const dlcUrl = `${baseGameUrl}/charting-the-unknown`;
-const pageUrl = `${dlcUrl}/beyond-the-margins`;
+const pageUrl = `${baseGameUrl}/beyond-the-margins`;
 
 const articleTitle = "How Do You Complete Beyond the Margins in Crimson Desert?";
 const metadataDescription = "Finish Beyond the Margins 13/13: defeat Matthias and Trukan, fix Marker Stones and five Dark Stakes, beat Kharzek, and return to Sebastian.";

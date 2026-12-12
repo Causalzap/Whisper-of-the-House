@@ -9,12 +9,12 @@ import { blogArticlesMeta } from '@/data/blogArticles'; // 导入统一的数据
 // 从 blogArticlesMeta 中获取相关文章（排除当前文章）
 const getRelatedArticles = (currentSlug: string) => {
   return blogArticlesMeta
-    .filter(article => article.slug !== currentSlug) // 排除当前文章
+    .filter(article => article.slug !== currentSlug && article.slug.startsWith("winter-burrow-")) // 排除当前文章
     .slice(0, 4) // 限制显示数量
     .map(article => ({
       title: article.title,
       description: article.excerpt,
-      href: `/i-am-alone/${article.slug}`,
+      href: `/winter-burrow/${article.slug}`,
       readTime: article.readTime || "5 min",
       category: article.category || "Game Guide",
       badgeColor: getBadgeColor(article.category), // 根据分类生成颜色

@@ -83,7 +83,7 @@ const relatedLinks = [
   },
   {
     href: "/iron-nest/counter-battery-mission",
-    label: "Counter-Battery Walkthrough",
+    label: "Counter-Battery Completion Message",
   },
   {
     href: "/iron-nest/fire-on-call-walkthrough",

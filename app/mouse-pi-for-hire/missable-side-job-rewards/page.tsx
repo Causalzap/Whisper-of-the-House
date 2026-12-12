@@ -33,7 +33,7 @@ const jsonLd = {
           "@type": "ListItem",
           position: 2,
           name: "MOUSE: P.I. For Hire",
-          item: `${siteUrl}/mouse-p-i-for-hire`,
+          item: `${siteUrl}/mouse-pi-for-hire/collectibles-hub`,
         },
         {
           "@type": "ListItem",
@@ -113,7 +113,7 @@ export default function Page() {
           title="MOUSE: P.I. For Hire Missable Side Job Rewards Guide"
           description="Need to know which side job rewards you can permanently lose in MOUSE: P.I. For Hire? This guide explains when side jobs lock out, which rewards matter most for 100% completion, and why Jack Squat is the real danger point."
           gameTitle="MOUSE: P.I. For Hire"
-          gameHref="/mouse-p-i-for-hire"
+          gameHref="/mouse-pi-for-hire/collectibles-hub"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="April 17, 2026"

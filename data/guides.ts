@@ -21744,11 +21744,11 @@ export const guideClusters: GuideCluster[] = [
       },
   
       {
-        title: "Iron Nest Counter-Battery Walkthrough",
+        title: "Iron Nest Counter-Battery Completion Message",
         href: "/iron-nest/counter-battery-mission",
         type: "Walkthrough",
         description:
-          "Pre-calculate the opening artillery positions, manage the Counter-Battery Timer, use both guns efficiently, and locate the fresh battery.",
+          "Compare the final sector-clear message with earlier updates and find the next campaign chapter.",
         date: "Updated recently",
         image:
           "/images/iron-nest/iron-nest-counter-battery-timer-extended.webp",
@@ -28468,7 +28468,7 @@ export const guideClusters: GuideCluster[] = [
       },
       {
         "title": "Scanalyzer Alpha & FTL Guide",
-        "href": "/spacecraft/scanlyzer-alpha-ftl-engine",
+        "href": "/spacecraft/scanalyzer-alpha-ftl-engine",
         "type": "Guide",
         "description": "Fix Scanalyzer Alpha, find Gray Quartz and Gravite, craft Crystalline Focuser, unlock Electromagnetism, install FTL Engine, and refill Magnetic Plasma.",
         "archive": {

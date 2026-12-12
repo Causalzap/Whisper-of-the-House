@@ -7,8 +7,7 @@ import ShipsContent from "@/data/crimson-desert/ships.mdx";
 
 const siteUrl = "https://www.whisperofthehouse.com";
 const baseGameUrl = `${siteUrl}/crimson-desert`;
-const dlcUrl = `${baseGameUrl}/charting-the-unknown`;
-const pageUrl = `${dlcUrl}/ships`;
+const pageUrl = `${baseGameUrl}/ships`;
 
 const articleTitle = "How Do You Get, Build, and Upgrade Ships in Crimson Desert?";
 const metadataDescription = "Unlock and build ships in Crimson Desert. Fix Engineering requirements, compare four ship prices, assign crew, sail, and repair damaged vessels.";

@@ -160,8 +160,8 @@ export default function Page() {
               label: "Shifting Sands Guide Hub",
             },
             {
-              href: "/soulmask/how-to-start-shifting-sands",
-              label: "How to Start Shifting Sands",
+              href: "/soulmask/shifting-sands-beginner-guide",
+              label: "Shifting Sands Beginner Guide",
             },
             {
               href: "/soulmask/cross-map-transfer-guide",

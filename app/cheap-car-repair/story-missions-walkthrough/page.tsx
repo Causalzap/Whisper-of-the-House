@@ -46,8 +46,8 @@ href: "/cheap-car-repair/daddys-little-girl-mission",
 label: "Daddy's Little Girl Mission Walkthrough",
 },
 {
-href: "/cheap-car-repair/shocked-driver-mission",
-label: "Shocked Driver Mission Walkthrough",
+href: "/cheap-car-repair/story-missions-walkthrough#shocked-driver",
+label: "Shocked Driver Checklist",
 },
 {
 href: "/cheap-car-repair/controls-drop-items-save-tools",

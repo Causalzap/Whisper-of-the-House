@@ -5,7 +5,7 @@ import GuideArticlePage from "@/components/guides/GuideArticlePage";
 import ScanalyzerFtlContent from "@/data/spacecraft/scanalyzer-alpha-ftl-engine.mdx";
 
 const siteUrl = "https://www.whisperofthehouse.com";
-const pageUrl = `${siteUrl}/spacecraft/scanlyzer-alpha-ftl-engine`;
+const pageUrl = `${siteUrl}/spacecraft/scanalyzer-alpha-ftl-engine`;
 
 const imageUrls = [
   `${siteUrl}/images/spacecraft/spacecraft-scanlyzer-alpha-recipe.webp`,

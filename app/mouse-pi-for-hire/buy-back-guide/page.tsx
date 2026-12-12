@@ -33,7 +33,7 @@ const jsonLd = {
           "@type": "ListItem",
           position: 2,
           name: "MOUSE: P.I. For Hire",
-          item: `${siteUrl}/mouse-p-i-for-hire`,
+          item: `${siteUrl}/mouse-pi-for-hire/collectibles-hub`,
         },
         {
           "@type": "ListItem",
@@ -113,7 +113,7 @@ export default function Page() {
           title="MOUSE: P.I. For Hire Buy-Back Guide"
           description="Need to know which missed collectibles you can actually recover later in MOUSE: P.I. For Hire? This guide explains the shop cleanup rules, the biggest exceptions, and why late-game lockout makes some categories much riskier than they first sound."
           gameTitle="MOUSE: P.I. For Hire"
-          gameHref="/mouse-p-i-for-hire"
+          gameHref="/mouse-pi-for-hire/collectibles-hub"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="April 17, 2026"

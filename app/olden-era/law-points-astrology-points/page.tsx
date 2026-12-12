@@ -285,8 +285,8 @@ export default function Page() {
               label: "Focus Points Explained",
             },
             {
-              href: "/olden-era/alchemical-dust",
-              label: "How to Get Alchemical Dust",
+              href: "/olden-era/necropolis-guide#arcane-dust",
+              label: "Arcane Dust and Upgrade Costs",
             },
             {
               href: "/olden-era/necropolis-guide",

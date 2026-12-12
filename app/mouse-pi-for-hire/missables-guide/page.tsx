@@ -33,7 +33,7 @@ const jsonLd = {
           "@type": "ListItem",
           position: 2,
           name: "MOUSE: P.I. For Hire",
-          item: `${siteUrl}/mouse-p-i-for-hire`,
+          item: `${siteUrl}/mouse-pi-for-hire/collectibles-hub`,
         },
         {
           "@type": "ListItem",
@@ -113,7 +113,7 @@ export default function Page() {
           title="MOUSE: P.I. For Hire Missables Guide"
           description="Need the safest 100% route in MOUSE: P.I. For Hire? This guide explains the real point of no return, which missables are actually dangerous, what can be bought back later, and where to place your most important manual saves."
           gameTitle="MOUSE: P.I. For Hire"
-          gameHref="/mouse-p-i-for-hire"
+          gameHref="/mouse-pi-for-hire/collectibles-hub"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="April 17, 2026"

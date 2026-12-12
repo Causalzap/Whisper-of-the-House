@@ -89,8 +89,8 @@ const relatedLinks = [
     label: "Combat & Survival Guide",
   },
   {
-    href: "/no-more-room-in-hell-2/survival-mode-guide",
-    label: "Survival Mode Guide",
+    href: "/no-more-room-in-hell-2#survival-mode",
+    label: "Survival Mode Overview",
   },
   {
     href: "/no-more-room-in-hell-2/early-extraction",

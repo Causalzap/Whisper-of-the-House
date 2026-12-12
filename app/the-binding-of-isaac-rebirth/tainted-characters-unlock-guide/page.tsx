@@ -5,7 +5,7 @@ import GuideArticlePage from "@/components/guides/GuideArticlePage";
 import TaintedCharactersUnlockGuideContent from "@/data/the-binding-of-isaac-rebirth/tainted-characters-unlock-guide.mdx";
 
 const siteUrl = "https://www.whisperofthehouse.com";
-const pageUrl = `${siteUrl}/the-binding-of-isaac-rebirth/tainted-characters-unlock-guide/`;
+const pageUrl = `${siteUrl}/the-binding-of-isaac-rebirth/tainted-characters-unlock-guide`;
 
 const imageUrls = [
   `${siteUrl}/images/the-binding-of-isaac-rebirth/the-binding-of-isaac-rebirth-strange-door-polaroid.webp`,

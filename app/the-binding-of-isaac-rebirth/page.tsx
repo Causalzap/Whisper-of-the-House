@@ -5,7 +5,7 @@ import GuideArticlePage from "@/components/guides/GuideArticlePage";
 import IsaacRebirthGuideHubContent from "@/data/the-binding-of-isaac-rebirth/index.mdx";
 
 const siteUrl = "https://www.whisperofthehouse.com";
-const pageUrl = `${siteUrl}/the-binding-of-isaac-rebirth/`;
+const pageUrl = `${siteUrl}/the-binding-of-isaac-rebirth`;
 
 const imageUrls = [
   `${siteUrl}/images/the-binding-of-isaac-rebirth/the-binding-of-isaac-rebirth-repentance-new-run.webp`,

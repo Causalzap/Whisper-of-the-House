@@ -317,7 +317,7 @@ export default function Page() {
               label: "Necropolis Week 1 Build Order",
             },
             {
-              href: "/olden-era/undead-transformer",
+              href: "/olden-era/necropolis-guide#undead-transformer",
               label: "Undead Transformer Guide",
             },
             {
@@ -326,8 +326,8 @@ export default function Page() {
             },
             
             {
-              href: "/olden-era/alchemical-dust",
-              label: "How to Get Alchemical Dust",
+              href: "/olden-era/necropolis-guide#arcane-dust",
+              label: "Arcane Dust and Upgrade Costs",
             },
             {
               href: "/olden-era/chronomancer-vs-soulweaver",

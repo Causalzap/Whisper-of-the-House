@@ -98,7 +98,7 @@ const relatedLinks = [
     label: "SpaceCraft Guide Hub",
   },
   {
-    href: "/spacecraft/scanlyzer-alpha-ftl-engine",
+    href: "/spacecraft/scanalyzer-alpha-ftl-engine",
     label: "SpaceCraft Scanalyzer Alpha and FTL Guide",
   },
   {

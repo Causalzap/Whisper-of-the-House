@@ -1,243 +1,70 @@
 import type { Metadata } from "next";
-
+import Link from "next/link";
+import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import GuideArticlePage from "@/components/guides/GuideArticlePage";
+import GuideQuickAnswer from "@/components/guides/GuideQuickAnswer";
 
-import TrueEndingContent from "@/data/well-dweller/true-ending.mdx";
-
-const siteUrl = "https://www.whisperofthehouse.com";
-const hubUrl = `${siteUrl}/well-dweller`;
-const pageUrl = `${hubUrl}/true-ending`;
-
-const metadataTitle =
-  "Well Dweller True Ending: Soar & 5 Spirit Fragments";
-
-const metadataDescription =
-  "Beat the Queen, unlock Soar, find all 5 Spirit Fragments, and return to Night Garden for Reunite the Flock in Well Dweller.";
-
-const imageUrls = [
-  `${siteUrl}/images/well-dweller/well-dweller-soar-unlock.webp`,
-  `${siteUrl}/images/well-dweller/well-dweller-spirit-fragments-map.webp`,
-  `${siteUrl}/images/well-dweller/well-dweller-spirit-fragment.webp`,
-  `${siteUrl}/images/well-dweller/well-dweller-reunite-the-flock.webp`,
-];
-
-const toc = [
-  {
-    id: "after-the-queen",
-    label: "What to Do After the Queen",
-  },
-  {
-    id: "soar",
-    label: "Unlock and Use Soar",
-  },
-  {
-    id: "five-locations",
-    label: "Find the Five Marked Locations",
-  },
-  {
-    id: "spirit-fragments",
-    label: "How the Spirit Fragment Routes Work",
-  },
-  {
-    id: "fragment-not-there",
-    label: "Why a Fragment Looks Unreachable",
-  },
-  {
-    id: "ordinary-spirits",
-    label: "Ordinary Spirits vs Spirit Fragments",
-  },
-  {
-    id: "reunite-the-flock",
-    label: "Reunite the Flock",
-  },
-  {
-    id: "continue-after-ending",
-    label: "Keep Playing After the Ending",
-  },
-];
-
-const relatedLinks = [
-  {
-    href: "/well-dweller",
-    label: "Well Dweller Guide",
-  },
-  {
-    href: "/well-dweller/walkthrough",
-    label: "Well Dweller Walkthrough",
-  },
-  {
-    href: "/well-dweller/golden-feathers-locations",
-    label: "All 7 Golden Feather Locations",
-  },
-  {
-    href: "/well-dweller/100-percent-completion",
-    label: "Well Dweller 100% Completion Checklist",
-  },
-];
+const title = "Iron Nest Counter-Battery: Mission 4 Completion Message";
+const headline = "How Do You Know When Counter-Battery Is Complete in Iron Nest?";
+const description = "Check the final teleprinter message in Iron Nest Mission 4, see the sector-clear screenshot and find the next campaign chapter after Counter-Battery.";
+const url = "https://www.whisperofthehouse.com/iron-nest/counter-battery-mission";
+const image = "/images/iron-nest/iron-nest-counter-battery-sector-clear.webp";
+const imageUrl = new URL(image, url).href;
+const updated = "2026-12-12";
 
 export const metadata: Metadata = {
-  title: metadataTitle,
-  description: metadataDescription,
-  alternates: {
-    canonical: pageUrl,
-  },
+  title,
+  description,
+  alternates: { canonical: url },
   openGraph: {
-    type: "article",
-    url: pageUrl,
-    title: "Well Dweller True Ending: Soar & Spirit Fragments",
-    description:
-      "Continue after the Queen, unlock Soar, follow the five marked Spirit Fragment locations, and return to Night Garden for Reunite the Flock.",
-    siteName: "Whisper of the House",
-    images: [
-      {
-        url: imageUrls[1],
-        width: 1600,
-        height: 900,
-        alt: "Well Dweller map showing five marked Spirit Fragment locations after the Queen",
-      },
-    ],
+    title, description, url, type: "article", modifiedTime: updated,
+    images: [{ url: imageUrl, alt: "Mission 4 sector-clear message on the teleprinter" }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Well Dweller True Ending: Soar & 5 Spirit Fragments",
-    description:
-      "Unlock Soar after the Queen, collect all five Spirit Fragments, and return to Night Garden for Reunite the Flock.",
-    images: [imageUrls[1]],
-  },
+  twitter: { card: "summary_large_image", title, description, images: [imageUrl] },
 };
 
-const jsonLd = {
+const article = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "@id": `${pageUrl}#breadcrumb`,
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: siteUrl,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Well Dweller Guide",
-          item: hubUrl,
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: "True Ending",
-          item: pageUrl,
-        },
-      ],
-    },
-    {
-      "@type": "Article",
-      "@id": `${pageUrl}#article`,
-      mainEntityOfPage: {
-        "@type": "WebPage",
-        "@id": pageUrl,
-      },
-      headline:
-        "Well Dweller True Ending: Soar, 5 Spirit Fragments, and Reunite the Flock",
-      description:
-        "A Well Dweller post-Queen walkthrough explaining how to continue after the first credits, open the sealed castle room, unlock and use Soar, read the five marked locations on the kingdom map, complete the post-game Spirit Fragment routes, distinguish Spirit Fragments from ordinary Spirits, return to Night Garden for Reunite the Flock, and continue playing afterward.",
-      url: pageUrl,
-      image: imageUrls,
-      inLanguage: "en",
-      datePublished: "2026-09-24",
-      dateModified: "2026-09-24",
-      articleSection: "Well Dweller Guides",
-      about: [
-        {
-          "@type": "VideoGame",
-          name: "Well Dweller",
-          url: hubUrl,
-        },
-        {
-          "@type": "Thing",
-          name: "Well Dweller true ending",
-        },
-        {
-          "@type": "Thing",
-          name: "Well Dweller post-Queen route",
-        },
-        {
-          "@type": "Thing",
-          name: "Well Dweller Soar",
-        },
-        {
-          "@type": "Thing",
-          name: "Well Dweller Spirit Fragments",
-        },
-        {
-          "@type": "Thing",
-          name: "Well Dweller five marked locations",
-        },
-        {
-          "@type": "Thing",
-          name: "Well Dweller ordinary Spirits",
-        },
-        {
-          "@type": "Thing",
-          name: "Well Dweller Reunite the Flock",
-        },
-        {
-          "@type": "Thing",
-          name: "Well Dweller Together at Last",
-        },
-      ],
-      isPartOf: {
-        "@type": "WebSite",
-        "@id": `${siteUrl}#website`,
-        name: "Whisper of the House",
-        url: siteUrl,
-      },
-      publisher: {
-        "@type": "Organization",
-        "@id": `${siteUrl}#organization`,
-        name: "Whisper of the House",
-        url: siteUrl,
-      },
-      breadcrumb: {
-        "@id": `${pageUrl}#breadcrumb`,
-      },
-    },
-  ],
+  "@type": "Article",
+  headline, description, image: [imageUrl], dateModified: updated,
+  mainEntityOfPage: url,
+  author: { "@type": "Organization", name: "Whisper of the House" },
 };
 
 export default function Page() {
   return (
     <>
       <Header />
-
       <main>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd),
-          }}
-        />
-
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(article) }} />
         <GuideArticlePage
-            title="Well Dweller True Ending: Soar & 5 Spirit Fragments"
-            description="Continue after the Queen, unlock Soar, follow the five hidden Spirit Fragment routes, and return to Night Garden for Reunite the Flock."
-            gameTitle="Well Dweller"
-            gameHref="/well-dweller"
-            breadcrumbBaseHref="/"
-            breadcrumbBaseLabel="Home"
-            updatedAt="September 24, 2026"
-            toc={toc}
-            relatedLinks={relatedLinks}
-          >
-            <TrueEndingContent />
+          title={headline}
+          description={description}
+          gameTitle="Iron Nest"
+          gameHref="/iron-nest"
+          breadcrumbBaseHref="/"
+          breadcrumbBaseLabel="Home"
+          updatedAt="December 12, 2026"
+          toc={[
+            { id: "counter-battery-completion", label: "Mission complete message" },
+            { id: "campaign-order", label: "Campaign order" },
+          ]}
+        >
+          <GuideQuickAnswer>
+            <p>Mission 4 ends when the teleprinter reports <strong>sector clear</strong> and orders Iron Nest to stand down. If the countdown has stopped but you have no stand-down order, the mission is still in progress.</p>
+          </GuideQuickAnswer>
+          <h2 id="counter-battery-completion">Which Teleprinter Message Ends Mission 4?</h2>
+          <p>Read the last message from Command at the bottom of the paper. The earlier status update still lists unfinished objectives. The final message confirms that all hostile assets have been destroyed, declares the sector clear and gives the stand-down order.</p>
+          <figure className="my-8">
+            <Image src={image} alt="Final sector-clear and stand-down message below an earlier status update on the Iron Nest teleprinter" width={1600} height={900} className="h-auto w-full rounded-xl" />
+            <figcaption className="mt-3 text-sm text-slate-400">The highlighted lines at the bottom confirm completion of Counter-Battery.</figcaption>
+          </figure>
+          <h2 id="campaign-order">Which Mission Comes After Counter-Battery?</h2>
+          <p>In the <Link href="/iron-nest#campaign-walkthroughs">campaign list</Link>, Counter-Battery sits between <Link href="/iron-nest/liberation-walkthrough">Mission 3, Liberation</Link>, and <Link href="/iron-nest/iron-road-walkthrough">Mission 5, Iron Road</Link>.</p>
         </GuideArticlePage>
       </main>
-
       <Footer />
     </>
   );

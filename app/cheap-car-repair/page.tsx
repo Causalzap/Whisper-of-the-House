@@ -54,8 +54,8 @@ href: "/cheap-car-repair/cars-parts-guide",
 label: "Cars and Parts Guide",
 },
 {
-href: "/cheap-car-repair/shocked-driver-mission",
-label: "Shocked Driver Mission Walkthrough",
+href: "/cheap-car-repair/story-missions-walkthrough#shocked-driver",
+label: "Shocked Driver Checklist",
 },
 ];
 

@@ -342,10 +342,6 @@ export default function Page() {
               href: "/everything-is-crab/selective-pressure-guide",
               label: "Everything Is Crab Selective Pressure Guide",
             },
-            {
-              href: "/everything-is-crab/points-of-interest",
-              label: "Everything Is Crab Points of Interest Guide",
-            },
           ]}
         >
           <EvolutionsListContent />

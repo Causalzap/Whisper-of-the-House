@@ -5,7 +5,7 @@ import GuideArticlePage from "@/components/guides/GuideArticlePage";
 import TheLongDarkEpisode5Content from "@/data/the-long-dark/index.mdx";
 
 const siteUrl = "https://www.whisperofthehouse.com";
-const pageUrl = `${siteUrl}/the-long-dark-episode-5/`;
+const pageUrl = `${siteUrl}/the-long-dark-episode-5`;
 
 export const metadata: Metadata = {
   title:

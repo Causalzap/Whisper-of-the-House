@@ -7,6 +7,22 @@ const baseUrl = 'https://www.whisperofthehouse.com';
 // Keep one canonical path per indexable page.
 // Historical pages intentionally omit lastModified when the real date is unknown.
 const paths = [
+  '/backyard-baseball/achievements-guide',
+  '/backyard-baseball/beginner-guide',
+  '/everything-is-crab/evolutions-list',
+  '/everything-is-crab/genetics-guide',
+  '/farever/first-dungeon-guide',
+  '/guides/how-to-help-luna',
+  '/lucky-tower-ultimate/100-achievement-guide',
+  '/lucky-tower-ultimate/companions-guide',
+  '/lucky-tower-ultimate/pipeline-guide',
+  '/lucky-tower-ultimate/potion-recipes-and-permanent-buffs-guide',
+  '/pragmata/pragmata-best-early-upgrades',
+  '/pragmata/pragmata-best-pc-settings',
+  '/pragmata/pragmata-pure-lunum-guide',
+  '/pragmata/pragmata-red-zones-and-stamp-club-guide',
+  '/pragmata/pragmata-unknown-signal-guide',
+  '/retro-rewind/sku-codes',
   '/',
   '/guides',
   '/winter-burrow',
@@ -25,7 +41,7 @@ const paths = [
   '/puppet-master',
   '/blumgi-slime',
   '/grow-a-garden',
-  '/guide/hozy',
+  '/guides/hozy',
   '/the-long-dark-episode-5',
   '/i-am-jesus-christ',
   '/all-will-fall',
@@ -211,9 +227,9 @@ const paths = [
   '/ascend-to-zero/how-to-unlock-stage-2-desert',
   '/ascend-to-zero/best-builds',
   '/ascend-to-zero/achievements-guide',
-  '/forest-escape-last-train/unlock-all-players',
+  '/backyard-baseball/unlock-all-players',
   '/forest-escape-last-train/beginner-guide',
-  '/forest-escape-last-train/best-players-team-lineup',
+  '/backyard-baseball/best-players-team-lineup',
   '/forest-escape-last-train/achievements-guide',
   '/forest-escape-last-train/locations-puzzle-guide',
   '/forest-escape-last-train/warden-boss-guide',
@@ -1237,7 +1253,6 @@ const paths = [
 
     '/casualties-unknown/crafting',
     '/casualties-unknown/endings',
-    '/casualties-unknown/index',
     '/casualties-unknown/medical',
     '/casualties-unknown/progression',
 
@@ -1255,7 +1270,7 @@ const paths = [
      '/slotbound/achievements',
      '/slotbound/jester',
 
-     '/zombies-arent-real/jester',
+     '/zombies-arent-real',
      '/zombies-arent-real/safe-zones',
      '/zombies-arent-real/achievements',
 
@@ -1573,7 +1588,7 @@ const lastModifiedByPath: Partial<Record<SitemapPath, string>> = {
   '/how-they-built-the-pyramids/shabti': '2026-11-17',
   '/how-they-built-the-pyramids/achievements': '2026-11-17',
 
-  '/zombies-arent-real/jester': '2026-11-15',
+  '/zombies-arent-real': '2026-11-15',
   '/zombies-arent-real/safe-zones': '2026-11-15',
   '/zombies-arent-real/achievements': '2026-11-15',
 
@@ -1593,7 +1608,6 @@ const lastModifiedByPath: Partial<Record<SitemapPath, string>> = {
 
   '/casualties-unknown/crafting': '2026-11-10',
   '/casualties-unknown/endings': '2026-11-10',
-  '/casualties-unknown/index': '2026-11-12',
   '/casualties-unknown/medical': '2026-11-10',
   '/casualties-unknown/progression': '2026-11-10',
 
@@ -1910,7 +1924,7 @@ const lastModifiedByPath: Partial<Record<SitemapPath, string>> = {
   '/tcg-card-shop-simulator/tier-list': '2026-09-16',
   '/tcg-card-shop-simulator/deck-builder': '2026-09-16',
   '/tcg-card-shop-simulator/best-decks': '2026-09-19',
-  '/tcg-card-shop-simulator/card-grading': '2026-09-19',
+  '/tcg-card-shop-simulator/card-grading': '2026-12-12',
   '/tcg-card-shop-simulator/ascension-cards': '2026-09-19',
 
 
@@ -2201,7 +2215,7 @@ const lastModifiedByPath: Partial<Record<SitemapPath, string>> = {
   '/iron-nest/fire-mission-helper': '2026-08-27',
   '/iron-nest/fire-and-light-walkthrough': '2026-08-07',
   '/iron-nest/liberation-walkthrough': '2026-08-07',
-  '/iron-nest/counter-battery-mission': '2026-08-07',
+  '/iron-nest/counter-battery-mission': '2026-12-12',
   '/iron-nest/iron-road-walkthrough': '2026-08-07',
   '/iron-nest/siege-of-cartagena-walkthrough': '2026-08-07',
   '/iron-nest/the-gorge-walkthrough': '2026-08-07',

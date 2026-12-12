@@ -183,7 +183,7 @@ export default function Page() {
           ]}
           relatedLinks={[
             {
-              href: "/road-to-vostok/roarea-05-guide",
+              href: "/road-to-vostok/area-05-guide",
               label: "Road to Vostok Area 05 Guide",
             },
             {

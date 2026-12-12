@@ -67,8 +67,8 @@ href: "/cheap-car-repair/story-missions-walkthrough",
 label: "Story Missions Walkthrough",
 },
 {
-href: "/cheap-car-repair/shocked-driver-mission",
-label: "Shocked Driver Mission Walkthrough",
+href: "/cheap-car-repair/story-missions-walkthrough#shocked-driver",
+label: "Shocked Driver Checklist",
 },
 ];
 
