@@ -149,7 +149,7 @@ const jsonLd = {
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-10-24",
-      dateModified: "2026-10-24",
+      dateModified: "2026-12-12",
       about: [
         {
           "@type": "VideoGame",
@@ -219,7 +219,7 @@ export default function Page() {
           gameHref="/moon-sweepers"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="October 24, 2026"
+          updatedAt="December 12, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

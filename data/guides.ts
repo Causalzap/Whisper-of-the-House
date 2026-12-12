@@ -22824,7 +22824,7 @@ export const guideClusters: GuideCluster[] = [
         href: "/big-walk/peg-puzzle",
         type: "Puzzle Help",
         description:
-          "Find every colored piece, use the surrounding landscape as the answer key, rebuild the Pegboard, locate missing pieces, and validate the finished puzzle.",
+          "Find all 36 colored pegs. Check the color counts, search for the last missing piece and verify the finished board.",
         date: "Updated recently",
         image:
           "/images/big-walk/big-walk-peg-puzzle-solved.webp",
@@ -22838,7 +22838,7 @@ export const guideClusters: GuideCluster[] = [
           spotlightFeature: true,
           spotlightOrder: 10,
           spotlightMeta:
-            "Colored Pegboard, loose pieces, terrain clues, aqueduct and tree alignment, last-piece search, completed layout, and validation fixes",
+            "Colored pegboard, nine pegs per color, last-piece search, row counts and completed board",
         },
         archive: {
           showInCollections: true,

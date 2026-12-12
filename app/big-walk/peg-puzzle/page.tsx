@@ -19,9 +19,9 @@ const imageUrls = [
 ];
 
 export const metadata: Metadata = {
-  title: "Big Walk Peg Puzzle Solution: Colored Pegboard Guide",
+  title: "Big Walk Peg Puzzle Solution: All 36 Colored Pegs",
   description:
-    "Find every colored peg, rebuild the surrounding landscape on the pegboard, fix missing-piece mistakes, and complete the Peg Puzzle in Big Walk.",
+    "Find all 36 colored pegs in Big Walk. Use the color counts to locate a missing peg, check each row and compare your board with the completed screenshot.",
   alternates: {
     canonical: pageUrl,
   },
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     url: pageUrl,
     title: "Big Walk Peg Puzzle Solution",
     description:
-      "Find the colored pieces, use the surrounding terrain as the answer key, rebuild the pegboard, and fix a Peg Puzzle that will not validate.",
+      "Find all 36 colored pegs in Big Walk. Use the color counts to locate a missing peg, check each row and compare your board with the completed screenshot.",
     siteName: "Whisper of the House",
     images: [
       {
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Big Walk Peg Puzzle Solution",
     description:
-      "Use the surrounding landscape to place every colored peg and complete the Big Walk Peg Puzzle.",
+      "Find all 36 colored pegs in Big Walk. Use the color counts to locate a missing peg, check each row and compare your board with the completed screenshot.",
     images: [
       `${siteUrl}/images/big-walk/big-walk-peg-puzzle-solved.webp`,
     ],
@@ -84,13 +84,13 @@ const jsonLd = {
         "@type": "WebPage",
         "@id": pageUrl,
       },
-      headline: "Big Walk Peg Puzzle Solution: Colored Pegboard Guide",
+      headline: "Big Walk Peg Puzzle Solution: All 36 Colored Pegs",
       description:
-        "A step-by-step Big Walk Peg Puzzle guide covering the colored pieces, landscape-mapping rule, missing-piece search, pegboard layout, validation, and common mistakes.",
+        "Find all 36 colored pegs in Big Walk. Use the color counts to locate a missing peg, check each row and compare your board with the completed screenshot.",
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-08-10",
-      dateModified: "2026-08-10",
+      dateModified: "2026-12-12",
       about: [
         {
           "@type": "VideoGame",
@@ -147,7 +147,7 @@ const toc = [
   },
   {
     id: "how-to-solve-big-walk-pegboard",
-    label: "Arrange the pegboard",
+    label: "Check a 35/36 board",
   },
   {
     id: "last-missing-peg",
@@ -207,12 +207,12 @@ export default function Page() {
 
         <GuideArticlePage
           title="Big Walk Peg Puzzle Solution"
-          description="Find every colored peg, read the surrounding terrain as the answer key, rebuild the board, and fix the most common missing-piece mistakes."
+          description="Find all 36 colored pegs in Big Walk. Use the color counts to locate a missing peg, check each row and compare your board with the completed screenshot."
           gameTitle="Big Walk"
           gameHref="/big-walk"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="August 10, 2026"
+          updatedAt="December 12, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

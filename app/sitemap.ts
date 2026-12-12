@@ -1719,7 +1719,7 @@ const lastModifiedByPath: Partial<Record<SitemapPath, string>> = {
   '/moon-sweepers': '2026-10-24',
   '/happys-humble-burger-cult/quota-overtime-closeout-guide': '2026-12-12',
   '/moon-sweepers/automation': '2026-12-12',
-  '/moon-sweepers/achievements': '2026-10-24',
+  '/moon-sweepers/achievements': '2026-12-12',
 
   '/cyberpunk-2077': '2026-10-23',
   '/cyberpunk-2077/clampdown-walkthrough': '2026-10-23',
@@ -1909,7 +1909,7 @@ const lastModifiedByPath: Partial<Record<SitemapPath, string>> = {
   '/runescape-dragonwilds/crossplay-coop': '2026-09-22',
   '/runescape-dragonwilds/fast-travel': '2026-09-17',
   '/runescape-dragonwilds/starter-base': '2026-09-22',
-  '/runescape-dragonwilds/progression': '2026-09-18',
+  '/runescape-dragonwilds/progression': '2026-12-12',
 
 
   '/dimraeth': '2026-09-17',
@@ -2263,7 +2263,7 @@ const lastModifiedByPath: Partial<Record<SitemapPath, string>> = {
   '/big-walk/purple-puzzles': '2026-08-10',
   
   '/big-walk/puzzles': '2026-08-10',
-  '/big-walk/peg-puzzle': '2026-08-10',
+  '/big-walk/peg-puzzle': '2026-12-12',
   '/big-walk/4166-1899-puzzle': '2026-08-15',
   '/big-walk/how-to-get-shiny': '2026-08-15',
   '/big-walk/achievements': '2026-08-10',

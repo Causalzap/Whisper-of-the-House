@@ -178,7 +178,7 @@ const jsonLd = {
       url: pageUrl,
       image: imageUrls,
       inLanguage: "en",
-      dateModified: "2026-09-18",
+      dateModified: "2026-12-12",
       articleSection: "Game Guides",
       about: [
         {
@@ -285,7 +285,7 @@ export default function Page() {
           gameHref="/runescape-dragonwilds"
           breadcrumbBaseHref="/runescape-dragonwilds"
           breadcrumbBaseLabel="RuneScape: Dragonwilds"
-          updatedAt="September 18, 2026"
+          updatedAt="December 12, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

@@ -68,7 +68,7 @@ const faqEntities = [
     question:
       "Is the colored Peg Puzzle the same as the five-pose telescope puzzle?",
     answer:
-      "No. The telescope puzzle asks one player to observe five distant poses and communicate their order. The colored Peg Puzzle uses loose colored pieces to reproduce the surrounding landscape on a Pegboard.",
+      "No. The telescope puzzle asks one player to observe five distant poses and communicate their order. The colored Peg Puzzle asks the group to find 36 colored pieces and fill the board.",
   },
   {
     question: "Should I activate a timed puzzle as soon as I find it?",
