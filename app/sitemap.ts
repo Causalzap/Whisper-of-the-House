@@ -1420,6 +1420,12 @@ const paths = [
 '/abyssal-lapidary/ore-list',
 '/abyssal-lapidary/merchants',
 '/abyssal-lapidary/achievements',
+
+'/exodus',
+'/exodus/choices',
+'/exodus/combat-guide',
+'/exodus/kay-locations',
+
 ] as const;
 
 type SitemapPath = (typeof paths)[number];
@@ -1427,6 +1433,11 @@ type SitemapPath = (typeof paths)[number];
 // Add a date only after a page receives a meaningful content update.
 // Do not use new Date() here: that would mark every deployment as a page update.
 const lastModifiedByPath: Partial<Record<SitemapPath, string>> = {
+  '/exodus': '2026-12-12',
+  '/exodus/choices': '2026-12-12',
+  '/exodus/combat-guide': '2026-12-12',
+  '/exodus/kay-locations': '2026-12-12',
+
   '/abyssal-lapidary': '2026-12-11',
   '/abyssal-lapidary/ore-list': '2026-12-11',
   '/abyssal-lapidary/merchants': '2026-12-11',
