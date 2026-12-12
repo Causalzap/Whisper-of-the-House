@@ -130,6 +130,185 @@ export type GuideCluster = HomeImageFields & {
 };
 
 export const guideClusters: GuideCluster[] = [
+
+  {
+    title: "EXODUS",
+    game: "EXODUS",
+    href: "/exodus",
+    slug: "exodus",
+    kind: "game",
+    status: "active",
+    accent: "cyan",
+    archiveCategory: "RPG, action, builds & combat",
+
+    label: "Demo Walkthrough, Choices, Combat & Kay Locations",
+
+    eyebrow: "Sci-Fi Action RPG — Liberating the Kay Demo",
+
+    hubStatus:
+      "Khonsu Station + Paladin & Immortal + 3 Combat Styles + 6 Recycler Modes + Kay Rescues",
+
+    description:
+      "Explore Khonsu Station, solve the Neural-Resonance safe and Petrify puzzles, compare Paladin and Immortal choices, upgrade your Recycler, rescue the Kay and face Captain Irina Bruin.",
+
+    coverage: [
+      "Liberating the Kay demo progression from the supply dock through the Livestone caves, Heat Exchange, Celestial Shrine, station exterior, Celestial Vault and Spawning Pools",
+
+      "Neural-Resonance safe code 9473 for Buffer 23, Laser Drivers, Petrify puzzles, Mag Boots and exterior exploration",
+
+      "Paladin and Immortal choices, the Dying Zealot's Health Kit, 500 Marks keycard, companion reactions and the final beacon decision",
+
+      "Soldier, Operative and Prodigy combat styles, six Recycler modes, four equipment slots, weapon mods, Gauntlet abilities and PC controls",
+
+      "Precognition, enemy defenses, companion abilities, Viper Strikes, Adrenaline, conditions, Catalysts, ammunition crafting and Waystation upgrades",
+
+      "Kay 42C, 62D, 13A and 13C, Sergeant Lusinchi, Dragonscale Suit, Celestial Outlet and the Resupply module",
+
+      "Proto-Matter, Captain Irina Bruin's Invulnerable Armor, knockdown opportunities and Demo Complete",
+    ],
+
+    image:
+      "/images/exodus/exodus-final-boss-armor.webp",
+    imageFit: "contain",
+    imagePosition: "center",
+    imagePadding: false,
+
+    home: {
+      featuredHub: true,
+      featuredHubSpotlight: true,
+      featuredHubOrder: 107,
+      footerFeatured: true,
+    },
+
+    pages: [
+      {
+        title:
+          "EXODUS Demo Walkthrough & Guide",
+
+        href: "/exodus",
+        type: "Guide Hub",
+
+        description:
+          "Follow the EXODUS demo walkthrough through Khonsu Station, enter safe code 9473, solve Petrify puzzles, rescue the Kay and face Captain Irina Bruin.",
+
+        image:
+          "/images/exodus/exodus-final-boss-armor.webp",
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          spotlightMeta:
+            "Liberating the Kay, Khonsu Station, 9473 safe code, Petrify, Laser Drivers, Celestial Vault, Proto-Matter and Captain Irina Bruin",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 1,
+        },
+      },
+
+      {
+        title:
+          "EXODUS Choices Guide: Paladin vs Immortal",
+
+        href: "/exodus/choices",
+        type: "Guide",
+
+        description:
+          "Compare Paladin and Immortal choices in the EXODUS demo, including the wounded Zealot, the 500 Marks keycard and the consequences of altering Khonsu's beacons.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/exodus/exodus-beacons-leave-alone.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 650,
+
+          spotlightMeta:
+            "Paladin, Immortal, Oaths, Dying Zealot, Health Kit, Construct Consultant, 500 Marks, Elder 23A and beacon choices",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 2,
+        },
+      },
+
+      {
+        title:
+          "EXODUS Combat Guide: Recycler & Gauntlet",
+
+        href: "/exodus/combat-guide",
+        type: "Systems",
+
+        description:
+          "Learn how to use the Recycler and Gauntlet in the EXODUS demo, counter enemy defenses, command companions, craft ammo and upgrade your equipment.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/exodus/exodus-combat-style-selection.webp",
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 649,
+
+          spotlightMeta:
+            "Soldier, Operative, Prodigy, Recycler weapons, Shape, Erupt, Petrify, Lance, Viper Strikes, weapon mods and PC controls",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 3,
+        },
+      },
+
+      {
+        title:
+          "EXODUS Demo Kay Locations & Optional Objectives",
+
+        href: "/exodus/kay-locations",
+        type: "Guide",
+
+        description:
+          "Find Kay 42C, 62D, 13A and 13C in the EXODUS demo, unlock the hidden Celestial Outlet shop and obtain the Dragonscale Suit.",
+
+        date: "Updated recently",
+
+        image:
+          "/images/exodus/exodus-hidden-kay-merchant-shop.webp",
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 648,
+
+          spotlightMeta:
+            "Kay 42C, 62D, 13A, 13C, battery gate, Sergeant Lusinchi, Dragonscale Suit, Kay Prison, Celestial Outlet and Resupply",
+        },
+
+        archive: {
+          showInCollections: true,
+          order: 4,
+        },
+      },
+    ],
+  },
+
   {
     title: "Abyssal Lapidary",
     game: "Abyssal Lapidary",
