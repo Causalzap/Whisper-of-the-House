@@ -10,13 +10,13 @@ const hubUrl = `${siteUrl}/queens-domain`;
 const pageUrl = `${hubUrl}/progression-guide`;
 
 const metadataTitle =
-  "Queen's Domain Progression Guide: Where to Go Next";
+  "Queen's Domain Progression Guide: Area Order & Where to Go Next";
 
 const metadataDescription =
-  "Follow the early area order, find three Gargoyle beacons, cross the western bridge, clear Obmuer Temple, and unlock the Tower.";
+  "Follow the route from Endu to Deimpo Mausoleum. Find the three Gargoyle beacons, cross the western bridge and see where to go after Dagoom.";
 
 const articleTitle =
-  "Where Should You Go Next in Queen's Domain?";
+  "What Is the Area Order in Queen's Domain?";
 
 const articleDescription =
   "Follow the early island route, locate all three Gargoyle beacons, cross the western bridge, and unlock the path from Obmuer Temple to Deimpo Mausoleum.";
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
     description: metadataDescription,
     siteName: "Whisper of the House",
     publishedTime: "2026-10-31",
-    modifiedTime: "2026-10-31",
+    modifiedTime: "2026-12-12",
     images: [
       {
         url: heroImage,
@@ -132,7 +132,7 @@ const jsonLd = {
       },
       image: imageUrls,
       datePublished: "2026-10-31",
-      dateModified: "2026-10-31",
+      dateModified: "2026-12-12",
       author: {
         "@id": `${siteUrl}/#organization`,
       },
@@ -174,7 +174,7 @@ export default function QueensDomainProgressionGuidePage() {
           gameHref="/queens-domain"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="October 31, 2026"
+          updatedAt="December 12, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

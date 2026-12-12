@@ -10,10 +10,10 @@ const hubUrl = `${siteUrl}/queens-domain`;
 const pageUrl = `${hubUrl}/tower-of-knowledge-walkthrough`;
 
 const metadataTitle =
-  "Queen's Domain Tower of Knowledge Walkthrough";
+  "Queen's Domain Tower of Knowledge Walkthrough & Gargoyle Puzzle";
 
 const metadataDescription =
-  "Solve Gargoyles 3 and 7, get the Storm Gem and Archives Key, beat the Necronomicon, and collect the Acid Vial and Golden Duck Figurine.";
+  "Light Gargoyles 3 and 7, find the door they open, rotate the stairs below the Storm Gem and get the Forbidden Archives Key from Budaen.";
 
 const articleTitle =
   "How Do You Complete the Tower of Knowledge in Queen's Domain?";
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
     description: metadataDescription,
     siteName: "Whisper of the House",
     publishedTime: "2026-10-31",
-    modifiedTime: "2026-10-31",
+    modifiedTime: "2026-12-12",
     images: [
       {
         url: heroImage,
@@ -135,7 +135,7 @@ const jsonLd = {
       },
       image: imageUrls,
       datePublished: "2026-10-31",
-      dateModified: "2026-10-31",
+      dateModified: "2026-12-12",
       author: {
         "@id": `${siteUrl}/#organization`,
       },
@@ -177,7 +177,7 @@ export default function TowerOfKnowledgeWalkthroughPage() {
           gameHref="/queens-domain"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="October 31, 2026"
+          updatedAt="December 12, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

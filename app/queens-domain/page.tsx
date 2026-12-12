@@ -9,13 +9,13 @@ const siteUrl = "https://www.whisperofthehouse.com";
 const pageUrl = `${siteUrl}/queens-domain`;
 
 const metadataTitle =
-  "Queen's Domain Guide: How to Start and Progress";
+  "Queen's Domain Guide: Getting Started, Dungeons & Endings";
 
 const metadataDescription =
   "Start Queen's Domain, unlock Endu and new areas, follow dungeon progression, and learn what to do after the first ending without restarting.";
 
 const articleTitle =
-  "How Do You Start and Progress in Queen's Domain?";
+  "How Do You Start Queen's Domain and Reach the Other Endings?";
 
 const articleDescription =
   "Find your first weapons, unlock Endu and Wind Dash, follow the main dungeon route, and discover how to continue toward other endings on the same save.";

@@ -10,10 +10,10 @@ const hubUrl = `${siteUrl}/queens-domain`;
 const pageUrl = `${hubUrl}/obmuer-temple-walkthrough`;
 
 const metadataTitle =
-  "Queen's Domain Obmuer Temple Walkthrough & Dagoom";
+  "Queen's Domain Obmuer Temple: Slates, Trident Keys & Dagoom";
 
 const metadataDescription =
-  "Find all four Triangular Slates, manage Trident Keys, get the third Wind Gem, defeat the Royal Guards and beat Dagoom.";
+  "Find all four Triangular Slates and the two reusable Trident Keys needed for Dagoom. Get the third Wind Gem and light the beacon on your way out.";
 
 const articleTitle =
   "How Do You Complete Obmuer Temple in Queen's Domain?";
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
     description: metadataDescription,
     siteName: "Whisper of the House",
     publishedTime: "2026-10-31",
-    modifiedTime: "2026-10-31",
+    modifiedTime: "2026-12-12",
     images: [
       {
         url: heroImage,
@@ -133,7 +133,7 @@ const jsonLd = {
       },
       image: imageUrls,
       datePublished: "2026-10-31",
-      dateModified: "2026-10-31",
+      dateModified: "2026-12-12",
       author: {
         "@id": `${siteUrl}/#organization`,
       },
@@ -175,7 +175,7 @@ export default function ObmuerTempleWalkthroughPage() {
           gameHref="/queens-domain"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="October 31, 2026"
+          updatedAt="December 12, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

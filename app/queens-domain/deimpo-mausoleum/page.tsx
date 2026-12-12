@@ -11,10 +11,10 @@ const hubUrl = `${siteUrl}/queens-domain`;
 const pageUrl = `${hubUrl}/deimpo-mausoleum`;
 
 const metadataTitle =
-  "Queen's Domain Deimpo Mausoleum: Mask & Six Sigils";
+  "Queen's Domain Deimpo Mausoleum Walkthrough: Six Sigils";
 
 const metadataDescription =
-  "Find Puwema's Lens and the Mask of Second Sight, clear six sigils, defeat Poenir and Duenir, meet King Gius Abraon, and collect Unok's Remains.";
+  "Find Puwema's Lens and the Mask of Second Sight, track down six green sigils and open the boss door near Chef Gagi to reach Poenir and Duenir.";
 
 const articleTitle =
   "How Do You Complete Deimpo Mausoleum in Queen's Domain?";
@@ -120,7 +120,7 @@ export const metadata: Metadata = {
     description: metadataDescription,
     siteName: "Whisper of the House",
     publishedTime: "2026-11-02",
-    modifiedTime: "2026-11-02",
+    modifiedTime: "2026-12-12",
     images: [
       {
         url: heroImage,
@@ -174,7 +174,7 @@ const jsonLd = {
       },
       image: imageUrls,
       datePublished: "2026-11-02",
-      dateModified: "2026-11-02",
+      dateModified: "2026-12-12",
       author: {
         "@id": `${siteUrl}/#organization`,
       },
@@ -216,7 +216,7 @@ export default function DeimpoMausoleumPage() {
           gameHref="/queens-domain"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="November 2, 2026"
+          updatedAt="December 12, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >
