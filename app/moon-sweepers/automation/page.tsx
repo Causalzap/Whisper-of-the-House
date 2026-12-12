@@ -26,8 +26,8 @@ const imageUrls = [
   `${siteUrl}/images/moon-sweepers/moon-sweepers-packager.webp`,
   `${siteUrl}/images/moon-sweepers/moon-sweepers-pressure-chamber-inlet.webp`,
   `${siteUrl}/images/moon-sweepers/moon-sweepers-pressure-chamber-power.webp`,
-  `${siteUrl}/images/moon-sweepers/moon-sweepers-solar-power-status.webp`,
-  `${siteUrl}/images/moon-sweepers/moon-sweepers-stone-press-stats.webp`,
+
+
   `${siteUrl}/images/moon-sweepers/moon-sweepers-stone-press-layout.webp`,
   `${siteUrl}/images/moon-sweepers/moon-sweepers-conveyor-splitter.webp`,
   `${siteUrl}/images/moon-sweepers/moon-sweepers-conveyor-merger.webp`,
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     siteName: "Whisper of the House",
     images: [
       {
-        url: imageUrls[7],
+        url: imageUrls[5],
         alt: "Moon Sweepers Stone Press placement preview showing Conveyor input and output connections",
       },
     ],
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     title: metadataTitle,
     description:
       "Build a working Moon Sweepers factory with Dust Conveyors, processing machines, solar power, and JONAS.",
-    images: [imageUrls[7]],
+    images: [imageUrls[5]],
   },
 };
 

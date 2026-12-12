@@ -54,7 +54,7 @@ const jsonLd = {
       description:
         "Find the best The Spell Brigade builds for 1.0, including Falling Stars Lightning, Solar Pulse Aura, Acid Multi-Hit, Scepter Mesh, Solitary Focus, and co-op Dark builds.",
       image: [
-        `${siteUrl}/images/the-spell-brigade/the-spell-brigade-best-builds-falling-stars-lightning.webp`,
+
         `${siteUrl}/images/the-spell-brigade/the-spell-brigade-best-builds-solar-pulse-aura-setup.webp`,
         `${siteUrl}/images/the-spell-brigade/the-spell-brigade-best-builds-solar-pulse-luck-cast-speed.webp`,
         `${siteUrl}/images/the-spell-brigade/the-spell-brigade-best-builds-solar-pulse-final-stats.webp`,

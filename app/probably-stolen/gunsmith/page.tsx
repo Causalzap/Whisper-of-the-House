@@ -25,7 +25,7 @@ const articleDescription =
 
 const imageUrls = [
   `${siteUrl}/images/probably-stolen/gunsmith-class-i-custom-order.webp`,
-  `${siteUrl}/images/probably-stolen/gunsmith-firepower-bonus-magazine.webp`,
+
   `${siteUrl}/images/probably-stolen/gunsmith-upgrade-service-order.webp`,
   `${siteUrl}/images/probably-stolen/gunsmith-metal-cnc-printer-requirements.webp`,
 ];

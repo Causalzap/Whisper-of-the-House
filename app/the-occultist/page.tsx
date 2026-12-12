@@ -135,38 +135,12 @@ export default function Page() {
           breadcrumbBaseLabel="Home"
           updatedAt="April 10, 2026"
           toc={[
-            {
-              id: "best-the-occultist-guides-to-start-with",
-              label: "Best guides to start with",
-            },
-            {
-              id: "the-occultist-collectibles-guides",
-              label: "Collectibles guides",
-            },
-            {
-              id: "the-occultist-puzzle-solution-guides",
-              label: "Puzzle solution guides",
-            },
-            {
-              id: "the-occultist-redler-manor-guides",
-              label: "Redler Manor guides",
-            },
-            {
-              id: "the-occultist-story-and-ending-guides",
-              label: "Story and ending guides",
-            },
-            {
-              id: "all-current-the-occultist-guides",
-              label: "All current guides",
-            },
-            {
-              id: "what-to-read-next",
-              label: "What to read next",
-            },
-            {
-              id: "faq",
-              label: "FAQ",
-            },
+            { id: "best-guide-order", label: "Best guide order for The Occultist" },
+            { id: "what-guide-do-you-need", label: "Which The Occultist guide should you open?" },
+            { id: "collectibles-guides", label: "The Occultist collectibles guides" },
+            { id: "puzzle-solution-guides", label: "The Occultist puzzle solution guides" },
+            { id: "redler-manor-warning", label: "Why Redler Manor causes missed progress" },
+            { id: "faq", label: "FAQ" },
           ]}
         
         >

@@ -23,50 +23,19 @@ const imageUrls = [
 ];
 
 const toc = [
-  {
-    id: "employee-system",
-    label: "Employee system",
-  },
-  {
-    id: "recruit-employees",
-    label: "Recruit employees",
-  },
-  {
-    id: "employee-schedule",
-    label: "Employee schedules",
-  },
-  {
-    id: "employee-demands",
-    label: "Employee demands",
-  },
-  {
-    id: "employee-training",
-    label: "Employee training",
-  },
-  {
-    id: "hr-manager",
-    label: "HR Manager",
-  },
-  {
-    id: "absence-replacement",
-    label: "Absent employees",
-  },
-  {
-    id: "headhunter",
-    label: "Headhunter",
-  },
-  {
-    id: "headhunter-filters",
-    label: "Recruitment filters",
-  },
-  {
-    id: "automatic-replacement",
-    label: "Automatic replacement",
-  },
-  {
-    id: "large-workforce",
-    label: "Large workforce",
-  },
+  { id: "employee-system", label: "Employee system" },
+  { id: "recruit-employees", label: "Recruit employees" },
+  { id: "employee-schedule", label: "Employee schedules" },
+  { id: "when-to-hire-hr-manager", label: "When is an HR Manager worth hiring?" },
+  { id: "manual-vs-hr-training", label: "Manual training is faster; HR training is easier to live with" },
+  { id: "schedule-autofill", label: "HR schedule autofill is useful, but I still inspect the result once" },
+  { id: "employee-sick", label: "What happens when an employee calls in sick?" },
+  { id: "employee-demands", label: "Employee demands" },
+  { id: "headhunter", label: "Headhunter" },
+  { id: "automatic-replacement", label: "Automatic replacement" },
+  { id: "hr-and-headhunter-difference", label: "HR Manager or Headhunter: which one do I add first?" },
+  { id: "large-workforce", label: "Large workforce" },
+  { id: "when-i-add-more-hr", label: "When one HR Manager is no longer enough" },
 ];
 
 const relatedLinks = [

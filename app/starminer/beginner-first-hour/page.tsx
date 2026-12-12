@@ -14,7 +14,7 @@ const imageUrls = [
   `${siteUrl}/images/starminer/starminer-scanner-composition-unknown.webp`,
   `${siteUrl}/images/starminer/starminer-mining-laser-haulers.webp`,
   `${siteUrl}/images/starminer/starminer-haulers-collecting-resources.webp`,
-  `${siteUrl}/images/starminer/starminer-eonite-sale-2400-credits.webp`,
+
   `${siteUrl}/images/starminer/starminer-module-grid-blueprints.webp`,
   `${siteUrl}/images/starminer/starminer-free-t2-ship-salvage.webp`,
 ];

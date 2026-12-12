@@ -10,7 +10,7 @@ const pageUrl = `${siteUrl}/romestead/giant-owl-guardian-of-minerva`;
 const imageUrls = [
   `${siteUrl}/images/romestead/romestead-giant-owl-quest-prep.webp`,
   `${siteUrl}/images/romestead/romestead-leatherworker-armor-prep.webp`,
-  `${siteUrl}/images/romestead/romestead-giant-owl-shadow-nest.webp`,
+
   `${siteUrl}/images/romestead/romestead-giant-owl-fight-phase-two.webp`,
   `${siteUrl}/images/romestead/romestead-giant-owl-guardian-eye-drop.webp`,
   `${siteUrl}/images/romestead/romestead-gods-offerings-guardian-eye.webp`,

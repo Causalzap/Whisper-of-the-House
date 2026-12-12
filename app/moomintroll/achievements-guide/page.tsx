@@ -56,7 +56,7 @@ const jsonLd = {
       image: [
         `${siteUrl}/images/moomintroll/achievements-overview.webp`,
         `${siteUrl}/images/moomintroll/first-match-achievement.webp`,
-        `${siteUrl}/images/moomintroll/moomintroll-vase-pieces-complete.webp`,
+        `${siteUrl}/images/moomintroll/moomintroll-vase-pieces.webp`,
         `${siteUrl}/images/moomintroll/all-tools-upgraded.webp`,
         `${siteUrl}/images/moomintroll/all-candles-cave.webp`,
         `${siteUrl}/images/moomintroll/all-bonfires-lit.webp`,
@@ -310,10 +310,6 @@ export default function Page() {
             {
               id: "ending-achievement",
               label: "Ending achievement",
-            },
-            {
-              id: "related-guides",
-              label: "Related guides",
             },
             {
               id: "faq",

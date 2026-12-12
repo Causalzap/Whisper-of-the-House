@@ -22,50 +22,18 @@ const imageUrls = [
 
 
 const toc = [
-  {
-    id: "choose-roles",
-    label: "How to choose roles",
-  },
-  {
-    id: "blind",
-    label: "Blind",
-  },
-  {
-    id: "deaf",
-    label: "Deaf",
-  },
-  {
-    id: "mute",
-    label: "Mute",
-  },
-  {
-    id: "signals",
-    label: "Team signals",
-  },
-  {
-    id: "left-right",
-    label: "Left & right perspective",
-  },
-  {
-    id: "module-relay",
-    label: "Module callouts",
-  },
-  {
-    id: "stale-state",
-    label: "Stale module states",
-  },
-  {
-    id: "swap-roles",
-    label: "When to swap roles",
-  },
-  {
-    id: "failed-run",
-    label: "Diagnose a failed run",
-  },
-  {
-    id: "before-start",
-    label: "Before the timer starts",
-  },
+  { id: "choose-roles", label: "How to choose roles" },
+  { id: "blind", label: "Blind" },
+  { id: "deaf", label: "Deaf" },
+  { id: "mute", label: "Mute" },
+  { id: "signals", label: "Team signals" },
+  { id: "perspective", label: "Left and right fail when two players are standing inside different coordinate systems" },
+  { id: "current-state", label: "A solved rule is useless once it belongs to the previous state" },
+  { id: "one-module", label: "Two half-solved modules create more trouble than one difficult module" },
+  { id: "swap-roles", label: "When to swap roles" },
+  { id: "failed-run", label: "Diagnose a failed run" },
+  { id: "replay", label: "Passing the level by accident is not the same as fixing the communication" },
+  { id: "before-start", label: "Before the timer starts" },
 ];
 
 

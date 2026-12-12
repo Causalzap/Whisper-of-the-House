@@ -32,7 +32,7 @@ const imageUrls = [
   `${siteUrl}/images/slotbound/slotbound-flare-combustion-blast.webp`,
   `${siteUrl}/images/slotbound/slotbound-flare-blazing-blade-awakening.webp`,
   `${siteUrl}/images/slotbound/slotbound-skull-fighter-earthquake.webp`,
-  `${siteUrl}/images/slotbound/slotbound-forest-one-type-away.webp`,
+  `${siteUrl}/images/slotbound/slotbound-forest-synergy-3-of-4.webp`,
   `${siteUrl}/images/slotbound/slotbound-lost-ruins-hard-victory.webp`,
 ];
 

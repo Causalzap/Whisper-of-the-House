@@ -19,8 +19,8 @@ const metadataDescription =
 const imageUrls = [
   `${siteUrl}/images/aliens-fireteam-elite-2/aliens-fireteam-elite-2-rock-bottom-power-plant-third-door-terminal.webp`,
   `${siteUrl}/images/aliens-fireteam-elite-2/aliens-fireteam-elite-2-rock-bottom-power-plant-pressure-valve.webp`,
-  `${siteUrl}/images/aliens-fireteam-elite-2/aliens-fireteam-elite-2-rock-bottom-running-on-fumes-gas-valve.webp`,
-  `${siteUrl}/images/aliens-fireteam-elite-2/aliens-fireteam-elite-2-rock-bottom-running-on-fumes-third-self-destruct-console.webp`,
+  `${siteUrl}/images/aliens-fireteam-elite-2/aliens-fireteam-elite-2-rock-bottom-piping-hot-gas-valve.webp`,
+  `${siteUrl}/images/aliens-fireteam-elite-2/aliens-fireteam-elite-2-rock-bottom-piping-hot-third-self-destruct-console.webp`,
   `${siteUrl}/images/aliens-fireteam-elite-2/aliens-fireteam-elite-2-rock-bottom-mission-4-3-hive-terminals.webp`,
   `${siteUrl}/images/aliens-fireteam-elite-2/aliens-fireteam-elite-2-rock-bottom-mission-4-3-destruction-command.webp`,
   `${siteUrl}/images/aliens-fireteam-elite-2/aliens-fireteam-elite-2-rock-bottom-mission-4-3-cryopods-intel.webp`,

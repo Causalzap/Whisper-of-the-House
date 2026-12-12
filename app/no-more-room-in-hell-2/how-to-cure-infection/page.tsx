@@ -24,38 +24,15 @@ const imageUrls = [
 ];
 
 const toc = [
-  {
-    id: "how-to-cure-infection",
-    label: "How to cure infection",
-  },
-  {
-    id: "synthesize-cure",
-    label: "Synthesize the cure",
-  },
-  {
-    id: "infection-warning-signs",
-    label: "Infection warning signs",
-  },
-  {
-    id: "infection-pills",
-    label: "Phalanx Pills",
-  },
-  {
-    id: "when-to-use-gene-therapy",
-    label: "When to use Gene Therapy",
-  },
-  {
-    id: "use-finished-cure",
-    label: "Use the finished cure",
-  },
-  {
-    id: "when-to-carry-gene-therapy",
-    label: "When to carry Gene Therapy",
-  },
-  {
-    id: "infection-death",
-    label: "What happens if you turn",
-  },
+  { id: "infection-cure", label: "Experimental Gene Therapy is the actual cure" },
+  { id: "how-infection-starts", label: "How I know infection is becoming a real problem" },
+  { id: "phalanx-pills", label: "Phalanx Pills buy time, but I do not waste all three doses at once" },
+  { id: "when-to-start-gene-therapy", label: "I start Gene Therapy before the hallucinations become severe" },
+  { id: "use-gene-therapy", label: "Use the treatment when it is ready instead of carrying it into another fight" },
+  { id: "infection-inventory", label: "What I drop when Gene Therapy does not fit" },
+  { id: "when-to-stop-objectives", label: "When infection changes my decision from progress to survival" },
+  { id: "infection-death", label: "What happens if you turn" },
+  { id: "infection-mistakes", label: "The infection mistakes I avoid now" },
 ];
 
 const relatedLinks = [

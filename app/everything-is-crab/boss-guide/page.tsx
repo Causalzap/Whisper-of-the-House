@@ -256,70 +256,22 @@ export default function Page() {
           breadcrumbBaseLabel="Home"
           updatedAt="May 8, 2026"
           toc={[
-            {
-              id: "how-boss-fights-work",
-              label: "Boss fights",
-            },
-            {
-              id: "boss-prep",
-              label: "Boss prep",
-            },
-            {
-              id: "crabaroo",
-              label: "Crabaroo",
-            },
-            {
-              id: "aquaconda",
-              label: "Aquaconda",
-            },
-            {
-              id: "clawdia",
-              label: "Clawdia",
-            },
-            {
-              id: "shellephant",
-              label: "Shellephant",
-            },
-            {
-              id: "crabtaur",
-              label: "Crabtaur",
-            },
-            {
-              id: "best-boss-builds",
-              label: "Boss builds",
-            },
-            {
-              id: "final-boss",
-              label: "Final boss",
-            },
-            {
-              id: "cataclysm-event",
-              label: "Cataclysm",
-            },
-            {
-              id: "carcinisation-and-final-boss",
-              label: "Carcinisation",
-            },
-            {
-              id: "pressure-boss-modifiers",
-              label: "Pressure bosses",
-            },
-            {
-              id: "boss-fight-flow",
-              label: "Fight flow",
-            },
-            {
-              id: "common-mistakes",
-              label: "Common mistakes",
-            },
-            {
-              id: "next-steps",
-              label: "Next steps",
-            },
-            {
-              id: "faq",
-              label: "FAQ",
-            },
+            { id: "how-boss-fights-work", label: "Boss fights" },
+            { id: "boss-prep", label: "Boss prep" },
+            { id: "crabaroo", label: "Crabaroo" },
+            { id: "aquaconda", label: "Aquaconda" },
+            { id: "clawdia", label: "Clawdia" },
+            { id: "shellephant", label: "Shellephant" },
+            { id: "crabtaur", label: "Crabtaur" },
+            { id: "best-boss-builds", label: "Boss builds" },
+            { id: "final-boss", label: "Final boss" },
+            { id: "carcinisation-and-final-boss", label: "Carcinisation" },
+            { id: "pressure-boss-modifiers", label: "Pressure bosses" },
+            { id: "final-challenge-multiple-bosses", label: "Final Challenge and multiple bosses" },
+            { id: "boss-fight-flow", label: "Fight flow" },
+            { id: "common-mistakes", label: "Common mistakes" },
+            { id: "next-steps", label: "Next steps" },
+            { id: "faq", label: "FAQ" },
           ]}
           relatedLinks={[
             {

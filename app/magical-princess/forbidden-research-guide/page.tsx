@@ -57,7 +57,7 @@ const jsonLd = {
         `${siteUrl}/images/magical-princess/forbidden-research-library-option.webp`,
         `${siteUrl}/images/magical-princess/ng-plus-replay-blessings.webp`,
         `${siteUrl}/images/magical-princess/royal-library-secret-room.webp`,
-        `${siteUrl}/images/magical-princess/red-moon-blackburn-investigation.webp`,
+
       ],
       inLanguage: "en",
       datePublished: "2026-05-03",

@@ -330,10 +330,6 @@ export default function Page() {
               label: "Pressure 20",
             },
             {
-              id: "next-steps",
-              label: "Next steps",
-            },
-            {
               id: "faq",
               label: "FAQ",
             },

@@ -11,8 +11,8 @@ const imageUrls = [
 `${siteUrl}/images/deltarune/deltarune-chapter-5-pink-secret-boss-intro.webp`,
 `${siteUrl}/images/deltarune/deltarune-chapter-5-pink-purple-soul.webp`,
 `${siteUrl}/images/deltarune/deltarune-chapter-5-pink-mega-flirt.webp`,
-`${siteUrl}/images/deltarune/deltarune-chapter-5-pink-body-ghost-split.webp`,
-`${siteUrl}/images/deltarune/deltarune-chapter-5-pink-die-maze.webp`,
+
+
 ];
 
 export const metadata: Metadata = {

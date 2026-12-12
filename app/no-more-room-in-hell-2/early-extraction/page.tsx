@@ -23,34 +23,17 @@ const imageUrls = [
 ];
 
 const toc = [
-  {
-    id: "how-early-extraction-works",
-    label: "How Early Extraction works",
-  },
-  {
-    id: "when-early-extraction-is-available",
-    label: "When it becomes available",
-  },
-  {
-    id: "how-to-early-extract",
-    label: "How to extract early",
-  },
-  {
-    id: "early-extraction-rewards",
-    label: "Early Extraction rewards",
-  },
-  {
-    id: "account-xp",
-    label: "Account XP",
-  },
-  {
-    id: "early-vs-final-extraction",
-    label: "Early vs final extraction",
-  },
-  {
-    id: "when-to-extract-early",
-    label: "When I leave early",
-  },
+  { id: "how-early-extraction-works", label: "How Early Extraction works" },
+  { id: "find-early-extraction", label: "Look for the active extraction point, not one memorized location" },
+  { id: "early-extraction-access", label: "Some early exits still need a local access step" },
+  { id: "when-to-early-extract", label: "I decide based on the Responder, not on how much of the map I already finished" },
+  { id: "infection-early-extraction", label: "Infection is one of the strongest reasons I leave early" },
+  { id: "low-resources", label: "Low ammo alone does not make me extract, but a collapsing loadout can" },
+  { id: "multiplayer-early-extraction", label: "In multiplayer, I make sure everyone knows we are actually leaving" },
+  { id: "early-extraction-rewards", label: "Early Extraction rewards" },
+  { id: "survival-early-extraction", label: "Leaving a Survival run early follows the same survival-first logic" },
+  { id: "early-vs-final", label: "The decision I make before giving up Final Extraction" },
+  { id: "early-extraction-mistakes", label: "The Early Extraction mistakes I avoid now" },
 ];
 
 const relatedLinks = [

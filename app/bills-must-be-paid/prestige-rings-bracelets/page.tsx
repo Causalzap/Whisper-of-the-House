@@ -15,7 +15,7 @@ const imageUrls = [
   `${siteUrl}/images/bills-must-be-paid/bills-must-be-paid-early-payment-attack-speed.webp`,
   `${siteUrl}/images/bills-must-be-paid/bills-must-be-paid-early-payment-extra-piggy.webp`,
   `${siteUrl}/images/bills-must-be-paid/bills-must-be-paid-crit-ring.webp`,
-  `${siteUrl}/images/bills-must-be-paid/bills-must-be-paid-damage-ring-iii.webp`,
+
   `${siteUrl}/images/bills-must-be-paid/bills-must-be-paid-orb-ring.webp`,
   `${siteUrl}/images/bills-must-be-paid/bills-must-be-paid-double-loot-ring-one-million.webp`,
   `${siteUrl}/images/bills-must-be-paid/bills-must-be-paid-prestige-jewelry-achievement.webp`,
@@ -99,7 +99,7 @@ export const metadata: Metadata = {
     siteName: "Whisper of the House",
     images: [
       {
-        url: imageUrls[7],
+        url: imageUrls[6],
         width: 1172,
         height: 860,
         alt: "Bills Must Be Paid Prestige Jewelry achievement after unlocking every Ring and Bracelet",
@@ -111,7 +111,7 @@ export const metadata: Metadata = {
     title: "Bills Must Be Paid Prestige & Rings Guide",
     description:
       "Spend Legacy Points on the permanent Damage, Piggies, Stamina, Loot, Crit, and late Rings that solve the next cycle's real bottleneck.",
-    images: [imageUrls[7]],
+    images: [imageUrls[6]],
   },
 };
 

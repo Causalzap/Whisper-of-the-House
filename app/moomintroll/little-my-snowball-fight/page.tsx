@@ -279,10 +279,6 @@ export default function Page() {
               label: "Bonfire moment",
             },
             {
-              id: "related-guides",
-              label: "Related guides",
-            },
-            {
               id: "faq",
               label: "FAQ",
             },

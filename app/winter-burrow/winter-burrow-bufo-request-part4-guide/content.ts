@@ -19,7 +19,7 @@ Progress in this chapter depends heavily on acquiring **Granite** and **Wool**, 
 
 ### Primary Material Needs
 <img src="/images/winter-burrow/granite-required-for-tool-upgrade.webp" alt="Crafting menu showing that granite, not flint, is required for advanced tool upgrades." loading="lazy" />
-<img src="/images/winter-burrow/sleep-at-campfire-till-morning.png.webp" alt="Player sleeps at a campfire to restore Warmth and Stamina until morning." loading="lazy" />
+<img src="/images/winter-burrow/sleep-at-campfire-till-morning.webp" alt="Player sleeps at a campfire to restore Warmth and Stamina until morning." loading="lazy" />
 <img src="/images/winter-burrow/craft-trail-ready-backpack.webp" alt="Player crafts the Trail Ready Backpack, significantly increasing inventory space." loading="lazy" />
 
 | Objective | Required Materials | Notes |

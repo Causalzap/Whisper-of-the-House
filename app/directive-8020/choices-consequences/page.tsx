@@ -311,10 +311,6 @@ export default function Page() {
               label: "Cleanup plan",
             },
             {
-              id: "what-to-read-next",
-              label: "Read next",
-            },
-            {
               id: "faq",
               label: "FAQ",
             },

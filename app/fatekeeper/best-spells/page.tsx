@@ -28,7 +28,6 @@ const toc = [
   { id: "best-spells-for-bosses", label: "Boss spells" },
   { id: "common-mistakes", label: "Spell mistakes" },
   { id: "recommended-spell-progression", label: "Progression" },
-  { id: "faq", label: "FAQ" },
 ];
 
 const relatedLinks = [

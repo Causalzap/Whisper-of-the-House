@@ -264,7 +264,7 @@ const FAQ: React.FC<FAQProps> = ({
           <div className="flex items-center gap-2 mt-2 md:mt-0">
             <span>Still have questions?</span>
             <a
-              href="#contact"
+              href="/contact"
               className={`px-3 py-1 rounded-full border ${themeStyle.accentBorder} ${themeStyle.accent} hover:opacity-80 transition-opacity`}
             >
               Contact Support

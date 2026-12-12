@@ -57,7 +57,7 @@ const jsonLd = {
         `${siteUrl}/images/the-spell-brigade/the-spell-brigade-wizard-unlocks-15-wizards-overview.webp`,
         `${siteUrl}/images/the-spell-brigade/the-spell-brigade-wizard-unlocks-star-mage-falling-stars.webp`,
         `${siteUrl}/images/the-spell-brigade/the-spell-brigade-wizard-unlocks-enchantments-gold.webp`,
-        `${siteUrl}/images/the-spell-brigade/the-spell-brigade-wizard-unlocks-pipwick-impish-havoc.webp`,
+
         `${siteUrl}/images/the-spell-brigade/the-spell-brigade-wizard-unlocks-knelly-bell-march.webp`,
         `${siteUrl}/images/the-spell-brigade/the-spell-brigade-wizard-unlocks-contracts-wizard.webp`,
       ],

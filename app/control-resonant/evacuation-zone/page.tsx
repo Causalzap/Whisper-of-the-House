@@ -20,7 +20,7 @@ const articleDescription =
   "Reach the Evac Building from Central, destroy the three exterior Hiss Orbs, identify the source of the tremors, find Arish, obtain Security Clearance Level 2, and clear the elevator route.";
 
 const imageUrls = [
-  `${siteUrl}/images/control-resonant/control-resonant-evacuation-civilians-source.webp`,
+  `${siteUrl}/images/control-resonant/control-resonant-tremors-source-civilians.webp`,
   `${siteUrl}/images/control-resonant/control-resonant-evacuation-arish-found.webp`,
   `${siteUrl}/images/control-resonant/control-resonant-evacuation-elevator-blocked.webp`,
 ];

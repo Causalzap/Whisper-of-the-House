@@ -137,46 +137,16 @@ export default function Page() {
           breadcrumbBaseLabel="Home"
           updatedAt="April 15, 2026"
           toc={[
-            {
-              id: "why-trick-room-is-still-dangerous-in-pokemon-champions",
-              label: "Why Trick Room is still dangerous",
-            },
-            {
-              id: "the-trick-room-setters-you-should-expect",
-              label: "The Trick Room setters to expect",
-            },
-            {
-              id: "the-sweepers-that-actually-win-trick-room-games",
-              label: "The sweepers that win Trick Room games",
-            },
-            {
-              id: "how-to-stop-trick-room-from-going-up",
-              label: "How to stop Trick Room from going up",
-            },
-            {
-              id: "how-to-stall-out-trick-room-turns-without-losing-anyway",
-              label: "How to stall out Trick Room turns",
-            },
-            {
-              id: "why-kingambit-is-such-a-big-problem-in-this-matchup",
-              label: "Why Kingambit is such a big problem",
-            },
-            {
-              id: "common-mistakes-players-make-into-trick-room",
-              label: "Common mistakes",
-            },
-            {
-              id: "what-kinds-of-teams-handle-trick-room-best",
-              label: "What teams handle Trick Room best",
-            },
-            {
-              id: "final-thoughts",
-              label: "Final thoughts",
-            },
-            {
-              id: "faq",
-              label: "FAQ",
-            },
+            { id: "why-trick-room-is-still-dangerous-in-pokemon-champions-doubles", label: "Why Trick Room is still dangerous in Pokemon Champions Doubles" },
+            { id: "the-trick-room-setters-you-should-expect", label: "The Trick Room setters to expect" },
+            { id: "the-sweepers-that-actually-win-trick-room-games", label: "The sweepers that win Trick Room games" },
+            { id: "how-to-stop-trick-room-from-going-up", label: "How to stop Trick Room from going up" },
+            { id: "how-to-stall-out-trick-room-turns-without-losing-anyway", label: "How to stall out Trick Room turns" },
+            { id: "why-kingambit-is-such-a-big-problem-in-this-matchup", label: "Why Kingambit is such a big problem" },
+            { id: "common-mistakes-players-make-into-trick-room", label: "Common mistakes" },
+            { id: "what-kinds-of-teams-handle-trick-room-best", label: "What teams handle Trick Room best" },
+            { id: "final-thoughts", label: "Final thoughts" },
+            { id: "faq", label: "FAQ" },
           ]}
           relatedLinks={[
             {

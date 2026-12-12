@@ -24,46 +24,13 @@ const imageUrls = [
 ];
 
 const toc = [
-  {
-    id: "where-i-start",
-    label: "Where I Start",
-  },
-  {
-    id: "trading",
-    label: "Trading",
-  },
-  {
-    id: "farming-ranching",
-    label: "Farming & Ranching",
-  },
-  {
-    id: "hunting",
-    label: "Hunting",
-  },
-  {
-    id: "abyss-artifacts",
-    label: "Abyss Artifacts",
-  },
-  {
-    id: "side-quests",
-    label: "Side Quests",
-  },
-  {
-    id: "money-or-resources",
-    label: "Money vs Resources",
-  },
-  {
-    id: "fishing-cooking",
-    label: "Fishing & Cooking",
-  },
-  {
-    id: "when-i-go-back",
-    label: "When I Go Back",
-  },
-  {
-    id: "my-progression-loop",
-    label: "My Progression Loop",
-  },
+  { id: "where-i-start", label: "Where I Start" },
+  { id: "charting-the-unknown", label: "How Do You Start Charting the Unknown DLC?" },
+  { id: "trading", label: "Trading" },
+  { id: "farming-ranching", label: "Farming & Ranching" },
+  { id: "hunting", label: "Hunting" },
+  { id: "abyss-artifacts", label: "Abyss Artifacts" },
+  { id: "side-quests", label: "Side Quests" },
 ];
 
 const relatedLinks = [

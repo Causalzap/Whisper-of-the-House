@@ -311,10 +311,6 @@ export default function Page() {
               label: "All 25 reward",
             },
             {
-              id: "related-guides",
-              label: "Related guides",
-            },
-            {
               id: "faq",
               label: "FAQ",
             },

@@ -287,10 +287,6 @@ export default function Page() {
               label: "Best order",
             },
             {
-              id: "what-to-read-next",
-              label: "Read next",
-            },
-            {
               id: "faq",
               label: "FAQ",
             },

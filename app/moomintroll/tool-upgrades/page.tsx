@@ -309,10 +309,6 @@ export default function Page() {
               label: "Cleanup route",
             },
             {
-              id: "related-guides",
-              label: "Related guides",
-            },
-            {
               id: "faq",
               label: "FAQ",
             },

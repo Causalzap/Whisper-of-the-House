@@ -9,7 +9,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Normal opening progression",
     category: "General",
     searchText: "first steps play 25 turns",
-    detailHref: "#normal-progress",
+    detailHref: "#campaign-plan",
   },
   {
     id: "full-house",
@@ -19,7 +19,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Develop a mature City",
     category: "City",
     searchText: "full house build 5 different district types one city",
-    detailHref: "#normal-progress",
+    detailHref: "#campaign-plan",
   },
   {
     id: "down-with-tyranny",
@@ -29,7 +29,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Fortress combat",
     category: "Combat",
     searchText: "down with tyranny fortress tyrant battle",
-    detailHref: "#normal-progress",
+    detailHref: "#campaign-plan",
   },
   {
     id: "most-valuable-platoon",
@@ -39,7 +39,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Protect one high-kill Unit",
     category: "Combat",
     searchText: "most valuable platoon unit eliminate 10 units without dying",
-    detailHref: "#combat-map",
+    detailHref: "#combat-and-map",
   },
   {
     id: "doomslayer",
@@ -49,7 +49,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Doomwraith combat",
     category: "Combat",
     searchText: "doomslayer eliminate doomwraith battle",
-    detailHref: "#normal-progress",
+    detailHref: "#campaign-plan",
   },
   {
     id: "power-couple",
@@ -61,7 +61,7 @@ export const endlessLegend2AchievementChecklistItems = [
     category: "Hero",
     searchText:
       "power couple notable companion council alongside hero achievement",
-    detailHref: "#heroes",
+    detailHref: "#hero-achievements",
   },
   {
     id: "megalopolis",
@@ -71,7 +71,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Develop a large City",
     category: "City",
     searchText: "megalopolis level 2 city 4 territories attached",
-    detailHref: "#normal-progress",
+    detailHref: "#campaign-plan",
   },
   {
     id: "seasoned-campaigner",
@@ -81,7 +81,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Long combat counter",
     category: "Long Counter",
     searchText: "seasoned campaigner win 100 battles",
-    detailHref: "#normal-progress",
+    detailHref: "#campaign-plan",
   },
   {
     id: "curious-mind",
@@ -91,7 +91,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Long exploration counter",
     category: "Long Counter",
     searchText: "curious mind collect 200 curiosities across all games",
-    detailHref: "#normal-progress",
+    detailHref: "#campaign-plan",
   },
   {
     id: "homewrecker",
@@ -101,7 +101,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "War or conquest",
     category: "Combat",
     searchText: "homewrecker raze city",
-    detailHref: "#normal-progress",
+    detailHref: "#campaign-plan",
   },
   {
     id: "impenetrable-fortress",
@@ -122,7 +122,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Long economy counter",
     category: "Long Counter",
     searchText: "moneymaker accumulate 200k 200000 dust across games",
-    detailHref: "#normal-progress",
+    detailHref: "#campaign-plan",
   },
   {
     id: "a-feature-not-a-bug",
@@ -132,7 +132,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Necrophage campaign",
     category: "Necrophage",
     searchText: "a feature not a bug necrophage non necro unit",
-    detailHref: "#necrophage",
+    detailHref: "#faction-achievements",
   },
   {
     id: "dreadnought-nation",
@@ -142,7 +142,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Develop Kin Chosen capacity",
     category: "Kin of Sheredyn",
     searchText: "dreadnought nation kin sherredyn 4 active chosen",
-    detailHref: "#kin-of-sheredyn",
+    detailHref: "#faction-achievements",
   },
   {
     id: "braced-for-impact",
@@ -154,7 +154,7 @@ export const endlessLegend2AchievementChecklistItems = [
     category: "Kin of Sheredyn",
     searchText:
       "braced for impact kin last threshold strength of our zeal gauge",
-    detailHref: "#kin-of-sheredyn",
+    detailHref: "#faction-achievements",
   },
   {
     id: "red-sky-at-night",
@@ -164,7 +164,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Master victory campaign",
     category: "Victory",
     searchText: "red sky at night hidden achievement master path victory",
-    detailHref: "#victory-paths",
+    detailHref: "#victory-and-difficulty",
   },
   {
     id: "land-of-luxuries",
@@ -184,7 +184,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Any multiplayer game",
     category: "Multiplayer",
     searchText: "more fun with friends multiplayer human achievement",
-    detailHref: "#difficulty-multiplayer",
+    detailHref: "#victory-and-difficulty",
   },
   {
     id: "no-two-cities-alike",
@@ -206,7 +206,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Conquest campaign",
     category: "Victory",
     searchText: "last saiadhan standing eliminate all other empires conquest",
-    detailHref: "#victory-paths",
+    detailHref: "#victory-and-difficulty",
   },
   {
     id: "heartbreaker",
@@ -217,7 +217,7 @@ export const endlessLegend2AchievementChecklistItems = [
     category: "Hero",
     searchText:
       "heartbreaker 3 different companions single hero single game",
-    detailHref: "#heroes",
+    detailHref: "#hero-achievements",
   },
   {
     id: "bugtropolitan-network",
@@ -229,7 +229,7 @@ export const endlessLegend2AchievementChecklistItems = [
     category: "Necrophage",
     searchText:
       "bugtropolitan network necrophage 20 burrows underground network",
-    detailHref: "#necrophage",
+    detailHref: "#faction-achievements",
   },
   {
     id: "saiadha-reborn",
@@ -239,7 +239,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Worship victory campaign",
     category: "Victory",
     searchText: "saiadha reborn hidden achievement worship path victory",
-    detailHref: "#victory-paths",
+    detailHref: "#victory-and-difficulty",
   },
   {
     id: "punching-up",
@@ -249,7 +249,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Choose a favorable under-strength battle",
     category: "Combat",
     searchText: "punching up win battle 500 less army strength",
-    detailHref: "#combat-map",
+    detailHref: "#combat-and-map",
   },
   {
     id: "perfection-bested",
@@ -259,7 +259,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Horatio encounter",
     category: "Combat",
     searchText: "perfection bested win fight horatio",
-    detailHref: "#normal-progress",
+    detailHref: "#campaign-plan",
   },
   {
     id: "the-end-of-magic",
@@ -269,7 +269,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Impress victory campaign",
     category: "Victory",
     searchText: "the end of magic hidden achievement impress path victory",
-    detailHref: "#victory-paths",
+    detailHref: "#victory-and-difficulty",
   },
   {
     id: "heartless",
@@ -279,7 +279,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Wandering Spirit encounter",
     category: "Exploration",
     searchText: "heartless find eliminate wandering spirit",
-    detailHref: "#normal-progress",
+    detailHref: "#campaign-plan",
   },
   {
     id: "diplomatic-powerhouse",
@@ -291,7 +291,7 @@ export const endlessLegend2AchievementChecklistItems = [
     category: "Aspects",
     searchText:
       "diplomatic powerhouse aspects 15 treaties simultaneously",
-    detailHref: "#aspects",
+    detailHref: "#faction-achievements",
   },
   {
     id: "bait-and-switch",
@@ -303,7 +303,7 @@ export const endlessLegend2AchievementChecklistItems = [
     category: "Combat",
     searchText:
       "bait and switch doomwraith 3 horrors bait another capital",
-    detailHref: "#combat-map",
+    detailHref: "#combat-and-map",
   },
   {
     id: "great-enemy-felled",
@@ -313,7 +313,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Hero arch-enemy battle",
     category: "Hero",
     searchText: "great enemy felled hero defeat arch enemy battle",
-    detailHref: "#heroes",
+    detailHref: "#hero-achievements",
   },
   {
     id: "diplomatic-marvel",
@@ -323,7 +323,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Long diplomacy counter",
     category: "Long Counter",
     searchText: "diplomatic marvel sign 100 treaties across games",
-    detailHref: "#normal-progress",
+    detailHref: "#campaign-plan",
   },
   {
     id: "lord-of-all-they-survey",
@@ -333,7 +333,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Keep one Hero active",
     category: "Hero",
     searchText: "lord of all they survey hero level 15",
-    detailHref: "#heroes",
+    detailHref: "#hero-achievements",
   },
   {
     id: "prison-break",
@@ -343,7 +343,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Keeper encounter",
     category: "Combat",
     searchText: "prison break defeat keeper",
-    detailHref: "#normal-progress",
+    detailHref: "#campaign-plan",
   },
   {
     id: "stockpiler",
@@ -363,7 +363,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "After recruiting enough Heroes",
     category: "Hero",
     searchText: "a team army 4 heroes achievement",
-    detailHref: "#heroes",
+    detailHref: "#hero-achievements",
   },
   {
     id: "corraled",
@@ -373,7 +373,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Long Aspects Coral campaign",
     category: "Aspects",
     searchText: "corraled aspects pacify 20 villages coral",
-    detailHref: "#aspects",
+    detailHref: "#faction-achievements",
   },
   {
     id: "gotta-catch-em-all",
@@ -385,7 +385,7 @@ export const endlessLegend2AchievementChecklistItems = [
     category: "Last Lords",
     searchText:
       "gotta catch em all last lords lords estates 8 different minor factions",
-    detailHref: "#last-lords",
+    detailHref: "#faction-achievements",
   },
   {
     id: "grandmaster",
@@ -395,7 +395,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Higher-difficulty victory",
     category: "Difficulty",
     searchText: "grandmaster win hero difficulty above",
-    detailHref: "#difficulty-multiplayer",
+    detailHref: "#victory-and-difficulty",
   },
   {
     id: "a-mortal-coil",
@@ -407,7 +407,7 @@ export const endlessLegend2AchievementChecklistItems = [
     category: "Last Lords",
     searchText:
       "a mortal coil hidden last lords quest ending move away primal nature",
-    detailHref: "#last-lords",
+    detailHref: "#faction-achievements",
   },
   {
     id: "scientific-marvel",
@@ -441,7 +441,7 @@ export const endlessLegend2AchievementChecklistItems = [
     category: "Combat",
     searchText:
       "out of their depth drown army river own army achievement",
-    detailHref: "#combat-map",
+    detailHref: "#combat-and-map",
   },
   {
     id: "feel-my-wrath",
@@ -453,7 +453,7 @@ export const endlessLegend2AchievementChecklistItems = [
     category: "Kin of Sheredyn",
     searchText:
       "feel my wrath kin destroy enemy army wrath of the skies",
-    detailHref: "#kin-of-sheredyn",
+    detailHref: "#faction-achievements",
   },
   {
     id: "peer-of-the-old-ones",
@@ -463,7 +463,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Endless-difficulty victory",
     category: "Difficulty",
     searchText: "peer of old ones win endless ai difficulty",
-    detailHref: "#difficulty-multiplayer",
+    detailHref: "#victory-and-difficulty",
   },
   {
     id: "out-of-this-world",
@@ -473,7 +473,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Late Hero collection",
     category: "Hero",
     searchText: "out of this world possess 3 stellar heroes same time",
-    detailHref: "#heroes",
+    detailHref: "#hero-achievements",
   },
   {
     id: "monument-valley",
@@ -485,7 +485,7 @@ export const endlessLegend2AchievementChecklistItems = [
     category: "Sandshapers",
     searchText:
       "monument valley sandshapers city 3 different ruin types territories",
-    detailHref: "#sandshapers",
+    detailHref: "#faction-achievements",
   },
   {
     id: "why-wont-you-die",
@@ -497,7 +497,7 @@ export const endlessLegend2AchievementChecklistItems = [
     category: "Last Lords",
     searchText:
       "why wont you die last lords marquis galardi army win 5 fights",
-    detailHref: "#last-lords",
+    detailHref: "#faction-achievements",
   },
   {
     id: "army-of-ones",
@@ -507,7 +507,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "When Lone Wolves are available",
     category: "Army",
     searchText: "army of ones 2 lone wolves empire",
-    detailHref: "#combat-map",
+    detailHref: "#combat-and-map",
   },
   {
     id: "flattened",
@@ -517,7 +517,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Terrain-clearing campaign",
     category: "Map",
     searchText: "flattened cut down 30 forests ridges single game",
-    detailHref: "#combat-map",
+    detailHref: "#combat-and-map",
   },
   {
     id: "infectious-agent",
@@ -529,7 +529,7 @@ export const endlessLegend2AchievementChecklistItems = [
     category: "Necrophage",
     searchText:
       "infectious agent necrophage 6 larvae infection single battle",
-    detailHref: "#necrophage",
+    detailHref: "#faction-achievements",
   },
   {
     id: "landmark-achievement",
@@ -540,7 +540,7 @@ export const endlessLegend2AchievementChecklistItems = [
     category: "Map",
     searchText:
       "landmark achievement control all natural wonders saiadha single game",
-    detailHref: "#combat-map",
+    detailHref: "#combat-and-map",
   },
   {
     id: "coup-de-grace",
@@ -550,7 +550,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Tahuks quest ending",
     category: "Tahuks",
     searchText: "coup de grace tahuks coup ending quest hidden achievement",
-    detailHref: "#tahuks",
+    detailHref: "#faction-achievements",
   },
   {
     id: "mic-drop",
@@ -560,7 +560,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Dedicated hardest-difficulty run",
     category: "Difficulty",
     searchText: "mic drop 7 ais endless difficulty huge map achievement",
-    detailHref: "#difficulty-multiplayer",
+    detailHref: "#victory-and-difficulty",
   },
   {
     id: "dune",
@@ -570,7 +570,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Fully terraform one Territory",
     category: "Sandshapers",
     searchText: "dune sandshapers whole territory sand tiles",
-    detailHref: "#sandshapers",
+    detailHref: "#faction-achievements",
   },
   {
     id: "great-saiadhan-reef",
@@ -582,7 +582,7 @@ export const endlessLegend2AchievementChecklistItems = [
     category: "Aspects",
     searchText:
       "great saiadhan reef aspects 50 percent all land tiles coral",
-    detailHref: "#aspects",
+    detailHref: "#faction-achievements",
   },
   {
     id: "stone-cold-killer",
@@ -594,7 +594,7 @@ export const endlessLegend2AchievementChecklistItems = [
     category: "Sandshapers",
     searchText:
       "stone cold killer sandshapers teleport army attack empire same turn",
-    detailHref: "#sandshapers",
+    detailHref: "#faction-achievements",
   },
   {
     id: "no-stone-unturned",
@@ -604,7 +604,7 @@ export const endlessLegend2AchievementChecklistItems = [
     timing: "Long-term play counter",
     category: "Long Counter",
     searchText: "no stone unturned play 10000 turns",
-    detailHref: "#normal-progress",
+    detailHref: "#campaign-plan",
   },
   {
     id: "called-me-maybe",
@@ -616,7 +616,7 @@ export const endlessLegend2AchievementChecklistItems = [
     category: "Tahuks",
     searchText:
       "called me maybe tahuks only called population empire game ends",
-    detailHref: "#tahuks",
+    detailHref: "#faction-achievements",
   },
   {
     id: "heart-of-glass",
@@ -628,6 +628,6 @@ export const endlessLegend2AchievementChecklistItems = [
     category: "Tahuks",
     searchText:
       "heart of glass tahuks all territories glass tiles game ends",
-    detailHref: "#tahuks",
+    detailHref: "#faction-achievements",
   },
 ] satisfies ChecklistItem[];

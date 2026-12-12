@@ -57,9 +57,9 @@ const jsonLd = {
       image: [
         `${siteUrl}/images/olden-era/olden-era-subclass-guide-hero-selection.webp`,
         `${siteUrl}/images/olden-era/olden-era-subclass-guide-basic-economy.webp`,
-        `${siteUrl}/images/olden-era/olden-era-subclass-guide=arena-logistics.webp`,
-        `${siteUrl}/images/olden-era/olden-era-how-to-unlock-subclass-starting-skills.webp`,
-        `${siteUrl}/images/olden-era/olden-era-how-to-unlock-subclass-skill-pool.webp`,
+        `${siteUrl}/images/olden-era/olden-era-subclass-guide-arena-logistics.webp`,
+        `${siteUrl}/images/olden-era/olden-era-how-to-unlock-subclasses-starting-skills.webp`,
+        `${siteUrl}/images/olden-era/olden-era-how-to-unlock-subclasses-skill-pool.webp`,
         `${siteUrl}/images/olden-era/olden-era-subclass-guide-tactics-battlecraft.webp`,
       ],
       inLanguage: "en",

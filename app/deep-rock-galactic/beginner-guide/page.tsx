@@ -28,7 +28,7 @@ const toc = [
   { id: "mine-and-deposit-expenite", label: "Expenite" },
   { id: "choose-upgrades-by-problem", label: "Upgrades" },
   { id: "watch-the-aggression-meter", label: "Aggression Meter" },
-  { id: "use-ammo-and-armor-crates", label: "Crates" },
+  { id: "use-crates-without-being-greedy", label: "Use Ammo and Armor Crates Cleanly" },
   { id: "use-workbenches", label: "Workbenches" },
   { id: "use-bio-boosters", label: "Bio Boosters" },
   { id: "risk-vectors", label: "Risk Vectors" },

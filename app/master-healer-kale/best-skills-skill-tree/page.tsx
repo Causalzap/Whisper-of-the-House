@@ -23,70 +23,22 @@ const imageUrls = [
 ];
 
 const toc = [
-  {
-    id: "master-healer-kale-best-skills-guide",
-    label: "Best skills overview",
-  },
-  {
-    id: "early-upgrade-priority",
-    label: "Early upgrades",
-  },
-  {
-    id: "grandpa-bagel-tank-route",
-    label: "Grandpa Bagel tank route",
-  },
-  {
-    id: "first-ruby-choice",
-    label: "First Ruby choice",
-  },
-  {
-    id: "skill-tree-priority-by-phase",
-    label: "Skill tree priority",
-  },
-  {
-    id: "madeleine-damage-route",
-    label: "Madeleine damage route",
-  },
-  {
-    id: "madeleine-vs-klepon",
-    label: "Madeleine vs Klepon",
-  },
-  {
-    id: "dark-holy-and-support-scaling",
-    label: "Dark, Holy and support scaling",
-  },
-  {
-    id: "protection-and-shield-support",
-    label: "Protection and shields",
-  },
-  {
-    id: "haste-and-speed",
-    label: "Haste and speed",
-  },
-  {
-    id: "reset-point-and-data-bank",
-    label: "Reset Point and Data Bank",
-  },
-  {
-    id: "angel-form",
-    label: "Angel Form",
-  },
-  {
-    id: "nightmare-endgame-nodes",
-    label: "Nightmare nodes",
-  },
-  {
-    id: "what-not-to-buy-early",
-    label: "What not to buy early",
-  },
-  {
-    id: "related-guides",
-    label: "Related guides",
-  },
-  {
-    id: "faq",
-    label: "FAQ",
-  },
+  { id: "master-healer-kale-best-skills", label: "Master Healer Kale best skills and skill tree guide" },
+  { id: "early-upgrade-priority", label: "Early upgrades" },
+  { id: "grandpa-bagel-tank-route", label: "Grandpa Bagel tank route" },
+  { id: "first-ruby-choice", label: "First Ruby choice" },
+  { id: "skill-tree-priority-by-phase", label: "Skill tree priority" },
+  { id: "madeleine-damage-route", label: "Madeleine damage route" },
+  { id: "madeleine-vs-klepon", label: "Madeleine vs Klepon" },
+  { id: "dark-holy-and-support-scaling", label: "Dark, Holy and support scaling" },
+  { id: "protection-and-shield-route", label: "Protection and shield route: when I start buying shield upgrades" },
+  { id: "haste-and-speed", label: "Haste and speed" },
+  { id: "reset-point-and-data-bank", label: "Reset Point and Data Bank" },
+  { id: "angel-form", label: "Angel Form" },
+  { id: "nightmare-endgame-teaser", label: "Nightmare endgame nodes: do not solve them on this page" },
+  { id: "what-not-to-buy-early", label: "What not to buy early" },
+  { id: "related-guides", label: "Related guides" },
+  { id: "faq", label: "FAQ" },
 ];
 
 const relatedLinks = [

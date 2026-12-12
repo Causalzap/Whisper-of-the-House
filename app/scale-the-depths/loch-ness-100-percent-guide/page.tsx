@@ -62,9 +62,9 @@ label: "Scale the Depths Achievement Guide",
 ];
 
 export const metadata: Metadata = {
-title: "Scale the Depths 100% Collectibles & Secrets Guide",
+title: "Scale the Depths Loch Ness 100% Guide: Customers & Treasures",
 description:
-"Find every hidden artifact, bait, cosmetic, and legendary fish in Scale the Depths. Complete 100% guide for Loch Ness, Outer Banks, Huatulco & Point Nemo.",
+"Find all 23 customers and 7 treasures in Loch Ness, catch Beithir, feed Nessie and check your progress before moving on to Outer Banks.",
 alternates: {
 canonical: pageUrl,
 },

@@ -98,62 +98,21 @@ export default function Page() {
           breadcrumbBaseLabel="Home"
           updatedAt="April 18, 2026"
           toc={[
-            {
-              id: "quick-answer",
-              label: "Quick answer",
-            },
-            {
-              id: "what-pure-lunum-is",
-              label: "What Pure Lunum is",
-            },
-            {
-              id: "how-to-get-pure-lunum",
-              label: "How to get Pure Lunum",
-            },
-            {
-              id: "can-you-farm-pure-lunum",
-              label: "Can you farm Pure Lunum?",
-            },
-            {
-              id: "best-pure-lunum-locations",
-              label: "Best Pure Lunum locations",
-            },
-            {
-              id: "can-you-get-missed-pure-lunum-in-postgame",
-              label: "Can you get missed Pure Lunum in postgame?",
-            },
-            {
-              id: "what-pure-lunum-is-used-for",
-              label: "What Pure Lunum is used for",
-            },
-            {
-              id: "what-to-upgrade-first-with-pure-lunum",
-              label: "What to upgrade first",
-            },
-            {
-              id: "best-upgrade-priority",
-              label: "Best upgrade priority",
-            },
-            {
-              id: "what-not-to-spend-pure-lunum-on-early",
-              label: "What not to spend it on early",
-            },
-            {
-              id: "pure-lunum-vs-luna-filament-vs-upgrade-components",
-              label: "Pure Lunum vs other materials",
-            },
-            {
-              id: "recommended-route-for-completion-players",
-              label: "Recommended route for completion players",
-            },
-            {
-              id: "best-related-pickups-to-watch-for",
-              label: "Best related pickups",
-            },
-            {
-              id: "final-verdict",
-              label: "Final verdict",
-            },
+            { id: "quick-summary", label: "Quick Summary" },
+            { id: "what-pure-lunum-actually-is", label: "What Pure Lunum Actually Is" },
+            { id: "can-you-farm-pure-lunum", label: "Can you farm Pure Lunum?" },
+            { id: "white-chests-vs-safe-boxes", label: "White Chests vs Safe Boxes" },
+            { id: "how-many-pure-lunum-are-there", label: "How Many Pure Lunum Are There?" },
+            { id: "where-pure-lunum-comes-from", label: "Where Pure Lunum Comes From" },
+            { id: "ability-gates-and-why-you-might-miss-one", label: "Ability Gates and Why You Might Miss One" },
+            { id: "best-known-pure-lunum-locations-to-check-first", label: "Best Known Pure Lunum Locations to Check First" },
+            { id: "can-you-come-back-for-missed-pure-lunum", label: "Can You Come Back for Missed Pure Lunum?" },
+            { id: "what-pure-lunum-is-used-for", label: "What Pure Lunum is used for" },
+            { id: "what-to-upgrade-first-with-pure-lunum", label: "What to upgrade first" },
+            { id: "best-upgrade-priority", label: "Best upgrade priority" },
+            { id: "what-not-to-do", label: "What Not to Do" },
+            { id: "best-related-pickups-to-watch-for", label: "Best related pickups" },
+            { id: "final-verdict", label: "Final verdict" },
           ]}
           relatedLinks={[
             {

@@ -16,42 +16,21 @@ const imageUrls = [
 ];
 
 const toc = [
-  {
-    id: "coop-player-count",
-    label: "Co-op player count",
-  },
-  {
-    id: "online-split-screen",
-    label: "Online vs split-screen",
-  },
-  {
-    id: "remote-play-together",
-    label: "Remote Play Together",
-  },
-  {
-    id: "crossplay",
-    label: "Crossplay status",
-  },
-  {
-    id: "save-test",
-    label: "Test saves first",
-  },
-  {
-    id: "multiplayer-save-problems",
-    label: "Multiplayer save problems",
-  },
-  {
-    id: "revive-companions",
-    label: "Reviving companions",
-  },
-  {
-    id: "sanctuary-coop",
-    label: "Andriel in co-op",
-  },
-  {
-    id: "coop-session-rule",
-    label: "My co-op session rule",
-  },
+  { id: "which-coop-mode", label: "Which co-op mode I use" },
+  { id: "online-coop", label: "How I start an online co-op campaign" },
+  { id: "split-screen", label: "How I approach split-screen co-op" },
+  { id: "remote-play-together", label: "Remote Play Together" },
+  { id: "crossplay", label: "Crossplay status" },
+  { id: "multiplayer-save", label: "The multiplayer save check I do before a long run" },
+  { id: "host-client-progress", label: "When the host is farther ahead than another player" },
+  { id: "revive-companion", label: "Revives are the first co-op habit I want the group to learn" },
+  { id: "andriel-coop", label: "Andriel changes how I recover a bad co-op fight" },
+  { id: "gather-your-party", label: "\"Gather your party\" is a real progression rule" },
+  { id: "cannot-join", label: "What I check when a friend cannot join" },
+  { id: "remote-play-input", label: "Remote Play works but the second player cannot control anyone" },
+  { id: "disconnects", label: "What I do after a multiplayer disconnect" },
+  { id: "coop-character-roles", label: "I divide jobs by character instead of making everyone chase damage" },
+  { id: "coop-troubleshooting-rule", label: "My final co-op troubleshooting rule" },
 ];
 
 const relatedLinks = [

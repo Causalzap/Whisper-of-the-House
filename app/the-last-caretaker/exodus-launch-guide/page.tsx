@@ -150,46 +150,16 @@ export default function Page() {
           breadcrumbBaseLabel="Home"
           updatedAt="September 7, 2026"
           toc={[
-            {
-              id: "lazarus-to-exodus",
-              label: "Lazarus to Exodus",
-            },
-            {
-              id: "navigation-beacon-32",
-              label: "Navigation Beacon 32",
-            },
-            {
-              id: "relay-power",
-              label: "Power the relay",
-            },
-            {
-              id: "communications-array",
-              label: "Communications Array",
-            },
-            {
-              id: "bring-human-to-exodus",
-              label: "Bring the human to Exodus",
-            },
-            {
-              id: "repeat-pod-logistics",
-              label: "Repeat pod logistics",
-            },
-            {
-              id: "rocket-ready",
-              label: "Rocket ready state",
-            },
-            {
-              id: "keep-exodus-or-strip-it",
-              label: "Keep or strip Exodus",
-            },
-            {
-              id: "rocket-not-filling",
-              label: "Rocket not filling",
-            },
-            {
-              id: "when-to-leave-exodus",
-              label: "When to leave Exodus",
-            },
+            { id: "take-human-to-exodus", label: "Take the grown human southeast from Lazarus" },
+            { id: "navigation-beacon-32", label: "Navigation Beacon 32" },
+            { id: "power-exodus-relay", label: "Power the relay before stripping the station for materials" },
+            { id: "repair-communications-array", label: "Repair the communications array after the relay has power" },
+            { id: "reach-exodus-launch-facility", label: "Move the human only after the launch route is open" },
+            { id: "move-pods-to-rocket", label: "For later launches, move pods from the landing pad to the rocket in small batches" },
+            { id: "launch-the-rocket", label: "Do not start the countdown until the rocket is green across the board" },
+            { id: "rocket-support", label: "Keep Exodus supplied if you plan to launch more humans" },
+            { id: "exodus-launch-stuck", label: "If the Exodus rocket will not launch, check the state that stopped changing" },
+            { id: "when-to-leave-exodus", label: "When to leave Exodus" },
           ]}
           relatedLinks={[
             {

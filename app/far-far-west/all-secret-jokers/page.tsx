@@ -259,10 +259,6 @@ export default function Page() {
               label: "All rewards",
             },
             {
-              id: "best-secret-jokers",
-              label: "Best unlocks",
-            },
-            {
               id: "bellshot-joker",
               label: "Bellshot",
             },
@@ -285,10 +281,6 @@ export default function Page() {
             {
               id: "anti-gravity-falls-joker",
               label: "Anti-Gravity",
-            },
-            {
-              id: "related-guides",
-              label: "Full guides",
             },
             {
               id: "faq",

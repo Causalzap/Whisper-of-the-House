@@ -32,8 +32,8 @@ const imageUrls = [
   `${siteUrl}/images/planet-zoo-2/career-chapter-4-channel-gold-medal.webp`,
   `${siteUrl}/images/planet-zoo-2/career-chapter-4-singapore-komodo-appeal.webp`,
   `${siteUrl}/images/planet-zoo-2/career-chapter-4-swiss-trade-center-path.webp`,
-  `${siteUrl}/images/planet-zoo-2/career-chapter-4-swiss-gold-medal.webp`,
-  `${siteUrl}/images/planet-zoo-2/career-chapter-4-tanzania-savannah-too-small.webp`,
+
+
 ];
 
 const heroImage = imageUrls[0];

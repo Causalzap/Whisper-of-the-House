@@ -29,10 +29,10 @@ const pageDescription =
 const imageUrls = [
   `${siteUrl}/images/planet-zoo-2/wildlife-reserve-biodiversity-rating.webp`,
   `${siteUrl}/images/planet-zoo-2/wildlife-reserve-giraffe-storage.webp`,
-  `${siteUrl}/images/planet-zoo-2/wildlife-reserve-valid-ecosystem-filter.webp`,
+
   `${siteUrl}/images/planet-zoo-2/wildlife-reserve-dense-forest-requirements.webp`,
   `${siteUrl}/images/planet-zoo-2/wildlife-reserve-research-network-requirements.webp`,
-  `${siteUrl}/images/planet-zoo-2/wildlife-reserve-species-roles.webp`,
+
 ];
 
 const heroImage = imageUrls[0];

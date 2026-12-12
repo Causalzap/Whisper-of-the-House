@@ -117,50 +117,18 @@ export default function Page() {
           breadcrumbBaseLabel="Home"
           updatedAt="April 5, 2026"
           toc={[
-            {
-              id: "what-is-in-astrids-hardcase-in-one-paragraph",
-              label: "Hardcase in one paragraph",
-            },
-            {
-              id: "what-the-game-actually-confirms-about-the-hardcase",
-              label: "What the game confirms",
-            },
-            {
-              id: "why-the-hardcase-matters-so-much-in-episode-5",
-              label: "Why the hardcase matters",
-            },
-            {
-              id: "is-it-a-cure-or-just-a-treatment",
-              label: "Cure or treatment?",
-            },
-            {
-              id: "why-astrid-kept-it-secret-for-so-long",
-              label: "Why Astrid kept it secret",
-            },
-            {
-              id: "why-the-hardcase-could-not-save-donner",
-              label: "Why it could not save Donner",
-            },
-            {
-              id: "what-the-hardcase-reveal-says-about-astrid",
-              label: "What it says about Astrid",
-            },
-            {
-              id: "does-episode-5-fully-answer-the-hardcase-mystery",
-              label: "Does Episode 5 fully answer it?",
-            },
-            {
-              id: "was-the-hardcase-reveal-worth-the-wait",
-              label: "Was the reveal worth it?",
-            },
-            {
-              id: "what-the-hardcase-reveal-means-for-the-bigger-story",
-              label: "What it means for the story",
-            },
-            {
-              id: "faq",
-              label: "FAQ",
-            },
+            { id: "why-the-game-keeps-the-hardcase-medically-vague", label: "Why the game keeps the hardcase medically vague" },
+            { id: "what-the-game-actually-confirms-about-the-hardcase", label: "What the game confirms" },
+            { id: "why-the-hardcase-matters-so-much-in-episode-5", label: "Why the hardcase matters" },
+            { id: "is-it-a-cure-or-just-a-treatment", label: "Cure or treatment?" },
+            { id: "why-did-astrid-steal-the-hardcase", label: "Why did Astrid steal the hardcase?" },
+            { id: "why-astrid-kept-it-secret-for-so-long", label: "Why Astrid kept it secret" },
+            { id: "why-the-hardcase-could-not-save-donner", label: "Why it could not save Donner" },
+            { id: "what-the-hardcase-reveal-says-about-astrid", label: "What it says about Astrid" },
+            { id: "does-episode-5-fully-answer-the-hardcase-mystery", label: "Does Episode 5 fully answer it?" },
+            { id: "was-the-hardcase-reveal-worth-the-wait", label: "Was the reveal worth it?" },
+            { id: "what-the-hardcase-reveal-means-for-the-bigger-story", label: "What it means for the story" },
+            { id: "faq", label: "FAQ" },
           ]}
           relatedLinks={[
             {

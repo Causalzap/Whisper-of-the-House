@@ -218,62 +218,19 @@ export default function Page() {
           breadcrumbBaseLabel="Home"
           updatedAt="May 8, 2026"
           toc={[
-            {
-              id: "progression-loop",
-              label: "Progression loop",
-            },
-            {
-              id: "confirmed-milestones",
-              label: "Confirmed milestones",
-            },
-            {
-              id: "unlock-tracker",
-              label: "Unlock tracker",
-            },
-            {
-              id: "genetics",
-              label: "Genetics",
-            },
-            {
-              id: "genetics-order",
-              label: "Genetics order",
-            },
-            {
-              id: "codex",
-              label: "Codex",
-            },
-            {
-              id: "pressure-path",
-              label: "Pressure path",
-            },
-            {
-              id: "endless-mode",
-              label: "Endless Mode",
-            },
-            {
-              id: "unlock-priorities",
-              label: "Unlock priorities",
-            },
-            {
-              id: "build-specific-unlocks",
-              label: "Build unlocks",
-            },
-            {
-              id: "cosmetics-and-collection",
-              label: "Collection",
-            },
-            {
-              id: "common-mistakes",
-              label: "Common mistakes",
-            },
-            {
-              id: "next-steps",
-              label: "Next steps",
-            },
-            {
-              id: "faq",
-              label: "FAQ",
-            },
+            { id: "progression-loop", label: "Progression loop" },
+            { id: "progression-milestones", label: "Progression milestones" },
+            { id: "unlock-tracker", label: "Unlock tracker" },
+            { id: "genetics", label: "Genetics" },
+            { id: "genetics-order", label: "Genetics order" },
+            { id: "codex", label: "Codex" },
+            { id: "pressure-path", label: "Pressure path" },
+            { id: "endless-mode", label: "Endless Mode" },
+            { id: "unlock-priorities", label: "Unlock priorities" },
+            { id: "build-specific-unlocks", label: "Build unlocks" },
+            { id: "cosmetics-and-collection", label: "Collection" },
+            { id: "common-mistakes", label: "Common mistakes" },
+            { id: "faq", label: "FAQ" },
           ]}
           relatedLinks={[
             {

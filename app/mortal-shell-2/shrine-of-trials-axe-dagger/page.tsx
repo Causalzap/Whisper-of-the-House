@@ -66,10 +66,6 @@ const toc = [
     id: "worth-getting-early",
     label: "Worth getting early?",
   },
-  {
-    id: "shrine-troubleshooting",
-    label: "Shrine troubleshooting",
-  },
 ];
 
 const relatedLinks = [

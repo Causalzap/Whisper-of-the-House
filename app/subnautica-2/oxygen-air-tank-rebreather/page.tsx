@@ -34,7 +34,6 @@ const toc = [
   { id: "high-capacity-air-tank", label: "High Capacity Tank" },
   { id: "high-capacity-crafting", label: "High Capacity recipe" },
   { id: "ultra-high-capacity-air-tank", label: "Ultra High Capacity Air Tank" },
-  { id: "rebreather", label: "Rebreather" },
   { id: "rebreather-crafting", label: "Rebreather recipe" },
   { id: "portable-oxygen-generator", label: "Oxygen Generator" },
   { id: "oxygen-sources", label: "Natural oxygen" },

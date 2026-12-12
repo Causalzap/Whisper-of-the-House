@@ -53,10 +53,6 @@ const toc = [
     id: "master-skill",
     label: "Master Skills & Treasure Maps",
   },
-  {
-    id: "faq",
-    label: "FAQ",
-  },
 ];
 
 const relatedLinks = [

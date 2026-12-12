@@ -85,7 +85,7 @@ export const starWarsZeroCompanyAchievementChecklistItems: ChecklistItem[] = [
     category: "Progression",
     timing: "Early / mid campaign",
     risk: "Low",
-    detailHref: "#long-term-achievements",
+    detailHref: "#before-finishing-campaign",
     searchText:
       "To the Victor Go the Spoils unlock Zone Reward Influence achievement",
   },
@@ -96,7 +96,7 @@ export const starWarsZeroCompanyAchievementChecklistItems: ChecklistItem[] = [
     category: "Progression",
     timing: "After Black Market unlock",
     risk: "Low",
-    detailHref: "#long-term-achievements",
+    detailHref: "#before-finishing-campaign",
     searchText:
       "Where Credit Is Due purchase Black Market buy item achievement",
   },
@@ -151,7 +151,7 @@ export const starWarsZeroCompanyAchievementChecklistItems: ChecklistItem[] = [
     category: "Permadeath",
     timing: "Deliberate cleanup if needed",
     risk: "High",
-    detailHref: "#permadeath-achievement",
+    detailHref: "#difficulty-achievements",
     searchText:
       "A Natural Part of Life lose member Operator permanent death permadeath achievement",
   },
@@ -173,7 +173,7 @@ export const starWarsZeroCompanyAchievementChecklistItems: ChecklistItem[] = [
     category: "Bond",
     timing: "Start before late game",
     risk: "High",
-    detailHref: "#bond-achievements",
+    detailHref: "#start-early",
     searchText:
       "Sharp Shooters Very High Bond Hawks Luco relationship achievement",
   },
@@ -272,7 +272,7 @@ export const starWarsZeroCompanyAchievementChecklistItems: ChecklistItem[] = [
     category: "Bond",
     timing: "Start before late game",
     risk: "High",
-    detailHref: "#bond-achievements",
+    detailHref: "#start-early",
     searchText:
       "Old Friends Very High Bond Hawks Trick relationship achievement",
   },
@@ -294,7 +294,7 @@ export const starWarsZeroCompanyAchievementChecklistItems: ChecklistItem[] = [
     category: "Character Story",
     timing: "As Jae's personal content opens",
     risk: "Medium",
-    detailHref: "#character-stories",
+    detailHref: "#start-early",
     searchText:
       "The Baroness complete Jae story personal mission character achievement",
   },
@@ -305,7 +305,7 @@ export const starWarsZeroCompanyAchievementChecklistItems: ChecklistItem[] = [
     category: "Character Story",
     timing: "As Cly's personal content opens",
     risk: "Medium",
-    detailHref: "#character-stories",
+    detailHref: "#start-early",
     searchText:
       "The Mandalorian complete Cly story personal mission character achievement",
   },
@@ -338,7 +338,7 @@ export const starWarsZeroCompanyAchievementChecklistItems: ChecklistItem[] = [
     category: "Character Story",
     timing: "After Tel joins",
     risk: "Medium",
-    detailHref: "#character-stories",
+    detailHref: "#start-early",
     searchText:
       "The Padawan complete Tel Tel-Rea story personal mission achievement",
   },
@@ -349,7 +349,7 @@ export const starWarsZeroCompanyAchievementChecklistItems: ChecklistItem[] = [
     category: "Character Story",
     timing: "As Kabb's personal content opens",
     risk: "Medium",
-    detailHref: "#character-stories",
+    detailHref: "#start-early",
     searchText:
       "The Prizefighter complete Kabb story personal mission achievement",
   },
@@ -360,7 +360,7 @@ export const starWarsZeroCompanyAchievementChecklistItems: ChecklistItem[] = [
     category: "Character Story",
     timing: "Across Trick's story progression",
     risk: "Medium",
-    detailHref: "#character-stories",
+    detailHref: "#start-early",
     searchText:
       "The Trooper complete Trick story personal mission inhibitor chip achievement",
   },
@@ -382,7 +382,7 @@ export const starWarsZeroCompanyAchievementChecklistItems: ChecklistItem[] = [
     category: "Astromech",
     timing: "After recruiting four Astromechs",
     risk: "High",
-    detailHref: "#astromechs",
+    detailHref: "#start-early",
     searchText:
       "Angry Beeps complete Mission four 4 Astromechs droid squad achievement",
   },
@@ -393,7 +393,7 @@ export const starWarsZeroCompanyAchievementChecklistItems: ChecklistItem[] = [
     category: "Progression",
     timing: "Whole campaign",
     risk: "High",
-    detailHref: "#long-term-achievements",
+    detailHref: "#before-finishing-campaign",
     searchText:
       "Across the Stars unlock all Zone Rewards Influence all zones achievement",
   },
@@ -404,7 +404,7 @@ export const starWarsZeroCompanyAchievementChecklistItems: ChecklistItem[] = [
     category: "Long-term",
     timing: "Whole campaign",
     risk: "Very High",
-    detailHref: "#long-term-achievements",
+    detailHref: "#before-finishing-campaign",
     searchText:
       "Active Duty complete 50 Optional Missions tactical missions counter achievement",
   },
@@ -415,7 +415,7 @@ export const starWarsZeroCompanyAchievementChecklistItems: ChecklistItem[] = [
     category: "Bond",
     timing: "After recruiting two Astromechs",
     risk: "High",
-    detailHref: "#astromechs",
+    detailHref: "#start-early",
     searchText:
       "Beep Boop Very High Bond two Astromechs droid relationship achievement",
   },
@@ -426,7 +426,7 @@ export const starWarsZeroCompanyAchievementChecklistItems: ChecklistItem[] = [
     category: "Bond",
     timing: "Start before late game",
     risk: "High",
-    detailHref: "#bond-achievements",
+    detailHref: "#start-early",
     searchText:
       "Class and Distinction Very High Bond Hawks Jae relationship achievement",
   },
@@ -437,7 +437,7 @@ export const starWarsZeroCompanyAchievementChecklistItems: ChecklistItem[] = [
     category: "Roster",
     timing: "Whole campaign",
     risk: "High",
-    detailHref: "#long-term-achievements",
+    detailHref: "#before-finishing-campaign",
     searchText:
       "Full Roster recruit 20 Operators single campaign roster capacity achievement",
   },
@@ -448,7 +448,7 @@ export const starWarsZeroCompanyAchievementChecklistItems: ChecklistItem[] = [
     category: "Equipment",
     timing: "After enough Weapon Mods drop",
     risk: "Medium",
-    detailHref: "#weapon-mods",
+    detailHref: "#roster-cleanup",
     searchText:
       "Fully Geared equip four 4 Weapon Mods one weapon modification achievement",
   },
@@ -459,7 +459,7 @@ export const starWarsZeroCompanyAchievementChecklistItems: ChecklistItem[] = [
     category: "Bond",
     timing: "Start before late game",
     risk: "High",
-    detailHref: "#bond-achievements",
+    detailHref: "#start-early",
     searchText:
       "Heroes on Both Sides Very High Bond Trick Luco relationship achievement",
   },
@@ -470,7 +470,7 @@ export const starWarsZeroCompanyAchievementChecklistItems: ChecklistItem[] = [
     category: "Long-term",
     timing: "Whole campaign",
     risk: "Very High",
-    detailHref: "#long-term-achievements",
+    detailHref: "#before-finishing-campaign",
     searchText:
       "If You Know You Know kill 1138 enemies Tactical Missions kills counter achievement",
   },
@@ -492,7 +492,7 @@ export const starWarsZeroCompanyAchievementChecklistItems: ChecklistItem[] = [
     category: "Bond",
     timing: "After Tel joins",
     risk: "High",
-    detailHref: "#bond-achievements",
+    detailHref: "#start-early",
     searchText:
       "Lost Causes Very High Bond Hawks Tel Tel-Rea relationship achievement",
   },
@@ -503,7 +503,7 @@ export const starWarsZeroCompanyAchievementChecklistItems: ChecklistItem[] = [
     category: "Bond",
     timing: "Start before late game",
     risk: "High",
-    detailHref: "#bond-achievements",
+    detailHref: "#start-early",
     searchText:
       "Mate and Marrow Very High Bond Hawks Kabb relationship achievement",
   },
@@ -525,7 +525,7 @@ export const starWarsZeroCompanyAchievementChecklistItems: ChecklistItem[] = [
     category: "Bond",
     timing: "Start before late game",
     risk: "High",
-    detailHref: "#bond-achievements",
+    detailHref: "#start-early",
     searchText:
       "The Baroness and the Boxer Very High Bond Kabb Jae relationship achievement",
   },
@@ -536,7 +536,7 @@ export const starWarsZeroCompanyAchievementChecklistItems: ChecklistItem[] = [
     category: "Character Story",
     timing: "As Luco's personal content opens",
     risk: "Medium",
-    detailHref: "#character-stories",
+    detailHref: "#start-early",
     searchText:
       "The Umbaran complete Luco story personal mission Umbara achievement",
   },
@@ -547,7 +547,7 @@ export const starWarsZeroCompanyAchievementChecklistItems: ChecklistItem[] = [
     category: "Progression",
     timing: "Across Zone progression",
     risk: "High",
-    detailHref: "#long-term-achievements",
+    detailHref: "#before-finishing-campaign",
     searchText:
       "There Will Be No Bargain unlock Hutt Roulette Prize three 3 times achievement",
   },
@@ -558,7 +558,7 @@ export const starWarsZeroCompanyAchievementChecklistItems: ChecklistItem[] = [
     category: "Bond",
     timing: "Create the pair early",
     risk: "Very High",
-    detailHref: "#bond-achievements",
+    detailHref: "#start-early",
     searchText:
       "Thick as Thieves Very High Bond two Custom Operators custom characters achievement",
   },
@@ -569,7 +569,7 @@ export const starWarsZeroCompanyAchievementChecklistItems: ChecklistItem[] = [
     category: "Bond",
     timing: "Start before late game",
     risk: "High",
-    detailHref: "#bond-achievements",
+    detailHref: "#start-early",
     searchText:
       "Word Of Honor Very High Bond Hawks Cly relationship achievement",
   },
@@ -580,7 +580,7 @@ export const starWarsZeroCompanyAchievementChecklistItems: ChecklistItem[] = [
     category: "Completion",
     timing: "Final unlock",
     risk: "Very High",
-    detailHref: "#all-achievements",
+    detailHref: "#achievement-roadmap",
     searchText:
       "Zero Company Legend complete all other achievements 100 percent final achievement",
   },

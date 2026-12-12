@@ -113,7 +113,7 @@ export default function GuidesPage() {
                   
                   <li>
                     <a 
-                      href="#how-to-help-luna" 
+                      href="#help-luna"
                       className="text-gray-300 hover:text-white transition-colors duration-300 block py-1 border-l-2 border-transparent hover:border-blue-400 pl-3"
                     >
                       How to Help Luna

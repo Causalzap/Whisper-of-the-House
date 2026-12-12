@@ -16,7 +16,7 @@ const imageUrls = [
   `${siteUrl}/images/quasimorph/quasimorph-cyborg-head-minus-one-quasimorphosis.webp`,
   `${siteUrl}/images/quasimorph/quasimorph-quasimorphosis-grasp-228.webp`,
   `${siteUrl}/images/quasimorph/quasimorph-eolapse-phasing-enemy.webp`,
-  `${siteUrl}/images/quasimorph/quasimorph-nobilis-baron-resistances.webp`,
+
   `${siteUrl}/images/quasimorph/quasimorph-baron-kill-floor-still-dangerous.webp`,
 ];
 

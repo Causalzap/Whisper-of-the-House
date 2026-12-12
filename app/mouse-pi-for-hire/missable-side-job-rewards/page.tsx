@@ -151,10 +151,6 @@ export default function Page() {
               label: "What you should finish before Jack Squat",
             },
             {
-              id: "best-save-strategy-for-side-job-cleanup",
-              label: "Best save strategy for side-job cleanup",
-            },
-            {
               id: "faq",
               label: "FAQ",
             },

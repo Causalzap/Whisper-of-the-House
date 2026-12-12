@@ -9,7 +9,7 @@ const pageUrl = `${siteUrl}/mina-the-hollower/best-early-trinkets`;
 
 const imageUrls = [
 `${siteUrl}/images/mina-the-hollower/mina-the-hollower-proto-spark-duke.webp`,
-`${siteUrl}/images/mina-the-hollower/mina-the-hollower-crypt-red-carpet-room-marked.webp`,
+
 `${siteUrl}/images/mina-the-hollower/mina-the-hollower-proto-spark-vial-barrier.webp`,
 `${siteUrl}/images/mina-the-hollower/mina-the-hollower-duke-escort-route.webp`,
 `${siteUrl}/images/mina-the-hollower/mina-the-hollower-primed-vial-pouch-route-marked.webp`,

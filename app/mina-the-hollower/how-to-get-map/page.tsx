@@ -25,7 +25,6 @@ const toc = [
 { id: "how-map-works", label: "How the map works" },
 { id: "when-to-buy-map", label: "When to buy it" },
 { id: "common-mistakes", label: "Common mistakes" },
-{ id: "related-guides", label: "Related guides" },
 { id: "faq", label: "FAQ" },
 ];
 

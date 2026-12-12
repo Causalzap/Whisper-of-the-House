@@ -9,7 +9,7 @@ export const howToFishAchievementChecklistItems: ChecklistItem[] = [
     steamRate: "99.9%",
     timing: "Opening",
     risk: "None",
-    detailHref: "#story-achievements",
+    detailHref: "#best-100-percent-route",
     searchText: "first creature first kill opening story getting started",
   },
   {
@@ -31,7 +31,7 @@ export const howToFishAchievementChecklistItems: ChecklistItem[] = [
     steamRate: "86.7%",
     timing: "First island",
     risk: "None",
-    detailHref: "#story-achievements",
+    detailHref: "#best-100-percent-route",
     searchText: "lighthouse keeper beer spider crab first boss",
   },
   {
@@ -64,7 +64,7 @@ export const howToFishAchievementChecklistItems: ChecklistItem[] = [
     steamRate: "61.9%",
     timing: "Island 2",
     risk: "None",
-    detailHref: "#story-achievements",
+    detailHref: "#best-100-percent-route",
     searchText: "lady forest dinner giant piranha skeleton island 2",
   },
   {
@@ -130,7 +130,7 @@ export const howToFishAchievementChecklistItems: ChecklistItem[] = [
     steamRate: "28.1%",
     timing: "Island 3",
     risk: "None",
-    detailHref: "#story-achievements",
+    detailHref: "#best-100-percent-route",
     searchText: "tourist vacation endangered species carrot pufferfish island 3",
   },
   {
@@ -174,7 +174,7 @@ export const howToFishAchievementChecklistItems: ChecklistItem[] = [
     steamRate: "11.7%",
     timing: "Island 4",
     risk: "None",
-    detailHref: "#story-achievements",
+    detailHref: "#best-100-percent-route",
     searchText: "terrorizing bird tuna boss island 4 bird head",
   },
   {
@@ -218,7 +218,7 @@ export const howToFishAchievementChecklistItems: ChecklistItem[] = [
     steamRate: "4.4%",
     timing: "Military island",
     risk: "None",
-    detailHref: "#story-achievements",
+    detailHref: "#best-100-percent-route",
     searchText: "military big creature whale final progression deadliest catch",
   },
   {
@@ -229,7 +229,7 @@ export const howToFishAchievementChecklistItems: ChecklistItem[] = [
     steamRate: "4.3%",
     timing: "Story finish",
     risk: "None",
-    detailHref: "#story-achievements",
+    detailHref: "#best-100-percent-route",
     searchText: "finish game ending story we are so back",
   },
   {

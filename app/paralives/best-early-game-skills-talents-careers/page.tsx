@@ -23,7 +23,7 @@ const toc = [
   { id: "tech-route", label: "Tech route" },
   { id: "low-maintenance-route", label: "Easy routine" },
   { id: "social-route", label: "Social route" },
-  { id: "knowledge-skills", label: "Knowledge Skills" },
+  { id: "skills", label: "How Knowledge Skills and parent skills work" },
   { id: "inspired-training", label: "Inspired" },
   { id: "best-careers", label: "Careers" },
   { id: "career-upgrade-points", label: "Career Points" },

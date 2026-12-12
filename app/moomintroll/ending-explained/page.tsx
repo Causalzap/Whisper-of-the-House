@@ -284,10 +284,6 @@ export default function Page() {
               label: "Quick questions",
             },
             {
-              id: "related-guides",
-              label: "Related guides",
-            },
-            {
               id: "faq",
               label: "FAQ",
             },

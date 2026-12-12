@@ -8,7 +8,7 @@ const siteUrl = "https://www.whisperofthehouse.com";
 const pageUrl = `${siteUrl}/frostpunk-2-breach-of-trust/conquer-aurora-war-route-guide`;
 
 const imageUrls = [
-`${siteUrl}/images/frostpunk-2-breach-of-trust/frostpunk-2-breach-of-trust-war-route-choice.webp`,
+`${siteUrl}/images/frostpunk-2-breach-of-trust/frostpunk-2-breach-of-trust-route-choice.webp`,
 `${siteUrl}/images/frostpunk-2-breach-of-trust/frostpunk-2-breach-of-trust-barracks-platoons.webp`,
 `${siteUrl}/images/frostpunk-2-breach-of-trust/frostpunk-2-breach-of-trust-heavy-weaponry-outpost-raid.webp`,
 `${siteUrl}/images/frostpunk-2-breach-of-trust/frostpunk-2-breach-of-trust-conquered-aurora-victory.webp`,

@@ -24,50 +24,17 @@ const imageUrls = [
 ];
 
 const toc = [
-  {
-    id: "when-anomalies-unlock",
-    label: "When Anomalies Unlock",
-  },
-  {
-    id: "recipe",
-    label: "Anomaly Recipe",
-  },
-  {
-    id: "stage-inputs",
-    label: "Stage the Three Inputs",
-  },
-  {
-    id: "intern-substitute",
-    label: "How Intern Substitute Works",
-  },
-  {
-    id: "do-not-over-automate",
-    label: "When Not to Over-Automate",
-  },
-  {
-    id: "anomaly-physics",
-    label: "Anomaly Physics",
-  },
-  {
-    id: "keep-the-area-clean",
-    label: "Keep the Workbench Area Clear",
-  },
-  {
-    id: "upgrade-priority",
-    label: "What I Upgrade First",
-  },
-  {
-    id: "anomaly-crates",
-    label: "When I Use Anomaly Crates",
-  },
-  {
-    id: "hidden-route",
-    label: "Save Anomalies for the Hidden Route",
-  },
-  {
-    id: "when-to-stop",
-    label: "When I Stop Optimizing",
-  },
+  { id: "when-anomalies-unlock", label: "When Anomalies Unlock" },
+  { id: "recipe", label: "Anomaly Recipe" },
+  { id: "stage-inputs", label: "Stage the Three Inputs" },
+  { id: "intern-substitute", label: "How Intern Substitute Works" },
+  { id: "do-not-over-automate", label: "When Not to Over-Automate" },
+  { id: "anomaly-physics", label: "Anomaly Physics" },
+  { id: "vacuum-and-cleanup", label: "I use cleanup tools because loose late-game products become their own bottleneck" },
+  { id: "upgrade-priority", label: "What I Upgrade First" },
+  { id: "when-to-buy-anomaly-crates", label: "Once Anomaly crates are available, I stop trying to make the workbench do all the bulk farming" },
+  { id: "what-anomalies-are-for", label: "I keep a few Anomalies aside when I start following the hidden route" },
+  { id: "when-to-stop", label: "When I Stop Optimizing" },
 ];
 
 const relatedLinks = [

@@ -15,7 +15,7 @@ const imageUrls = [
 ];
 
 const toc = [
-  { id: "all-achievements", label: "All 23" },
+  { id: "achievement-tracker", label: "Track All 23 BOMBANANA Achievements" },
   { id: "campaign", label: "Campaign" },
   { id: "repeat-and-dice", label: "Repeat & dice" },
   { id: "slap-repair", label: "Slaps & repairs" },

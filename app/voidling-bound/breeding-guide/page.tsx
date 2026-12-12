@@ -47,7 +47,6 @@ const toc = [
   { id: "spliced-breeding", label: "Spliced Breeding" },
   { id: "what-to-keep-before-releasing", label: "What to keep" },
   { id: "common-breeding-mistakes", label: "Common mistakes" },
-  { id: "related-guides", label: "Related guides" },
   { id: "faq", label: "FAQ" },
 ];
 

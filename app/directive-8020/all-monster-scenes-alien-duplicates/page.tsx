@@ -291,10 +291,6 @@ export default function Page() {
               label: "Related collectibles",
             },
             {
-              id: "what-to-read-next",
-              label: "Read next",
-            },
-            {
               id: "faq",
               label: "FAQ",
             },

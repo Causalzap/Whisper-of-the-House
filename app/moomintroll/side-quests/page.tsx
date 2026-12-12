@@ -312,10 +312,6 @@ export default function Page() {
               label: "Before bonfire",
             },
             {
-              id: "related-guides",
-              label: "Related guides",
-            },
-            {
               id: "faq",
               label: "FAQ",
             },

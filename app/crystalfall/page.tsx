@@ -125,10 +125,6 @@ export default function Page() {
               label: "Which guide should you read first",
             },
             {
-              id: "coming-next",
-              label: "Coming next",
-            },
-            {
               id: "faq",
               label: "FAQ",
             },

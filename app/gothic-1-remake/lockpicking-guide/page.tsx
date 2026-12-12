@@ -32,7 +32,6 @@ const toc = [
 { id: "lockpicking-and-old-camp", label: "Old Camp support" },
 { id: "early-lockpicking-checklist", label: "Checklist" },
 { id: "mistakes", label: "Mistakes" },
-{ id: "next-step", label: "Next step" },
 { id: "faq", label: "FAQ" },
 ];
 

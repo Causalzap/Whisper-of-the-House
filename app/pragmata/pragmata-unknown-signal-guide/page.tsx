@@ -99,62 +99,23 @@ export default function Page() {
           breadcrumbBaseLabel="Home"
           updatedAt="April 18, 2026"
           toc={[
-            {
-              id: "quick-answer",
-              label: "Quick answer",
-            },
-            {
-              id: "how-to-unlock-unknown-signal",
-              label: "How to unlock Unknown Signal",
-            },
-            {
-              id: "what-unknown-signal-is",
-              label: "What Unknown Signal is",
-            },
-            {
-              id: "can-you-clean-up-collectibles-in-postgame",
-              label: "Can you clean up collectibles in postgame?",
-            },
-            {
-              id: "what-you-cannot-fix-in-postgame",
-              label: "What you cannot fix in postgame",
-            },
-            {
-              id: "what-counts-for-100-percent-cleanup",
-              label: "What counts for 100% cleanup",
-            },
-            {
-              id: "best-rewards-in-unknown-signal",
-              label: "Best rewards in Unknown Signal",
-            },
-            {
-              id: "best-loadout-for-unknown-signal",
-              label: "Best loadout for Unknown Signal",
-            },
-            {
-              id: "best-mods-and-tools-for-unknown-signal",
-              label: "Best mods and tools",
-            },
-            {
-              id: "how-many-sim-missions-are-in-unknown-signal",
-              label: "How many sim missions are there?",
-            },
-            {
-              id: "should-you-rush-to-the-end-of-each-pod",
-              label: "Should you rush each pod?",
-            },
-            {
-              id: "what-happens-after-all-10-pods",
-              label: "What happens after all 10 pods",
-            },
-            {
-              id: "is-unknown-signal-worth-doing",
-              label: "Is Unknown Signal worth doing?",
-            },
-            {
-              id: "final-verdict",
-              label: "Final verdict",
-            },
+            { id: "quick-answer", label: "Quick answer" },
+            { id: "unknown-signal-full-route-at-a-glance", label: "Unknown Signal Full Route at a Glance" },
+            { id: "how-to-unlock-unknown-signal", label: "How to unlock Unknown Signal" },
+            { id: "what-unknown-signal-actually-is", label: "What Unknown Signal Actually Is" },
+            { id: "how-all-10-pods-unlock", label: "How All 10 Pods Unlock" },
+            { id: "the-biggest-unknown-signal-mistake", label: "The Biggest Unknown Signal Mistake" },
+            { id: "what-happens-after-all-10-pods", label: "What happens after all 10 pods" },
+            { id: "can-you-clean-up-collectibles-in-postgame", label: "Can you clean up collectibles in postgame?" },
+            { id: "what-you-cannot-fix-in-postgame", label: "What you cannot fix in postgame" },
+            { id: "trophy-route-notes-for-completion-players", label: "Trophy Route Notes for Completion Players" },
+            { id: "what-counts-for-100-percent-cleanup", label: "What counts for 100% cleanup" },
+            { id: "best-rewards-in-unknown-signal", label: "Best rewards in Unknown Signal" },
+            { id: "best-loadout-for-unknown-signal", label: "Best loadout for Unknown Signal" },
+            { id: "best-mods-and-tools-for-unknown-signal", label: "Best mods and tools" },
+            { id: "should-you-rush-to-the-end-of-each-pod", label: "Should you rush each pod?" },
+            { id: "is-unknown-signal-worth-doing", label: "Is Unknown Signal worth doing?" },
+            { id: "final-verdict", label: "Final verdict" },
           ]}
           relatedLinks={[
             {

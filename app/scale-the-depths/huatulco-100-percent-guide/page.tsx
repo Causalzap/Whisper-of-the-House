@@ -8,7 +8,7 @@ const siteUrl = "https://www.whisperofthehouse.com";
 const pageUrl = `${siteUrl}/scale-the-depths/huatulco-100-percent-guide`;
 
 const imageUrls = [
-`${siteUrl}/images/scale-the-depths/scale-the-depths-huatulco-door-puzzle-sw-annotated.webp`,
+
 `${siteUrl}/images/scale-the-depths/scale-the-depths-huatulco-door-puzzle-se-annotated.webp`,
 `${siteUrl}/images/scale-the-depths/scale-the-depths-huatulco-door-puzzle-south-annotated.webp`,
 `${siteUrl}/images/scale-the-depths/scale-the-depths-huatulco-boat-blueprint.webp`,

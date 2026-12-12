@@ -55,7 +55,7 @@ const jsonLd = {
         "Vampire Crawlers Early Evolutions Guide: Best Weapon Combos and Recipes to Get First",
       description:
         "This Vampire Crawlers early evolutions guide explains how weapon evolutions work, what gets consumed after evolving, how to use Grim Grimoire, which recipes to prioritize first, and when to delay chests, Gem Stations, or red-orb evolution triggers.",
-      image: [`${siteUrl}/images/vampire-crawlers/early-evolutions-guide.png`],
+
       inLanguage: "en",
       dateModified: "2026-04-24",
       about: [

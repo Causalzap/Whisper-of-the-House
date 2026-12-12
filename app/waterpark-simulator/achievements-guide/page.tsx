@@ -17,7 +17,7 @@ const imageUrls = [
   `${siteUrl}/images/waterpark-simulator/waterpark-simulator-end-of-day-research-loop.webp`,
   `${siteUrl}/images/waterpark-simulator/waterpark-simulator-pool-poop-cleanup.webp`,
   `${siteUrl}/images/waterpark-simulator/waterpark-simulator-six-worker-staff-setup.webp`,
-  `${siteUrl}/images/waterpark-simulator/waterpark-simulator-zipline-ride.webp`,
+
   `${siteUrl}/images/waterpark-simulator/waterpark-simulator-trumpet-solo.webp`,
 ];
 

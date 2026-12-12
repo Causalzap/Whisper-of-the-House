@@ -29,38 +29,14 @@ const heroImage =
   `${siteUrl}/images/nivalis-nights/nivalis-nights-curfew-2am-warning.webp`;
 
 const toc = [
-  {
-    id: "curfew-time",
-    label: "What Time Does Curfew Start?",
-  },
-  {
-    id: "home-or-shelter",
-    label: "Should You Go Home or Use a Shelter?",
-  },
-  {
-    id: "stuck-outside",
-    label: "What to Do if You Are Stuck Outside",
-  },
-  {
-    id: "cameras-and-drones",
-    label: "How to Avoid Cameras and Drones",
-  },
-  {
-    id: "detected",
-    label: "What Happens if CorpSec Detects You?",
-  },
-  {
-    id: "curfew-is-not-end-of-day",
-    label: "When Staying Out After Curfew Makes Sense",
-  },
-  {
-    id: "first-night",
-    label: "What to Do During the First Curfew",
-  },
-  {
-    id: "curfew-checklist",
-    label: "Decide Where the Night Ends Before 2 AM",
-  },
+  { id: "curfew-time", label: "What Time Does Curfew Start?" },
+  { id: "home-or-shelter", label: "Should You Go Home or Use a Shelter?" },
+  { id: "stuck-outside", label: "What to Do if You Are Stuck Outside" },
+  { id: "cameras-and-drones", label: "How to Avoid Cameras and Drones" },
+  { id: "detected", label: "What Happens if CorpSec Detects You?" },
+  { id: "night-activities", label: "Staying Out After Curfew Can Still Be Intentional" },
+  { id: "first-curfew", label: "The First Curfew Is Easier if You Use the Shelter Objective" },
+  { id: "curfew-priority", label: "Decide Where the Night Ends Before 2:00 AM" },
 ];
 
 const relatedLinks = [

@@ -62,10 +62,6 @@ id: "common-mistakes",
 label: "Mistakes",
 },
 {
-id: "related-guides",
-label: "Related guides",
-},
-{
 id: "faq",
 label: "FAQ",
 },

@@ -30,7 +30,6 @@ const toc = [
   { id: "difficulty", label: "Difficulty and Rupture" },
   { id: "endless-mode", label: "Endless mode" },
   { id: "common-mistakes", label: "Beginner mistakes" },
-  { id: "what-to-read-next", label: "What to read next" },
   { id: "faq", label: "FAQ" },
 ];
 

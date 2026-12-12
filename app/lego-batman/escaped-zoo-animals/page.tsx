@@ -14,7 +14,7 @@ const imageUrls = [
 const toc = [
   { id: "before-you-start", label: "Before You Start" },
   { id: "all-escaped-zoo-animal-locations", label: "All Locations" },
-  { id: "how-to-tag-escaped-zoo-animals", label: "How To Tag" },
+  { id: "how-escaped-zoo-animal-tracking-works", label: "How To Tag Escaped Zoo Animals" },
   { id: "best-route-for-all-escaped-zoo-animals", label: "Best Route" },
   { id: "escaped-zoo-animals-by-area", label: "By Area" },
   { id: "tricorner-island", label: "Tricorner Island" },

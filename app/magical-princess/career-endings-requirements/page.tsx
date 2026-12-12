@@ -305,10 +305,6 @@ export default function Page() {
               label: "Career vs secret routes",
             },
             {
-              id: "related-guides-table",
-              label: "Related guides",
-            },
-            {
               id: "faq",
               label: "FAQ",
             },

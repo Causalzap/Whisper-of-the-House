@@ -21,7 +21,7 @@ const toc = [
   { id: "simple-game-plan", label: "Game plan" },
   { id: "best-builds", label: "Builds" },
   { id: "build-picker", label: "Build picker" },
-  { id: "poison-build", label: "Poison" },
+  { id: "poison-first", label: "Why Poison is a good first build to learn" },
   { id: "burn-build", label: "Burn" },
   { id: "bleed-build", label: "Bleed" },
   { id: "frosty-build", label: "Frosty" },

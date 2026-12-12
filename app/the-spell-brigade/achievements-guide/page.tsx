@@ -212,86 +212,26 @@ export default function Page() {
           breadcrumbBaseLabel="Home"
           updatedAt="May 10, 2026"
           toc={[
-            {
-              id: "achievement-roadmap",
-              label: "Achievement roadmap",
-            },
-            {
-              id: "achievement-types",
-              label: "Achievement types",
-            },
-            {
-              id: "best-builds-for-achievements",
-              label: "Best builds",
-            },
-            {
-              id: "all-wizard-achievements",
-              label: "Wizard checklist",
-            },
-            {
-              id: "objectives-and-augments",
-              label: "Objectives & augments",
-            },
-            {
-              id: "objective-decisions",
-              label: "Objective decisions",
-            },
-            {
-              id: "level-pacing",
-              label: "Level pacing",
-            },
-            {
-              id: "hardest-achievements",
-              label: "Hardest achievements",
-            },
-            {
-              id: "star-mage-achievements",
-              label: "Star Mage",
-            },
-            {
-              id: "hatti-achievements",
-              label: "Hatti",
-            },
-            {
-              id: "knelly-achievements",
-              label: "Knelly",
-            },
-            {
-              id: "bryony-achievements",
-              label: "Bryony",
-            },
-            {
-              id: "campanelli-achievements",
-              label: "Campanelli",
-            },
-            {
-              id: "pyrestorm-pit-hardcore",
-              label: "Pyrestorm Pit Hardcore",
-            },
-            {
-              id: "boss-achievements",
-              label: "Boss achievements",
-            },
-            {
-              id: "long-run-grind-achievements",
-              label: "Long-run grinds",
-            },
-            {
-              id: "achievement-run-plan",
-              label: "Run plan",
-            },
-            {
-              id: "common-mistakes",
-              label: "Common mistakes",
-            },
-            {
-              id: "recommended-cleanup-order",
-              label: "Cleanup order",
-            },
-            {
-              id: "faq",
-              label: "FAQ",
-            },
+            { id: "achievement-roadmap", label: "Achievement roadmap" },
+            { id: "achievement-types", label: "Achievement types" },
+            { id: "best-builds-for-achievements", label: "Best builds" },
+            { id: "wizard-achievement-checklist", label: "Wizard achievement checklist" },
+            { id: "objectives-and-augments", label: "Objectives & augments" },
+            { id: "objective-decisions", label: "Objective decisions" },
+            { id: "level-pacing", label: "Level pacing" },
+            { id: "hardest-achievements", label: "Hardest achievements" },
+            { id: "star-mage-achievements", label: "Star Mage" },
+            { id: "hatti-achievements", label: "Hatti" },
+            { id: "knelly-achievements", label: "Knelly" },
+            { id: "bryony-achievements", label: "Bryony" },
+            { id: "campanelli-achievements", label: "Campanelli" },
+            { id: "pyrestorm-pit-hardcore", label: "Pyrestorm Pit Hardcore" },
+            { id: "boss-achievements", label: "Boss achievements" },
+            { id: "long-run-grind-achievements", label: "Long-run grinds" },
+            { id: "achievement-run-plan", label: "Run plan" },
+            { id: "common-mistakes", label: "Common mistakes" },
+            { id: "recommended-cleanup-order", label: "Cleanup order" },
+            { id: "faq", label: "FAQ" },
           ]}
           relatedLinks={[
             {

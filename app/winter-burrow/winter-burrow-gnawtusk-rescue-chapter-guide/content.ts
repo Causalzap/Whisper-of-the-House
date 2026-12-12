@@ -40,7 +40,7 @@ Exploration eventually leads to a scarf (K3) caught on a tree, confirming the pa
 Not far beyond this area lies the first major Stash (K4), which must be dug up using the Shovel.
 
 ### Hidden Item Search (K7)
-<img src="/images/winter-burrow/first-hidden-dig-spot-shovel.webp" alt="Player using the shovel on a grassy mound to uncover a hidden item." loading="lazy" />
+<img src="/images/winter-burrow/irst-hidden-dig-spot-shovel.webp" alt="Player using the shovel on a grassy mound to uncover a hidden item." loading="lazy" />
 
 Throughout Shadow Pines, patches of uneven ground or raised grass may conceal additional hidden items (K7). These can be uncovered with the Shovel and often contain valuable recipes or crafting ingredients.
 

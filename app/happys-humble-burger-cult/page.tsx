@@ -16,34 +16,16 @@ const imageUrls = [
 ];
 
 const toc = [
-  {
-    id: "what-is-the-game",
-    label: "What is the game?",
-  },
-  {
-    id: "guide-route",
-    label: "Find the right guide",
-  },
-  {
-    id: "first-shift-guide",
-    label: "First Shift Guide",
-  },
-  {
-    id: "orders-kitchen-guide",
-    label: "Orders & Kitchen Guide",
-  },
-  {
-    id: "quota-closeout-guide",
-    label: "Quota & Closeout Guide",
-  },
-  {
-    id: "common-problems",
-    label: "Common problems",
-  },
-  {
-    id: "faq",
-    label: "FAQ",
-  },
+  { id: "what-is-the-game", label: "What is the game?" },
+  { id: "guide-list", label: "Find the right Happy's Humble Burger Cult guide" },
+  { id: "first-shift-guide", label: "First Shift Guide" },
+  { id: "orders-kitchen-guide", label: "Orders & Kitchen Guide" },
+  { id: "quota-closeout-guide", label: "Quota & Closeout Guide" },
+  { id: "core-guides", label: "The three core guides" },
+  { id: "first-clear-route", label: "The conservative first-clear route" },
+  { id: "core-systems", label: "Core systems at a glance" },
+  { id: "related-questions", label: "Common problems and direct answers" },
+  { id: "faq", label: "FAQ" },
 ];
 
 const relatedLinks = [

@@ -230,62 +230,20 @@ export default function Page() {
           breadcrumbBaseLabel="Home"
           updatedAt="May 12, 2026"
           toc={[
-            {
-              id: "how-to-leave-first-biome",
-              label: "How to leave",
-            },
-            {
-              id: "step-1-start-the-blueprint-loop",
-              label: "Blueprint loop",
-            },
-            {
-              id: "step-2-get-sawmill-planks",
-              label: "Sawmill & Planks",
-            },
-            {
-              id: "step-3-repair-bridges",
-              label: "Repair bridges",
-            },
-            {
-              id: "step-4-lower-drawbridge",
-              label: "Lower drawbridge",
-            },
-            {
-              id: "step-5-upgrade-tools",
-              label: "Pickaxe II",
-            },
-            {
-              id: "step-6-handle-steep-slopes",
-              label: "Motor I",
-            },
-            {
-              id: "step-7-break-mossrocks",
-              label: "Break Mossrocks",
-            },
-            {
-              id: "paws-whiskers-lodge",
-              label: "Paws & Whiskers",
-            },
-            {
-              id: "progression-blockers",
-              label: "Blockers & fixes",
-            },
-            {
-              id: "materials-needed",
-              label: "Materials",
-            },
-            {
-              id: "recommended-order",
-              label: "Reset route",
-            },
-            {
-              id: "common-mistakes",
-              label: "Common mistakes",
-            },
-            {
-              id: "faq",
-              label: "FAQ",
-            },
+            { id: "how-to-leave-first-biome", label: "How to leave" },
+            { id: "step-1-start-the-blueprint-loop", label: "Blueprint loop" },
+            { id: "step-2-get-sawmill-planks", label: "Sawmill & Planks" },
+            { id: "step-3-repair-bridges", label: "Repair bridges" },
+            { id: "step-4-lower-drawbridge", label: "Lower drawbridge" },
+            { id: "step-5-upgrade-tools", label: "Pickaxe II" },
+            { id: "step-6-handle-steep-slopes", label: "Motor I" },
+            { id: "step-8-break-mossrocks", label: "Step 7: break the Mossrocks and enter the tunnel" },
+            { id: "paws-whiskers-lodge", label: "Paws & Whiskers" },
+            { id: "progression-blockers", label: "Blockers & fixes" },
+            { id: "materials-needed", label: "Materials" },
+            { id: "recommended-order", label: "Reset route" },
+            { id: "common-mistakes", label: "Common mistakes" },
+            { id: "faq", label: "FAQ" },
           ]}
           relatedLinks={[
             {

@@ -264,46 +264,17 @@ export default function Page() {
           breadcrumbBaseLabel="Home"
           updatedAt="May 7, 2026"
           toc={[
-            {
-              id: "how-to-get-free-mount",
-              label: "Free mount",
-            },
-            {
-              id: "mount-not-working",
-              label: "Mount not working",
-            },
-            {
-              id: "mount-keybinds",
-              label: "Keybinds",
-            },
-            {
-              id: "mount-and-glider",
-              label: "Mount and glider",
-            },
-            {
-              id: "vendor-mounts-gliders",
-              label: "Vendor items",
-            },
-            {
-              id: "collections-tabs",
-              label: "Collections tabs",
-            },
-            {
-              id: "obelisk-fast-travel",
-              label: "Obelisks",
-            },
-            {
-              id: "pet-net-warning",
-              label: "Pet net",
-            },
-            {
-              id: "common-mistakes",
-              label: "Mistakes",
-            },
-            {
-              id: "faq",
-              label: "FAQ",
-            },
+            { id: "how-to-get-free-mount", label: "Free mount" },
+            { id: "all-ways-to-get-mounts", label: "All ways to get mounts in Farever" },
+            { id: "all-mounts-collection-checklist", label: "Mount collection checklist: families and sources" },
+            { id: "mount-keybinds", label: "Keybinds" },
+            { id: "mount-not-working", label: "Mount not working" },
+            { id: "dungeon-mount-restrictions", label: "Can you use mounts in dungeons?" },
+            { id: "mount-and-glider", label: "Mount and glider" },
+            { id: "mounts-companions-pet-net", label: "Mounts, companions, and the pet net are different" },
+            { id: "obelisk-fast-travel", label: "Obelisks" },
+            { id: "recommended-mount-progression", label: "Recommended mount progression" },
+            { id: "faq", label: "FAQ" },
           ]}
           relatedLinks={[
             {

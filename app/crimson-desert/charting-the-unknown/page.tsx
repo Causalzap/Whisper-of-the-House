@@ -40,7 +40,6 @@ export const metadata: Metadata = {
 
 const toc = [
   { id: "how-to-start", label: "DLC Unlock Requirements" },
-  { id: "what-to-do-first", label: "What to Do First" },
   { id: "a-wider-world", label: "A Wider World & Ships" },
   { id: "new-character-stories", label: "New Character Stories" },
   { id: "underwater-exploration", label: "Underwater Exploration" },

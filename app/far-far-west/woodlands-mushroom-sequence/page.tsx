@@ -259,10 +259,6 @@ export default function Page() {
               label: "Troubleshooting",
             },
             {
-              id: "related-guides",
-              label: "Related guides",
-            },
-            {
               id: "faq",
               label: "FAQ",
             },

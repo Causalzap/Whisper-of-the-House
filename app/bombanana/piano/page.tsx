@@ -21,34 +21,13 @@ const imageUrls = [
 
 
 const toc = [
-  {
-    id: "read-the-state",
-    label: "Read octave + light",
-  },
-  {
-    id: "piano-table",
-    label: "Piano answer table",
-  },
-  {
-    id: "four-note-sequence",
-    label: "Keep four notes together",
-  },
-  {
-    id: "yellow-one",
-    label: "Yellow + Braille 1",
-  },
-  {
-    id: "wrong-note",
-    label: "Diagnose a wrong note",
-  },
-  {
-    id: "relay",
-    label: "Relay the sequence",
-  },
-  {
-    id: "level-nine",
-    label: "Practice on Level 9",
-  },
+  { id: "two-clues", label: "28 Piano states collapse to one row and one color" },
+  { id: "yellow-one", label: "Yellow + Braille 1" },
+  { id: "where-teams-get-stuck", label: "The first Piano wall is usually too much information, not too little" },
+  { id: "keep-the-sequence", label: "Four notes are short enough to relay once, but long enough to lose one" },
+  { id: "color-and-braille", label: "Missing either clue sends the manual reader to the wrong sequence" },
+  { id: "after-confusion", label: "If the note chain gets muddy, rebuild the lookup before touching another key" },
+  { id: "level-nine", label: "Practice on Level 9" },
 ];
 
 

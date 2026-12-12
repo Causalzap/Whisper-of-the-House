@@ -148,54 +148,18 @@ export default function Page() {
           breadcrumbBaseLabel="Home"
           updatedAt="April 8, 2026"
           toc={[
-            {
-              id: "confirmed-tanker-truck-numbers",
-              label: "Confirmed Tanker Truck numbers",
-            },
-            {
-              id: "how-tanker-truck-actually-works",
-              label: "How Tanker Truck actually works",
-            },
-            {
-              id: "all-will-fall-tanker-truck-best-build-order",
-              label: "Best build order",
-            },
-            {
-              id: "resource-math-and-why-fuel-is-the-real-bottleneck",
-              label: "Resource math and fuel bottleneck",
-            },
-            {
-              id: "boats-scavenging-and-why-sailors-matter",
-              label: "Boats, scavenging, and sailors",
-            },
-            {
-              id: "the-first-powered-economy-hamster-wheel-and-electric-junk-catcher",
-              label: "First powered economy",
-            },
-            {
-              id: "wave-generator-vs-hamster-wheel-when-to-switch",
-              label: "Wave Generator vs Hamster Wheel",
-            },
-            {
-              id: "when-to-start-making-your-own-fuel",
-              label: "When to make your own fuel",
-            },
-            {
-              id: "the-midgame-food-pivot-mushroom-farm-vs-fishing-huts",
-              label: "Mushroom Farm vs Fishing Huts",
-            },
-            {
-              id: "common-tanker-truck-mistakes",
-              label: "Common Tanker Truck mistakes",
-            },
-            {
-              id: "what-this-page-still-cannot-fully-confirm",
-              label: "What this page still cannot fully confirm",
-            },
-            {
-              id: "faq",
-              label: "FAQ",
-            },
+            { id: "confirmed-tanker-truck-numbers", label: "Confirmed Tanker Truck numbers" },
+            { id: "how-tanker-truck-actually-works", label: "How Tanker Truck actually works" },
+            { id: "all-will-fall-tanker-truck-best-build-order", label: "Best build order" },
+            { id: "resource-math-and-why-fuel-is-the-real-bottleneck", label: "Resource math and fuel bottleneck" },
+            { id: "boats-scavenging-and-why-sailors-matter", label: "Boats, scavenging, and sailors" },
+            { id: "powering-the-first-junk-economy", label: "Powering the first junk economy" },
+            { id: "when-to-move-between-zones", label: "When to move between zones" },
+            { id: "when-to-start-making-your-own-fuel", label: "When to make your own fuel" },
+            { id: "the-midgame-food-pivot-mushroom-farm-vs-fishing-huts", label: "Mushroom Farm vs Fishing Huts" },
+            { id: "common-tanker-truck-mistakes", label: "Common Tanker Truck mistakes" },
+            { id: "what-this-page-still-cannot-fully-confirm", label: "What this page still cannot fully confirm" },
+            { id: "faq", label: "FAQ" },
           ]}
           relatedLinks={[
             {

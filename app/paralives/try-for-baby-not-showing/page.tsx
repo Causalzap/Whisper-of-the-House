@@ -8,7 +8,7 @@ const siteUrl = "https://www.whisperofthehouse.com";
 const pageUrl = `${siteUrl}/paralives/try-for-baby-not-showing`;
 
 const imageUrls = [
-  `${siteUrl}/images/paralives/paralives-trying-for-a-baby-help-page.webp`,
+
   `${siteUrl}/images/paralives/paralives-romantic-interest-lover-status.webp`,
   `${siteUrl}/images/paralives/paralives-select-both-paras-group-talk.webp`,
   `${siteUrl}/images/paralives/paralives-shower-get-intimate-no-try-for-baby.webp`,
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
     type: "article",
     images: [
       {
-        url: imageUrls[0],
+        url: imageUrls[3],
         width: 1600,
         height: 900,
         alt: "Paralives Help page explaining the Try for a Baby route and Together Card requirement.",
@@ -84,7 +84,7 @@ export const metadata: Metadata = {
     title: "Paralives Try for Baby Not Showing? Fixes",
     description:
       "Check fertility settings, Together cards, bed use, stuck actions and pregnancy route problems in Paralives.",
-    images: [imageUrls[0]],
+    images: [imageUrls[3]],
   },
 };
 

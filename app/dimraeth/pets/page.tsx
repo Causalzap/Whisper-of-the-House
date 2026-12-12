@@ -24,7 +24,7 @@ const imageUrls = [
   `${siteUrl}/images/dimraeth/dimraeth-moon-cat-astral-purr.webp`,
   `${siteUrl}/images/dimraeth/dimraeth-carrion-parrot-bleed.webp`,
   `${siteUrl}/images/dimraeth/dimraeth-ember-hound-fire-pet.webp`,
-  `${siteUrl}/images/dimraeth/dimraeth-pet-courier-chest-list.webp`,
+
   `${siteUrl}/images/dimraeth/dimraeth-pet-pen.webp`,
 ];
 

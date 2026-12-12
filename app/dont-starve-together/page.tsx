@@ -41,10 +41,6 @@ const toc = [
     label: "Shadow vs Lunar Progression",
   },
   {
-    id: "when-to-enter-sanctum",
-    label: "When to Enter Sanctum",
-  },
-  {
     id: "after-finale",
     label: "After the Shadow Finale",
   },

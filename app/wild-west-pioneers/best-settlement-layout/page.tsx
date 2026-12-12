@@ -55,14 +55,6 @@ const toc = [
     label: "Plan water access",
   },
   {
-    id: "protect-soil-quality",
-    label: "Protect good soil",
-  },
-  {
-    id: "roads",
-    label: "Main road & branches",
-  },
-  {
     id: "when-to-restart",
     label: "When to restart",
   },

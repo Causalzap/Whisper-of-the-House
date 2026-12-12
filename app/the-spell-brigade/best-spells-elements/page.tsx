@@ -269,10 +269,6 @@ export default function Page() {
               label: "Scepter Mesh",
             },
             {
-              id: "objectives-augments",
-              label: "Objectives & augments",
-            },
-            {
               id: "coop-templates",
               label: "Co-op templates",
             },

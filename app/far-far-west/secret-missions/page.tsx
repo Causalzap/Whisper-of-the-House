@@ -238,62 +238,20 @@ export default function Page() {
           breadcrumbBaseLabel="Home"
           updatedAt="April 30, 2026"
           toc={[
-            {
-              id: "all-secret-missions-checklist",
-              label: "Secret checklist",
-            },
-            {
-              id: "screenshot-markers",
-              label: "Screenshot markers",
-            },
-            {
-              id: "best-secret-missions-to-do-first",
-              label: "Best order",
-            },
-            {
-              id: "secret-joker-rewards",
-              label: "Reward comparison",
-            },
-            {
-              id: "far-west-ghost-bells-bellshot",
-              label: "Ghost Bells",
-            },
-            {
-              id: "canyon-medallions-pigpick",
-              label: "Canyon Medallions",
-            },
-            {
-              id: "desert-cactus-day",
-              label: "Cactus Day",
-            },
-            {
-              id: "woodlands-mushroom-sequence",
-              label: "Mushroom Sequence",
-            },
-            {
-              id: "far-far-north-snowman-parts",
-              label: "Snowman Parts",
-            },
-            {
-              id: "area-41-symbol-order",
-              label: "Area 41 Symbols",
-            },
-            {
-              id: "which-secret-joker-is-best",
-              label: "Best Joker by goal",
-            },
-            {
-              id: "secret-mission-troubleshooting",
-              label: "Troubleshooting",
-            },
-            {
-              id: "related-guides",
-              label: "Related guides",
-            },
-            {
-              id: "faq",
-              label: "FAQ",
-            },
+            { id: "all-secret-missions-checklist", label: "Secret checklist" },
+            { id: "when-to-do-secret-missions", label: "When to do secret missions" },
+            { id: "screenshot-markers", label: "Screenshot markers" },
+            { id: "best-secret-missions-to-do-first", label: "Best order" },
+            { id: "secret-joker-rewards", label: "Reward comparison" },
+            { id: "far-west-ghost-bells-bellshot", label: "Ghost Bells" },
+            { id: "canyon-medallions-pigpick", label: "Canyon Medallions" },
+            { id: "desert-cactus-day", label: "Cactus Day" },
+            { id: "woodlands-mushroom-sequence", label: "Mushroom Sequence" },
+            { id: "far-far-north-snowman-parts", label: "Snowman Parts" },
+            { id: "area-41-symbol-order", label: "Area 41 Symbols" },
+            { id: "which-secret-joker-is-best", label: "Best Joker by goal" },
+            { id: "secret-mission-troubleshooting", label: "Troubleshooting" },
+            { id: "faq", label: "FAQ" },
           ]}
           relatedLinks={[
             {

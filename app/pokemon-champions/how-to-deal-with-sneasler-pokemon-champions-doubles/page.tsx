@@ -128,50 +128,18 @@ export default function Page() {
           breadcrumbBaseLabel="Home"
           updatedAt="April 15, 2026"
           toc={[
-            {
-              id: "why-sneasler-is-so-hard-to-deal-with",
-              label: "Why Sneasler is hard to deal with",
-            },
-            {
-              id: "what-makes-sneasler-so-annoying-in-practice",
-              label: "What makes Sneasler annoying",
-            },
-            {
-              id: "how-unburden-changes-the-matchup",
-              label: "How Unburden changes the matchup",
-            },
-            {
-              id: "what-actually-checks-sneasler-best",
-              label: "What actually checks Sneasler best",
-            },
-            {
-              id: "when-to-hit-sneasler-and-when-to-hit-its-partner",
-              label: "When to hit Sneasler or its partner",
-            },
-            {
-              id: "watch-for-utility-variants",
-              label: "Watch for utility variants",
-            },
-            {
-              id: "common-mistakes-players-make-into-sneasler",
-              label: "Common mistakes",
-            },
-            {
-              id: "quick-counter-table",
-              label: "Quick Counter Table",
-            },
-            {
-              id: "what-kinds-of-teams-handle-sneasler-best",
-              label: "What teams handle Sneasler best",
-            },
-            {
-              id: "final-thoughts",
-              label: "Final thoughts",
-            },
-            {
-              id: "faq",
-              label: "FAQ",
-            },
+            { id: "why-incineroar-is-so-hard-to-deal-with", label: "Why Incineroar Is So Hard to Deal With" },
+            { id: "what-incineroar-is-actually-trying-to-do", label: "What Incineroar Is Actually Trying to Do" },
+            { id: "the-best-practical-counters-to-incineroar", label: "The Best Practical Counters to Incineroar" },
+            { id: "how-to-handle-fake-out", label: "How to Handle Fake Out" },
+            { id: "how-to-stop-parting-shot-from-winning-the-turn", label: "How to Stop Parting Shot From Winning the Turn" },
+            { id: "why-bulky-incineroar-cores-are-so-annoying", label: "Why Bulky Incineroar Cores Are So Annoying" },
+            { id: "when-you-should-attack-incineroar-and-when-you-should-not", label: "When You Should Attack Incineroar — and When You Should Not" },
+            { id: "common-mistakes-players-make-into-incineroar", label: "Common Mistakes Players Make Into Incineroar" },
+            { id: "quick-counter-table", label: "Quick Counter Table" },
+            { id: "what-kinds-of-teams-handle-incineroar-best", label: "What Kinds of Teams Handle Incineroar Best" },
+            { id: "final-thoughts", label: "Final thoughts" },
+            { id: "faq", label: "FAQ" },
           ]}
           relatedLinks={[
             {
