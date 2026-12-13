@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 
 import Header from "@/components/Header";
@@ -72,69 +71,24 @@ export const metadata: Metadata = {
 };
 
 const toc = [
-  {
-    id: "start-hydroponics",
-    label: "Unlock Hydroponics & Start Farming",
-  },
-  {
-    id: "hydroponic-system",
-    label: "Set Up a Hydroponic System",
-  },
-  {
-    id: "water-and-minerals",
-    label: "Water, Minerals & Nutrients",
-  },
-  {
-    id: "growth-score",
-    label: "Growth Score & Harvest Quality",
-  },
-  {
-    id: "huge-nutrifruit",
-    label: "How to Grow Huge Nutrifruit",
-  },
-  {
-    id: "hydroponics-troubleshooting",
-    label: "Fix Growing & Harvest Problems",
-  },
-  {
-    id: "crop-comparison",
-    label: "All Crops & Growing Requirements",
-  },
-  {
-    id: "hydroponics-modules",
-    label: "Best Modules & Upgrades",
-  },
-  {
-    id: "gene-editing",
-    label: "DNA Manipulator & Gene Editing",
-  },
-  {
-    id: "next-steps",
-    label: "What to Do After Your First Harvest",
-  },
+  { id: "start-hydroponics", label: "Unlock Hydroponics & Start Farming" },
+  { id: "hydroponic-system", label: "Set Up a Hydroponic System" },
+  { id: "water-and-minerals", label: "Water, Minerals & Nutrients" },
+  { id: "growth-score", label: "Growth Score & Harvest Quality" },
+  { id: "huge-nutrifruit", label: "How to Grow Huge Nutrifruit" },
+  { id: "hydroponics-troubleshooting", label: "Fix Growing & Harvest Problems" },
+  { id: "crop-comparison", label: "All Crops & Growing Requirements" },
+  { id: "hydroponics-modules", label: "Best Modules & Upgrades" },
+  { id: "gene-editing", label: "DNA Manipulator & Gene Editing" },
+  { id: "next-steps", label: "What to Do After Your First Harvest" },
 ];
 
 const relatedLinks = [
-  {
-    href: "/probably-stolen",
-    label: "Probably Stolen Beginner Guide",
-  },
-  {
-    href: "/probably-stolen/water-purification",
-    label: "Water Purification & Pure Water",
-  },
-  {
-    href: "/probably-stolen/chemist",
-    label: "Chemist: Coffee, Dream Caps & Recipes",
-  },
-  {
-    href: "/probably-stolen/achievements",
-    label: "Achievements & Green Thumb",
-  },
-  {
-    href: "/probably-stolen/money-making",
-    label: "Money-Making Planner",
-  },
+  { href: "/probably-stolen", label: "Probably Stolen Walkthrough & Guide" },
+  { href: "/probably-stolen/water-purification", label: "Water Purification & Pure Water" },
+  { href: "/probably-stolen/chemist", label: "Chemist: Coffee, Dream Caps & Recipes" },
+  { href: "/probably-stolen/achievements", label: "Achievements & Green Thumb" },
+  { href: "/probably-stolen/money-making", label: "Money-Making Planner" },
 ];
 
 const jsonLd = {
@@ -176,7 +130,7 @@ const jsonLd = {
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-11-22",
-      dateModified: "2026-11-22",
+      dateModified: "2026-12-13",
       about: [
         {
           "@type": "VideoGame",
@@ -273,7 +227,7 @@ export default function Page() {
           gameHref="/probably-stolen"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="November 22, 2026"
+          updatedAt="December 13, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

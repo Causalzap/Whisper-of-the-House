@@ -1,4 +1,4 @@
-
+import Image from "next/image";
 import GuideQuickAnswer from "@/components/guides/GuideQuickAnswer";
 import GuideTable from "@/components/GuideTable";
 import SecurityInvestigationPlanner from "@/components/tools/SecurityInvestigationPlanner";
@@ -35,23 +35,37 @@ export const fixerRows = [
   { service: "Fixers III", unlock: "550", nightly: "70", reduction: "25%, then another 400 Credits" },
 ];
 
+export const inspectorColumns = [
+  { key: "inspector", label: "Inspector" },
+  { key: "difference", label: "Inspection Behavior" },
+  { key: "bribe", label: "Bribe Option" },
+];
+
+export const inspectorRows = [
+  { inspector: "Security Inspector", difference: "Ordinary search", bribe: "No" },
+  { inspector: "Shady Security Inspector", difference: "May offer to skip the search", bribe: "When offered" },
+  { inspector: "Lazy Security Inspector", difference: "Less thorough search; skips the trash can", bribe: "No" },
+];
+
 <GuideQuickAnswer title="Quick Answer">
-Open your **Security Record** and read the amount recorded under each suspected crime, plus **Investigation Progress**. Enter those figures in the calculator below, stop adding new offenses, and compare natural decay with **Wild's Fixers** before spending Credits needed for rent. If Security has already collected substantial evidence, check **Evidence Removal** in Wild's Network. **VIP reputation does not cancel an active criminal investigation.**
+Open your **Security Record** and check both the recorded crime total and **Investigation Progress**. Stop adding offenses. Wild's Fixers reduce the recorded crime amounts over successive nights; Evidence Removal targets the investigation meter itself. VIP status does not cancel an existing case.
 </GuideQuickAnswer>
 
-A Security inspection can empty your counter without ending the run. A criminal investigation is a different danger: transactions and other offenses build a case over several days, and an officer can eventually arrive with a fine, arrest, or execution. Treating those two systems as the same thing is how a shopkeeper can feel safe after an inspection and still lose the store later.
+In Probably Stolen, routine shop inspections and criminal investigations are separate systems. A clean inspection does not erase the offenses listed in your Security Record.
 
-The decision that matters is what you can change **before the next day starts**. A large case with a slowly filling evidence meter may leave time to reduce recorded offenses. A smaller case with nearly complete investigation progress can be more urgent, especially when a Security officer has already been assigned.
+[Investigation calculator](#investigation-calculator) · [Why progress does not decrease](#investigation-progress) · [Wild's Fixers](#wilds-fixers) · [Evidence Removal](#evidence-removal) · [Inspector types](#security-inspector-types)
 
 <section id="investigation-calculator">
 
+**Calculator rules:** The planner and numerical examples below use the October 29, 2026 rules (Steam build 26284217) for the four standard difficulties. The December Junker update introduced House Rules. Its custom multipliers are not modeled here, and the forecasts may differ from the results in a newer save. Compare the estimate with your actual Security Record before relying on it for several days.
+
 <SecurityInvestigationPlanner />
 
-Start with the exact figures on your current Security Record. **Trafficking — weapons**, **Possession — stolen goods**, and **Fraudulent misrepresentation** are different entries; do not combine them into one input just because the displayed Estimated Total is the same. Each category loses evidence separately, so two cases with an identical total can change at different speeds.
+Enter each recorded offense in its own field. **Trafficking — weapons**, **Possession — stolen goods**, and **Fraudulent misrepresentation** are separate entries. Do not enter the Estimated Total as an additional crime; the planner adds the category amounts itself. Cases with the same total can shrink at different rates because the reductions apply per category.
 
-Set the **Investigation / 100** field to the value currently on your document, then enter your Security and Upper Levels reputation. Select your difficulty, any Fixers level you already own, current Credits, Wild's Favor, and the amount you must keep for rent. The comparison includes both upfront network purchases and nightly fees; it does not assume that unsold stock will turn into cash tomorrow.
+Enter the current **Investigation / 100**, Security reputation and Upper Levels reputation. If the record shows Not Applicable after an earlier case, do not assume that its previous progress has been erased. Choose a standard difficulty, the Fixers tier already unlocked, available Credits, Wild's Favor and the amount to reserve for rent. The planner compares unlock costs and nightly fees without assuming future sales.
 
-Use **Load 340 + 180 example** to see how the numbers fit together. The planner can compare two possible sequences for the Fixers service and the morning investigation calculation. If those results differ, treat the gap as uncertainty rather than a guaranteed safe day. Neither sequence includes new crimes, story-driven changes, surprise inspections, or an officer who has already been dispatched.
+Use **Load 340 + 180 example** for a worked case. Compare both options in **Compare the sequence of nightly effects**: Fixers first or the morning calculation first. If the estimates differ, do not rely on the more favorable result. The forecast does not include new offenses, delayed crime entries, Evidence Removal, surprise inspections, or an officer who has already been dispatched.
 
 </section>
 
@@ -61,13 +75,29 @@ Use **Load 340 + 180 example** to see how the numbers fit together. The planner 
 
 The Mentor gives you a **Security Record** document, described as a copy of your file held by the Security Department. Keep it in your documents and open it whenever you need to assess the shop's criminal exposure. The record shows suspected criminal activities, an **Estimated Total**, assigned-officer details, an active operation, investigation progress, and the expected sentence.
 
-![The Mentor hands the shopkeeper the Security Record document, which is updated with information held by the Security Department.](/images/probably-stolen/security-record-mentor-document.webp)
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/security-record-mentor-document.webp"
+    alt="The Mentor handing the shopkeeper a Security Record document"
+    width={1132}
+    height={676}
+    className="h-auto w-full rounded-xl"
+  />
+</figure>
 
 For example, one early record lists **Possession (Stolen Goods): 5 Credits** and **Estimated Total: 5 Credits**. It also shows **Investigation Progress: Not Applicable**, **Expected Sentence: Not Applicable**, and no assigned case officer. There is a recorded offense, but the amount is not high enough to start ordinary daily investigation growth.
 
-![A Security Record showing 5 Credits of suspected possession of stolen goods and Not Applicable for investigation progress and expected sentence.](/images/probably-stolen/security-record-low-crime-example.webp)
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/security-record-low-crime-example.webp"
+    alt="Security Record showing 5 Credits of stolen goods possession and Not Applicable investigation progress"
+    width={686}
+    height={922}
+    className="h-auto w-full rounded-xl"
+  />
+</figure>
 
-Do not enter **Estimated Total Wealth**, lifetime sales, or the value of illegal items still sitting on your shelf in place of the Security Record figures. Those numbers describe different things. When you see *Not Applicable* after an earlier investigation, do not assume previously accumulated progress has been erased: the display can suppress the meter when the recorded crime total falls below 100.
+The **Estimated Total** is the sum of current recorded crimes, not Estimated Total Wealth, lifetime sales or the value of your inventory. Not Applicable can mean that the amount is below the normal investigation threshold, rather than that earlier investigation progress has been cleared.
 
 </section>
 
@@ -87,10 +117,9 @@ Check the amounts that actually appear in your Security Record after a risky tra
 
 Some offenses do not enter your Security Record immediately. Earlier sales of mislabeled water, unsafe chemicals, or defective ammunition can leave tracked amounts that convert into criminal evidence when the shop opens on a later day.
 
-The timing matters: ordinary crime decay and investigation growth are calculated before those delayed tracking amounts are converted into new crime entries. Your Security Record can therefore increase at opening even though the newly added offenses did not contribute to that morning's investigation growth.
+Under the October rules, those delayed amounts enter the record after the ordinary morning investigation calculation. Your record can therefore grow at opening even if you have not made a new sale that day.
 
 If the numbers change despite making no new illegal sales, review your earlier transactions. Enter the crime amounts currently visible on the Security Record; the calculator does not predict evidence that has not yet been recorded.
-
 
 </section>
 
@@ -98,23 +127,31 @@ If the numbers change despite making no new illegal sales, review your earlier t
 
 ## How Fast Does Investigation Progress Increase Each Day?
 
-The Security Record has two distinct quantities: **recorded crime in Credits** and **Investigation Progress out of 100**. Crime determines the ordinary rate of growth; the progress meter determines when the case can advance toward a Security officer. Reducing the first number does not automatically subtract the same amount from the second.
+**Investigation Progress does not normally decrease on its own.** Under the earlier standard rules, natural decay and Wild's Fixers reduce the crime amounts in Credits, not the progress already accumulated out of 100. Evidence Removal addresses that accumulated progress.
 
-When the investigation meter is **below 80 at the start of the calculation**, each recorded crime category naturally loses **20 Credits**, stopping at zero. The remaining crime total then determines that day's base increase:
+### How much investigation progress is added per day?
+
+In the October rule set used by the calculator, when progress is below **80/100** at the start of the morning calculation, each crime category loses up to 20 Credits. At 80 or above, this natural reduction stops. The remaining total determines the base daily growth shown below:
 
 <GuideTable columns={investigationGrowthColumns} rows={investigationGrowthRows} />
 
-The sentence column describes what the current crime amount could lead to **if an officer rules on that amount**. A large recorded crime total alone does not mean the officer arrives immediately, and 100 investigation progress does not by itself lock in the final sentence.
+The sentence column shows the possible consequence if an officer rules on that amount. It does not predict the arrival date or guarantee the final sentence.
 
-Consider a shop with **340 Credits of weapons trafficking**, **180 Credits of stolen-goods possession**, and investigation progress **30/100**. With no applicable reputation modifier or Fixers service, the two categories fall to 320 and 160 after one natural decay. Their new total is **480 Credits**, giving **+6** investigation progress. The next reading is therefore **36/100** if no new offenses or other events intervene.
+For example, under these rules, a shop has **340 Credits of weapons trafficking**, **180 Credits of stolen-goods possession**, and investigation progress **30/100**. With no applicable reputation modifier or Fixers service, the two categories fall to 320 and 160 after one natural decay. Their new total is **480 Credits**, giving **+6** investigation progress. The next reading is therefore **36/100** if no new offenses or other events intervene.
 
-At **80/100 or higher**, that ordinary 20-Credit reduction stops. Waiting without taking action is much less effective at that point, especially if the crime total remains in a high-growth bracket. At 100/100, look for an assigned officer or active operation instead of projecting another ordinary week as if no case action were pending.
+At 80/100 or higher, waiting alone may no longer reduce the recorded amount. At 100/100, check the Assigned Case Officer and Active Operation rather than extending an ordinary daily forecast.
 
 ### How does reputation change investigation speed?
 
-Security reputation **+60 Trusted** halves daily investigation growth, discarding the fractional part. **-20 Watchlist** raises it by about 20%; **-60 Most Wanted** raises it by 50% instead of stacking with Watchlist. **Upper Levels -60 Petition to Security** adds another 50% multiplier, applied after the Security adjustments. The calculation uses integer rounding between the relevant steps, so simply multiplying the original base rate by every percentage can be wrong.
+In the October model, Security reputation **+60 Trusted** halves daily investigation growth, discarding the fractional part. **-20 Watchlist** raises it by about 20%; **-60 Most Wanted** raises it by 50% instead of stacking with Watchlist. **Upper Levels -60 Petition to Security** adds another 50% multiplier, applied after the Security adjustments. The calculation uses integer rounding between the relevant steps, so simply multiplying the original base rate by every percentage can be wrong.
 
-These thresholds concern the investigation itself. The wider consequences of raising or losing standing with Security, Upper Levels, and other groups are covered in [Probably Stolen Factions](/probably-stolen/factions).
+See [Security reputation](/probably-stolen/factions#security) for the other effects of faction standing.
+
+### How does House Rules affect investigation progress?
+
+The December update adds custom difficulty. House Rules lets you change suspected crime gain, investigation speed, inspector bribe costs and nightly service fees. Those settings can change how a case develops and how much an intervention costs.
+
+Enter the amounts already displayed in your Security Record without applying the crime gain multiplier a second time. The planner's **Advanced: enter your actual Joe Wild prices** option allows you to enter different unlock prices and nightly fees, but it does not adjust the investigation or crime-reduction formulas for House Rules. Use the current in-game readings when those rules differ.
 
 </section>
 
@@ -122,15 +159,32 @@ These thresholds concern the investigation itself. The wider consequences of rai
 
 ## How Do Wild's Fixers I, II, and III Reduce Suspected Crime?
 
-With the normal introduction enabled, **Joe Wild gives you his business card on Day 7**. With **Skip Intro** enabled, Joe Wild's Assistant is available from Day 1. You can dial **8376** without waiting for the normal Day 7 visit. Use the shop telephone to dial **8376** for Joe Wild's Assistant, then open **Wild's Network** and select **Wild's Fixers** under Informant.
+Dial **8376** on the shop telephone for Joe Wild's Assistant, open Wild's Network and look for Wild's Fixers under Informant. With the normal introduction, Joe Wild gives you his business card on Day 7; Skip Intro makes the Assistant available earlier.
 
 Fixers I is the first available tier. Fixers II requires I, and Fixers III requires II. Once activated, the service reduces suspected crime records each night while its nightly fee is paid. Unlocking a tier is not the same as paying for a single immediate evidence reset.
 
+The table uses the earlier standard-mode costs and reductions from the planner. Check the current upgrade and service prices in your save.
+
 <GuideTable columns={fixerColumns} rows={fixerRows} />
 
-These are the base network purchase prices for **Price Gouge and Mark Up**. Network unlock prices ordinarily use **1.5× on Thin Margins** and **2× on Red Ink**, before other price-changing effects. Wild's Favor is spent toward an unlock first, with any shortfall covered by Credits; the **nightly fee is a Credits expense**. Use your own Wild's Network screen if its price differs from the table.
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/security-wilds-fixers.webp"
+    alt="Wild's Fixers service showing three upgrade tiers in Wild's Network"
+    width={1065}
+    height={644}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Fixers lower suspected crime over successive nights while their service fee is paid.
+  </figcaption>
+</figure>
 
-A common mistake is to remove a percentage from the combined case amount and then deduct the fixed value once. Fixers apply both reductions **to every crime category separately**, with the percentage portion truncated to an integer. For Fixers I, 400 Credits of trafficking becomes **290** after removing 15% and another 50; 200 Credits of possession becomes **120**. The Fixers-only result is **410 Credits**, rather than treating the original 600 as a single crime. The planner's final daily total may be lower because ordinary natural decay is calculated separately when Investigation Progress is below 80.
+On Thin Margins, the displayed unlock prices in this run were 525, 675 and 825 Credits for Fixers I, II and III respectively.
+
+The listed unlock costs are the base network prices for **Price Gouge and Mark Up**. Network unlock prices ordinarily use **1.5× on Thin Margins** and **2× on Red Ink**, before other price-changing effects. Wild's Favor is spent toward an unlock first, with any shortfall covered by Credits; the **nightly fee is a Credits expense**. Use your own Wild's Network screen if its price differs from the table.
+
+In the earlier rules, Fixers apply the percentage and fixed reductions **to every crime category separately**, with the percentage portion truncated to an integer. They do not directly subtract accumulated Investigation Progress. For Fixers I, 400 Credits of trafficking becomes **290** after removing 15% and another 50; 200 Credits of possession becomes **120**. The Fixers-only result is **410 Credits**, rather than treating the original 600 as a single crime. The planner's final daily total may be lower because ordinary natural decay is calculated separately when Investigation Progress is below 80.
 
 This matters when deciding between I and III. A case spread across several modest entries may fall rapidly because each receives the fixed reduction. One enormous entry behaves differently. Higher tiers are faster, but they are not automatically worth buying when ordinary decay would clear the remaining records before the next rent payment.
 
@@ -146,11 +200,39 @@ For a shop with little available cash, paying a large network unlock while rent 
 
 ## What Is the Difference Between Evidence Removal and Fixers?
 
-**Fixers work on suspected crime amounts over successive nights.** **Evidence Removal** is a separate Wild's Network option aimed at evidence Security has already collected and an ongoing investigation. Its listed base purchase price is **500 Credits**, increasing by **100 with subsequent uses**, and it has a **14-day cooldown**. Do not treat its effect as though it were another Fixers level or a subscription that remains active automatically.
+**Fixers reduce the recorded crime amounts; Evidence Removal resets accumulated Investigation Progress under the earlier rules without wiping the crime amounts themselves.** Evidence can build up again from the remaining record.
 
-![Wild's Network displaying Evidence Removal, its description of interfering with collected evidence and ongoing investigations, and its 14-day cooldown.](/images/probably-stolen/security-joe-wild-evidence-removal.webp)
+Find Evidence Removal under Informant in Wild's Network. Its earlier base cost is 500 Credits, rising by 100 with each subsequent purchase, with a 14-day cooldown. The price in your save can be different.
 
-If the problem is a growing crime total but the investigation meter is still low, a nightly Fixers service may buy time while the records shrink. If the meter is already close to 100, slowly clearing the case total may not remove the urgency of collected evidence. Evidence Removal is the option to inspect when you need to interfere with that accumulated progress. Its cooldown means you cannot assume it will be available again next week.
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/security-evidence-removal-junker.webp"
+    alt="Evidence Removal in Wild's Network showing a 750 Credit unlock price and 14-day cooldown"
+    width={1061}
+    height={645}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Evidence Removal has a 14-day cooldown. Check the current unlock price in your Network before purchasing it.
+  </figcaption>
+</figure>
+
+After purchasing Evidence Removal in a Junker run, the Security Record showed **0/100 Investigation Progress** and an Estimated Total of **1,716 Credits**. Inspector Page was listed as the Assigned Case Officer, and the Expected Sentence displayed Execution.
+
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/security-evidence-removal-result.webp"
+    alt="Security Record showing zero Investigation Progress but 1716 Credits of recorded crime after Evidence Removal"
+    width={430}
+    height={590}
+    className="mx-auto h-auto w-full max-w-md rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    A zero progress reading can coexist with recorded offenses and an assigned officer.
+  </figcaption>
+</figure>
+
+Reopen your Security Record after purchasing Evidence Removal. Check the progress meter, recorded offenses and assigned officer separately. A zero progress reading does not mean the entire case has disappeared.
 
 Once Security has assigned an officer, check the **Active Operation**, **Assigned Case Officer**, and the next Security encounter after any intervention. A payment does not guarantee that an already scheduled visit has disappeared, and new illegal transactions can start rebuilding the case. The planner intentionally leaves one-time Evidence Removal out of its nightly forecasts because it changes the case state rather than behaving like a percentage reduction to ordinary crime records.
 
@@ -160,13 +242,21 @@ Once Security has assigned an officer, check the **Active Operation**, **Assigne
 
 ## When Does Security Fine, Arrest, or Execute You?
 
-A growing investigation does not immediately end the run. Once progress reaches **100/100**, a case can be passed to a Security officer. The critical distinction is that Security evaluates the **crime amount still on the record when the officer's encounter begins**, not necessarily the amount from several days earlier.
+A growing investigation does not immediately end the run. Under the earlier standard rules, once progress reaches **100/100**, a case can be passed to a Security officer. The critical distinction is that Security evaluates the **crime amount still on the record when the officer's encounter begins**, not necessarily the amount from several days earlier.
 
-Under the documented ordinary case rules, a positive recorded total **below 300 Credits** leads to a **fine equal to that amount**. Paying it clears the case but costs Security reputation; being unable or unwilling to pay can lead to arrest. A total of **300–1,499 Credits** leads to **Arrest**, while **1,500 Credits or more** enters the **Execution** branch. If the evidence meter has fallen below **95** or the case has no remaining crime when the officer evaluates it, that investigation path can be withdrawn instead, with a Security reputation penalty.
+Under the October ordinary-case rules used in the planner, a positive recorded total **below 300 Credits** leads to a **fine equal to that amount**. Paying it clears the case but costs Security reputation; being unable or unwilling to pay can lead to arrest. A total of **300–1,499 Credits** leads to **Arrest**, while **1,500 Credits or more** enters the **Execution** branch. If the evidence meter has fallen below **95** or the case has no remaining crime when the officer evaluates it, that investigation path can be withdrawn instead, with a Security reputation penalty.
 
 This is why the same 100/100 investigation meter does not always produce the same ending. Lowering the criminal record before the officer arrives may change the consequence, but the window is narrow and an officer already assigned should never be treated as harmless. An encounter caused by separate reputation penalties, such as **Security -100**, follows a different path and is not covered by the ordinary case brackets.
 
-![The Arrested ending explains that the shopkeeper is imprisoned and the shop is leased to someone else while the sentence is served.](/images/probably-stolen/security-investigation-arrested-ending.webp)
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/security-investigation-arrested-ending.webp"
+    alt="Arrested ending screen showing the loss of the shop"
+    width={1742}
+    height={1034}
+    className="h-auto w-full rounded-xl"
+  />
+</figure>
 
 One Fence run reached an **Arrested** ending after **84 days**. The closing screen establishes the consequence clearly: the shop is lost while the character is in the brig. It does not show the complete prior Security Record, so it cannot tell you exactly how fast that particular investigation advanced.
 
@@ -180,45 +270,59 @@ One Fence run reached an **Arrested** ending after **84 days**. The closing scre
 
 In a Gunsmith inspection, an officer confiscated **two Smoke Grenades listed at 60 Credits each** and a **counterfeit Immunivax Injector listed at 40 Credits**. The Inspection Report explicitly stated that Security reputation decreased. This is a concrete example of the cost of carrying prohibited or counterfeit merchandise when an inspector searches the store; it is not an isolated measurement of nightly investigation growth.
 
-![A Security Inspection Report lists two confiscated Smoke Grenades and a counterfeit Immunivax Injector, followed by a Security reputation loss.](/images/probably-stolen/security-inspection-confiscated-smoke-grenades.webp)
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/security-inspection-confiscated-smoke-grenades.webp"
+    alt="Inspection Report listing confiscated Smoke Grenades and a counterfeit Immunivax Injector"
+    width={984}
+    height={1018}
+    className="h-auto w-full rounded-xl"
+  />
+</figure>
 
 Inspections can vary by officer and event. An ordinary inspection, a surprise search, a case officer arriving with a sentence, and an alarm response are not interchangeable encounters. Before making another risky sale, check both the goods currently exposed to inspection and the older entries already listed in the Security Record.
 
 ### When Does Security Inspect Your Shop, and How Should You Prepare?
 
-Routine inspections can begin once your combined Trafficking and Possession records reach **50 Credits**. Higher recorded amounts can shorten the time between inspections, while Security reputation, active events, and inspector behavior affect what happens when officers arrive.
+Under the earlier ordinary-inspection rules, routine inspections can begin once your combined Trafficking and Possession records reach **50 Credits**. Higher recorded amounts can shorten the time between inspections, while Security reputation, active events, and inspector behavior affect what happens when officers arrive.
 
 Before opening the shop, remove Contraband from the Display Case and exposed counters. Locked or concealed storage can keep merchandise out of an ordinary search, but moving the goods does not clear offenses already recorded in your Security Record.
 
 The consequences also depend on what Security finds. Low-Level Contraband may receive a warning, Mid-Level goods can be confiscated, High-Level goods can bring a fine as well as confiscation, and Critical-Level Contraband can cause an arrest. Check the item's actual restriction before relying on its selling price.
 
-### Can You Bribe a Security Inspector?
+<h3 id="security-inspector-types">Regular, Shady and Lazy Security Inspectors</h3>
 
-Only the **Shady Security Inspector** offers a bribe. Under the documented rules, the quoted payment is calculated from the current game day and Security reputation:
+<GuideTable columns={inspectorColumns} rows={inspectorRows} />
+
+### Shady Security Inspector
+
+The Shady Security Inspector can offer a payment instead of an ordinary shop inspection. The standard and Lazy inspectors do not offer this option. It is not guaranteed to appear in every Shady encounter.
+
+The earlier standard-rule price uses the game day and Security reputation:
 
 `100 + (2 × current day) − (2 × Security reputation)`
 
-The amount is limited to **40–400 Credits**. A successful bribe ends that inspection, but it also contributes to your Bribery of Security Personnel record. Paying to escape an immediate search can therefore make a later criminal investigation more dangerous.
+The earlier quoted range is 40–400 Credits. House Rules can change the bribe cost; check the offer in the current dialogue. Paying ends that inspection but can contribute to Bribery of Security Personnel. It does not clear an existing investigation.
 
-A regular Security Inspector does not accept that offer. The Lazy Security Inspector instead has a less thorough search pattern, including skipping the trash bin.
+### Lazy Security Inspector
 
+The Lazy Security Inspector conducts a less thorough search, including skipping the trash can. This does not mean the inspection is canceled or that other merchandise is exempt. Check the report after the encounter; an existing Security Record and Investigation Progress remain separate from the search.
 
 ### What If You Cannot Avoid the Next Inspection?
 
-**Inspection Early Warning Service** costs **300 Credits** to unlock, followed by a **10-Credit nightly fee**. It warns you about upcoming routine inspections, giving you time to move exposed merchandise into appropriate storage. It does not warn you about surprise inspections, and it does not reduce criminal evidence already recorded against the shop.
+**Inspection Early Warning Service** has an earlier base unlock cost of 300 Credits and a nightly fee of 10 Credits. It warns you about upcoming routine inspections, giving you time to move exposed merchandise into appropriate storage. It does not warn you about surprise inspections, and it does not reduce criminal evidence already recorded against the shop.
 
-**Clemency** is a separate one-use protection with a base price of **250 Credits**. Each subsequent purchase costs another **100 Credits** before applicable price modifiers. If an inspection would normally lead to imprisonment, Clemency can turn that outcome into a warning instead. The protection is consumed when triggered, so it should not be treated as permanent immunity or a way to cancel an existing criminal investigation.
+**Clemency** is a separate one-use protection with an earlier base price of 250 Credits. Each subsequent purchase costs another **100 Credits** before applicable price modifiers. If an inspection would normally lead to imprisonment, Clemency can turn that outcome into a warning instead. The protection is consumed when triggered, so it should not be treated as permanent immunity or a way to cancel an existing criminal investigation.
 
 Use Early Warning when repeated inspections threaten inventory you still need to store or sell. Consider Clemency when a single high-risk inspection could end the run. Neither replaces Wild's Fixers or Evidence Removal when Investigation Progress is already increasing.
 
 </section>
 
-
 <section id="vip-investigation">
 
 ## Why Can Security Still Investigate You at 100 VIP Reputation?
 
-At **Security +100**, the **VIP** benefit protects the shop from ordinary Security inspections and thief attacks. It does **not** say that previously recorded crimes are erased, that Investigation Progress drops to zero, or that an officer carrying out an existing criminal case must disregard it.
+At **Security +100**, the VIP benefit protects the shop from ordinary Security inspections and thief attacks. It is not immunity from every scripted visit or Security event. It does **not** say that previously recorded crimes are erased, that Investigation Progress drops to zero, or that an officer carrying out an existing criminal case must disregard it.
 
 A shop can therefore have excellent Security standing and an investigation still progressing in the background. The **Trusted** benefit at +60 reduces the rate at which the investigation grows; VIP does not turn that rate into zero. If your Security Record shows a case, read the crime amounts and investigation meter even if routine inspectors have stopped visiting.
 
@@ -230,14 +334,13 @@ The reverse distinction also matters. **Security -100** can trigger an immediate
 
 ## What Should You Do Before the Next Morning?
 
-**If the record is small and Investigation says Not Applicable:** Stop generating new offenses and check again after the next opening. A 5-Credit possession entry is not the same threat as a 500-Credit trafficking case. There is little reason to buy a costly Fixers upgrade solely because one minor entry appears on the file.
+Use the following checks with the earlier standard-rule thresholds. If your current game uses different settings, follow the actual Security Record.
 
-**If progress is below 80 but crime is rising:** Stop the transactions that are adding new offenses. Compare how quickly the existing records would shrink without assistance against the upfront and nightly costs of Fixers. If ordinary decay can clear the case before investigation progress reaches 100, preserve your Credits for rent rather than paying for an upgrade you may not need.
+- **Not Applicable:** Check whether the record is small or an earlier meter is hidden. Stop adding offenses and reassess after the next opening.
+- **Below 80/100:** Compare natural decay with the cost of Fixers. Keep enough cash for rent.
+- **80–99/100:** Check Fixers and Evidence Removal separately; reducing the recorded amount is not the same as resetting progress.
+- **100/100 or officer assigned:** Check the Active Operation and Assigned Case Officer. Do not treat an ordinary forecast as a prediction of the officer's arrival or ruling.
 
-**If progress is at 80–99:** Normal 20-Credit decay has stopped. Continued illegal sales add fresh exposure, while high recorded totals can push the meter to 100 quickly. Compare Fixers against Evidence Removal and confirm you have enough Credits left for the next rent. Do not spend the entire emergency fund on a service that does not directly cancel collected investigation progress.
-
-**If progress is already 100 or a case officer is listed:** Stop relying on the next seven ordinary mornings. Inspect the active case and the Joe Wild options actually available in your run. A change in the record before the officer's dialogue can matter, but it is not safe to assume that ignoring or dismissing the officer will cancel the proceeding.
-
-The useful number is not how much you've earned from contraband so far. It is how much crime is still recorded, how close Security is to acting, and how much cash you can spare to change that outcome without failing rent. For broader shop cash decisions, use the [Money-Making Planner](/probably-stolen/money-making) alongside the Security calculation.
+Use the [Money-Making Planner](/probably-stolen/money-making#profit-planner) for the wider shop budget.
 
 </section>

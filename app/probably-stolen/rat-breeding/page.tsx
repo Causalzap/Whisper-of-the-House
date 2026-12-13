@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 
 import Header from "@/components/Header";
@@ -60,45 +59,19 @@ export const metadata: Metadata = {
 };
 
 const toc = [
-  {
-    id: "starting-rats",
-    label: "Rat Wrangler Starting Setup",
-  },
-  {
-    id: "growth-and-breeding",
-    label: "Growth & Breeding Stats",
-  },
-  {
-    id: "growth-example",
-    label: "Parent & Offspring Growth",
-  },
-  {
-    id: "serums",
-    label: "Natural Growth vs Serum",
-  },
-  {
-    id: "food-and-cages",
-    label: "Food, Cages & Overcrowding",
-  },
-  {
-    id: "disease-aging",
-    label: "Disease & Aging Rats",
-  },
-  {
-    id: "giant-rats",
-    label: "Giant Rats & Meat Harvesting",
-  },
+  { id: "starting-rats", label: "Rat Wrangler Starting Setup" },
+  { id: "growth-and-breeding", label: "Growth & Breeding Stats" },
+  { id: "growth-example", label: "Parent & Offspring Growth" },
+  { id: "serums", label: "Natural Growth vs Serum" },
+  { id: "food-and-cages", label: "Food, Cages & Overcrowding" },
+  { id: "disease-aging", label: "Disease & Aging Rats" },
+  { id: "giant-rats", label: "Giant Rats & Meat Harvesting" },
 ];
 
 const relatedLinks = [
-  {
-    href: "/probably-stolen",
-    label: "Probably Stolen Beginner Guide",
-  },
-  {
-    href: "/probably-stolen/money-making",
-    label: "Compare Rat Farming Profits & Cash Flow",
-  },
+  { href: "/probably-stolen", label: "Probably Stolen Walkthrough & Guide" },
+  { href: "/probably-stolen/money-making", label: "Compare Rat Farming Profits & Cash Flow" },
+  { href: "/probably-stolen/achievements", label: "Achievements & 100% Checklist" },
 ];
 
 const jsonLd = {
@@ -141,7 +114,7 @@ const jsonLd = {
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-10-26",
-      dateModified: "2026-10-29",
+      dateModified: "2026-12-13",
       about: [
         {
           "@type": "VideoGame",
@@ -215,7 +188,7 @@ export default function Page() {
           gameHref="/probably-stolen"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="October 29, 2026"
+          updatedAt="December 13, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

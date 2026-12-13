@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 
 import Header from "@/components/Header";
@@ -15,10 +14,10 @@ const metadataTitle =
   "Probably Stolen Money-Making Planner & Profit Calculator";
 
 const metadataDescription =
-  "Compare water, wine, rat farming and trading in Probably Stolen. Plan rent, estimate batch profit, equipment payback and 7-day cash flow.";
+  "Compare water, wine, rat farming, Junker and trading in Probably Stolen. Calculate batch profit, equipment payback and seven-day cash flow.";
 
 const articleDescription =
-  "Compare water, wine, rat farming, and reselling in Probably Stolen with an interactive Planner. Enter actual prices, saleable quantities, batch costs, purchases, and sale dates to estimate profit, equipment payback, and seven-day cash flow. Assess Water Supply Crisis sales, Perfume's 15% trading bonus, and the next rent payment.";
+  "Use current prices, sale dates, equipment costs and rent to compare batch profits and seven-day cash flow. Evaluate water, wine, rats, Junker salvage and ordinary trading without counting the same inventory twice.";
 
 export const metadata: Metadata = {
   title: metadataTitle,
@@ -30,66 +29,34 @@ export const metadata: Metadata = {
     type: "article",
     url: pageUrl,
     title: metadataTitle,
-    description:
-      "Compare water, wine, rat farming, and trading with your own prices, costs, sale dates, and rent obligations.",
+    description: metadataDescription,
     siteName: "Whisper of the House",
   },
   twitter: {
     card: "summary",
     title: metadataTitle,
-    description:
-      "Calculate batch profit, equipment payback, and seven-day cash flow before choosing your next business investment.",
+    description: metadataDescription,
   },
 };
 
 const toc = [
-  {
-    id: "profit-planner",
-    label: "Interactive Profit Planner",
-  },
-  {
-    id: "rent-survival",
-    label: "Case 1: Survive Rent",
-  },
-  {
-    id: "water-crisis",
-    label: "Case 2: Water Crisis",
-  },
-  {
-    id: "business-comparison",
-    label: "Case 3: Water vs Wine vs Rats",
-  },
-  {
-    id: "reselling",
-    label: "Buying & Reselling Goods",
-  },
-  {
-    id: "cash-flow",
-    label: "Profit, Payback & Cash Flow",
-  },
-  {
-    id: "demo-prices",
-    label: "1.0 Equipment Prices",
-  },
+  { id: "profit-planner", label: "Interactive Profit Planner" },
+  { id: "rent-survival", label: "Case 1: Survive Rent" },
+  { id: "water-crisis", label: "Case 2: Water Crisis" },
+  { id: "business-comparison", label: "Compare Business Profits" },
+  { id: "junker-profit", label: "Junker Profit Comparison" },
+  { id: "reselling", label: "Buying & Reselling Goods" },
+  { id: "cash-flow", label: "Profit, Payback & Cash Flow" },
+  { id: "demo-prices", label: "1.0 Equipment Prices" },
 ];
 
 const relatedLinks = [
-  {
-    href: "/probably-stolen",
-    label: "Probably Stolen Beginner Guide",
-  },
-  {
-    href: "/probably-stolen/water-merchant-guide",
-    label: "Water Merchant: Starting Route & Equipment Decisions",
-  },
-  {
-    href: "/probably-stolen/water-purification",
-    label: "How to Produce Pure Water",
-  },
-  {
-    href: "/probably-stolen/rat-breeding",
-    label: "Rat Farming: Breeding, Growth & Harvesting",
-  },
+  { href: "/probably-stolen", label: "Probably Stolen Walkthrough & Guide" },
+  { href: "/probably-stolen/water-merchant-guide", label: "Water Merchant: Starting Route & Equipment Decisions" },
+  { href: "/probably-stolen/water-purification", label: "How to Produce Pure Water" },
+  { href: "/probably-stolen/rat-breeding", label: "Rat Farming: Breeding, Growth & Harvesting" },
+  { href: "/probably-stolen/junker", label: "Junker: Start & Shop Progression" },
+  { href: "/probably-stolen/salvage", label: "Salvage: Recycler & Deconstructor" },
 ];
 
 const jsonLd = {
@@ -131,7 +98,7 @@ const jsonLd = {
       description: articleDescription,
       inLanguage: "en",
       datePublished: "2026-10-26",
-      dateModified: "2026-10-29",
+      dateModified: "2026-12-13",
       about: [
         {
           "@type": "VideoGame",
@@ -164,6 +131,10 @@ const jsonLd = {
         {
           "@type": "Thing",
           name: "Rent safety and seven-day cash flow",
+        },
+        {
+          "@type": "Thing",
+          name: "Junker salvage costs and revenue",
         },
       ],
       isPartOf: {
@@ -200,12 +171,12 @@ export default function Page() {
 
         <GuideArticlePage
           title="Probably Stolen Money-Making Planner: Which Business Pays Best?"
-          description="Enter your current prices, production costs, and sale dates to compare business profits, equipment payback, and the cash you'll have left when rent is due."
+          description={articleDescription}
           gameTitle="Probably Stolen"
           gameHref="/probably-stolen"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="October 29, 2026"
+          updatedAt="December 13, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

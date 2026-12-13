@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 
 import Header from "@/components/Header";
@@ -15,10 +14,10 @@ const metadataTitle =
   "Probably Stolen Water Merchant Guide: Start to Late Game";
 
 const metadataDescription =
-  "Start Water Merchant in Probably Stolen, manage low-budget buyers and rent, use Georgio's help, prepare for water shortages, and expand production.";
+  "Start Water Merchant in Probably Stolen, manage containers and rent, use the Bottle Printer, prepare for water shortages and expand sales.";
 
 const articleDescription =
-  "Start a Water Merchant shop in Probably Stolen, sell the starting water to buyers with limited Credits, and protect rent money before upgrading. Compare Georgio's investment and scavenging assistance, prepare stock for Water Supply Crisis, account for reduced output from multiple Moisture Farms, and save for the store Deed.";
+  "Trade starting water, choose containers buyers can afford, compare Bottle Printer costs, prepare for Water Supply Crisis, manage Moisture Farms and Vending Fountain sales, and save for the Store Deed.";
 
 const imageUrls = [
   `${siteUrl}/images/probably-stolen/water-merchant-starting-stock.webp`,
@@ -37,8 +36,7 @@ export const metadata: Metadata = {
     type: "article",
     url: pageUrl,
     title: metadataTitle,
-    description:
-      "Survive the Water Merchant opening, manage bottles and storage, handle rent, and prepare water stock for market shortages.",
+    description: metadataDescription,
     siteName: "Whisper of the House",
     images: [
       {
@@ -50,60 +48,28 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: metadataTitle,
-    description:
-      "Build a Water Merchant business, manage Georgio offers and water shortages, and save for the store Deed.",
+    description: metadataDescription,
     images: [imageUrls[3]],
   },
 };
 
 const toc = [
-  {
-    id: "water-merchant-start",
-    label: "Starting Inventory & Hard Mode",
-  },
-  {
-    id: "first-sales",
-    label: "First Water Customers",
-  },
-  {
-    id: "rent-and-first-upgrades",
-    label: "First Equipment Upgrades",
-  },
-  {
-    id: "georgio",
-    label: "Georgio: Investment & Scavenging",
-  },
-  {
-    id: "water-shortages",
-    label: "Water Supply Crisis",
-  },
-  {
-    id: "production-expansion",
-    label: "Expanding Water Production",
-  },
-  {
-    id: "late-game",
-    label: "Late-Game Shop Management",
-  },
-  {
-    id: "shop-buyout",
-    label: "Store Deed & Buyout",
-  },
+  { id: "water-merchant-start", label: "Starting Inventory & Hard Mode" },
+  { id: "bottle-printer", label: "Bottle Printer" },
+  { id: "first-sales", label: "First Water Customers" },
+  { id: "rent-and-first-upgrades", label: "First Equipment Upgrades" },
+  { id: "georgio", label: "Georgio: Investment & Scavenging" },
+  { id: "water-shortages", label: "Water Supply Crisis" },
+  { id: "production-expansion", label: "Expanding Water Production" },
+  { id: "late-game", label: "Late-Game Shop Management" },
+  { id: "shop-buyout", label: "Store Deed & Buyout" },
 ];
 
 const relatedLinks = [
-  {
-    href: "/probably-stolen",
-    label: "Probably Stolen Beginner Guide",
-  },
-  {
-    href: "/probably-stolen/water-purification",
-    label: "How to Make Pure Water & Fix Filtering Problems",
-  },
-  {
-    href: "/probably-stolen/money-making",
-    label: "Compare Water Profits & Equipment Payback",
-  },
+  { href: "/probably-stolen", label: "Probably Stolen Walkthrough & Guide" },
+  { href: "/probably-stolen/water-purification", label: "How to Make Pure Water & Fix Filtering Problems" },
+  { href: "/probably-stolen/money-making", label: "Compare Water Profits & Equipment Payback" },
+  { href: "/probably-stolen/wine-making", label: "Wine Making: Master Vintage & Aging" },
 ];
 
 const jsonLd = {
@@ -146,7 +112,7 @@ const jsonLd = {
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-10-26",
-      dateModified: "2026-10-29",
+      dateModified: "2026-12-13",
       about: [
         {
           "@type": "VideoGame",
@@ -175,6 +141,14 @@ const jsonLd = {
         {
           "@type": "Thing",
           name: "Moisture Farm expansion and store Deed purchase",
+        },
+        {
+          "@type": "Thing",
+          name: "Bottle Printer and container costs",
+        },
+        {
+          "@type": "Thing",
+          name: "Vending Fountain",
         },
       ],
       isPartOf: {
@@ -211,12 +185,12 @@ export default function Page() {
 
         <GuideArticlePage
           title="Probably Stolen Water Merchant Guide: How to Start and Survive"
-          description="Trade your starting water, cover rent, choose the right storage and equipment upgrades, and keep the business running through water shortages."
+          description={articleDescription}
           gameTitle="Probably Stolen"
           gameHref="/probably-stolen"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="October 29, 2026"
+          updatedAt="December 13, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

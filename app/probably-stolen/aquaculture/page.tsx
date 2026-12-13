@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 
 import Header from "@/components/Header";
@@ -24,7 +23,6 @@ const articleDescription =
   "Start Aquaculture, manage RAS water and Energy, feed and breed fish, fix dying fish and missing Roe, unlock Sturgeon, harvest Caviar, and automate a three-tank farm.";
 
 const imageUrls = [
-  `${siteUrl}/images/probably-stolen/aquaculture-fertilized-roe-purchase.webp`,
   `${siteUrl}/images/probably-stolen/aquaculture-first-ras.webp`,
   `${siteUrl}/images/probably-stolen/aquaculture-ras-insufficient-energy.webp`,
   `${siteUrl}/images/probably-stolen/aquaculture-feeding-dispenser-tooltip.webp`,
@@ -70,69 +68,25 @@ export const metadata: Metadata = {
 };
 
 const toc = [
-  {
-    id: "start-aquaculture",
-    label: "Start Aquaculture & Set Up RAS",
-  },
-  {
-    id: "ras-water-power",
-    label: "RAS Water, Energy & Filters",
-  },
-  {
-    id: "fish-feeding-growth",
-    label: "Fish Food & Growth",
-  },
-  {
-    id: "breeding-and-roe",
-    label: "Fish Breeding, Eggs & Roe",
-  },
-  {
-    id: "fish-dying",
-    label: "Fish Dying & Breeding Problems",
-  },
-  {
-    id: "fish-species",
-    label: "Best Fish & Species Comparison",
-  },
-  {
-    id: "sturgeon-caviar",
-    label: "Sturgeon & Caviar Farming",
-  },
-  {
-    id: "auto-butcher",
-    label: "Auto Butcher Settings",
-  },
-  {
-    id: "three-tank-farm",
-    label: "Three-Tank Fish Farm",
-  },
-  {
-    id: "next-steps",
-    label: "What to Do Next",
-  },
+  { id: "start-aquaculture", label: "Start Aquaculture & Set Up RAS" },
+  { id: "ras-water-power", label: "RAS Water, Energy & Filters" },
+  { id: "fish-feeding-growth", label: "Fish Food & Growth" },
+  { id: "breeding-and-roe", label: "Fish Breeding, Eggs & Roe" },
+  { id: "fish-dying", label: "Fish Dying & Breeding Problems" },
+  { id: "fish-species", label: "Best Fish & Species Comparison" },
+  { id: "sturgeon-caviar", label: "Sturgeon & Caviar Farming" },
+  { id: "auto-butcher", label: "Auto Butcher Settings" },
+  { id: "three-tank-farm", label: "Three-Tank Fish Farm" },
+  { id: "next-steps", label: "What to Do Next" },
 ];
 
 const relatedLinks = [
-  {
-    href: "/probably-stolen",
-    label: "Probably Stolen Beginner Guide",
-  },
-  {
-    href: "/probably-stolen/chemist",
-    label: "Chemist: Reagents & Heavy Metals",
-  },
-  {
-    href: "/probably-stolen/water-purification",
-    label: "Water Purification & Pure Water",
-  },
-  {
-    href: "/probably-stolen/keycards",
-    label: "Keycards & Supply Crates",
-  },
-  {
-    href: "/probably-stolen/money-making",
-    label: "Money-Making Planner",
-  },
+  { href: "/probably-stolen", label: "Probably Stolen Walkthrough & Guide" },
+  { href: "/probably-stolen/chemist", label: "Chemist: Reagents & Heavy Metals" },
+  { href: "/probably-stolen/water-purification", label: "Water Purification & Pure Water" },
+  { href: "/probably-stolen/keycards", label: "Keycards & Supply Crates" },
+  { href: "/probably-stolen/money-making", label: "Money-Making Planner" },
+  { href: "/probably-stolen/water-merchant-guide", label: "Water Merchant: Start to Late Game" },
 ];
 
 const jsonLd = {
@@ -174,7 +128,7 @@ const jsonLd = {
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-11-22",
-      dateModified: "2026-11-22",
+      dateModified: "2026-12-13",
       about: [
         {
           "@type": "VideoGame",
@@ -252,7 +206,7 @@ export default function Page() {
           gameHref="/probably-stolen"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="November 22, 2026"
+          updatedAt="December 13, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

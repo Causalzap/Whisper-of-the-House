@@ -1,0 +1,625 @@
+import Image from "next/image";
+import GuideTable from "@/components/GuideTable";
+
+export const salvageMachineColumns = [
+  { key: "machine", label: "Machine" },
+  { key: "input", label: "Input" },
+  { key: "result", label: "Result" },
+  { key: "use", label: "Best Use" },
+];
+
+export const salvageMachineRows = [
+  {
+    machine: "Deconstructor",
+    input: "Ruined Machines",
+    result: "Recovered parts and materials",
+    use: "Automatic dismantling, including locked and protected components",
+  },
+  {
+    machine: "Recycler",
+    input: "Compatible loose items",
+    result: "Basic materials",
+    use: "Processing Junk, empty bottles, glass fragments, and other recyclable waste",
+  },
+];
+
+export const dismantlingToolColumns = [
+  { key: "tool", label: "Tool" },
+  { key: "target", label: "Target" },
+  { key: "function", label: "Function" },
+];
+
+export const dismantlingToolRows = [
+  {
+    tool: "Plasma Cutter",
+    target: "Structural panels and machine casing",
+    function: "Cuts structural panels or dismantles the remaining machine.",
+  },
+  {
+    tool: "Screwdriver",
+    target: "Screws",
+    function: "Removes screws holding panels and internal components in place.",
+  },
+  {
+    tool: "Wire Cutter",
+    target: "Wires",
+    function: "Cuts connections. Check Anti-Tamper conditions before cutting.",
+  },
+  {
+    tool: "Module Extractor",
+    target: "Stuck modules",
+    function: "Extracts modules without breaking them.",
+  },
+  {
+    tool: "Scrap Compactor",
+    target: "Structural panels and Access Panels",
+    function: "Can replace the Plasma Cutter for structural panel removal and pry open Access Panels.",
+  },
+  {
+    tool: "Parts Organizer",
+    target: "Metal Screws",
+    function: "Can also function as a Screwdriver.",
+  },
+  {
+    tool: "Wire Spooler",
+    target: "Wire connections",
+    function: "Cuts connected wires together or one wire at a time in single-wire mode.",
+  },
+];
+
+export const deconstructorModuleColumns = [
+  { key: "module", label: "Module" },
+  { key: "effect", label: "Effect" },
+  { key: "priority", label: "Prioritize When" },
+];
+
+export const deconstructorModuleRows = [
+  {
+    module: "Performance",
+    effect: "Increases the number of parts processed per night.",
+    priority: "Large machines take too long to dismantle.",
+  },
+  {
+    module: "Efficiency",
+    effect: "Reduces Energy consumption.",
+    priority: "Available power limits nightly operation.",
+  },
+  {
+    module: "Quality",
+    effect: "Improves Material Yield.",
+    priority: "You want more basic materials from each machine.",
+  },
+];
+
+export const salvageOrganizerColumns = [
+  { key: "tool", label: "Tool" },
+  { key: "materials", label: "Materials" },
+  { key: "storage", label: "Capacity per Pack" },
+  { key: "bonus", label: "Scavenging Bonus" },
+];
+
+export const salvageOrganizerRows = [
+  {
+    tool: "Scrap Compactor",
+    materials: "Junk or Scrap Metal",
+    storage: "20 per block",
+    bonus: "+10% Scrap Metal",
+  },
+  {
+    tool: "Parts Organizer",
+    materials: "Electronic Parts (Common) or Metal Screws",
+    storage: "20 per tray or box",
+    bonus: "+10% Metal Screws",
+  },
+  {
+    tool: "Wire Spooler",
+    materials: "Wire or 3D Printing Filament",
+    storage: "20 per spool",
+    bonus: "+10% Wire",
+  },
+];
+
+Use a Deconstructor for whole Ruined Machines and a Recycler for compatible loose waste. If you are dismantling a machine by hand, recover its valuable contents before cutting apart the casing.
+
+<GuideTable
+  columns={salvageMachineColumns}
+  rows={salvageMachineRows}
+/>
+
+<section id="salvage-tools">
+
+## Tools and Ruined Machine Types
+
+The Junker Neon Sign attracts scavengers selling Ruined Machines. Unlock Ruined Machine Scrapping through Joe Wild's Network to gain access to different machine sizes.
+
+- **Ruined Machine Scrapping I:** Small Ruined Machines.
+- **Ruined Machine Scrapping II:** Medium Ruined Machines.
+- **Ruined Machine Scrapping III:** Large Ruined Machines.
+
+Larger machines can contain more complicated structures, protected circuits, locked compartments, and valuable modules. Their internal layouts vary, even between machines of the same size.
+
+Double-click a Ruined Machine to inspect it. The external structure appears on the left, with internal components on the right.
+
+Some internal areas remain inaccessible until you remove the corresponding Access Panel.
+
+### Which Tool Removes Each Part?
+
+<GuideTable
+  columns={dismantlingToolColumns}
+  rows={dismantlingToolRows}
+/>
+
+An ordinary Access Panel can be opened by double-clicking it once all its restrictions have been removed. You do not need to cut every panel with the Plasma Cutter.
+
+Check the part's tooltip whenever it cannot be removed. It may be held by screws, obstructed by another component, connected to a protected circuit, or secured by a Card Swiper.
+
+The three basic dismantling tools come with the Junker specialization. The Retired Junker sells additional equipment, including the Module Extractor and material organization tools.
+
+### Use a Toolbox for Faster Dismantling
+
+Assign the Plasma Cutter, Screwdriver, Wire Cutter, and Module Extractor to Toolbox slots. Each slot corresponds to a number key, so you can switch tools without searching your inventory. The organization tools can replace some of these functions; check the tool table above.
+
+For starting equipment and the order in which to purchase tools, see the [Junker progression guide](/probably-stolen/junker).
+
+</section>
+
+<section id="small-ruined-machine">
+
+## Dismantle a Small Ruined Machine
+
+Start with a Small Ruined Machine to learn the basic interactions. Check which external panels obstruct access to the internal components.
+
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/salvage-small-ruined-machine.webp"
+    alt="Small Ruined Machine tooltip warning that dismantling destroys remaining contents"
+    width={920}
+    height={609}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Open the machine before using the Plasma Cutter to dismantle its casing.
+  </figcaption>
+</figure>
+
+### Step 1: Remove Structural Panels
+
+Open the machine and equip the Plasma Cutter. Use it on structural panels marked for removal with that tool.
+
+Removing these panels can produce Scrap Metal. Clear any panels that obstruct access to other parts of the machine.
+
+Do not use the dismantling action on the entire machine yet.
+
+### Step 2: Open the Access Panel
+
+Find the Access Panel on the external side of the machine.
+
+If it is unobstructed, double-click it to pry it off. This reveals the corresponding internal area and may provide additional Scrap Metal.
+
+If the panel cannot be opened, inspect its tooltip for the restriction preventing access.
+
+### Step 3: Remove Screws and Wires
+
+Use the Screwdriver on screws holding components in place.
+
+For example, an Energy Cell may appear accessible but cannot be moved because a nearby screw secures it. Removing the screw allows you to retrieve the cell.
+
+Equip the Wire Cutter to remove obstructing wires. Cutting wires can also produce recoverable wire materials.
+
+An ordinary Small Ruined Machine can be dismantled using these basic interactions. If you encounter an Anti-Tamper Device, stop and check its circuit before removing connected components.
+
+### Step 4: Recover Internal Components
+
+Move accessible Energy Cells, Electronic Parts, modules, and other useful items into your inventory. Keep the modules you need for your equipment. A module marked as stuck needs an extractor before it can be recovered intact.
+
+### Recovering Stuck Modules
+
+Use a Module Extractor to remove a stuck module without breaking it. The Basic Module Extractor has six uses and can be partially refurbished with Electronic Parts.
+
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/junker-retired-junker-tools.webp"
+    alt="Basic Module Extractor available from the Retired Junker"
+    width={1028}
+    height={587}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    The Retired Junker sells the Basic Module Extractor.
+  </figcaption>
+</figure>
+
+If the extractor is depleted or you do not have one yet, set the machine aside until you can recover any valuable stuck modules. A stuck module is not necessarily corrupted or ruined: inspect its condition separately after extraction.
+
+### Step 5: Dismantle the Empty Machine
+
+After removing everything worth keeping, use the Plasma Cutter to dismantle the machine itself.
+
+**Anything left inside is destroyed when you dismantle the casing.** If the game warns that items remain, inspect both the external and internal areas again before confirming.
+
+</section>
+
+<section id="anti-tamper">
+
+## Medium Machines and Anti-Tamper Devices
+
+Medium Ruined Machines introduce more complicated internal layouts. The most dangerous mistake is treating an Anti-Tamper circuit like an ordinary collection of wires and components.
+
+An armed **Anti-Tamper Device** can destroy the components connected to its circuit when you interfere with them.
+
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/salvage-anti-tamper-device.webp"
+    alt="Armed Anti-Tamper Device powered by two Energy Cells"
+    width={886}
+    height={528}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    The two-cell warning identifies isolation as the safe approach.
+  </figcaption>
+</figure>
+
+### Inspect the Circuit Before Removing Anything
+
+Follow the visible wire connections and read the device's tooltip.
+
+Determine which components belong to the protected circuit and how the device receives power. Do not assume that removing the nearest Energy Cell will make the entire circuit safe.
+
+A machine can contain more than one power source, and an Energy Cell may itself be secured by another component.
+
+### Disabling a Single-Cell Circuit
+
+If the Anti-Tamper Device is powered by a single Energy Cell, inspect its tooltip before removing the battery.
+
+Remove the cell only if doing so safely powers down the device. Check that the device is no longer armed before touching other components in the circuit.
+
+Use the Screwdriver to extract the device once it is disarmed or powered down. A dead Anti-Tamper Device yields an Electronic Part. Restoring power can rearm the device.
+
+### Disabling a Two-Cell Circuit
+
+Do not pull out either Energy Cell while a two-cell Anti-Tamper Device is armed. Removing one cell leaves the device powered and can destroy the entire connected circuit.
+
+Identify a wire connection that isolates the device from its power sources. Use the Wire Cutter, or the Wire Spooler in single-wire mode, to cut that connection.
+
+Check the device's status after the cut. Once it is disarmed or powered down, extract it with the Screwdriver and recover the remaining components.
+
+The safe connection depends on the machine's actual layout. If you cannot identify it, save the machine for a Deconstructor.
+
+### What Happens If You Trigger the Device?
+
+Triggering the device destroys the connected circuit and its contents. Dismantling the casing afterward will not recover those lost items. Check the remaining panels for components outside the affected circuit.
+
+</section>
+
+<section id="keycard-locks">
+
+## Large Machines and Card Swipers
+
+Large Ruined Machines can contain compartments secured by a **Card Swiper** in addition to the ordinary screws, wires, and structural panels.
+
+An Access Panel may have several restrictions at once. Removing only one of them will not necessarily open the compartment.
+
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/salvage-large-machine-card-swiper.webp"
+    alt="Locked Card Swiper requiring a Disposable Keycard (Security)"
+    width={843}
+    height={458}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Read the Card Swiper to identify its required access permission.
+  </figcaption>
+</figure>
+
+### Open a Keycard-Locked Access Panel
+
+For an Access Panel held shut by both a screw and a locked Card Swiper:
+
+1. Inspect the panel and Card Swiper to identify their restrictions.
+2. Remove the securing screw with the Screwdriver.
+3. Check which Keycard is needed for the lock.
+4. Use the matching Keycard on the Card Swiper.
+5. Double-click the unlocked Access Panel.
+6. Retrieve the items inside the compartment.
+
+A locked Card Swiper prevents items touching it from being moved or activated.
+
+Swipe a **Disposable Keycard (Security)** on a Card Swiper that requires Security access. The card is consumed when the lock opens. Check the required permission on each Card Swiper rather than assuming every lock accepts the same card.
+
+Protected compartments can contain useful modules and equipment, but the exact contents vary.
+
+### What If You Do Not Have the Required Keycard?
+
+Recover any other accessible parts without destroying the locked compartment.
+
+You can keep the partially dismantled machine until you obtain the correct Keycard. Alternatively, put it into a Deconstructor, which can handle Keycard locks automatically.
+
+Do not dismantle the whole machine just because one panel remains locked. Any items behind that panel will be lost.
+
+See the [Keycards guide](/probably-stolen/keycards#keycard-matches) for other card types and their uses.
+
+</section>
+
+<section id="deconstructor">
+
+## How the Deconstructor Works
+
+The Deconstructor automatically dismantles Ruined Machines overnight.
+
+Unlike manual dismantling, it does not require you to switch between tools for every structural panel, screw, wire, or stuck module. It can also handle Anti-Tamper Devices and Keycard locks.
+
+The 101-Rev5 balance update lists a base price of **1,200 Credits** and a nightly Energy requirement of **12**. Use the merchant's actual quote and your machine's displayed power requirement when planning its operation.
+
+### How to Use the Deconstructor
+
+1. Place the Deconstructor in your shop.
+2. Insert a charged Energy Cell and check that it can cover the machine's nightly Energy requirement.
+3. Open the machine and place a Ruined Machine into its input area.
+4. Check its displayed processing capacity and Material Yield.
+5. End the day and allow it to process the machine overnight.
+6. Collect recovered components and materials from the output area.
+
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/salvage-deconstructor-input.webp"
+    alt="Small Ruined Machine placed inside the Deconstructor"
+    width={961}
+    height={517}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Load the whole Ruined Machine in the input area.
+  </figcaption>
+</figure>
+
+### How Many Nights Does Dismantling Take?
+
+The Deconstructor processes a limited number of parts each night.
+
+A part in this context is a dismantling step, not necessarily an item that appears in the output. Cutting a wire, opening a lock, removing a panel, or extracting a module can count toward the processing limit.
+
+A Small Ruined Machine may finish in one night, while a Large Ruined Machine can take several nights.
+
+For example, a Deconstructor configured to process 16 parts per night can make progress through a large machine over successive nights. It does not have to finish the entire machine in one cycle.
+
+The remaining processing work depends on the machine's layout and which components have already been removed.
+
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/salvage-deconstructor-output.webp"
+    alt="Packed salvage materials and Screw Box in the Deconstructor output"
+    width={712}
+    height={378}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    A Screw Box stores up to 20 Metal Screws.
+  </figcaption>
+</figure>
+
+Collect recovered materials even if the machine is still being dismantled. The output can include compacted blocks, Screw Boxes, and spools. Compacted Scrap Metal and Screw Boxes can supply compatible machines one piece at a time without being unpacked first.
+
+### Performance, Efficiency and Quality
+
+The Deconstructor supports modules that change its processing characteristics.
+
+<GuideTable
+  columns={deconstructorModuleColumns}
+  rows={deconstructorModuleRows}
+/>
+
+A higher Material Yield does not necessarily duplicate the Energy Cells or modules already inside a Ruined Machine. It increases the recovery of basic materials; use the displayed Material Yield rather than assuming it scales every recovered item equally.
+
+### When Is a Deconstructor Worth Buying?
+
+If a machine contains a circuit you cannot safely isolate, a locked compartment you cannot open, or stuck modules you cannot extract, keep it for automatic dismantling. When several machines are waiting in your inventory, compare their remaining dismantling work with the Deconstructor's nightly capacity.
+
+See the [Junker equipment priorities](/probably-stolen/junker#junker-automation) for the cash and power needed before buying one.
+
+### Deconstructor Not Working
+
+If the machine fails to produce the expected output overnight, check:
+
+- Whether a Ruined Machine is actually in the input area.
+- Whether the machine has sufficient Energy.
+- Whether the Ruined Machine still contains dismantling work.
+- Whether you are mistaking partial overnight progress for a stalled cycle.
+
+A Large Ruined Machine can require several nights. Collect accumulated output and check the remaining work before increasing processing capacity.
+
+</section>
+
+<section id="recycler">
+
+## What Can the Recycler Process?
+
+The Recycler breaks compatible items down into basic materials overnight.
+
+It is useful for waste that occupies valuable inventory space but can still contribute to production.
+
+Suitable inputs include Junk, Glass Shards, compatible empty bottles, and certain manufactured items. Check the Recycler's input restrictions before adding an unfamiliar item.
+
+### Recycling Items into Basic Materials
+
+Insert a charged Energy Cell and place compatible items into the Recycler's input area. A Recycler configuration with a Recycling Capacity of four items per night and a Yield Bonus of +0% can require six Energy per day. Check those three readings before starting a batch.
+
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/salvage-recycler-input.webp"
+    alt="Recycler input with a recycling capacity of four items per night"
+    width={816}
+    height={604}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    The machine is loaded but still displays Insufficient Energy.
+  </figcaption>
+</figure>
+
+Depending on the input, recycling can produce or accumulate progress toward:
+
+- Scrap Metal.
+- Glass Cullet.
+- 3D Printing Filament.
+
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/salvage-recycler-material-output.webp"
+    alt="Scrap Metal recovered in the Recycler output"
+    width={933}
+    height={368}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Collect the Scrap Metal from the output area.
+  </figcaption>
+</figure>
+
+Check the accumulated material progress as well as the output. For example, a four-item batch of Junk produced one Scrap Metal and contributed progress toward other materials in one Recycler configuration. Other inputs and configurations may produce different amounts.
+
+### Recycler Not Producing Materials
+
+If nothing appears in the output, check for Insufficient Energy and make sure the inputs are accepted. If the inputs have disappeared, inspect the material progress: they may have contributed toward a material without producing a complete item yet. Unprocessed inputs can remain for the next cycle.
+
+### What to Do With Recycled Materials
+
+Recovered Scrap Metal can support metal processing, machine repairs, and other material requirements.
+
+Glass Cullet can be used with suitable 3D printing recipes, including wine bottle production.
+
+3D Printing Filament supports compatible printer recipes.
+
+If you do not own equipment that uses a recovered material, compare its sale value with the space required to keep it.
+
+See the [Furnace guide](/probably-stolen/furnace#furnace-inputs) for processing Scrap Metal into ingots, or the [Wine Making guide](/probably-stolen/wine-making#first-wine-bottle) for bottle production.
+
+</section>
+
+<section id="organizing-salvage">
+
+## Compactor, Parts Organizer and Wire Spooler
+
+Dismantling several machines produces many small components. Instead of storing every piece separately, use the organization tools sold by the Retired Junker.
+
+The 101-Rev5 balance update lists a base price of 250 Credits for each of these tools. Actual merchant quotes can differ. The scavenging bonuses below apply when carrying the corresponding tool in the Dumping Grounds.
+
+<GuideTable
+  columns={salvageOrganizerColumns}
+  rows={salvageOrganizerRows}
+/>
+
+### Scrap Compactor
+
+Equip the Scrap Compactor and use it directly on Junk or Scrap Metal.
+
+It presses the materials into blocks containing up to 20 pieces. You can also apply it to an existing block to merge material into the block stored inside the tool.
+
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/salvage-scrap-compactor.webp"
+    alt="Scrap Compactor capacity and Ruined Machine dismantling functions"
+    width={962}
+    height={661}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    The Scrap Compactor also works on structural panels and Access Panels.
+  </figcaption>
+</figure>
+
+Activate a compacted block to take one piece out. Compacted Scrap Metal also works in place of loose Scrap Metal when used on compatible machines or items, consuming one piece at a time.
+
+The Compactor can cut structural panels and pry open Access Panels, so you can use it for these dismantling tasks as well.
+
+### Parts Organizer
+
+Use the Parts Organizer on Electronic Parts (Common) or Metal Screws. It collects them into trays or boxes of up to 20 pieces and can merge existing trays or boxes into the corresponding container stored inside the tool.
+
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/salvage-parts-organizer.webp"
+    alt="Parts Organizer tooltip showing supported materials and Screwdriver function"
+    width={646}
+    height={689}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Use the tool on loose screws or a matching material container.
+  </figcaption>
+</figure>
+
+A Screw Box works in place of individual Metal Screws in compatible machines. The Organizer itself can be used as a Screwdriver.
+
+### Wire Spooler
+
+Use the Wire Spooler on Wire or 3D Printing Filament to wind the material into spools of up to 20 pieces.
+
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/salvage-wire-spooler.webp"
+    alt="Wire Spooler tooltip showing connected wire cutting and single-wire mode"
+    width={463}
+    height={358}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Toggle single-wire cutting before working on a protected circuit.
+  </figcaption>
+</figure>
+
+The Wire Spooler also works as a Wire Cutter. It can cut a wire and every wire connected to it in a single action. Toggle its cutting mode to cut one wire at a time instead.
+
+When dismantling a machine with an armed Anti-Tamper Device, use single-wire mode to control exactly which connection you cut. Only a cut that safely isolates the device should be attempted.
+
+</section>
+
+<section id="module-programmer">
+
+## Module Programmer
+
+The Module Programmer rewrites the traits of a module. It does not extract stuck modules from Ruined Machines.
+
+You can obtain one from the Hidden Stash in the Dumping Grounds. The [Junker guide](/probably-stolen/junker#second-week) explains how to reach the stash during an early salvage business.
+
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/junker-hidden-stash-module-programmer.webp"
+    alt="Module Programmer found inside the Hidden Stash"
+    width={562}
+    height={420}
+    className="h-auto w-full rounded-xl"
+  />
+  <figcaption className="mt-3 text-sm text-slate-400">
+    Check the Programmer's available charges and Energy requirement before using it.
+  </figcaption>
+</figure>
+
+### How to Rewrite Module Traits
+
+1. Open the Module Programmer.
+2. Insert the module you want to modify.
+3. Check the Programmer's available charges.
+4. Select the trait you want to rewrite.
+5. Apply the rewrite and inspect the resulting module.
+
+Each rewrite replaces one trait with a randomly selected different trait.
+
+A rewrite can produce an undesirable trait, such as Degrading, rather than the improvement you wanted.
+
+### Charging the Module Programmer
+
+The Module Programmer recharges over time and requires Energy.
+
+A charge display such as **0/6** indicates that no charges are currently available out of its six-charge capacity. It does not mean the tool has a fixed six-day recharge duration.
+
+If the tool displays Insufficient Energy, check its power supply before attempting another rewrite.
+
+The Shabby Module Programmer shown above has a Base Value of 500 Credits and requires 24 Energy per day in that configuration. Check your own tool's displayed power requirement.
+
+### Which Modules Should You Rewrite?
+
+Start with a spare module whose existing trait you are willing to lose. Avoid rewriting the only Efficiency module keeping a production machine operational. Inspect the new trait before installing the module.
+
+</section>

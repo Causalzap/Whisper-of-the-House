@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 
 import Header from "@/components/Header";
@@ -37,7 +36,7 @@ const imageUrls = [
 const heroImage = imageUrls[4];
 
 const publishedDate = "2026-11-23";
-const modifiedDate = "2026-11-23";
+const modifiedDate = "2026-12-13";
 
 export const metadata: Metadata = {
   title: metadataTitle,
@@ -70,69 +69,26 @@ export const metadata: Metadata = {
 };
 
 const toc = [
-  {
-    id: "furnace-start",
-    label: "Get & Use a Furnace",
-  },
-  {
-    id: "furnace-inputs",
-    label: "Scrap Metal vs Metal Ore",
-  },
-  {
-    id: "ingot-purity",
-    label: "All 6 Ingot Purity Grades",
-  },
-  {
-    id: "furnace-quality",
-    label: "Quality Modules & Thresholds",
-  },
-  {
-    id: "perfect-ingots",
-    label: "How to Make Perfect Ingots",
-  },
-  {
-    id: "blast-module",
-    label: "Blast Furnace Module",
-  },
-  {
-    id: "flux-smelting",
-    label: "Flux Smelting Agent",
-  },
-  {
-    id: "junk-processing",
-    label: "Junk Processing Module",
-  },
-  {
-    id: "furnace-power",
-    label: "Furnace Energy & Power",
-  },
-  {
-    id: "furnace-troubleshooting",
-    label: "Furnace Problems & Fixes",
-  },
-  {
-    id: "furnace-best-setup",
-    label: "Best Furnace Setups",
-  },
+  { id: "furnace-start", label: "Get & Use a Furnace" },
+  { id: "furnace-inputs", label: "Scrap Metal vs Metal Ore" },
+  { id: "ingot-purity", label: "All 6 Ingot Purity Grades" },
+  { id: "furnace-quality", label: "Quality Modules & Thresholds" },
+  { id: "perfect-ingots", label: "How to Make Perfect Ingots" },
+  { id: "blast-module", label: "Blast Furnace Module" },
+  { id: "flux-smelting", label: "Flux Smelting Agent" },
+  { id: "junk-processing", label: "Junk Processing Module" },
+  { id: "furnace-power", label: "Furnace Energy & Power" },
+  { id: "furnace-troubleshooting", label: "Furnace Problems & Fixes" },
+  { id: "furnace-best-setup", label: "Best Furnace Setups" },
 ];
 
 const relatedLinks = [
-  {
-    href: "/probably-stolen",
-    label: "Probably Stolen Walkthrough & Guides Hub",
-  },
-  {
-    href: "/probably-stolen/gunsmith",
-    label: "Gunsmith: Gun Parts, Metal Printing & Custom Orders",
-  },
-  {
-    href: "/probably-stolen/money-making",
-    label: "Money-Making Planner & Production Costs",
-  },
-  {
-    href: "/probably-stolen/keycards",
-    label: "Keycards & Supply Crates",
-  },
+  { href: "/probably-stolen", label: "Probably Stolen Walkthrough & Guide" },
+  { href: "/probably-stolen/gunsmith", label: "Gunsmith: Gun Parts, Metal Printing & Custom Orders" },
+  { href: "/probably-stolen/money-making", label: "Money-Making Planner & Production Costs" },
+  { href: "/probably-stolen/keycards", label: "Keycards & Supply Crates" },
+  { href: "/probably-stolen/junker", label: "Junker: Start & Shop Progression" },
+  { href: "/probably-stolen/salvage", label: "Salvage: Recycler & Deconstructor" },
 ];
 
 const jsonLd = {
@@ -273,7 +229,7 @@ export default function Page() {
           gameHref="/probably-stolen"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="November 23, 2026"
+          updatedAt="December 13, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

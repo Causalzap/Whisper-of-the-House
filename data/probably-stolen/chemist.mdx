@@ -1,4 +1,4 @@
-
+import Image from "next/image";
 import GuideQuickAnswer from "@/components/guides/GuideQuickAnswer";
 import GuideTable from "@/components/GuideTable";
 
@@ -46,9 +46,11 @@ export const chemistCleaningRows = [
   { problem: "Microbes", action: "UV Lamp", check: "Rescan; filtering alone does not remove microbes" },
   { problem: "Chemical Contaminants", action: "Water Purification Tablet + water", check: "Let the tablet react; remove water afterward" },
   { problem: "Heavy Metals in Reagents", action: "Gutter Tilapia in an Aquaculture System", check: "Keep enough water and inspect after each night" },
-{ problem: "Remaining Water / Alcohol / Lipobond Agent", action: "Evaporator", check: "Check that combined evaporative residue is no more than 100 µL before finishing" },
+  { problem: "Remaining Water / Alcohol / Lipobond Agent", action: "Evaporator", check: "Aim for 100 µL or less combined residue; check Finisher status" },
   { problem: "Protein", action: "Carefully measured Acid or Base", check: "Filter the resulting debris; avoid excess reagent" },
   { problem: "Fat", action: "Lipobond Agent", check: "Monitor the remaining fat with the scanner" },
+  { problem: "Sugar", action: "Acid/Base reaction or high temperature", check: "Filter the resulting debris; avoid overheating the desired extract" },
+  { problem: "Starch", action: "No selective removal with ordinary filters or evaporation", check: "Inspect the active ingredient and decide whether to keep the batch" },
 ];
 
 export const chemistModuleColumns = [
@@ -64,13 +66,31 @@ export const chemistModuleRows = [
   { modules: "4 or more", loss: "0%" },
 ];
 
+export const chemistQuotaColumns = [
+  { key: "collection", label: "Collection" },
+  { key: "quantity", label: "Dream Dust" },
+  { key: "purity", label: "Average Purity" },
+];
+
+export const chemistQuotaRows = [
+  { collection: "First", quantity: "10", purity: "40%" },
+  { collection: "Second", quantity: "15", purity: "45%" },
+  { collection: "Third (Day 22)", quantity: "20", purity: "50%" },
+  { collection: "Fourth (Day 29)", quantity: "25", purity: "55%" },
+  { collection: "Fifth (Day 36)", quantity: "30", purity: "60%" },
+  { collection: "Sixth (Day 43)", quantity: "35", purity: "65%" },
+  { collection: "Seventh (Day 50)", quantity: "40", purity: "70%" },
+];
+
 <GuideQuickAnswer title="Quick Answer">
-For the first Cartel order, make **10 Dream Dust** and check that the **average purity of the delivered vials** reaches the handler's 40% target. Blend Dream Caps, extract with Alcohol while controlling the temperature, filter the mixture, evaporate water and Alcohol, and finish the dry batch. For higher grades, inspect contaminants in every reagent and upgrade the Chem Finisher.
+Reserve **10 Dream Dust** for the first Cartel collection and aim for **at least 40% average purity** across the delivered vials. Scan the finished products, not just their labels, and confirm the current quota with the handler.
 </GuideQuickAnswer>
 
-A batch that looks finished can still be useless to the Cartel. The Chem Finisher may refuse a wet ingredient, the Heating Plate can destroy the extract, and a full row of Dream Dust vials can still fail the handler's average-purity check.
+In Probably Stolen, the Chemist has to meet weekly Cartel quotas while keeping the equipment running and the next batch supplied.
 
-The next weekly order increases to **15 Dream Dust at 45% average purity**, so production capacity soon becomes as important as completing the first batch. Preserve enough Dream Caps, Alcohol, Energy, and Evaporator time for the next deadline.
+**Recipes:** [Chem Finisher requirements](#chemistry-recipes) · [Dream Dust](#dream-dust-recipe) · [Nightmare Dust](#nightmare-dust) · [Caffeine Pills](#caffeine-pills) · [Phanta Pills](#phanta-pills)
+
+**Fix a batch:** [Lab Pure and contaminants](#lab-pure-chemistry) · [Starch](#remove-starch) · [Chem Finisher errors](#chemist-errors) · [Cartel quotas](#chemist-next-week)
 
 <section id="chemist-start">
 
@@ -95,7 +115,15 @@ Start by identifying the Blender, Heating Plate, Evaporator, and Chem Finisher i
 
 The starting Blender can have **35% Content Loss**, meaning the amount of usable ingredient recovered is lower than the raw material put into it.
 
-![The starting Chemist Blender showing its 35% Content Loss attribute and chemical input slots.](/images/probably-stolen/chemist-blender-content-loss.webp)
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/chemist-blender-content-loss.webp"
+    alt="The starting Chemist Blender showing its 35% Content Loss attribute and chemical input slots."
+    width={802}
+    height={406}
+    className="h-auto w-full rounded-xl"
+  />
+</figure>
 
 That loss matters because the handler counts finished Dream Dust vials, not the number of mushrooms you processed.
 
@@ -103,31 +131,33 @@ The initial Heating Plate has limited temperature control, while the Evaporator 
 
 ### Should you buy more machines immediately?
 
-Not before completing the first production cycle.
-
-Chemist begins with the equipment needed to produce Dream Dust. A second Evaporator or improved Blender may eventually increase throughput, but buying equipment too early uses money that could otherwise cover rent, Alcohol, additional Dream Caps, or Energy Cells.
-
-A more useful first investment is often simply securing enough ingredients to finish the next batch.
-
-The starting equipment is also large and awkward to arrange. A chemical storage upgrade can help organize a growing workshop, but storage does not fix an unfinished reaction.
-
-Keep working containers and finished products separate so that an unprocessed mixture is not mistaken for something ready to sell.
+Use the starting equipment for your first batch. Reserve enough Credits for rent, ingredients and Energy Cells before buying another machine. Keep unfinished containers separate from finished goods, and expand the workshop when a specific production stage starts holding up the next collection.
 
 </section>
 
 <section id="chemistry-recipes">
 
-## What Are the Chem Finisher Recipes in Probably Stolen?
+## Chemistry Recipes and Chem Finisher Requirements
 
-The **Chem Finisher** offers seven finished products. Its requirement is the **total volume of dry mixture consumed per item**, not necessarily that entire volume of pure active ingredient. A product's grade depends on the share of the matching active chemical in that mixture, after the Finisher adds any contamination.
+The table below lists seven **Chem Finisher** products and their displayed recipe volumes. The required volume refers to the dry mixture, not necessarily the same volume of pure active ingredient. The matching active chemical must be present, and the finished grade depends on its share after any contamination from the Finisher.
 
 <GuideTable columns={chemistRecipeColumns} rows={chemistRecipeRows} />
 
-![The Chem Finisher recipe list showing the required volumes and restrictions for Dream Dust, Nightmare Dust, and other chemical products.](/images/probably-stolen/chemist-finisher-recipe-requirements.webp)
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/chemist-finisher-recipe-requirements.webp"
+    alt="The Chem Finisher recipe list showing the required volumes and restrictions for Dream Dust, Nightmare Dust, and other chemical products."
+    width={456}
+    height={487}
+    className="mx-auto h-auto w-full max-w-lg rounded-xl"
+  />
+</figure>
 
 Dream Dust, Nightmare Dust, Caffeine Pills, and Phanta Pills have different ways to obtain their active ingredient, explained below. The other Finisher entries still need the matching reagent: selecting **Zyanide Pill**, **Birth Control Pill**, or **Nomore Injector** does not create that chemical from unrelated ingredients. Nomore is also tied to a character storyline; do not treat the Finisher list as a universal synthesis manual.
 
-If the Finisher reports **Wet Ingredient Detected**, dry the batch. If it reports **Not Enough Reagent**, check the remaining total mixture volume against the selected recipe's per-item requirement. Check the active ingredient separately when evaluating the finished product's purity. A bottle's maximum capacity is not the amount of mixture currently inside it.
+If the Finisher refuses the mixture, check the [machine's error message](#chemist-errors) before changing the recipe. Use the actual remaining volume, not the container's maximum capacity.
+
+The December update adds Gunpowder and related in-game chemical recipes for ammunition crafting. See the [Gunsmith guide](/probably-stolen/gunsmith) for the associated production equipment and orders.
 
 </section>
 
@@ -141,7 +171,15 @@ The sequence is:
 
 **Dream Caps → Dream Cap Mush → Dream Cap Extract → Dry Extract → Dream Dust**
 
-![The Chemistry 101 Dream Dust recipe showing the Blender, Alcohol extraction at 40–60°C, Kotton Fabric filtering, powered evaporation, and Chem Finisher packaging.](/images/probably-stolen/chemist-dream-dust-recipe.webp)
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/chemist-dream-dust-recipe.webp"
+    alt="The Chemistry 101 Dream Dust recipe showing the Blender, Alcohol extraction at 40–60°C, Kotton Fabric filtering, powered evaporation, and Chem Finisher packaging."
+    width={618}
+    height={828}
+    className="mx-auto h-auto w-full max-w-lg rounded-xl"
+  />
+</figure>
 
 Each transfer matters. Skipping the extraction stage cannot be repaired merely by selecting the correct product in the Chem Finisher.
 
@@ -149,7 +187,7 @@ Each transfer matters. Skipping the extraction stage cannot be repaired merely b
 
 Open the **Blender** and attach a liquid container to its **CONTAINER** slot.
 
-Place Dream Caps into the ingredient input and press **Start**. The Blender processes them into Dream Cap Mush inside the attached container.
+Place Dream Caps into the ingredient input and press **Start**. If you enable the Blender's auto-blend option, inserting ingredients starts blending automatically. Attach the intended container before loading the input.
 
 Inspect the container before proceeding. Its contents should include Dream Cap Mush, not merely an empty pitcher or unrelated liquid.
 
@@ -169,7 +207,15 @@ Use the actual liquid contents of the solvent rather than assuming that a bottle
 
 The Chemistry 101 manual gives a **40–60°C** extraction range, but staying around **40–49°C** helps preserve usable material. Unconverted Dream Cap Mush begins degrading **above 50°C**, while Dream Cap Extract begins degrading **above 60°C**. Watch the actual temperature and the Composition Spectrometer, then stop heating once the desired extract has formed.
 
-![The Heating Plate shows an actual temperature of 52°C with heating switched off, while its target temperature remains set to 99°C.](/images/probably-stolen/chemist-dream-cap-heating-temperature.webp)
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/chemist-dream-cap-heating-temperature.webp"
+    alt="The Heating Plate shows an actual temperature of 52°C with heating switched off, while its target temperature remains set to 99°C."
+    width={1404}
+    height={1094}
+    className="h-auto w-full rounded-xl"
+  />
+</figure>
 
 In the screenshot, the **target** is 99°C but the **actual temperature** is 52°C with the heater switched off. Do not confuse the target setting with the current reaction temperature; adjust or turn off the heater before the mixture overheats.
 
@@ -216,11 +262,17 @@ Finally, inspect the finished vial using the Composition Spectrometer.
 
 One opening batch produced **46.95% purity Dream Dust**.
 
-![A completed Vial of Dream Dust showing 46.95% actual purity after processing through the Chem Finisher.](/images/probably-stolen/chemist-dream-dust-4695-purity.webp)
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/chemist-dream-dust-4695-purity.webp"
+    alt="A completed Vial of Dream Dust showing 46.95% actual purity after processing through the Chem Finisher."
+    width={428}
+    height={628}
+    className="mx-auto h-auto w-full max-w-lg rounded-xl"
+  />
+</figure>
 
-That result exceeds the initial **40% Cartel requirement**, but it is not a particularly high purity grade for commercial sales.
-
-This distinction matters: meeting the handler's minimum and producing a premium product are separate objectives.
+At 46.95%, these vials can contribute to the first collection's 40% average-purity target, but they are still Cut Product rather than premium merchandise.
 
 </section>
 
@@ -243,7 +295,15 @@ A **46.95%** batch falls into **Cut Product**, so its base value receives the li
 
 The same starting equipment later produced **56.5% Dream Dust**, still within Cut Product but with a stronger actual purity result.
 
-![A later Dream Dust batch showing 56.5% purity after closer temperature control and filtering.](/images/probably-stolen/chemist-dream-dust-565-purity.webp)
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/chemist-dream-dust-565-purity.webp"
+    alt="A later Dream Dust batch showing 56.5% purity after closer temperature control and filtering."
+    width={438}
+    height={634}
+    className="mx-auto h-auto w-full max-w-lg rounded-xl"
+  />
+</figure>
 
 This improvement matters for deliveries with higher minimum purity requirements. It does not automatically guarantee that the product has reached Street Standard or Pharma Grade.
 
@@ -277,17 +337,41 @@ This also matters for the **Say My Name** achievement. The achievement requires 
 
 **Lab Pure starts at 99% purity.** An almost perfect extraction can still miss it if the Acid, Base, Lipobond, or Alcohol in the batch carries impurities. Inspect the ingredients **before** adding them, not just the finished pill or vial.
 
-![A Composition Spectrometer reading of Lipobond Agent showing Heavy Metals, Microbes, Chemical Contaminants, and Physical Contaminants before purification.](/images/probably-stolen/chemist-lipobond-reagent-contaminants.webp)
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/chemist-lipobond-reagent-contaminants.webp"
+    alt="A Composition Spectrometer reading of Lipobond Agent showing Heavy Metals, Microbes, Chemical Contaminants, and Physical Contaminants before purification."
+    width={350}
+    height={553}
+    className="mx-auto h-auto w-full max-w-lg rounded-xl"
+  />
+</figure>
 
 <GuideTable columns={chemistCleaningColumns} rows={chemistCleaningRows} />
 
-Do not send an extract through a **Water Purifier** just because its quality is low. That machine processes water and can destroy the chemical you are trying to preserve. Reagent cleaning and water production use different tools.
+Do not send a chemical extract through a **Water Purifier** to improve its purity. The machine is intended for water processing and can destroy the chemical you want to preserve. Use the contaminant-specific tools above; see [water purification](/probably-stolen/water-purification) for water production.
+
+<h3 id="remove-starch">Can You Remove Starch in Probably Stolen?</h3>
+
+Starch in a mixture and **Starch Grade** on a finished item are different. Starch is a component shown by the Composition Spectrometer. Starch Grade means the finished product contains less than 30% of the selected active ingredient, even if there is no Starch in the mixture.
+
+Ordinary filters and the Evaporator leave Starch behind. The Water Purifier can remove it but can also remove the chemical you want to keep, so it is not a selective solution for a starch-contaminated batch. The December change that lets Sugar become debris does not establish the same treatment for Starch.
+
+If the product is Starch Grade, check that the selected Chem Finisher recipe matches the active ingredient, then inspect the actual composition. Repeating evaporation will not remove Starch.
 
 ### How Do You Remove Heavy Metals with Gutter Tilapia?
 
 Heavy Metals cannot be removed with a normal Water Filter or UV Lamp. A Gutter Tilapia can clean them out of **liquid reagents** inside an Aquaculture System:
 
-![An adult Gutter Tilapia in an Aquaculture System, showing its contaminant-cleaning ability and 750 mL tank-water requirement.](/images/probably-stolen/chemist-gutter-tilapia-reagent-cleaning.webp)
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/chemist-gutter-tilapia-reagent-cleaning.webp"
+    alt="An adult Gutter Tilapia in an Aquaculture System, showing its contaminant-cleaning ability and 750 mL tank-water requirement."
+    width={957}
+    height={708}
+    className="h-auto w-full rounded-xl"
+  />
+</figure>
 
 1. Check the reagent using the Composition Spectrometer. If it contains Physical Contaminants or Microbes, clean those with a Water Filter or UV Lamp first.
 2. Place a Gutter Tilapia in an Aquaculture System, then add the reagent mixture **with some water**. Fish require water to activate the cleaning effect, and the total liquid must meet the fish's current size requirement.
@@ -297,7 +381,15 @@ Heavy Metals cannot be removed with a normal Water Filter or UV Lamp. A Gutter T
 
 An adult Gutter Tilapia can need around **750 mL** of tank liquid, increasing to around **1,000 mL** at the next growth stage. Those are size-specific observations, not a fixed amount for every fish. Cleaning is gradual, and the residual contamination depends on the actual water and reagent mixture.
 
-![An Aquaculture System after reagent cleaning, showing 193 µL Heavy Metal and 1.59 mL Chemical Contaminant remaining in the tank mixture.](/images/probably-stolen/chemist-gutter-tilapia-after-cleaning.webp)
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/chemist-gutter-tilapia-after-cleaning.webp"
+    alt="An Aquaculture System after reagent cleaning, showing 193 µL Heavy Metal and 1.59 mL Chemical Contaminant remaining in the tank mixture."
+    width={1101}
+    height={606}
+    className="h-auto w-full rounded-xl"
+  />
+</figure>
 
 If your fish stop growing or the tank cannot process overnight, check the [Aquaculture Guide](/probably-stolen/aquaculture) for RAS water requirements, feeding, Energy, and Gutter Tilapia care.
 
@@ -307,9 +399,17 @@ The **Chem Finisher** adds contamination while packaging a dry product. Its Chem
 
 <GuideTable columns={chemistModuleColumns} rows={chemistModuleRows} />
 
-![An unupgraded Chem Finisher showing 12% Contaminant Introduced, before Chemical Equipment Modules reduce the packaging contamination.](/images/probably-stolen/chemist-finisher-base-contamination.webp)
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/chemist-finisher-base-contamination.webp"
+    alt="An unupgraded Chem Finisher showing 12% Contaminant Introduced, before Chemical Equipment Modules reduce the packaging contamination."
+    width={594}
+    height={393}
+    className="h-auto w-full rounded-xl"
+  />
+</figure>
 
-With no modules, even a perfectly pure input is capped around **88%** after packaging. Four modules eliminate the Finisher's additional contamination, giving the best margin for reaching Lab Pure. The final grade still depends on the input composition: upgrading the Finisher does **not** remove Heavy Metals or excess Acid already inside the bottle.
+Without modules, even a perfectly pure input is capped around **88%** after packaging. With three modules, a perfectly pure input can just reach the 99% Lab Pure threshold; four modules eliminate the additional contamination. The final grade still depends on the mixture: upgrading the Finisher does not remove contaminants already inside the bottle.
 
 Upgrade the machine that matches the bottleneck. Blender modules reduce input loss; Heating Plate modules improve control; Evaporator modules address time and solvent recovery. Use the scanner to distinguish a bad extraction from a clean mixture spoiled during finishing.
 
@@ -319,73 +419,27 @@ Upgrade the machine that matches the bottleneck. Blender modules reduce input lo
 
 ## Why Does the Chem Finisher Say Wet Ingredient Detected?
 
-**Wet Ingredient Detected** means the input still contains too much volatile material. The Chem Finisher checks the **combined remaining Water, Alcohol, and Lipobond Agent**; in the documented game data, a combined total of **100 µL or less** passes its dryness check. Use the Composition Spectrometer to inspect the actual mixture, rather than assuming that only Water causes the warning.
-
-This frequently happens when a container has spent one night in the Evaporator and the player assumes that processing is complete.
-
-A Caffeine Pill attempt produced exactly this error after the first evaporation cycle.
-
-Changing the recipe or moving the mixture between containers did not immediately solve the problem.
-
-Before trying the Chem Finisher again, inspect the combined Water, Alcohol, and Lipobond Agent residue. If it exceeds the dryness limit, continue evaporation and rescan the mixture.
+**Wet Ingredient Detected** means the input still contains too much volatile material. Check the combined Water, Alcohol and Lipobond Agent with the Composition Spectrometer. Aim for a total residue of **100 µL or less**, then confirm that the Finisher accepts the container.
 
 ### How Do You Fix Wet Ingredient Detected?
 
-Return the mixture to the Evaporator and inspect the following:
+Return the container to the Evaporator. Check that the container is in its processing slot and that the Energy Cell has enough charge. Large batches may need more than one overnight cycle.
 
-- **Power:** The Energy Cell must supply enough energy for overnight operation.
-- **Container:** The mixture must be placed inside the machine's processing slot.
-- **Remaining volatile material:** Check Water, Alcohol, and Lipobond Agent. A mixture can fail the dryness check even when it looks mostly processed.
-- **Batch size:** A larger volume can take longer to dry with the starting Evaporator.
-
-Run another night when necessary, then check the composition again before returning to the Chem Finisher.
-
-One reaction can be chemically successful but still too wet to package. That is why repeating the Blender and Heating Plate stages immediately is usually the wrong response to this particular warning.
+Run another cycle when necessary and rescan the mixture. Changing the Finisher recipe or repeating extraction does not fix excess solvent.
 
 ### What Does Not Enough Reagent Mean?
 
-**Not Enough Reagent** usually means the Chem Finisher does not have enough remaining mixture to package another item using the selected recipe.
+**Not Enough Reagent** means the mixture does not satisfy the selected recipe. First compare the remaining dry volume with the requirement in the [Chem Finisher recipe table](#chemistry-recipes), then confirm that the matching active ingredient is present.
 
-Check the required volume:
-
-- Dream Dust needs **2 mL** per vial.
-- Nightmare Dust needs **4 mL** per vial.
-- Caffeine Pills need **5 mL** per pill.
-- Phanta Pills need **0.5 mL** per pill.
-
-Use the Composition Spectrometer to check the amount of mixture remaining in the container. Do not confuse the container's maximum capacity with the actual volume inside it.
-
-The Chem Finisher can package a mixture that contains unwanted material, but this does not mean the resulting product will have good purity.
-
-If the machine also shows **Wet Ingredient Detected**, remove the remaining volatile liquid before trying again. These warnings refer to different problems.
+Leave some extra material when planning a batch instead of assuming a nominal recipe volume guarantees an exact number of finished items. Use the actual output count to track the Cartel quota. If Wet Ingredient Detected is also shown, resolve the dryness problem before retrying.
 
 ### Why Did Heating Produce Weak or Unusable Extract?
 
-The Heating Plate is another common source of failed batches.
-
-If the expected extract is missing after heating, check whether the mixture became too hot before the reaction completed. Additional evaporation cannot recover extract that was already destroyed.
-
-A failed attempt was followed by the discovery that the player had heated the mixture too aggressively and skipped the recommended filtration.
-
-The resulting low-quality product was discarded rather than reserved for the Cartel.
-
-Check the temperature before turning the heater on and monitor the composition afterward. Stop heating when the expected extract has formed, then inspect the remaining composition before moving the mixture to the filters.
+If the expected extract is missing, check whether the mixture overheated or the reaction was stopped too early. Evaporation cannot restore an extract that has already degraded. Follow the temperature limits of the selected in-game recipe and inspect the mixture before moving it to the Evaporator.
 
 ### Why Does a Finished Batch Still Have Poor Purity?
 
-That is not necessarily a machine malfunction.
-
-Consider the order of operations:
-
-- Blending determines how much usable mush is recovered.
-- Heating determines whether the desired extract forms without excessive degradation.
-- Filtering removes large unwanted contaminants.
-- Evaporation removes water and alcohol.
-- The Chem Finisher packages the remaining chemical and may introduce additional impurities.
-
-A low result after completing all five actions points toward extraction or contamination quality, not a missing output button.
-
-A Composition Spectrometer reading taken before evaporation can help distinguish destroyed extract from a batch that simply needs more drying time.
+If the extract is already weak before finishing, inspect its active ingredient and remaining contaminants. If the input is clean but the finished product loses purity, check the Chem Finisher's Contamination Introduced reading and installed Chemical Equipment Modules. The [contaminant table](#lab-pure-chemistry) identifies which game tools address each type of residue.
 
 </section>
 
@@ -394,6 +448,14 @@ A Composition Spectrometer reading taken before evaporation can help distinguish
 ## How Do You Make Nightmare Dust Without Destroying the Extract?
 
 **Nightmare Dust uses Nightmare Cap Mush and produces Nightmare Extract, not Dream Cap Extract.** It follows the familiar Blender → Heating Plate → filters → Evaporator → Chem Finisher sequence, but the temperature margin is unforgiving.
+
+### Where to Find Nightmare Caps
+
+Check the Shady Farmer's stock if you started as a Chemist or have unlocked Retired Chemist through Joe Wild's Network. Nightmare Caps may not be available on every visit.
+
+They can also be obtained through the Hydroponic System with the Dream Cap Nightmare Hydroponic Module. See the [Hydroponics guide](/probably-stolen/hydroponics) for the farming equipment and growing conditions. Keep the Nightmare and ordinary Dream Cap batches separate.
+
+### Nightmare Dust Recipe
 
 1. Blend **Nightmare Caps** and transfer the mush into a container with enough Alcohol for extraction. Scan the actual Alcohol and mush volumes rather than guessing from bottle size.
 2. Heat the mixture while watching its composition. Extraction begins near **40°C**; keeping it around **40–49°C** avoids the degradation that begins at 50°C for Nightmare Extract. Stop when the mush is converted.
@@ -404,7 +466,15 @@ A Composition Spectrometer reading taken before evaporation can help distinguish
 
 One high-purity run showed **99.63% Nightmare Extract** before finishing. That figure describes the extract **before** any extra Finisher contamination; the finished vial's grade still depends on modules and the other contents of the bottle.
 
-![A finished Vial of Nightmare Dust in the Chem Finisher, with four Chemical Equipment Modules installed. The Lab Pure text is an item label rather than a tested purity result.](/images/probably-stolen/chemist-nightmare-dust-finished.webp)
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/chemist-nightmare-dust-finished.webp"
+    alt="A finished Vial of Nightmare Dust in the Chem Finisher, with four Chemical Equipment Modules installed. The Lab Pure text is an item label rather than a tested purity result."
+    width={1040}
+    height={695}
+    className="h-auto w-full rounded-xl"
+  />
+</figure>
 
 ### Is Nightmare Dust Better to Sell than Dream Dust?
 
@@ -457,11 +527,27 @@ Phanta uses **N-Methylol Base** and **Reducing Agent** from **Chemical Supplies 
 
 Check the reagent ratio before heating. In this example, the scanner shows approximately **120.67 mL N-Methylol Base** and **86.96 mL Reducing Agent**—about **72%**, slightly below the intended 75% starting ratio.
 
-![A Phanta preparation mixture showing N-Methylol Base and Reducing Agent quantities before heating; the displayed ratio is slightly below 75%.](/images/probably-stolen/chemist-phanta-reducing-agent.webp)
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/chemist-phanta-reducing-agent.webp"
+    alt="A Phanta preparation mixture showing N-Methylol Base and Reducing Agent quantities before heating; the displayed ratio is slightly below 75%."
+    width={1250}
+    height={558}
+    className="h-auto w-full rounded-xl"
+  />
+</figure>
 
 The Heating Plate screenshot shows a **125°C target**, while the **actual temperature is still 32°C**. It documents the setup, not an already completed reaction.
 
-![An upgraded Heating Plate set to a 125°C target for Phanta preparation, with the actual temperature still at 32°C.](/images/probably-stolen/chemist-phanta-heating.webp)
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/chemist-phanta-heating.webp"
+    alt="An upgraded Heating Plate set to a 125°C target for Phanta preparation, with the actual temperature still at 32°C."
+    width={1249}
+    height={531}
+    className="h-auto w-full rounded-xl"
+  />
+</figure>
 
 The reaction also works below 120°C, but progresses more slowly; a target near 125°C gives faster synthesis without reaching the 130°C degradation threshold.
 
@@ -469,7 +555,15 @@ In one production run, the prepared Phanta extract reached **90.5% purity** befo
 
 Always scan the finished pill rather than assuming its purity matches the extract placed into the Chem Finisher.
 
-![A finished Phanta Pill tested at 89.60% Near Pharma purity, with Heavy Metals, residual reagents, and Toxic toxicity shown in the Composition Spectrometer.](/images/probably-stolen/chemist-phanta-finished-pills.webp)
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/chemist-phanta-finished-pills.webp"
+    alt="A finished Phanta Pill tested at 89.60% Near Pharma purity, with Heavy Metals, residual reagents, and Toxic toxicity shown in the Composition Spectrometer."
+    width={710}
+    height={422}
+    className="h-auto w-full rounded-xl"
+  />
+</figure>
 
 ### Why Can High-Purity Phanta Cause Customer Complaints?
 
@@ -511,9 +605,9 @@ Check **count and average purity separately**. Put only the vials intended for t
 
 ### What Happens When You Deliver All 10?
 
-In one Chemist run, handing over 10 Dream Dust completed the first collection and improved Cartel reputation. The next quota became **15 Dream Dust at 45% average purity**. Later weekly demands keep increasing in quantity, while the target purity eventually stops rising at **70%**.
+In one Chemist run, delivering 10 Dream Dust completed the first collection and improved Cartel reputation. The next request became **15 Dream Dust at 45% average purity**.
 
-A vial at **46.95% purity** can contribute to that next average, but the shop still needs 15 total vials. Individual purity above the target does not replace missing items.
+The December update fixed a bug that could reduce the weekly reputation reward when delivered Dream Dust exceeded the requested purity by more than 10 percentage points. For the weekly purity reward, a purer delivery now earns at least as much reputation as a less pure one. You still need to meet the requested quantity.
 
 ### Why Did the Second Delivery Fail With 13 Dream Dust?
 
@@ -521,7 +615,7 @@ At the next collection in that run, the handler received only **13 of the requir
 
 That failure was a **quantity problem**, not proof that every vial needed to meet 45% on its own. Hold enough stock for the next count, then calculate the batch's average purity before committing the handover.
 
-[Cartel reputation penalties](/probably-stolen/factions) become increasingly dangerous after repeated failed deliveries.
+[Cartel reputation penalties and rewards](/probably-stolen/factions#cartel) become increasingly important as your standing changes.
 
 </section>
 
@@ -539,9 +633,7 @@ Dream Caps provide the extract needed for Dream Dust, while Alcohol is the solve
 
 The Chemistry 101 manual explains that Chemical Supplies can be unpacked into materials useful for crafting. Suppliers and relevant customers can also provide chemistry ingredients.
 
-Keep enough Dream Caps and solvent for the next batch before selling these items as ordinary merchandise.
-
-A shortage of Dream Caps stops the Blender stage. A shortage of Alcohol can compromise extraction or force the player into an inferior workaround. Neither problem is solved by purchasing another Chem Finisher.
+Keep enough Dream Caps and solvent for the next batch before selling them. If you use the Out of Stock Neon Sign, leave the Medical sellers category enabled when you need the Lower Levels Chemist; the December update makes disabling that category turn this seller away as well.
 
 If you plan to grow your own Dream Caps or Coffee Beans, use the [Hydroponics Guide](/probably-stolen/hydroponics) to check crop requirements, growing water, and seed production before adding more machines.
 
@@ -572,7 +664,9 @@ A useful equipment choice depends on the stage causing the actual delay:
 - Waiting multiple nights for every batch? Improve evaporation throughput.
 - Finishing below the required grade despite adequate extraction? Inspect filtering and the Chem Finisher's quality-related penalties.
 
-Buying the most expensive available module without checking where the batch is failing is unlikely to be efficient.
+### Precision Pipette
+
+Use the Precision Pipette, added in the December update, for small liquid transfers. Compare the selected transfer size with the Composition Spectrometer reading before making an adjustment, then scan the mixture again.
 
 ### Priority 4: Storage and an additional Evaporator
 
@@ -596,11 +690,7 @@ The practical goal is to produce enough Dream Dust at a reliable average purity,
 
 The decision depends on the next collection date, how many Dream Dust vials are reserved, and their average purity.
 
-Dream Dust is a **Contraband** product. Some customers are willing to buy it, but ordinary traders may reject it, and buyers with chemical scanners can identify mislabeled purity.
-
-A vial also sells for less when its actual grade is poor. At **Cut Product**, the base value is reduced by **45%** before other trading conditions.
-
-That can make low-quality sales much less profitable than expected, particularly when production consumed valuable Dream Caps, Alcohol, Energy, and several days of machine time.
+Dream Dust is a **Contraband** product, and not every buyer accepts it. Its sale value also depends on the actual grade; a Cut Product vial has a 45% base-value reduction before trading conditions are applied.
 
 ### When is selling surplus reasonable?
 
@@ -618,15 +708,7 @@ The shop also needs ordinary cash flow for rent, tools, batteries, and replaceme
 
 ### How do Security inspections affect Chemist inventory?
 
-Dream Dust is Contraband. Keeping it exposed can create inspection risk, while illegal sales can contribute to the criminal evidence recorded against your shop. These are separate problems: passing an inspection does not erase an existing investigation.
-
-A Chemist can meet the Cartel's quota and still face Security penalties. When your Security Record begins accumulating offenses, [check investigation progress and Wild's Fixers options](/probably-stolen/security-investigation) before deciding how much more Dream Dust to sell.
-
-During a difficult run, the player struggled with both falling Security standing and the Cartel's production demands. Later inspections and financial pressure interfered with the ability to restock ingredients.
-
-The business was not short of production machinery at that point. It was short of the cash, materials, and safe operating conditions needed to keep producing.
-
-That is why a Chemist should treat inventory concealment, rent, and chemical supply as parts of the same operating decision, rather than focusing entirely on the highest possible purity.
+Exposed Contraband can create inspection risk, while illegal sales can contribute to the Security Record. Passing an inspection does not clear an existing investigation. If the record is growing, check [investigation progress and Wild's Fixers](/probably-stolen/security-investigation) before planning further sales.
 
 </section>
 
@@ -643,7 +725,7 @@ Once your next Cartel delivery is secure, choose another product based on the ma
 
 A higher-priced finished product is not always the better business. Failed batches, restricted buyers, slower production, and ingredient shortages can erase an apparent price advantage.
 
-For a calculation using your current purchase prices, production costs, expected sales, and rent deadline, use the [Money-Making Planner](/probably-stolen/money-making).
+For a calculation using your current purchase prices, production costs, expected sales, and rent deadline, use the [Money-Making Planner](/probably-stolen/money-making#profit-planner).
 
 </section>
 
@@ -651,18 +733,10 @@ For a calculation using your current purchase prices, production costs, expected
 
 ## How Do You Keep Up With Later Cartel Quotas?
 
-The Cartel keeps increasing its weekly delivery requirements. After the first two collections, the targets continue rising:
+The Cartel increases its weekly quantity and purity targets as the run progresses. This is the progression from the first seven collections in an earlier Chemist run; check the handler's actual request before preparing the next delivery.
 
-- **Day 22:** 20 Dream Dust at 50% average purity.
-- **Day 29:** 25 Dream Dust at 55% average purity.
-- **Day 36:** 30 Dream Dust at 60% average purity.
-- **Day 43:** 35 Dream Dust at 65% average purity.
-- **Day 50:** 40 Dream Dust at 70% average purity.
+<GuideTable columns={chemistQuotaColumns} rows={chemistQuotaRows} />
 
-The required purity stops increasing at 70%, but the number of vials continues to grow.
-
-Plan backward from the next collection. If your Evaporator can finish only one container overnight, adding more ingredients to the Blender will not solve that bottleneck. Increase drying capacity when prepared extracts repeatedly wait for an available machine.
-
-Reserve enough qualifying Dream Dust for the next handover before using the remaining stock for customers. Once production is stable, spend your additional capacity on better grades, alternative chemicals, or more profitable sales.
+The observed purity target stops rising at 70%, while the required quantity continues to grow. Plan backward from the next collection. If extracts are waiting for a free Evaporator, increase drying capacity instead of preparing more wet mixture.
 
 </section>

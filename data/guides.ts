@@ -7789,159 +7789,126 @@ export const guideClusters: GuideCluster[] = [
   status: "active",
   accent: "amber",
   archiveCategory: "Strategy, simulation, puzzle & discovery",
-
-  label: "Starting Scenarios, Water, Chemistry, Factions & Achievements",
+  label: "Walkthrough, Junker, Production, Security & Achievements",
   eyebrow: "Shopkeeping & Trading Simulator",
-
-  hubStatus:
-    "9 Guides: Shop Basics + Water + Rats + Profit Planner + Chemist + Factions + Augs + Achievements",
-
-  description:
-    "Choose a starting scenario, manage rent and customers, produce water and Dream Dust, breed rats, handle faction reputation and Augs, and track all 21 achievements in Probably Stolen.",
-
+  hubStatus: "18 Guides + 10 Starting Scenarios + Junker & Salvage + House Rules + 4 Interactive Tools + 21 Achievements",
+  description: "Choose a starting scenario, run your shop, manage rent, dismantle Ruined Machines, produce and sell goods, handle Security and faction reputation, and work toward the Store Deed and all 21 achievements.",
   coverage: [
-    "Nine starting scenarios, including Apprentice, Water Merchant, Chemist, Rat Wrangler and Rock Bottom, with difficulty choices, Starting Perks and first-day priorities",
-
-    "Shop trading, Display Case customer attraction, counterfeit inspection, rent, Security risks, Hoarder scavenging choices and store Deed purchase",
-
-    "Water Merchant progression with Bottle Printer, customer budgets, storage upgrades, Georgio's investment and scavenging help, Water Supply Crisis and two-farm production penalties",
-
-    "Pure Water production with Moisture Farm Quality, AquaScan, manual filters, Water Purifier Max Purity, water blending, filter durability and Match Label",
-
-    "Rat breeding with parent and offspring Growth, Animal Cages, feeding, overcrowding, livestock serums, disease, aging and harvesting",
-
-    "Interactive Money-Making Planner for water, wine, rat farming and reselling, with Perfume break-even, batch profit, equipment payback and seven-day rent cash flow",
-
-    "Chemist production from Dream Caps to Dream Dust with Blender, Heating Plate, Evaporator, Chem Finisher, purity checks and Cartel delivery quotas",
-
-    "Six factions with reputation thresholds, benefits, penalties, Security conflicts, trading consequences and Cartel collection outcomes",
-
-    "Aug identification, Aug Scanner, shotgun restrictions, confirmed eliminations, Aug Menace and Aug Hunter requirements",
-
-    "All 21 achievements with a progress checklist, store buyout, Prodigious before Day 50, Rock Bottom, Clean Hands and Scratcher jackpot",
+    "Ten starting scenarios, including Junker and the hidden Rat Wrangler start, Starting Perks, Specialist, House Rules and first-day priorities",
+    "Trading, bargaining, Display Case customer attraction, counterfeit inspection, Appraiser Board, Crowbar and Hoarder debris, rent, mortgage and Store Deed purchase",
+    "Junker progression with scavenging, Ruined Machines, tool purchases, recovered parts, the hidden stash, Makeshift Reactor upgrades and automation decisions",
+    "Salvage with small, medium and large Ruined Machines, Anti-Tamper Devices, Card Swipers, Recycler, Deconstructor, Scrap Compactor, Parts Organizer, Wire Spooler and Module Programmer",
+    "Water Merchant progression with Bottle Printer, customer budgets, containers, storage, Georgio, Water Supply Crisis and production expansion",
+    "Pure Water production with Water Purifier Quality, Moisture Farm, AquaScan, manual filters, water blending, Hydroreed, Match Label and Gutterflow Press",
+    "Chemistry recipes, Dream Dust, Nightmare Dust, Lab Pure, Starch, Chem Finisher errors and Cartel delivery quotas",
+    "Custom Gun Orders, Weapon Permits, in-game modifications, Upgrade Services, 3D printing, ammo crafting and the order checker",
+    "Aug identification with the Augmented Identification Guide, dialogue clues, Aug Scanner, shotgun restrictions and Aug Menace",
+    "Security Record, investigation progress, Fixers, Evidence Removal, inspector rules, VIP protection and the Security Investigation Planner",
+    "Six factions with reputation thresholds, benefits, penalties, difficulty modifiers and Cartel reputation",
+    "Keycards, department Supply Crates, Evidence Locker, Cryptographic Desequencer, Underground Exchange and Hacked Blank Keycard",
+    "Rat breeding with Growth, Animal Cages, food, serums, overcrowding, disease and harvesting",
+    "Hydroponics with Huge Nutrifruit, Growth Score, Minerals, crop choices, DNA Manipulator and BloomBerry",
+    "Aquaculture with Recirculating Aquaculture Systems, fish breeding, feeding, Tilapia, Sturgeon, Caviar and Auto Butcher",
+    "Wine Making with Wine Scores, BloomBerry, Yeast, fermentation, Master Vintage, Wine Bottles and AgeWell",
+    "Furnace operation, Scrap Metal, Metal Ore, Perfect Purity Ingots, Quality, Blast, Flux and Energy",
+    "Interactive Money-Making Planner for water, wine, rat farming, Junker and reselling, with batch profit, equipment payback and seven-day cash flow",
+    "All 21 Steam achievements with a progress checklist, Prodigious, Rock Bottom, Clean Hands, Green Thumb, We Have Rats!, Aug Hunter and Jackpot"
   ],
-
-  image:
-    "/images/probably-stolen/water-merchant-starting-stock.webp",
+  image: "/images/probably-stolen/water-merchant-starting-stock.webp",
   imageFit: "cover",
   imagePosition: "center",
   imagePadding: false,
-
   home: {
     featuredHub: true,
     featuredHubSpotlight: true,
     featuredHubOrder: 68,
-    footerFeatured: true,
+    footerFeatured: true
   },
-
   pages: [
     {
-      title:
-        "Probably Stolen Beginner Guide: Starts, Rent & Shop Tips",
+      title: "Probably Stolen Walkthrough & Guides Hub",
       href: "/probably-stolen",
       type: "Guide Hub",
-      description:
-        "Choose a scenario, manage rent and buyers, use the Display Case, inspect suspicious goods, select Starting Perks, and prepare for the store Deed.",
-      image:
-        "/images/probably-stolen/water-merchant-starting-stock.webp",
+      description: "Probably Stolen walkthrough and guides for starting scenarios, perks, House Rules, Junker, trading, production, Security and Store Buyout.",
+      image: "/images/probably-stolen/water-merchant-starting-stock.webp",
       imageFit: "cover",
       imagePosition: "center",
       imagePadding: false,
       home: {
-        spotlightMeta:
-          "Starting Scenarios, first-day trading, Display Case, rent, Red Ink difficulty, Hoarder, Security and shop buyout",
+        spotlightMeta: "Ten starting scenarios, House Rules, Starting Perks, Specialist, Crowbar, trading, rent, mortgage and Store Deed"
       },
       archive: {
         showInCollections: true,
-        order: 1,
-      },
+        order: 1
+      }
     },
-
     {
-      title:
-        "Probably Stolen Water Merchant Guide: Start to Late Game",
+      title: "Probably Stolen Water Merchant Guide: Start to Late Game",
       href: "/probably-stolen/water-merchant-guide",
       type: "Walkthrough",
-      description:
-        "Sell starting water, manage customer budgets and bottles, survive rent, use Georgio's help, prepare for shortages and expand production.",
+      description: "Start Water Merchant in Probably Stolen, manage containers and rent, use the Bottle Printer, prepare for water shortages and expand sales.",
       date: "Updated recently",
-      image:
-        "/images/probably-stolen/water-merchant-supply-crisis.webp",
+      image: "/images/probably-stolen/water-merchant-supply-crisis.webp",
       imageFit: "cover",
       imagePosition: "center",
       imagePadding: false,
       home: {
         latest: true,
         latestOrder: 486,
-        spotlightMeta:
-          "Water Merchant opening, Bottle Printer, Day 14 buyer, Georgio's investment and scavenging, Water Crisis and two-farm 80% output",
+        spotlightMeta: "Water Merchant opening, Bottle Printer costs, customer budgets, Georgio, Water Supply Crisis, storage and production expansion"
       },
       archive: {
         showInCollections: true,
-        order: 2,
-      },
+        order: 2
+      }
     },
-
     {
-      title:
-        "How to Make Pure Water in Probably Stolen",
+      title: "How to Make Pure Water in Probably Stolen (99.9% Guide)",
       href: "/probably-stolen/water-purification",
       type: "Systems",
-      description:
-        "Reach 99.9% Pure Water with the right purifier upgrades, handle worn filters, mix water near 99%, and correct outdated labels.",
+      description: "Make Pure Water in Probably Stolen with +100% Water Purifier Quality. Fix purity limits, remove contaminants, and compare Moisture Farms and Hydroreed.",
       date: "Updated recently",
-      image:
-        "/images/probably-stolen/pure-water-scanner-result.webp",
+      image: "/images/probably-stolen/pure-water-scanner-result.webp",
       imageFit: "cover",
       imagePosition: "center",
       imagePadding: false,
       home: {
         latest: true,
         latestOrder: 487,
-        spotlightMeta:
-          "99.9% Pure Water, Water Purifier Max Purity, Moisture Farm Quality, 99% blending, filter durability and Match Label",
+        spotlightMeta: "99.9% Pure Water, Water Purifier Quality, Moisture Farm, AquaScan, Hydroreed, filter durability, Gutterflow Press and Match Label"
       },
       archive: {
         showInCollections: true,
-        order: 3,
-      },
+        order: 3
+      }
     },
-
     {
-      title:
-        "Probably Stolen Rat Breeding: Growth, Genetics & Farming",
+      title: "Probably Stolen Rat Breeding: Growth, Genetics & Farming",
       href: "/probably-stolen/rat-breeding",
       type: "Systems",
-      description:
-        "Select breeding parents, compare offspring Growth, manage cage space and feeding, use serums and choose rats for harvesting.",
+      description: "Breed better rats in Probably Stolen. Compare parent and offspring Growth, manage cages, food and disease, use serums, and harvest meat.",
       date: "Updated recently",
-      image:
-        "/images/probably-stolen/rat-natural-growth-148.webp",
+      image: "/images/probably-stolen/rat-natural-growth-148.webp",
       imageFit: "cover",
       imagePosition: "center",
       imagePadding: false,
       home: {
         latest: true,
         latestOrder: 488,
-        spotlightMeta:
-          "Growth inheritance, natural 1.48 Growth, serum effects, cage expansion, overcrowding and meat harvesting",
+        spotlightMeta: "Growth inheritance, natural 1.48 Growth example, serum effects, cage expansion, overcrowding and meat harvesting"
       },
       archive: {
         showInCollections: true,
-        order: 4,
-      },
+        order: 4
+      }
     },
-
     {
-      title:
-        "Probably Stolen Money-Making Planner & Profit Calculator",
+      title: "Probably Stolen Money-Making Planner & Profit Calculator",
       href: "/probably-stolen/money-making",
       type: "Systems",
-      description:
-        "Compare water, wine, rat farming and resale profits using actual batch costs, Perfume bonuses, equipment payback and seven-day cash flow.",
+      description: "Compare water, wine, rat farming, Junker and trading in Probably Stolen. Calculate batch profit, equipment payback and seven-day cash flow.",
       date: "Updated recently",
-      image:
-        "/images/probably-stolen/water-merchant-supply-crisis.webp",
+      image: "/images/probably-stolen/water-merchant-supply-crisis.webp",
       imageFit: "cover",
       imagePosition: "center",
       imagePadding: false,
@@ -7951,115 +7918,256 @@ export const guideClusters: GuideCluster[] = [
         latestOrder: 489,
         spotlightFeature: true,
         spotlightOrder: 1,
-        spotlightMeta:
-          "Interactive Profit Planner, Water vs Wine vs Rats, Perfume 15% break-even, equipment payback and rent cash flow",
+        spotlightMeta: "Interactive Money-Making Planner, water, wine, rats, Junker, trading, batch profit, equipment payback and rent cash flow"
       },
       archive: {
         showInCollections: true,
-        order: 5,
-      },
+        order: 5
+      }
     },
-
     {
-      title:
-        "Probably Stolen Achievements: All 21 & 100% Checklist",
+      title: "Probably Stolen Achievements: All 21 & 100% Checklist",
       href: "/probably-stolen/achievements",
       type: "Systems",
-      description:
-        "Track all 21 Steam achievements, including the store Deed, Prodigious before Day 50, Clean Hands, Rock Bottom and Aug Hunter.",
+      description: "Track all 21 Probably Stolen achievements, including We Have Rats, Clean Hands, Prodigious, Green Thumb, Rock Bottom and Aug Hunter.",
       date: "Updated recently",
-      image:
-        "/images/probably-stolen/store-buyout-deed-confirmation.webp",
+      image: "/images/probably-stolen/store-buyout-deed-confirmation.webp",
       imageFit: "cover",
       imagePosition: "center",
       imagePadding: false,
       home: {
         latest: true,
         latestOrder: 490,
-        spotlightMeta:
-          "21-achievement checklist, Prodigious, Clean Hands, Rock Bottom, Perfect Appraisals, Aug Hunter and Jackpot",
+        spotlightMeta: "21-achievement checklist, We Have Rats!, Prodigious, Clean Hands, Green Thumb, Rock Bottom, Aug Hunter and Jackpot"
       },
       archive: {
         showInCollections: true,
-        order: 6,
-      },
+        order: 6
+      }
     },
-
     {
-      title:
-        "Probably Stolen Augs: How to Identify and Kill Them",
+      title: "Probably Stolen Augs: How to Identify and Kill Them",
       href: "/probably-stolen/augs",
       type: "Systems",
-      description:
-        "Identify Aug customers, use the Aug Scanner, solve shotgun equip problems, avoid false kills and survive Aug Menace.",
+      description: "Spot Augs in Probably Stolen, check eyes and dialogue, use the Aug Scanner, fix shotgun restrictions and understand Aug Menace.",
       date: "Updated recently",
-      image:
-        "/images/probably-stolen/aug-confirmed-kill-101-credits.webp",
+      image: "/images/probably-stolen/aug-confirmed-kill-101-credits.webp",
       imageFit: "cover",
       imagePosition: "center",
       imagePadding: false,
       home: {
         latest: true,
         latestOrder: 491,
-        spotlightMeta:
-          "Aug identification, Aug Scanner, Shotgun restrictions, confirmed kills, 101-Credit reward and Aug Hunter",
+        spotlightMeta: "Augmented Identification Guide, eyes and dialogue, Aug Scanner, Aug Presence, shotgun restrictions and Aug Hunter"
       },
       archive: {
         showInCollections: true,
-        order: 7,
-      },
+        order: 7
+      }
     },
-
     {
-      title:
-        "Probably Stolen Chemist: Dream Dust Recipe & Cartel Quota",
+      title: "Probably Stolen Chemist Guide: Recipes, Lab Pure & Cartel Quotas",
       href: "/probably-stolen/chemist",
       type: "Systems",
-      description:
-        "Make Dream Dust with the Blender, Heating Plate, Evaporator and Chem Finisher; reach purity targets and complete Cartel deliveries.",
+      description: "Find Dream Dust and Nightmare Dust recipes, remove contaminants, reach Lab Pure, fix Chem Finisher errors and meet weekly Cartel quotas.",
       date: "Updated recently",
-      image:
-        "/images/probably-stolen/chemist-dream-dust-4695-purity.webp",
+      image: "/images/probably-stolen/chemist-dream-dust-4695-purity.webp",
       imageFit: "cover",
       imagePosition: "center",
       imagePadding: false,
       home: {
         latest: true,
         latestOrder: 492,
-        spotlightMeta:
-          "Dream Dust recipe, Wet Ingredient Detected, 46.95% purity and Cartel quotas of 10 at 40% then 15 at 45%",
+        spotlightMeta: "Chemistry recipes, Dream Dust, Nightmare Dust, Lab Pure, Starch, Chem Finisher and average-purity Cartel quotas"
       },
       archive: {
         showInCollections: true,
-        order: 8,
-      },
+        order: 8
+      }
     },
-
     {
-      title:
-        "Probably Stolen Factions: Reputation Perks & Penalties",
+      title: "Probably Stolen Factions: Reputation Perks & Penalties",
       href: "/probably-stolen/factions",
       type: "Systems",
-      description:
-        "Compare six factions, reputation thresholds, rewards and penalties; understand Security conflicts and Cartel reputation losses.",
+      description: "Compare all six Probably Stolen factions, their reputation thresholds, perks and penalties. Learn how to raise standing and avoid Security conflicts.",
       date: "Updated recently",
-      image:
-        "/images/probably-stolen/factions-reputation-panel.webp",
+      image: "/images/probably-stolen/factions-reputation-panel.webp",
       imageFit: "cover",
       imagePosition: "center",
       imagePadding: false,
       home: {
         latest: true,
         latestOrder: 493,
-        spotlightMeta:
-          "Lower Levels, Security, Black Market, Upper Levels, Revolution, Sector 13 Cartel and reputation thresholds",
+        spotlightMeta: "Lower Levels, Security, Black Market, Upper Levels, Revolution, Sector 13 Cartel, reputation thresholds and difficulty modifiers"
       },
       archive: {
         showInCollections: true,
-        order: 9,
-      },
+        order: 9
+      }
     },
-  ],
+    {
+      title: "Probably Stolen Junker Guide",
+      href: "/probably-stolen/junker",
+      type: "Walkthrough",
+      description: "Start as a Junker in Probably Stolen, dismantle Ruined Machines, find the hidden stash, upgrade your Makeshift Reactor and plan equipment purchases.",
+      date: "Updated recently",
+      image: "/images/probably-stolen/junker-starting-inventory.webp",
+      imageFit: "cover",
+      imagePosition: "center",
+      imagePadding: false,
+      home: {
+        spotlightMeta: "Junker opening, scavenging, Retired Junker, Module Extractor, Makeshift Reactor, hidden stash, rent and equipment investment"
+      },
+      archive: {
+        showInCollections: true,
+        order: 10
+      }
+    },
+    {
+      title: "Probably Stolen Salvage Guide: Recycler & Deconstructor",
+      href: "/probably-stolen/salvage",
+      type: "Systems",
+      description: "Dismantle Ruined Machines in Probably Stolen, handle Anti-Tamper Devices and Card Swipers, and use the Recycler, Deconstructor and salvage tools.",
+      date: "Updated recently",
+      image: "/images/probably-stolen/salvage-deconstructor-output.webp",
+      imageFit: "contain",
+      imagePosition: "center",
+      imagePadding: false,
+      home: {
+        spotlightMeta: "Ruined Machines, Anti-Tamper Devices, Card Swipers, Deconstructor, Recycler, Scrap Compactor, Parts Organizer, Wire Spooler and Module Programmer"
+      },
+      archive: {
+        showInCollections: true,
+        order: 11
+      }
+    },
+    {
+      title: "Probably Stolen Security Guide & Investigation Calculator",
+      href: "/probably-stolen/security-investigation",
+      type: "Systems",
+      description: "Check the Security Record in Probably Stolen, estimate investigation progress, compare Fixers and Evidence Removal, and learn inspector and VIP rules.",
+      date: "Updated recently",
+      image: "/images/probably-stolen/security-record-low-crime-example.webp",
+      imageFit: "contain",
+      imagePosition: "center",
+      imagePadding: false,
+      home: {
+        spotlightMeta: "Security Record, investigation progress, October-rule planner, Fixers, Evidence Removal, inspectors and VIP protection"
+      },
+      archive: {
+        showInCollections: true,
+        order: 12
+      }
+    },
+    {
+      title: "How Do You Complete Custom Gun Orders in Probably Stolen?",
+      href: "/probably-stolen/gunsmith",
+      type: "Systems",
+      description: "Complete custom gun orders in Probably Stolen. Check order stats, Weapon Permits, mods, Upgrade Services, 3D printing and ammo crafting.",
+      date: "Updated recently",
+      image: "/images/probably-stolen/gunsmith-class-i-custom-order.webp",
+      imageFit: "contain",
+      imagePosition: "center",
+      imagePadding: false,
+      home: {
+        spotlightMeta: "Custom Gun Orders, order checker, Weapon Permits, required stats, Upgrade Services, 3D printing and in-game ammo crafting"
+      },
+      archive: {
+        showInCollections: true,
+        order: 13
+      }
+    },
+    {
+      title: "Probably Stolen Keycards Guide: Supply Crates & Evidence Locker",
+      href: "/probably-stolen/keycards",
+      type: "Systems",
+      description: "Open Supply Crates and Evidence Lockers in Probably Stolen, use the Desequencer, unlock Ruined Machines and understand Hacked Blank Keycards.",
+      date: "Updated recently",
+      image: "/images/probably-stolen/keycards-security-crate-locked.webp",
+      imageFit: "contain",
+      imagePosition: "center",
+      imagePadding: false,
+      home: {
+        spotlightMeta: "Supply Crates, Disposable Keycards, Cryptographic Desequencer, Evidence Locker, Underground Exchange and Hacked Blank Keycard"
+      },
+      archive: {
+        showInCollections: true,
+        order: 14
+      }
+    },
+    {
+      title: "Probably Stolen Furnace Guide: Perfect Ingots, Flux & Blast",
+      href: "/probably-stolen/furnace",
+      type: "Systems",
+      description: "Make Perfect Purity Metal Ingots in Probably Stolen. Learn Furnace recipes, Scrap vs Ore, +200% Quality, +300% Blast, Flux, Junk Processing, and Energy fixes.",
+      date: "Updated recently",
+      image: "/images/probably-stolen/furnace-perfect-ingot.webp",
+      imageFit: "contain",
+      imagePosition: "center",
+      imagePadding: false,
+      home: {
+        spotlightMeta: "Scrap Metal, Metal Ore, Perfect Purity Ingots, Quality Modules, Blast, Flux, Junk Processing and Energy"
+      },
+      archive: {
+        showInCollections: true,
+        order: 15
+      }
+    },
+    {
+      title: "Probably Stolen Hydroponics Guide: Huge Nutrifruit & Gene Editing",
+      href: "/probably-stolen/hydroponics",
+      type: "Systems",
+      description: "Grow Huge Nutrifruit in Probably Stolen, fix Growth Score and Mineral problems, compare crops, and edit seeds with the DNA Manipulator.",
+      date: "Updated recently",
+      image: "/images/probably-stolen/hydroponics-huge-nutrifruit.webp",
+      imageFit: "contain",
+      imagePosition: "center",
+      imagePadding: false,
+      home: {
+        spotlightMeta: "Huge Nutrifruit, Growth Score, Minerals, Hydroreed, BloomBerry, DNA Manipulator and gene editing"
+      },
+      archive: {
+        showInCollections: true,
+        order: 16
+      }
+    },
+    {
+      title: "Probably Stolen Aquaculture Guide: Fish Breeding, RAS & Caviar",
+      href: "/probably-stolen/aquaculture",
+      type: "Systems",
+      description: "Breed fish in Probably Stolen, fix RAS water and power problems, raise Tilapia and Sturgeon, farm Caviar, and configure Auto Butcher.",
+      date: "Updated recently",
+      image: "/images/probably-stolen/aquaculture-first-ras.webp",
+      imageFit: "contain",
+      imagePosition: "center",
+      imagePadding: false,
+      home: {
+        spotlightMeta: "Recirculating Aquaculture System, water and Energy, feeding, Tilapia, Sturgeon, Caviar and Auto Butcher"
+      },
+      archive: {
+        showInCollections: true,
+        order: 17
+      }
+    },
+    {
+      title: "Probably Stolen Wine Making Guide: Master Vintage & Aging",
+      href: "/probably-stolen/wine-making",
+      type: "Systems",
+      description: "Make Master Vintage Wine in Probably Stolen with BloomBerry recipes, Wine Scores, water and Yeast bonuses. Fix fermentation, use AgeWell, and compare batches.",
+      date: "Updated recently",
+      image: "/images/probably-stolen/wine-making-master-vintage.webp",
+      imageFit: "contain",
+      imagePosition: "center",
+      imagePadding: false,
+      home: {
+        spotlightMeta: "BloomBerry, Wine Scores, Master Vintage, Yeast, fermentation, Wine Bottles and AgeWell"
+      },
+      archive: {
+        showInCollections: true,
+        order: 18
+      }
+    }
+  ]
 },
   
 {

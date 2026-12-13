@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 
 import Header from "@/components/Header";
@@ -15,18 +14,20 @@ const metadataTitle =
   "Probably Stolen Security Guide & Investigation Calculator";
 
 const metadataDescription =
-  "Stop Security investigations in Probably Stolen. Calculate evidence progress, compare Wild's Fixers, and learn inspections, fines, arrest and VIP rules.";
+  "Check the Security Record in Probably Stolen, estimate investigation progress, compare Fixers and Evidence Removal, and learn inspector and VIP rules.";
 
 const articleTitle =
   "How Do You Stop a Security Investigation in Probably Stolen?";
 
 const articleDescription =
-  "Check your Security Record, calculate how suspected crimes affect Investigation Progress, and compare Wild's Fixers I, II, and III. Understand natural evidence decay, Evidence Removal, Security reputation modifiers, VIP protection, inspections, and the conditions that can lead to fines, arrest, or execution.";
+  "Use your Security Record to estimate investigation growth and compare Fixers costs under the planner’s October rule set. Learn how Evidence Removal, different inspectors, House Rules and faction reputation affect the case.";
 
 const imageUrls = [
   `${siteUrl}/images/probably-stolen/security-record-low-crime-example.webp`,
   `${siteUrl}/images/probably-stolen/security-record-mentor-document.webp`,
-  `${siteUrl}/images/probably-stolen/security-joe-wild-evidence-removal.webp`,
+  `${siteUrl}/images/probably-stolen/security-wilds-fixers.webp`,
+  `${siteUrl}/images/probably-stolen/security-evidence-removal-junker.webp`,
+  `${siteUrl}/images/probably-stolen/security-evidence-removal-result.webp`,
   `${siteUrl}/images/probably-stolen/security-investigation-arrested-ending.webp`,
   `${siteUrl}/images/probably-stolen/security-inspection-confiscated-smoke-grenades.webp`,
 ];
@@ -43,8 +44,7 @@ export const metadata: Metadata = {
     type: "article",
     url: pageUrl,
     title: metadataTitle,
-    description:
-      "Check your Security Record, predict investigation progress, compare Wild's Fixers, and understand arrest, execution, and VIP protection.",
+    description: metadataDescription,
     siteName: "Whisper of the House",
     images: [
       {
@@ -57,76 +57,32 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: metadataTitle,
-    description:
-      "Predict investigation progress, compare Fixers costs, and understand Security penalties in Probably Stolen.",
+    description: metadataDescription,
     images: [imageUrls[0]],
   },
 };
 
 const toc = [
-  {
-    id: "investigation-calculator",
-    label: "Investigation & Fixers Calculator",
-  },
-  {
-    id: "security-record",
-    label: "Find Your Security Record",
-  },
-  {
-    id: "criminal-activities",
-    label: "What Adds Criminal Evidence?",
-  },
-  {
-    id: "investigation-progress",
-    label: "Daily Investigation Progress",
-  },
-  {
-    id: "wilds-fixers",
-    label: "Wild's Fixers I, II & III",
-  },
-  {
-    id: "evidence-removal",
-    label: "Evidence Removal vs Fixers",
-  },
-  {
-    id: "fine-arrest-execution",
-    label: "Fine, Arrest & Execution",
-  },
-  {
-    id: "inspection-vs-investigation",
-    label: "Inspections vs Investigations",
-  },
-  {
-    id: "vip-investigation",
-    label: "Security VIP & Investigation",
-  },
-  {
-    id: "what-to-do-now",
-    label: "What to Do Before Morning",
-  },
+  { id: "investigation-calculator", label: "Investigation & Fixers Calculator" },
+  { id: "security-record", label: "Find Your Security Record" },
+  { id: "criminal-activities", label: "What Adds Criminal Evidence?" },
+  { id: "investigation-progress", label: "Daily Investigation Progress" },
+  { id: "wilds-fixers", label: "Wild's Fixers I, II & III" },
+  { id: "evidence-removal", label: "Evidence Removal vs Fixers" },
+  { id: "fine-arrest-execution", label: "Fine, Arrest & Execution" },
+  { id: "inspection-vs-investigation", label: "Inspections vs Investigations" },
+  { id: "security-inspector-types", label: "Regular, Shady & Lazy Inspectors" },
+  { id: "vip-investigation", label: "Security VIP & Investigation" },
+  { id: "what-to-do-now", label: "What to Do Before Morning" },
 ];
 
 const relatedLinks = [
-  {
-    href: "/probably-stolen",
-    label: "Probably Stolen Beginner Guide",
-  },
-  {
-    href: "/probably-stolen/factions",
-    label: "All Faction Reputation Perks & Penalties",
-  },
-  {
-    href: "/probably-stolen/chemist",
-    label: "Chemist: Dream Dust & Cartel Quotas",
-  },
-  {
-    href: "/probably-stolen/augs",
-    label: "Augs: Identification & Shotgun",
-  },
-  {
-    href: "/probably-stolen/money-making",
-    label: "Money-Making Planner & Profit Calculator",
-  },
+  { href: "/probably-stolen", label: "Probably Stolen Walkthrough & Guide" },
+  { href: "/probably-stolen/factions", label: "All Faction Reputation Perks & Penalties" },
+  { href: "/probably-stolen/chemist", label: "Chemist: Dream Dust & Cartel Quotas" },
+  { href: "/probably-stolen/augs", label: "Augs: Identification & Shotgun" },
+  { href: "/probably-stolen/money-making", label: "Money-Making Planner & Profit Calculator" },
+  { href: "/probably-stolen/keycards", label: "Keycards & Supply Crates" },
 ];
 
 const jsonLd = {
@@ -168,7 +124,7 @@ const jsonLd = {
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-10-30",
-      dateModified: "2026-10-30",
+      dateModified: "2026-12-13",
       about: [
         {
           "@type": "VideoGame",
@@ -205,6 +161,14 @@ const jsonLd = {
         {
           "@type": "Thing",
           name: "Criminal fines, arrest and execution",
+        },
+        {
+          "@type": "Thing",
+          name: "House Rules and calculator limitations",
+        },
+        {
+          "@type": "Thing",
+          name: "Regular, Shady and Lazy Security Inspectors",
         },
       ],
       isPartOf: {
@@ -244,12 +208,12 @@ export default function Page() {
 
         <GuideArticlePage
           title={articleTitle}
-          description="Enter your Security Record to estimate investigation progress, compare Wild's Fixers costs, and decide how to reduce the risk of fines, arrest, or execution."
+          description={articleDescription}
           gameTitle="Probably Stolen"
           gameHref="/probably-stolen"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="October 30, 2026"
+          updatedAt="December 13, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

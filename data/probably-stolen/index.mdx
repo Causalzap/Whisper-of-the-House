@@ -1,5 +1,5 @@
+import Image from "next/image";
 import GuideQuickAnswer from "@/components/guides/GuideQuickAnswer";
-
 import GuideTable from "@/components/GuideTable";
 import GameDiscoveryCta from "@/components/game-recommender/GameDiscoveryCta";
 
@@ -29,13 +29,13 @@ export const probablyStolenScenarioRows = [
     focus: "Smuggler's Bay, stolen stock, and Underground Exchange access",
     decision: "Manage Security exposure and the higher starting rent.",
   },
-  
-{
-  scenario: "Gunsmith",
-  cashRent: "150 / 250",
-  focus: "Class I Weapon Permit, firearms, ammunition, and gun modifications",
-  decision: "Complete a Class I gun order with starting stock before investing in more equipment.",
-},
+
+  {
+    scenario: "Gunsmith",
+    cashRent: "150 / 250",
+    focus: "Class I Weapon Permit, firearms, ammunition, and gun modifications",
+    decision: "Complete a Class I gun order with starting stock before investing in more equipment.",
+  },
 
   {
     scenario: "Chemist",
@@ -62,13 +62,18 @@ export const probablyStolenScenarioRows = [
     decision: "Control feeding and cage capacity before the colony grows.",
   },
   {
+    scenario: "Junker",
+    cashRent: "Check starting balance / Calendar",
+    focus: "Scav Scanner, dismantling tools and access to Ruined Machines",
+    decision: "Recover useful parts and sell surplus before investing in automation.",
+  },
+  {
     scenario: "Rock Bottom",
     cashRent: "0 / 200",
     focus: "No starting merchandise or equipment",
     decision: "Acquire the first saleable items without startup funds.",
   },
 ];
-
 
 export const probablyStolenBuyoutColumns = [
   { key: "difficulty", label: "Difficulty" },
@@ -104,52 +109,71 @@ export const probablyStolenBuyoutRows = [
   },
 ];
 
+export const probablyStolenDifficultyColumns = [
+  { key: "difficulty", label: "Preset" },
+  { key: "markup", label: "Retail Markup" },
+  { key: "permit", label: "Business Permit" },
+  { key: "reputation", label: "Reputation Gain / Loss" },
+];
+
+export const probablyStolenDifficultyRows = [
+  { difficulty: "Price Gouge (Cozy)", markup: "+20%", permit: "500 Credits", reputation: "1.5× / 0.5×" },
+  { difficulty: "Mark Up (Normal)", markup: "+15%", permit: "1,500 Credits", reputation: "1× / 1×" },
+  { difficulty: "Thin Margins (Hard)", markup: "0%", permit: "2,000 Credits", reputation: "0.75× / 1.25×" },
+  { difficulty: "Red Ink (Challenge)", markup: "0%", permit: "3,000 Credits", reputation: "0.5× / 2×" },
+];
+
+export const probablyStolenNewPerkColumns = [
+  { key: "perk", label: "Starting Perk" },
+  { key: "points", label: "Point Cost" },
+  { key: "effect", label: "Effect" },
+];
+
+export const probablyStolenNewPerkRows = [
+  { perk: "Specialist", points: "0", effect: "Three extra perk slots and an Out of Stock Neon Sign; higher first-unlock costs for other professions." },
+  { perk: "Supplier Connection", points: "2", effect: "Joe Wild's suppliers unlocked at the start, no free samples, and faster deliveries." },
+  { perk: "Secret Stash", points: "1", effect: "Start with a Mini Smuggler's Bay." },
+  { perk: "Indiscriminate Night Eating Disorder", points: "Gain 1", effect: "Occasionally consumes a random item with calories overnight." },
+];
 
 <GuideQuickAnswer title="Quick Answer">
-Choose **Apprentice** for your first Probably Stolen run if you want to learn trading without managing a specialized business. Before opening the shop, check your next rent payment, reserve enough Credits to cover it, and put merchandise in the **Display Case** to attract buyers.
-
-After your first successful sales, choose whether to expand into production or improve your existing shop. Your main long-term goal is to obtain the **Store Deed**, either by buying the property outright or completing the Loan Shark's mortgage.
+Choose **Apprentice** to learn ordinary trading, or Junker if you want to recover and sell machine parts. Reserve the next rent payment and put saleable goods in the Display Case before opening. Win by obtaining the **Store Deed** through an outright purchase or a completed mortgage.
 </GuideQuickAnswer>
 
+Probably Stolen starts with a rented shop. Build a dependable supply of goods, find customers who can afford them, and expand only when the current business covers its expenses. The December Junker update adds a salvage-focused starting scenario, four Starting Perks and House Rules for custom difficulty.
 
-The first expensive mistake in Probably Stolen usually happens before the shop has earned anything. A tempting machine, a discounted item, or a customer offering a large batch of goods can absorb the cash you still need for rent. The shelves look more impressive, but the landlord wants credits, not inventory.
+**Start a run:** [Starting scenarios](#starting-scenarios) · [Difficulty](#difficulty) · [Starting perks](#perks) · [First day](#first-day)
 
-Your starting scenario determines the tools and merchandise available at the beginning. After that, the shop runs on a repeating cycle: prepare stock, attract customers, negotiate trades, manage what you bought, and make it through another rent payment. Production machines, faction relationships, and riskier trading opportunities add more decisions as the business grows.
+**Solve a problem:** [Bargaining](#haggling) · [Crowbar and debris](#crowbar) · [Security](#security) · [Store buyout](#shop-buyout) · [Guides by task](#guides-by-task)
 
 <section id="starting-scenarios">
 
 ## Which Starting Scenario Should You Choose?
 
-**Apprentice is the best first choice** if you want to learn the trading counter, customer requests, inspection tools, and inventory management without committing to a specialized production business immediately.
+Choose Apprentice for the least specialized opening. Water Merchant and Junker provide a practical business to develop immediately, while Chemist and Gunsmith require more knowledge of their production or order systems. Rock Bottom is a deliberate challenge with no starting cash or merchandise.
 
-Other starts provide equipment for a particular trade or deliberately make survival harder. Pick one based on what you want to manage every day, not just which merchandise sounds most valuable.
-
-The Credits and rent amounts below are the starting values for **Mark Up (Normal)** without additional perk modifiers. Different difficulty settings and Starting Perks can change what your first week costs.
+The numerical entries below are from standard Mark Up openings without additional perk modifiers. Check the actual starting balance and first rent in your save, especially with the new Junker scenario or House Rules.
 
 <GuideTable
   columns={probablyStolenScenarioColumns}
   rows={probablyStolenScenarioRows}
 />
 
-All nine scenarios are available in 1.0. Your starting scenario determines the equipment, stock, and obligations you begin with; difficulty is a separate choice made when creating the run.
-
 ### Which Starting Scenario Is Best After Apprentice?
 
-**Water Merchant** is a practical choice if you want to earn Credits from a repeatable production business. Start by selling usable water and checking the containers you already own before purchasing another machine. [Follow the Water Merchant opening route](/probably-stolen/water-merchant-guide) to manage your starting equipment and early sales.
+If you prefer repeatable production, follow the [Water Merchant opening](/probably-stolen/water-merchant-guide). If you prefer recovering useful items and assembling a workshop, choose [Junker](/probably-stolen/junker). Neither requires you to buy a full production line on the first day.
 
-**Hydroponic Farmer** gives you a different way to produce Food and other useful ingredients. Begin with a reliable Fillerweed or Nutrifruit harvest rather than buying several machines immediately. Water quality and Mineral concentration matter as much as Energy. [Learn how to grow crops and prevent Growth Score damage](/probably-stolen/hydroponics) before attempting Huge Nutrifruit or modified seeds.
+Chemist begins with an obligation to deliver **10 Dream Dust at 40% average purity**. Gunsmith begins with a small cash balance, so a qualifying order using starting stock matters more than a new machine. Use the scenario's equipment before buying unrelated upgrades.
 
-**Aquafarmer** starts with fish and a Recirculating Aquaculture System, but the low starting cash makes early mistakes costly. Keep the tank supplied with water, Energy, and food before expanding the fish population. [Check RAS setup, fish breeding, and feeding problems](/probably-stolen/aquaculture) before purchasing additional tanks or expensive species.
+### What is the hidden starting scenario?
 
-**Rat Wrangler** begins with animals that can reproduce quickly. The immediate challenge is keeping the colony fed without running out of cage space. [Check breeding and overcrowding decisions](/probably-stolen/rat-breeding) before letting the population grow unattended.
+**Rat Wrangler** is the scenario referred to by the Steam achievement We Have Rats! It is available in the full game's scenario menu. Start a run as Rat Wrangler to meet the starting-scenario condition; you do not need to breed rats first. See [We Have Rats! and the achievement checklist](/probably-stolen/achievements#hidden-scenario) for the unlock requirement.
 
-**Chemist** begins with production equipment but faces an early Cartel obligation: **10 Dream Dust with an average purity of at least 40%**. Your first purchases and overnight processing should help complete that delivery. [Follow the Dream Dust production sequence](/probably-stolen/chemist) before investing in unrelated chemical products.
+### Can you switch professions later?
 
-**Gunsmith** starts with a Class I Weapon Permit, firearm stock, and modification equipment, but only **150 Credits against a 250-Credit first rent**. Work toward a qualifying gun order using your starting supplies instead of spending the remaining cash on new machines. [Check Custom Gun Orders and their bonus requirements](/probably-stolen/gunsmith) before committing parts to a weapon.
+Your starting scenario determines your opening stock and obligations, not every business you can run afterward. With the usual introduction, Joe Wild provides his business card on Day 7; with Skip Intro, his Assistant is available from the beginning. Dial **8376** on the shop telephone to open Wild's Network and inspect the relevant specialization upgrades.
 
-**Fence** provides opportunities to trade stolen goods, but every attractive purchase also needs a legal-risk check. Keep your valuable merchandise out of unnecessary inspections and [understand Security investigations](/probably-stolen/security-investigation) before expanding into more dangerous stock.
-
-**Rock Bottom** begins without Credits or merchandise. Your first goal is to obtain something you can actually sell, not to prepare an elaborate production chain. Once you have stock and a few customers, [compare your available cash and next expenses](/probably-stolen/money-making) before making a large purchase.
+A new profession usually needs stock, equipment and room to work. If you took Specialist, check its higher first-unlock price for each additional profession before expanding.
 
 </section>
 
@@ -157,32 +181,28 @@ All nine scenarios are available in 1.0. Your starting scenario determines the e
 
 ## What Should You Do on Your First Day?
 
-Before opening the shutter, take a moment to inspect the room. The calendar, negotiation area, Display Case, storage spaces, and tools you begin with all affect the day's trades.
+Before opening the shutter:
 
-Use this opening routine:
-
-1. **Read the calendar and rent information.** Note the amount due and how many days remain.
-2. **Clear enough counter space to trade.** Keep tools accessible, but move unrelated merchandise out of the way.
-3. **Separate your merchandise.** Keep goods ready for sale apart from items that need inspection and materials you intend to use later.
-4. **Fill the Display Case with goods you want customers to buy.** Do this before opening the shop.
-5. **Open the shutter and handle the first customer.** Read their request, inspect the goods, and confirm the credits involved before accepting.
-6. **After closing, check your inventory and overnight needs.** A machine or animal that requires attention cannot be ignored just because trading has ended.
-
-The first day's priority depends on your starting stock. An Apprentice can learn the trading counter before investing in machinery. A Water Merchant already has equipment for handling water, so selling usable stock can be more valuable than immediately purchasing another production machine.
-
-A Chemist must account for the Cartel's upcoming delivery, while a Rat Wrangler needs enough food and cage space to protect the next litter. A Fence should check the legal status of its starting inventory before exposing it to Security.
-
-Before ending the day, identify the one obligation that cannot be postponed: rent, an overnight machine cycle, livestock care, or a required delivery. Spend the remaining Credits only after that obligation is covered.
+1. Read the Calendar and reserve the Credits needed for rent.
+2. Clear the Negotiation Counter and separate saleable stock from equipment and production materials.
+3. Put goods you want to sell in the Display Case.
+4. Open the shutter. Read the customer's request and budget before offering merchandise.
+5. Complete affordable transactions, inspect incoming items, and set aside any materials needed for the next production cycle.
+6. After closing, check the power supply, inventory, livestock and other obligations before ending the day.
 
 ### How do you buy and sell items?
 
-Place the goods involved in a transaction on the appropriate trading counter to open the negotiation interface. A customer may be selling merchandise, trying to purchase something from you, or offering a trade that includes several items.
+Move the relevant items onto the Negotiation Counter, by dragging them or using Ctrl-click. When the trade is available, check the quote and confirm the purchase or sale on the negotiation interface. Customers have limited budgets, and they only accept goods appropriate to their request. An affordable item in the requested category is often more useful than a larger, more expensive one.
 
-Check what they are actually asking for before choosing goods from storage. A customer looking for Food does not necessarily want the expensive tool or machine you have available, even if its estimated value is higher.
+Before buying, check the item's actual condition and contents. A cheap offer is only useful if the goods can be sold or used in your current operation.
 
-Customer budgets matter just as much as item values. Someone who cannot afford a large piece of merchandise may still purchase a smaller item of the correct category.
+<h3 id="haggling">How to Bargain and Haggle</h3>
 
-When you're buying, inspect the offered item's condition, contents, and relevant details first. A low purchase price is useful only when the item is something you can store, use, or reasonably sell again.
+After the Mentor introduces bargaining, the Bargain option appears on eligible transactions. Use the speech-bubble button beside the close button on the negotiation interface.
+
+When a customer is selling, use Demand Discount if you want to pay less or Offer Markup if you are willing to pay more for better faction standing. When a customer is buying, Offer Discount lowers your asking price and can increase their available budget; Add Markup seeks a higher price but can reduce their budget or make them leave.
+
+Choose the offer that fits the transaction rather than demanding the largest possible change. Not every visitor accepts bargains, and barter offers cannot be negotiated. The December update also makes container pricing consistent with loose items on the counter; placing an item back inside a container no longer applies the bargain a second time.
 
 </section>
 
@@ -190,32 +210,22 @@ When you're buying, inspect the offered item's condition, contents, and relevant
 
 ## How Does the Display Case Attract Customers?
 
-The Display Case is positioned to the left of the shutter door. The type of merchandise inside influences which additional customer comes to your shop.
+The Display Case is to the left of the shutter. Its initial configuration attracts one additional customer per day; upgrading the case can increase that number.
 
-For example, displaying Food can attract someone interested in purchasing Food. Including merchandise from another category can also affect the kind of buyer you attract.
+- **Item category:** Influences what the attracted buyer wants to purchase.
+- **Displayed merchandise value:** Influences the social class of the attracted customer.
 
-The initial Display Case can attract **one additional customer per day**. Upgrading it increases that capability.
+Put Water in the case when you need water buyers, or Food when you need food buyers. If a customer cannot afford a large container, try offering a smaller one. Displaying an expensive item does not guarantee that it will sell.
 
-There are two details worth checking before you open:
+Neon signs can attract sellers supplying particular categories, while the Display Case helps find buyers for your stock. If the shop is already full, do not keep inviting sellers simply because you have a sign for them.
 
-- **Item category:** This helps determine what the attracted customer wants to buy.
-- **Displayed merchandise value:** This influences the social class of the attracted customer, which can matter when you're trying to sell expensive stock.
+### How do you use the Out of Stock Neon Sign?
 
-A shop full of valuable products can still struggle with sales when its display attracts the wrong customers.
+The December update adds the Out of Stock Neon Sign. Specialist provides one at the start. Select the visitor categories you do not need; check those settings again when changing businesses. In particular, disabling Medical sellers also turns away the Lower Levels Chemist.
 
-### You're attracting buyers, but still not selling
+Side Street now reduces Store Attractiveness by 50 instead of directly removing one random customer per day. Consider the changed effect when selecting perks for a run that depends on regular customer traffic.
 
-Look at the merchandise in the window and the stock you actually want to sell.
-
-A Food-focused display isn't especially useful when the business needs customers for Water or Medical goods. Adjust the display to match the available merchandise rather than leaving the same products there indefinitely.
-
-Also check whether you need **buyers or sellers**. Purchasing more stock while your storage is already full can make the next day's trading more difficult. Signs and other customer-attraction options should support what the business needs at its current stage.
-
-Display changes won't guarantee that every customer can afford an expensive product. Keep some smaller or lower-priced goods available when appropriate.
-
-
-Keep Contraband out of the Display Case. Security inspections can discover exposed illegal goods, but the punishment depends on the item's Contraband tier rather than the act of displaying it alone. [Check inspection risks and possible penalties](/probably-stolen/security-investigation) before using restricted merchandise to attract buyers.
-
+Use the [Security guide](/probably-stolen/security-investigation) to understand the consequences of displaying restricted merchandise.
 
 </section>
 
@@ -223,75 +233,84 @@ Keep Contraband out of the Display Case. Security inspections can discover expos
 
 ## How Do You Survive Rent in Probably Stolen?
 
-Rent is collected regularly, regardless of whether your shop has made enough successful trades.
+The Calendar shows the next rent payment. Reserve that amount in available Credits, not in the estimated value of your inventory.
 
-The calendar provides the next payment date. The amount can change with difficulty, selected perks, and the state of the run, so rely on the payment displayed in your own game.
+If several days remain, use some of the surplus for stock that you expect to sell before rent. If the payment is due in one or two days, postpone machinery that will not produce saleable goods in time. On rent day, do not rely on a customer arriving before the Landlord.
 
-The most dangerous situation is having enough merchandise to appear wealthy but not enough available credits when the landlord arrives.
+Use the [Money-Making Planner](/probably-stolen/money-making) to compare purchases, expected sale dates and the lowest projected cash balance.
 
-### What to do when rent is approaching
+<h3 id="difficulty">Difficulty Settings and House Rules</h3>
 
-Look at the amount due before making another large purchase.
+The four preset difficulties change trading conditions, reputation, permits and the cost of progressing your business. Starting scenario and difficulty are separate choices.
 
-- **Several days remain:** Keep trading, but avoid committing so much cash that ordinary business expenses become difficult to cover.
-- **One or two days remain:** Concentrate on completing sales with buyers who can afford your available stock. Delay optional machinery and speculative purchases.
-- **Rent is due today:** Preserve the required credits. Merchandise that might sell tomorrow cannot cover today's payment.
+<GuideTable columns={probablyStolenDifficultyColumns} rows={probablyStolenDifficultyRows} />
 
-Suppose a customer offers an expensive machine that would improve production next week. The purchase could still be harmful if it leaves your available cash below the landlord's next payment.
+Price Gouge is the most forgiving preset. Mark Up is the standard experience. Thin Margins and Red Ink remove the positive retail markup and increase several progression costs. If you are combining one of these with Rock Bottom, check what you need for the first rent before starting.
 
-The machine's future value does not make those credits immediately available again.
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/difficulty-house-rules-option.webp"
+    alt="Probably Stolen difficulty selection showing Red Ink and House Rules custom mode"
+    width={501}
+    height={409}
+    className="mx-auto h-auto w-full max-w-lg rounded-xl"
+  />
+</figure>
 
-### How Do the Four Difficulty Settings Change Your Start?
+**House Rules** lets you customize the difficulty:
 
-The full game provides four difficulty settings after you choose a starting scenario:
+1. Select House Rules on the difficulty selection screen.
+2. Choose a preset as a starting point, then adjust the available settings for trade, rent, services and other systems.
+3. Review the number of settings changed and the Plays as display. Use Import or Export to reuse a configuration.
+4. Check the selected values before starting the game.
 
-- **Price Gouge (Cozy):** A more forgiving economic start.
-- **Mark Up (Normal):** Standard trading and rent conditions.
-- **Thin Margins (Hard):** Reduced trading margins, more expensive progression, and greater financial pressure.
-- **Red Ink (Challenge):** The harshest economic conditions, making early mistakes especially costly.
-
-Your scenario and difficulty are separate choices. Rock Bottom already begins without stock or starting Credits; pairing it with Hard or Challenge Mode compounds that disadvantage.
-
-Check the starting rent, available Credits, service fees, and property value on the difficulty screen before confirming your run. The same equipment purchase can be reasonable on Normal and unaffordable on Hard.
-
-When comparing businesses, use the [profit and seven-day cash-flow calculator](/probably-stolen/money-making) with the prices and next rent payment shown in your own shop.
+Custom prices and multipliers can differ from the standard tables. If you are pursuing an achievement tied to difficulty, use the required standard preset unless you have confirmed that your customized rules qualify.
 
 </section>
-
 
 <section id="perks">
 
 ## How Do Starting Perks Work in Probably Stolen?
 
-**Starting Perks are unavailable on your first run.** If the selection screen is locked, continue with your chosen scenario. After your first run, new characters can select perks before choosing their difficulty.
+Starting Perks become available after your first run. You normally have **3 Perk Points and 4 Perk Slots**. Positive perks cost points; negative perks grant points. Both use a slot, and some choices are mutually exclusive. Colorful Character costs one point and provides three more slots.
 
-You begin with **3 Perk Points and 4 Perk Slots**.
+### Which perks are worth taking?
 
-- Positive perks spend points.
-- Negative perks return points that can fund positive choices.
-- Both positive and negative perks occupy slots.
-- Some perks cannot be selected together.
-- **Colorful Character** costs 1 point and provides 3 additional perk slots.
+**Savings** costs one point and adds 150 starting Credits. **Bad Lease** grants one point but increases starting rent by 40 Credits; taking both helps the opening balance while leaving a larger recurring payment.
 
-Extra points do not create extra slots. A combination can have enough points remaining but still be impossible because all four slots are occupied.
+**Vigilant** prevents overnight robbery. **Known Snitch** grants two points but prevents Wanted customers from visiting and starts you with -10 Revolution and -10 Black Market reputation. Avoid Known Snitch when you want to report criminals for Snitches Get Riches.
 
-### Which Perks Are Useful for Your Starting Scenario?
+**Aug Menace** makes the Aug threat permanent and introduces the possibility of an Aug-related defeat on any difficulty. Read the [Aug identification guide](/probably-stolen/augs) before choosing it.
 
-**Savings** gives an additional **150 starting Credits** for 1 point. The benefit is immediate, which makes it useful when your opening cash is tight or an early equipment purchase would otherwise threaten rent.
+### New Starting Perks in the Junker Update
 
-**Vigilant** prevents overnight robbery. That can be worth the cost for a business that regularly holds valuable inventory, though it does not increase daily trading revenue.
+<GuideTable columns={probablyStolenNewPerkColumns} rows={probablyStolenNewPerkRows} />
 
-**Bad Lease** gives you 1 additional Perk Point but increases starting rent by **40 Credits**. On a standard Apprentice start, that raises the first payment from 200 to 240 Credits. Taking Savings alongside it provides 150 extra starting Credits, but the higher rent remains an ongoing expense.
+**Specialist** is useful for a single-profession business. The first Network upgrade from another profession costs 200% of its normal price. The remaining upgrades within that profession return to their usual price. The first upgrade of the next additional profession costs 300%, then 400% for the next, and so on. Appraiser Board membership costs three times the ordinary fee, except for Apprentice and Rock Bottom. Choose this perk when three extra slots and customer filtering are more valuable to you than cheap expansion into several professions.
 
-**Hoarder** adds three junk piles to your starting shop, creating possible salvage but blocking valuable inventory space. In one Red Ink opening, a pile could be cleared by staying in the shop, another required tools that were consumed during removal, and a cleanup service could remove an obstruction for **50 Credits**.
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/starting-perk-specialist.webp"
+    alt="Specialist starting perk showing three additional perk slots and increased first upgrade costs for other professions"
+    width={728}
+    height={634}
+    className="mx-auto h-auto w-full max-w-2xl rounded-xl"
+  />
+</figure>
 
-Using a Crowbar on one pile produced **three Common Electronics worth 33 Credits each**. However, those materials still needed a buyer, and the tool was consumed. Choose Hoarder when the salvage can support upgrades or early sales; otherwise, clearing the shop may be more useful than accumulating more inventory.
+**Supplier Connection** makes orders arrive one day sooner. An order that would normally arrive the next day can arrive on the current day only if you order before opening the shutter. With **Secret Stash**, the Mini Smuggler's Bay is a starting item, not the Hidden Stash you can encounter in the Dumping Grounds.
 
-**Known Snitch** gives 2 additional Perk Points, but customers on the Wanted List will never visit your store. You also begin with **-10 Revolution and -10 Black Market reputation**. Avoid it when your plan depends on reporting wanted criminals for Security rewards or trading with those visitors.
+With **Indiscriminate Night Eating Disorder**, reserve enough suitable supplies and check the overnight losses; a ZeroChew Tab helps curb the appetite.
 
-**Aug Menace** adds another risk to customer handling. [Learn how to identify augmented customers](/probably-stolen/augs) before taking a disadvantage that makes them more important to your run.
+<h3 id="crowbar">Where to Find a Crowbar and Clear Hoarder Debris</h3>
 
-Starting Perks and reputation perks are separate systems. Your standing with a faction can grant or remove benefits during the run; [check the faction thresholds](/probably-stolen/factions) when choosing reputation-related starting conditions.
+Look for a Crowbar when scavenging in the Dumping Grounds. General-goods Scavengers can offer one, and Engineering Foundry Supply Crates can also contain it. These are possible sources, not guaranteed drops from every visit or crate.
+
+Hoarder starts the shop with three piles of debris. Inspect a pile to see its clearing requirements. If a pile accepts a Crowbar, use the tool on it. The Crowbar is consumed; one clearing case produced three Electronic Parts (Common). Do not spend the tool on a pile without checking what it needs.
+
+Some debris can be cleared by staying at the shop, while other obstructions may require the Debris Removal service. In one Red Ink opening the service option cost 50 Credits. Check the actual quote before choosing it. For other locked containers, see [Keycards and Supply Crates](/probably-stolen/keycards).
+
+Starting Perks are separate from faction reputation. See the [faction thresholds](/probably-stolen/factions) for benefits and penalties that can change during a run.
 
 </section>
 
@@ -299,77 +318,50 @@ Starting Perks and reputation perks are separate systems. Your standing with a f
 
 ## How Do You Tell Whether a Customer Is Selling Counterfeit Goods?
 
-Some merchandise requires more than checking its listed price. A customer can bring items with counterfeit markings, misleading information, or contents that don't match their label.
+Use the **Magnifying Glass** on inspectable goods before completing the purchase. Look for actual faults in the inspection view, such as incorrect packaging or markings. If you can identify a fault, select it and use Confront. Accusing a genuine item can cost reputation or lose the customer.
 
-For inspectable goods, use the **Magnifying Glass** to examine the item before agreeing to buy it.
+The Labeler changes an item's displayed description, not its actual composition. A water container can have the wrong grade on its label; [test its contents and match the label](/probably-stolen/water-purification) before selling it.
 
-Look for a specific visible fault rather than treating a suspiciously low price as proof of a counterfeit. Cigarette packaging, for example, can require checking details such as seals and other identifying markings.
+### How does the Appraiser Board work?
 
-When the inspection interface identifies a fault you can select, use that information before choosing **Confront**.
+Appraisal is a separate service from checking merchandise you intend to buy. Accept the Board's membership offer to receive appraisal customers. Inspect each item, use its specific appraisal instructions, and enter the calculated value. The accuracy of the valuation determines the result and affects your commission and advancement.
 
-A correct confrontation can force the seller to reconsider their offer. An incorrect accusation can cost reputation and cause the customer to leave, so a doubtful item is not always worth challenging.
-
-### Should you buy an item that might be counterfeit?
-
-Decide based on what you have actually identified.
-
-A genuine item offered cheaply may be useful stock. A counterfeit has different resale implications, especially when a buyer expects the genuine version.
-
-Do not assume that every suspicious item must be purchased and fixed later. When you cannot identify the item confidently, declining the trade preserves both money and space.
-
-A water container's label may not match its actual purity. [Scan the contents and correct the label](/probably-stolen/water-purification) before selling it as a higher-grade product. A label alone doesn't prove that the water inside is genuine High-Quality or Pure Water.
+Check the membership fee before joining, particularly with Specialist. Finish the valuation before the customer runs out of patience and takes the items back. For the Cybernetic Hand calculation and the 10-perfect-appraisals goal, see [An Eye for Value](/probably-stolen/achievements#perfect-appraisals).
 
 </section>
-
 
 <section id="security">
 
 ## How Do You Avoid Security Trouble While Trading?
 
-Security problems are not all solved by inspecting an item or calling an officer. The correct response depends on whether you are handling suspicious merchandise, a wanted criminal, an augmented customer, or an inspection.
+Check an item's classification before buying or selling it. Counterfeit or restricted merchandise has different consequences from an ordinary trade. A Wanted criminal and an Aug also require different in-game responses; consult the [Aug identification guide](/probably-stolen/augs) rather than judging augmentation from a Wanted poster.
 
-**Suspicious merchandise:** Inspect the item before purchasing it. Counterfeit markings and mismatched contents affect the trading decision, but a low price alone does not prove that an item is fake.
+If Security has opened a case, inspect your **Security Record** and its Investigation Progress. Passing a routine inspection does not erase the recorded crimes. The [investigation guide and calculator](/probably-stolen/security-investigation) explain the difference between Fixers, Evidence Removal and an existing investigation.
 
-**Stolen or contraband goods:** Check the merchandise's legal status and keep illegal stock out of the Display Case. A profitable sale does not eliminate the inspection risk created by exposed inventory.
+### Starting as a Fence
 
-**Customers on the Wanted List:** Compare the visitor against the Wanted poster before deciding whether to report them. These reports can affect Security reputation, while the customer encounter may also matter to other factions.
+Fence begins with the Smuggler's Bay, stolen stock and access to the Underground Exchange. Its first rent is higher than Apprentice in the standard opening. Check the actual classification of the goods and maintain the faction standing required for the Exchange.
 
-**Augmented customers:** An Aug is not an ordinary wanted criminal. Calling Security is not a reliable way to identify one, and an incorrect attack can carry serious consequences. [Check the identification signs and correct responses](/probably-stolen/augs) before acting on suspicion alone.
-
-### Why Can Your Shop Become Riskier After Successful Trades?
-
-Criminal dealings and customer interactions can change faction reputation, which affects later opportunities and penalties.
-
-A shop that sells expensive goods successfully can still end up with unfavorable Security standing or a more dangerous mix of customer encounters. Review reputation changes after significant transactions instead of judging success only by the number of Credits received.
-
-If a faction penalty is already affecting your customers, negotiations, or access to services, [check the active reputation effects](/probably-stolen/factions) before investing in further expansion.
-
-If you have already accumulated suspected crimes, open your Security Record rather than relying on reputation alone. [Calculate investigation progress and compare evidence-removal options](/probably-stolen/security-investigation) before the next overnight calculation.
+The Junker update adds the Repackager and Hacked Blank Keycard. Check the card's stored access and the requirements of the lock or Exchange offer. See [Keycards and the Underground Exchange](/probably-stolen/keycards#underground-exchange) for card use. For the rest of the business, check the [Black Market reputation rules](/probably-stolen/factions) and compare actual purchase and sale prices before expanding.
 
 </section>
-
 
 <section id="after-closing">
 
 ## What Should You Do After Closing the Shop?
 
-Closing the shutter ends the trading session, but it doesn't make every business problem wait until the next customer arrives.
+Prepare the shop for the next morning before ending the day:
 
-Use the time before the next day to prepare the things that cannot be fixed during a busy sale.
+- Organize finished goods and production materials in separate spaces. Check the Energy and inputs of each active machine.
+- Check animal food and cage space, tank water and power, or the growing water in your Hydroponic System, depending on the business you run.
+- Stock any Vending Machine you intend to use overnight. Review the Display Case for tomorrow's buyers.
+- Decide whether to scavenge or clear debris. Leave room for the next haul and read the Nightly Report when the day changes.
 
-**Organize merchandise.** Move newly purchased goods out of the counter area, separate finished products from inputs, and make sure valuable stock is easy to find.
+### Inventory shortcuts
 
-**Check overnight machines.** Make sure each active machine has enough Energy and the materials required for its next cycle. A container or seed sitting inside a machine does not guarantee that the job will progress overnight.
+The December update lets you drag-select items across multiple containers, including slot inventories. While dragging a selected group, press **Q or E** to rotate it together. Pinned items on the Negotiation Counter are no longer sold with the rest of a trade or moved by the transfer button; Intake Hoppers leave pinned items alone as well.
 
-**Check animals and crops.** Rats need food and cage space. Fish need sufficient tank water, Energy, and compatible feed. Growing plants need enough water with a suitable Mineral concentration. A business that looks stable before closing can lose valuable livestock or crop Health overnight if these inputs run short.
-
-**Prepare tomorrow's customers.** Reconsider what the Display Case is advertising. A day spent buying supplies may need a different customer mix from a day intended to sell finished merchandise.
-
-**Prepare overnight sales.** If your shop uses a Vending Machine, make sure the merchandise intended for overnight selling is stocked before finishing the day. This gives suitable inventory another opportunity to generate revenue without waiting for the next counter transaction.
-
-**Choose between scavenging and clearing storage.** Visit the Dumping Grounds when you need specific materials for a repair or upgrade, but check your remaining inventory space first. Scavenging loses much of its value when the next haul cannot be stored or sold.
-
-With Hoarder, staying at the shop may be more useful than another scavenging trip if a debris pile is still blocking inventory space. Clear the obstruction before collecting more low-value materials, especially when rent is approaching and existing salvage has not found a buyer.
+Use these controls when reorganizing a large stock of materials, but check where each group will fit before dropping it.
 
 </section>
 
@@ -377,19 +369,25 @@ With Hoarder, staying at the shop may be more useful than another scavenging tri
 
 ## What Should You Upgrade After Your First Few Days?
 
-Once you can cover the next rent payment, look at what is preventing your shop from earning more Credits.
+Identify what is limiting the business before spending Credits on another machine:
 
-**If customers visit but rarely buy anything**, check the Display Case first. Match the displayed categories to the stock you want to sell, and keep items within the budgets of the buyers who visit. A new production machine will not solve a shortage of suitable customers.
+- Buyers visit but cannot afford your stock: adjust the Display Case and offer suitable quantities.
+- You run out of goods customers actually buy: replenish those categories or build a repeatable supply.
+- Machines stop overnight: inspect inputs, power and output space before buying more equipment.
+- Production is slow: identify whether capacity, product quality or energy is the real limitation. Buy the module or machine that addresses it.
+- Sales appear profitable but rent is difficult to pay: compare the full cost of each batch and when you receive the money with the [Money-Making Planner](/probably-stolen/money-making#profit-planner).
 
-**If you have buyers but little merchandise**, decide whether to purchase more stock or produce something yourself. Water production can provide repeatable merchandise, while Hydroponics, Aquaculture, and animal breeding require their own water, Energy, food, and equipment. Expand only when you can supply the next production cycle.
+Once your daily expenses are covered, start building the cash reserve for the Store Deed. Expanding a business that already has more stock than customers can buy will not necessarily get you there sooner.
 
-**If a machine produces too slowly**, identify its actual bottleneck before purchasing modules. More Performance will not help a Hydroponic System without enough growing water, a fish tank without Energy, or a chemical workshop without the required ingredients.
+<h3 id="guides-by-task">Probably Stolen Guides by Task</h3>
 
-**If you sell products regularly but your Credits are not increasing**, compare your production expenses, sale prices, and next rent payment using the [Money-Making Planner](/probably-stolen/money-making). A profitable sale does not guarantee that the entire business is earning money.
+**Trading and production businesses:** [Junker](/probably-stolen/junker) for the salvage business and its early equipment choices; [Water Merchant](/probably-stolen/water-merchant-guide) for containers and water sales; [Chemist](/probably-stolen/chemist) for recipes and Cartel deliveries; [Gunsmith](/probably-stolen/gunsmith) for custom orders and the order checker.
 
-**If stolen goods or faction penalties are disrupting business**, check your [Security investigation risk](/probably-stolen/security-investigation) and [faction reputation effects](/probably-stolen/factions) before taking another risky order.
+**Farming and livestock:** [Hydroponics](/probably-stolen/hydroponics) for crops and Huge Nutrifruit; [Aquaculture](/probably-stolen/aquaculture) for RAS, fish and breeding; [Rat Breeding](/probably-stolen/rat-breeding) for cage management and genetics; [Wine Making](/probably-stolen/wine-making) for fermentation, quality and aging.
 
-**If your shop can reliably cover rent and operating expenses**, start reserving Credits for the Store Deed. The property's price begins increasing after Day 50, so another expensive upgrade may delay ownership more than it improves your earnings.
+**Machines and supplies:** [Salvage](/probably-stolen/salvage) for Ruined Machines, Recycler and Deconstructor; [Water Purification](/probably-stolen/water-purification) for Pure Water; [Furnace](/probably-stolen/furnace) for metal ingots and furnace upgrades; [Keycards](/probably-stolen/keycards) for locked crates and the Desequencer.
+
+**Customers, investigations and progress:** [Augs](/probably-stolen/augs) for identification and scanner use; [Security Investigation](/probably-stolen/security-investigation) for crime records and the investigation planner; [Factions](/probably-stolen/factions) for reputation; [Money Making](/probably-stolen/money-making) for batch profit and cash-flow comparisons; [Achievements](/probably-stolen/achievements) for unlock conditions and the completion checklist.
 
 </section>
 
@@ -408,7 +406,7 @@ Check the property's current value in the **Calendar**. This is separate from Es
   rows={probablyStolenBuyoutRows}
 />
 
-The property stays at its base price through **Day 50**. After that, the price increases daily until reaching the cap for your difficulty.
+These are the standard property and mortgage schedules before the December update. Check the Calendar and the Loan Shark's offer in your current game, especially when using House Rules. Under the standard schedule the property stays at its base price through Day 50, then rises toward its difficulty cap.
 
 On Mark Up, the store costs **12,000 Credits** before the increase begins. From Day 51 onward, the price rises by 50 Credits per day. Waiting longer can therefore raise the purchase target while regular rent continues reducing your available cash.
 
@@ -422,7 +420,7 @@ Save enough Credits to cover the current property value, then wait for the Landl
 
 Completing the purchase gives you the **Deed** and triggers the Buyout ending. You can continue playing afterward without further rent payments.
 
-A business with unsold inventory may be closer to ownership by finding customers for existing stock than by purchasing another production machine.
+Once you have the full purchase amount, preserve it until the Landlord offers the buyout.
 
 ### How Does the Loan Shark Mortgage Work?
 
@@ -430,7 +428,7 @@ The **Loan Shark** offers an alternative to saving the full purchase price. You 
 
 On Mark Up at the base property price, the mortgage costs **2,000 Credits upfront**, followed by **930 Credits per week for 12 weeks**. The total payment is **13,160 Credits**, compared with a 12,000-Credit outright purchase.
 
-Mortgage payments replace ordinary rent. They are not charged on top of it.
+Mortgage payments replace ordinary rent. They are not charged on top of it. Since the December update, you can pay all remaining installments at once during a weekly Loan Shark collection. Signing a mortgage alone does not give you the Store Deed.
 
 The Loan Shark can offer you three choices:
 
@@ -463,5 +461,3 @@ If you're attempting to obtain the Deed before Day 50 for **Prodigious**, [check
   heading="Looking for another game after Probably Stolen?"
   description="Find another shopkeeping, trading, or management game that fits your mood, platform, and preferred play style. Use the quick recommender or build your Gaming DNA profile from nine games you already love."
 />
-
-

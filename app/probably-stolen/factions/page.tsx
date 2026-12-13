@@ -54,10 +54,11 @@ const toc = [
 ];
 
 const relatedLinks = [
-  { href: "/probably-stolen", label: "Probably Stolen: Shop Basics & Starting Perks" },
+  { href: "/probably-stolen", label: "Probably Stolen Walkthrough & Guide" },
   { href: "/probably-stolen/chemist", label: "Cartel Dream Dust Delivery" },
   { href: "/probably-stolen/augs", label: "Aug Encounters & Security" },
   { href: "/probably-stolen/achievements", label: "Faction & Reporting Achievements" },
+  { href: "/probably-stolen/security-investigation", label: "Security Investigation & Fixers Calculator" },
 ];
 
 const jsonLd = {
@@ -81,7 +82,7 @@ const jsonLd = {
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-10-29",
-      dateModified: "2026-10-29",
+      dateModified: "2026-12-13",
       about: [
         { "@type": "VideoGame", name: "Probably Stolen" },
         { "@type": "Thing", name: "Faction reputation thresholds" },
@@ -126,7 +127,7 @@ export default function Page() {
           gameHref="/probably-stolen"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="October 29, 2026"
+          updatedAt="December 13, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

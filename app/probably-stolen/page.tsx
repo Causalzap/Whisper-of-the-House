@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 
 import Header from "@/components/Header";
@@ -14,16 +13,21 @@ const metadataTitle =
   "Probably Stolen Walkthrough & Guides Hub";
 
 const metadataDescription =
-  "Probably Stolen walkthrough and guides for all 9 starting scenarios, Day 1, rent, shop progression, Hydroponics, Aquaculture, and Store Buyout.";
+  "Probably Stolen walkthrough and guides for starting scenarios, perks, House Rules, Junker, trading, production, Security and Store Buyout.";
 
 const articleTitle =
   "Probably Stolen Walkthrough & Guides Hub: Start to Store Buyout";
 
 const articleDescription =
-  "Start and progress in Probably Stolen. Choose a scenario, survive rent, trade with customers, expand your shop, and find guides for farming, crafting, Security, achievements, and buying the Store Deed.";
+  "Choose a starting scenario, manage rent and trading, set House Rules, explore Junker and other businesses, and work toward the Store Deed. Find guides for production, Security, equipment and achievements.";
+
+const imageUrls = [
+  `${siteUrl}/images/probably-stolen/difficulty-house-rules-option.webp`,
+  `${siteUrl}/images/probably-stolen/starting-perk-specialist.webp`,
+];
 
 const publishedDate = "2026-10-26";
-const modifiedDate = "2026-11-22";
+const modifiedDate = "2026-12-13";
 
 export const metadata: Metadata = {
   title: metadataTitle,
@@ -49,105 +53,40 @@ export const metadata: Metadata = {
 };
 
 const toc = [
-  {
-    id: "starting-scenarios",
-    label: "Best Starting Scenarios",
-  },
-  {
-    id: "first-day",
-    label: "Day 1 & Trading Walkthrough",
-  },
-  {
-    id: "display-case",
-    label: "Display Case & Buyers",
-  },
-  {
-    id: "rent",
-    label: "Rent & Difficulty Settings",
-  },
-  {
-    id: "perks",
-    label: "Starting Perks",
-  },
-  {
-    id: "appraisal",
-    label: "Appraisal & Counterfeit Goods",
-  },
-  {
-    id: "security",
-    label: "Security & Contraband",
-  },
-  {
-    id: "after-closing",
-    label: "What to Do After Closing",
-  },
-  {
-    id: "next-business",
-    label: "Shop Progression & Upgrades",
-  },
-  {
-    id: "shop-buyout",
-    label: "Store Deed, Buyout & Mortgage",
-  },
+  { id: "starting-scenarios", label: "Best Starting Scenarios" },
+  { id: "first-day", label: "Day 1 & Trading Walkthrough" },
+  { id: "haggling", label: "Haggling & Trading" },
+  { id: "display-case", label: "Display Case & Buyers" },
+  { id: "rent", label: "Rent & Cash Planning" },
+  { id: "difficulty", label: "Difficulty & House Rules" },
+  { id: "perks", label: "Starting Perks" },
+  { id: "crowbar", label: "Find a Crowbar" },
+  { id: "appraisal", label: "Appraisal & Counterfeit Goods" },
+  { id: "security", label: "Security & Contraband" },
+  { id: "after-closing", label: "What to Do After Closing" },
+  { id: "next-business", label: "Shop Progression & Upgrades" },
+  { id: "guides-by-task", label: "Find Guides by Task" },
+  { id: "shop-buyout", label: "Store Deed, Buyout & Mortgage" },
 ];
 
 const relatedLinks = [
-  {
-    href: "/probably-stolen/furnace",
-    label: "Furnace: Perfect Ingots, Quality & Blast Module",
-  },
-  {
-    href: "/probably-stolen/wine-making",
-    label: "Wine Making: Master Vintage, Recipes & Aging",
-  },
-  {
-    href: "/probably-stolen/water-merchant-guide",
-    label: "Water Merchant: Starting Route & Progression",
-  },
-  {
-    href: "/probably-stolen/water-purification",
-    label: "Water Purification: How to Make Pure Water",
-  },
-  {
-    href: "/probably-stolen/hydroponics",
-    label: "Hydroponics: Huge Nutrifruit & Gene Editing",
-  },
-  {
-    href: "/probably-stolen/aquaculture",
-    label: "Aquaculture: Fish Breeding, RAS & Caviar",
-  },
-  {
-    href: "/probably-stolen/chemist",
-    label: "Chemist: Dream Dust & Chemistry Recipes",
-  },
-  {
-    href: "/probably-stolen/gunsmith",
-    label: "Gunsmith: Custom Gun Orders & Modifications",
-  },
-  {
-    href: "/probably-stolen/rat-breeding",
-    label: "Rat Breeding: Food, Growth & Genetics",
-  },
-  {
-    href: "/probably-stolen/money-making",
-    label: "Money Making: Profit & Cash-Flow Planner",
-  },
-  {
-    href: "/probably-stolen/security-investigation",
-    label: "Security Investigations & Evidence",
-  },
-  {
-    href: "/probably-stolen/factions",
-    label: "Factions & Reputation Rewards",
-  },
-  {
-    href: "/probably-stolen/keycards",
-    label: "Keycards & Supply Crates",
-  },
-  {
-    href: "/probably-stolen/achievements",
-    label: "Achievements & 100% Checklist",
-  },
+  { href: "/probably-stolen/junker", label: "Junker: Start & Shop Progression" },
+  { href: "/probably-stolen/salvage", label: "Salvage: Recycler & Deconstructor" },
+  { href: "/probably-stolen/water-merchant-guide", label: "Water Merchant: Start to Late Game" },
+  { href: "/probably-stolen/chemist", label: "Chemist: Dream Dust & Chemistry Recipes" },
+  { href: "/probably-stolen/gunsmith", label: "Gunsmith: Custom Gun Orders & Mods" },
+  { href: "/probably-stolen/hydroponics", label: "Hydroponics: Huge Nutrifruit & Gene Editing" },
+  { href: "/probably-stolen/aquaculture", label: "Aquaculture: Fish Breeding, RAS & Caviar" },
+  { href: "/probably-stolen/rat-breeding", label: "Rat Breeding: Food, Growth & Genetics" },
+  { href: "/probably-stolen/wine-making", label: "Wine Making: Master Vintage & Aging" },
+  { href: "/probably-stolen/water-purification", label: "Water Purification: How to Make Pure Water" },
+  { href: "/probably-stolen/furnace", label: "Furnace: Perfect Ingots & Blast Module" },
+  { href: "/probably-stolen/keycards", label: "Keycards & Supply Crates" },
+  { href: "/probably-stolen/augs", label: "Augs: Identification, Scanner & Aug Menace" },
+  { href: "/probably-stolen/security-investigation", label: "Security Investigation & Fixers Calculator" },
+  { href: "/probably-stolen/factions", label: "Factions & Reputation Rewards" },
+  { href: "/probably-stolen/money-making", label: "Money-Making Planner & Profit Calculator" },
+  { href: "/probably-stolen/achievements", label: "Achievements & 100% Checklist" },
 ];
 
 const jsonLd = {
@@ -214,6 +153,7 @@ const jsonLd = {
 
       headline: articleTitle,
       description: articleDescription,
+      image: imageUrls,
 
       inLanguage: "en",
 
@@ -265,6 +205,18 @@ const jsonLd = {
           "@type": "Thing",
           name: "Store Deed, buyout and mortgage",
         },
+        {
+          "@type": "Thing",
+          name: "Junker starting scenario",
+        },
+        {
+          "@type": "Thing",
+          name: "House Rules and custom difficulty",
+        },
+        {
+          "@type": "Thing",
+          name: "Crowbar and scavenging",
+        },
       ],
 
       publisher: {
@@ -304,7 +256,7 @@ export default function Page() {
           gameHref="/probably-stolen"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="November 22, 2026"
+          updatedAt="December 13, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

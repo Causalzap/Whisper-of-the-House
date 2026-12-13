@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 
 import Header from "@/components/Header";
@@ -15,13 +14,13 @@ const metadataTitle =
   "Probably Stolen Chemist Guide: Recipes, Lab Pure & Cartel Quotas";
 
 const metadataDescription =
-  "Make Dream Dust, Nightmare Dust, Caffeine and Phanta in Probably Stolen. Check Chem Finisher recipes, reach Lab Pure and meet weekly Cartel quotas.";
+  "Find Dream Dust and Nightmare Dust recipes, remove contaminants, reach Lab Pure, fix Chem Finisher errors and meet weekly Cartel quotas.";
 
 const articleTitle =
   "How Do You Make Dream Dust, Phanta, and Lab Pure in Probably Stolen?";
 
 const articleDescription =
-  "Find all seven Chem Finisher recipes, make Dream Dust, Nightmare Dust, Caffeine Pills and Phanta Pills, remove contaminants, improve chemical purity, and meet weekly Cartel quotas.";
+  "Check Chem Finisher recipes, make Dream Dust and other in-game chemical products, understand Starch and purity grades, fix production errors, and meet Cartel quotas.";
 
 const imageUrls = [
   `${siteUrl}/images/probably-stolen/chemist-dream-dust-4695-purity.webp`,
@@ -58,85 +57,31 @@ export const metadata: Metadata = {
 };
 
 const toc = [
-  {
-    id: "chemist-start",
-    label: "Start as a Chemist",
-  },
-  {
-    id: "chemistry-recipes",
-    label: "All Chem Finisher Recipes",
-  },
-  {
-    id: "dream-dust-recipe",
-    label: "How to Make Dream Dust",
-  },
-  {
-    id: "dream-dust-purity",
-    label: "Increase Dream Dust Purity",
-  },
-  {
-    id: "lab-pure-chemistry",
-    label: "Lab Pure & Remove Contaminants",
-  },
-  {
-    id: "chemist-errors",
-    label: "Chem Finisher Errors & Fixes",
-  },
-  {
-    id: "nightmare-dust",
-    label: "How to Make Nightmare Dust",
-  },
-  {
-    id: "caffeine-pills",
-    label: "How to Make Caffeine Pills",
-  },
-  {
-    id: "phanta-pills",
-    label: "How to Make Phanta Pills",
-  },
-  {
-    id: "cartel-first-delivery",
-    label: "First Cartel Delivery",
-  },
-  {
-    id: "chemist-resources",
-    label: "Materials & Equipment Upgrades",
-  },
-  {
-    id: "chemist-selling",
-    label: "Sell or Save Dream Dust?",
-  },
-  {
-    id: "chemist-profit",
-    label: "Which Chemical Should You Make?",
-  },
-  {
-    id: "chemist-next-week",
-    label: "Later Cartel Quotas",
-  },
+  { id: "chemist-start", label: "Start as a Chemist" },
+  { id: "chemistry-recipes", label: "Chemistry Recipes & Finisher Requirements" },
+  { id: "dream-dust-recipe", label: "How to Make Dream Dust" },
+  { id: "dream-dust-purity", label: "Increase Dream Dust Purity" },
+  { id: "lab-pure-chemistry", label: "Lab Pure & Remove Contaminants" },
+  { id: "remove-starch", label: "Remove Starch" },
+  { id: "chemist-errors", label: "Chem Finisher Errors & Fixes" },
+  { id: "nightmare-dust", label: "How to Make Nightmare Dust" },
+  { id: "caffeine-pills", label: "How to Make Caffeine Pills" },
+  { id: "phanta-pills", label: "How to Make Phanta Pills" },
+  { id: "cartel-first-delivery", label: "First Cartel Delivery" },
+  { id: "chemist-resources", label: "Materials & Equipment Upgrades" },
+  { id: "chemist-selling", label: "Sell or Save Dream Dust?" },
+  { id: "chemist-profit", label: "Which Chemical Should You Make?" },
+  { id: "chemist-next-week", label: "Later Cartel Quotas" },
 ];
 
 const relatedLinks = [
-  {
-    href: "/probably-stolen",
-    label: "Probably Stolen Beginner Guide",
-  },
-  {
-    href: "/probably-stolen/factions",
-    label: "Factions & Cartel Reputation",
-  },
-  {
-    href: "/probably-stolen/achievements",
-    label: "Lab Pure & Other Achievements",
-  },
-  {
-    href: "/probably-stolen/security-investigation",
-    label: "Security Investigation & Fixers",
-  },
-  {
-    href: "/probably-stolen/money-making",
-    label: "Money-Making Planner",
-  },
+  { href: "/probably-stolen", label: "Probably Stolen Walkthrough & Guide" },
+  { href: "/probably-stolen/factions", label: "Factions & Cartel Reputation" },
+  { href: "/probably-stolen/achievements", label: "Lab Pure & Other Achievements" },
+  { href: "/probably-stolen/security-investigation", label: "Security Investigation & Fixers" },
+  { href: "/probably-stolen/money-making", label: "Money-Making Planner" },
+  { href: "/probably-stolen/hydroponics", label: "Hydroponics: Huge Nutrifruit & Gene Editing" },
+  { href: "/probably-stolen/gunsmith", label: "Gunsmith: Custom Gun Orders & Mods" },
 ];
 
 const jsonLd = {
@@ -178,7 +123,7 @@ const jsonLd = {
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-10-29",
-      dateModified: "2026-11-22",
+      dateModified: "2026-12-13",
       about: [
         {
           "@type": "VideoGame",
@@ -215,6 +160,14 @@ const jsonLd = {
         {
           "@type": "Thing",
           name: "Cartel Dream Dust quotas",
+        },
+        {
+          "@type": "Thing",
+          name: "Starch and contaminant removal",
+        },
+        {
+          "@type": "Thing",
+          name: "Precision Pipette",
         },
       ],
       isPartOf: {
@@ -256,7 +209,7 @@ export default function Page() {
           gameHref="/probably-stolen"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="November 22, 2026"
+          updatedAt="December 13, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 
 import Header from "@/components/Header";
@@ -15,13 +14,13 @@ const metadataTitle =
   "How to Make Pure Water in Probably Stolen (99.9% Guide)";
 
 const metadataDescription =
-  "Make 99.9% Pure Water in Probably Stolen. Fix the Water Purifier's 99.01% limit, upgrade Quality modules, and use a Moisture Farm or Hydroreed.";
+  "Make Pure Water in Probably Stolen with +100% Water Purifier Quality. Fix purity limits, remove contaminants, and compare Moisture Farms and Hydroreed.";
 
 const articleTitle =
   "How Do You Make Pure Water in Probably Stolen?";
 
 const articleDescription =
-  "Reach 99.9% Pure Water with Water Purifier Quality modules or a Moisture Farm, remove contaminants, fix purity limits and worn filters, and choose between a Water Purifier and Hydroreed for different water volumes.";
+  "Make 99.90% or purer water, check the Water Purifier’s 99.91% ceiling at +100% Quality, remove contaminants, compare Hydroreed and Moisture Farms, and use the Gutterflow Press.";
 
 const imageUrls = [
   `${siteUrl}/images/probably-stolen/water-scanner-contaminants.webp`,
@@ -33,6 +32,7 @@ const imageUrls = [
   `${siteUrl}/images/probably-stolen/water-purifier-9901-purity.webp`,
   `${siteUrl}/images/probably-stolen/water-purifier-quality-modules.webp`,
   `${siteUrl}/images/probably-stolen/water-purifier-pure-water-result.webp`,
+  `${siteUrl}/images/probably-stolen/water-purifier-gutterflow-press.webp`,
 ];
 
 const heroImage =
@@ -69,41 +69,19 @@ export const metadata: Metadata = {
 };
 
 const toc = [
-  {
-    id: "starting-water",
-    label: "Moisture Farm & Starting Water",
-  },
-  {
-    id: "manual-filtering",
-    label: "Filters, UV Lamp & Tablets",
-  },
-  {
-    id: "water-purifier",
-    label: "Water Purifier & Hydroreed",
-  },
-  {
-    id: "quality-troubleshooting",
-    label: "Fix Water Purity Problems",
-  },
-  {
-    id: "finished-water",
-    label: "When Pure Water Isn't Needed",
-  },
+  { id: "starting-water", label: "Moisture Farm & Starting Water" },
+  { id: "manual-filtering", label: "Filters, UV Lamp & Tablets" },
+  { id: "water-purifier", label: "Water Purifier & Hydroreed" },
+  { id: "gutterflow-press", label: "Gutterflow Press & Water Faucet" },
+  { id: "quality-troubleshooting", label: "Fix Water Purity Problems" },
+  { id: "finished-water", label: "When Pure Water Isn't Needed" },
 ];
 
 const relatedLinks = [
-  {
-    href: "/probably-stolen",
-    label: "Probably Stolen Beginner Guide",
-  },
-  {
-    href: "/probably-stolen/water-merchant-guide",
-    label: "Water Merchant: Start to Late Game",
-  },
-  {
-    href: "/probably-stolen/money-making",
-    label: "Compare Production Costs & Profits",
-  },
+  { href: "/probably-stolen", label: "Probably Stolen Walkthrough & Guide" },
+  { href: "/probably-stolen/water-merchant-guide", label: "Water Merchant: Start to Late Game" },
+  { href: "/probably-stolen/money-making", label: "Compare Production Costs & Profits" },
+  { href: "/probably-stolen/aquaculture", label: "Aquaculture: Fish Breeding, RAS & Caviar" },
 ];
 
 const jsonLd = {
@@ -145,7 +123,7 @@ const jsonLd = {
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-10-26",
-      dateModified: "2026-11-22",
+      dateModified: "2026-12-13",
       about: [
         {
           "@type": "VideoGame",
@@ -199,6 +177,10 @@ const jsonLd = {
           "@type": "Thing",
           name: "AquaScan and Match Label",
         },
+        {
+          "@type": "Thing",
+          name: "Gutterflow Press",
+        },
       ],
       isPartOf: {
         "@type": "WebSite",
@@ -239,7 +221,7 @@ export default function Page() {
           gameHref="/probably-stolen"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="November 22, 2026"
+          updatedAt="December 13, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

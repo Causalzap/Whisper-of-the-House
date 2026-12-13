@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 
 import Header from "@/components/Header";
@@ -35,7 +34,7 @@ const imageUrls = [
 const heroImage = imageUrls[3];
 
 const publishedDate = "2026-11-23";
-const modifiedDate = "2026-11-23";
+const modifiedDate = "2026-12-13";
 
 export const metadata: Metadata = {
   title: metadataTitle,
@@ -68,69 +67,25 @@ export const metadata: Metadata = {
 };
 
 const toc = [
-  {
-    id: "start-wine-making",
-    label: "Unlock Wine Making",
-  },
-  {
-    id: "first-wine-bottle",
-    label: "Make Your First Wine",
-  },
-  {
-    id: "bloomberry-quality",
-    label: "BloomBerry Quality & Inspection",
-  },
-  {
-    id: "wine-quality-score",
-    label: "Wine Score & Quality Grades",
-  },
-  {
-    id: "master-vintage-recipes",
-    label: "Best Master Vintage Recipes",
-  },
-  {
-    id: "yeast-and-fermentation",
-    label: "Yeast & Fermentation Time",
-  },
-  {
-    id: "wine-troubleshooting",
-    label: "Fix Wine Making Problems",
-  },
-  {
-    id: "wine-aging",
-    label: "Wine Aging & AgeWell",
-  },
-  {
-    id: "bloomberry-supply",
-    label: "BloomBerry & Bottle Supply",
-  },
-  {
-    id: "wine-profit",
-    label: "Master Vintage vs Multiple Bottles",
-  },
-  {
-    id: "wine-next-steps",
-    label: "What to Do After Master Vintage",
-  },
+  { id: "start-wine-making", label: "Unlock Wine Making" },
+  { id: "first-wine-bottle", label: "Make Your First Wine" },
+  { id: "bloomberry-quality", label: "BloomBerry Quality & Inspection" },
+  { id: "wine-quality-score", label: "Wine Score & Quality Grades" },
+  { id: "master-vintage-recipes", label: "Best Master Vintage Recipes" },
+  { id: "yeast-and-fermentation", label: "Yeast & Fermentation Time" },
+  { id: "wine-troubleshooting", label: "Fix Wine Making Problems" },
+  { id: "wine-aging", label: "Wine Aging & AgeWell" },
+  { id: "bloomberry-supply", label: "BloomBerry & Bottle Supply" },
+  { id: "wine-profit", label: "Master Vintage vs Multiple Bottles" },
+  { id: "wine-next-steps", label: "What to Do After Master Vintage" },
 ];
 
 const relatedLinks = [
-  {
-    href: "/probably-stolen",
-    label: "Probably Stolen Walkthrough & Guides Hub",
-  },
-  {
-    href: "/probably-stolen/hydroponics",
-    label: "Hydroponics: BloomBerry Farming & Growth Score",
-  },
-  {
-    href: "/probably-stolen/water-purification",
-    label: "Water Purification: How to Make High-Quality Water",
-  },
-  {
-    href: "/probably-stolen/money-making",
-    label: "Money-Making Planner & Production Costs",
-  },
+  { href: "/probably-stolen", label: "Probably Stolen Walkthrough & Guide" },
+  { href: "/probably-stolen/hydroponics", label: "Hydroponics: BloomBerry Farming & Growth Score" },
+  { href: "/probably-stolen/water-purification", label: "Water Purification: How to Make High-Quality Water" },
+  { href: "/probably-stolen/money-making", label: "Money-Making Planner & Production Costs" },
+  { href: "/probably-stolen/salvage", label: "Salvage: Recycler & Deconstructor" },
 ];
 
 const jsonLd = {
@@ -271,7 +226,7 @@ export default function Page() {
           gameHref="/probably-stolen"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="November 23, 2026"
+          updatedAt="December 13, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 
 import Header from "@/components/Header";
@@ -15,13 +14,13 @@ const metadataTitle =
   "Probably Stolen Keycards Guide: Supply Crates & Evidence Locker";
 
 const metadataDescription =
-  "Find which Keycards open Supply Crates and Evidence Lockers in Probably Stolen. Use the Cryptographic Desequencer, compare rewards, and fix locked crates.";
+  "Open Supply Crates and Evidence Lockers in Probably Stolen, use the Desequencer, unlock Ruined Machines and understand Hacked Blank Keycards.";
 
 const articleTitle =
   "How Do You Get Keycards and Open Supply Crates in Probably Stolen?";
 
 const articleDescription =
-  "Match Security, Engineering, Medical, Service, and Command Keycards to locked crates, make cards with the Cryptographic Desequencer, unlock Evidence Lockers, compare rewards, and use the Underground Exchange.";
+  "Match Disposable Keycards to department crates, use the Cryptographic Desequencer, open Evidence Lockers and Ruined Machine Card Swipers, and understand the Underground Exchange and Hacked Blank Keycard.";
 
 const imageUrls = [
   `${siteUrl}/images/probably-stolen/keycards-command-card.webp`,
@@ -32,6 +31,7 @@ const imageUrls = [
   `${siteUrl}/images/probably-stolen/keycards-security-card-output.webp`,
   `${siteUrl}/images/probably-stolen/keycards-evidence-locker-locked.webp`,
   `${siteUrl}/images/probably-stolen/keycards-underground-exchange.webp`,
+  `${siteUrl}/images/probably-stolen/salvage-large-machine-card-swiper.webp`,
 ];
 
 const heroImage =
@@ -68,57 +68,24 @@ export const metadata: Metadata = {
 };
 
 const toc = [
-  {
-    id: "keycard-matches",
-    label: "Which Keycard Opens Each Crate?",
-  },
-  {
-    id: "get-keycards",
-    label: "How to Get Keycards",
-  },
-  {
-    id: "cryptographic-desequencer",
-    label: "Cryptographic Desequencer",
-  },
-  {
-    id: "evidence-locker",
-    label: "Open the Evidence Locker",
-  },
-  {
-    id: "crate-rewards",
-    label: "Supply Crate Rewards",
-  },
-  {
-    id: "underground-exchange",
-    label: "Underground Exchange",
-  },
-  {
-    id: "keycard-problems",
-    label: "Keycard Problems & Fixes",
-  },
+  { id: "keycard-matches", label: "Which Keycard Opens Each Crate?" },
+  { id: "ruined-machine-keycard", label: "Ruined Machine Card Swipers" },
+  { id: "get-keycards", label: "How to Get Keycards" },
+  { id: "cryptographic-desequencer", label: "Cryptographic Desequencer" },
+  { id: "evidence-locker", label: "Open the Evidence Locker" },
+  { id: "crate-rewards", label: "Supply Crate Rewards" },
+  { id: "underground-exchange", label: "Underground Exchange" },
+  { id: "hacked-blank-keycard", label: "Hacked Blank Keycard" },
+  { id: "keycard-problems", label: "Keycard Problems & Fixes" },
 ];
 
 const relatedLinks = [
-  {
-    href: "/probably-stolen",
-    label: "Probably Stolen Beginner Guide",
-  },
-  {
-    href: "/probably-stolen/factions",
-    label: "Factions & Black Market Reputation",
-  },
-  {
-    href: "/probably-stolen/security-investigation",
-    label: "Security Investigation & Contraband",
-  },
-  {
-    href: "/probably-stolen/money-making",
-    label: "Money-Making Planner",
-  },
-  {
-    href: "/probably-stolen/water-purification",
-    label: "Pure Water & Filtering",
-  },
+  { href: "/probably-stolen", label: "Probably Stolen Walkthrough & Guide" },
+  { href: "/probably-stolen/factions", label: "Factions & Black Market Reputation" },
+  { href: "/probably-stolen/security-investigation", label: "Security Investigation & Contraband" },
+  { href: "/probably-stolen/money-making", label: "Money-Making Planner" },
+  { href: "/probably-stolen/water-purification", label: "Pure Water & Filtering" },
+  { href: "/probably-stolen/salvage", label: "Salvage: Recycler & Deconstructor" },
 ];
 
 const jsonLd = {
@@ -160,7 +127,7 @@ const jsonLd = {
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-11-22",
-      dateModified: "2026-11-22",
+      dateModified: "2026-12-13",
       about: [
         {
           "@type": "VideoGame",
@@ -197,6 +164,14 @@ const jsonLd = {
         {
           "@type": "Thing",
           name: "Underground Exchange",
+        },
+        {
+          "@type": "Thing",
+          name: "Hacked Blank Keycard",
+        },
+        {
+          "@type": "Thing",
+          name: "Ruined Machine Card Swipers",
         },
       ],
       isPartOf: {
@@ -238,7 +213,7 @@ export default function Page() {
           gameHref="/probably-stolen"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="November 22, 2026"
+          updatedAt="December 13, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

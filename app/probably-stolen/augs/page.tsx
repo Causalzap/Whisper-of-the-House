@@ -11,11 +11,17 @@ const hubUrl = `${siteUrl}/probably-stolen`;
 const pageUrl = `${hubUrl}/augs`;
 
 const metadataTitle = "Probably Stolen Augs: How to Identify and Kill Them";
-const metadataDescription = "Identify Augs in Probably Stolen using faces, dialogue and the Aug Scanner. Fix shotgun problems, avoid false kills, and survive Aug Menace.";
-const articleDescription = "Recognize augmented customers from their appearance, clothing and dialogue, use the Aug Scanner, resolve shotgun equip conditions, and avoid attacking humans. Understand confirmed kills, the consequences of missed Augs, Aug Menace, and the Aug Hunter achievement.";
+const metadataDescription = "Spot Augs in Probably Stolen, check eyes and dialogue, use the Aug Scanner, fix shotgun restrictions and understand Aug Menace.";
+const articleDescription = "Use the Augmented Identification Guide, compare actual dialogue examples, check the Aug Scanner, resolve shotgun restrictions, and understand Aug Presence, Aug Menace and Aug Hunter.";
 
 const imageUrls = [
   `${siteUrl}/images/probably-stolen/aug-confirmed-kill-101-credits.webp`,
+  `${siteUrl}/images/probably-stolen/aug-identification-guide.webp`,
+  `${siteUrl}/images/probably-stolen/aug-suspicious-host-dialogue.webp`,
+  `${siteUrl}/images/probably-stolen/aug-unit-dialogue.webp`,
+  `${siteUrl}/images/probably-stolen/aug-scanner-ready.webp`,
+  `${siteUrl}/images/probably-stolen/aug-shotgun-cannot-equip-landlord.webp`,
+  `${siteUrl}/images/probably-stolen/aug-menace-starting-perk.webp`,
 ];
 
 export const metadata: Metadata = {
@@ -26,14 +32,14 @@ export const metadata: Metadata = {
     type: "article",
     url: pageUrl,
     title: metadataTitle,
-    description: "Identify Aug customers, use the Aug Scanner, understand shotgun restrictions and survive encounters.",
+    description: metadataDescription,
     siteName: "Whisper of the House",
     images: [{ url: imageUrls[0], alt: "Probably Stolen confirmed Aug elimination with a 101 Credits reward" }],
   },
   twitter: {
     card: "summary_large_image",
     title: metadataTitle,
-    description: "Find Aug signs, shotgun restrictions, confirmed kill outcomes, and the risks of Aug Menace.",
+    description: metadataDescription,
     images: [imageUrls[0]],
   },
 };
@@ -50,9 +56,10 @@ const toc = [
 ];
 
 const relatedLinks = [
-  { href: "/probably-stolen", label: "Probably Stolen: Shop Basics & Security" },
+  { href: "/probably-stolen", label: "Probably Stolen Walkthrough & Guide" },
   { href: "/probably-stolen/achievements", label: "Aug Hunter & All Achievements" },
   { href: "/probably-stolen/factions", label: "Security and Faction Reputation" },
+  { href: "/probably-stolen/security-investigation", label: "Security Investigation & Fixers Calculator" },
 ];
 
 const jsonLd = {
@@ -76,7 +83,7 @@ const jsonLd = {
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-10-29",
-      dateModified: "2026-10-29",
+      dateModified: "2026-12-13",
       about: [
         { "@type": "VideoGame", name: "Probably Stolen" },
         { "@type": "Thing", name: "Aug detection" },
@@ -85,6 +92,14 @@ const jsonLd = {
         { "@type": "Thing", name: "Aug Menace perk" },
         { "@type": "Thing", name: "Aug elimination and rewards" },
         { "@type": "Thing", name: "Aug Hunter achievement" },
+        {
+          "@type": "Thing",
+          name: "Augmented Identification Guide",
+        },
+        {
+          "@type": "Thing",
+          name: "Aug Presence",
+        },
       ],
       isPartOf: {
         "@type": "WebSite",
@@ -116,12 +131,12 @@ export default function Page() {
         />
         <GuideArticlePage
           title="How Do You Identify and Kill Augs in Probably Stolen?"
-          description="Recognize an Aug, confirm suspicious encounters with the Aug Scanner, find out when the shotgun works, and avoid costly mistakes."
+          description={articleDescription}
           gameTitle="Probably Stolen"
           gameHref="/probably-stolen"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="October 29, 2026"
+          updatedAt="December 13, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

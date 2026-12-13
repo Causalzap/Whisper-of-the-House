@@ -11,8 +11,8 @@ const hubUrl = `${siteUrl}/probably-stolen`;
 const pageUrl = `${hubUrl}/achievements`;
 
 const metadataTitle = "Probably Stolen Achievements: All 21 & 100% Checklist";
-const metadataDescription = "Track all 21 Probably Stolen achievements, including store buyout, Prodigious before Day 50, Clean Hands, Rock Bottom, Jackpot and Aug Hunter.";
-const articleDescription = "Complete all 21 Probably Stolen Steam achievements with a checkable progress tracker. Plan store buyout and Prodigious before Day 50, complete Clean Hands and Rock Bottom victories, earn Perfect Appraisals, identify Augs, and win the Scratcher jackpot.";
+const metadataDescription = "Track all 21 Probably Stolen achievements, including We Have Rats, Clean Hands, Prodigious, Green Thumb, Rock Bottom and Aug Hunter.";
+const articleDescription = "Track all 21 Steam achievements, choose Rat Wrangler for We Have Rats!, plan Clean Hands and Rock Bottom victories, obtain the deed before Day 50, and check specialist production and appraisal goals.";
 
 const imageUrls = [
   `${siteUrl}/images/probably-stolen/store-buyout-deed-confirmation.webp`,
@@ -26,14 +26,14 @@ export const metadata: Metadata = {
     type: "article",
     url: pageUrl,
     title: metadataTitle,
-    description: "Track all 21 Steam achievements and complete the Deed, Prodigious, Clean Hands, Rock Bottom, and Jackpot challenges.",
+    description: metadataDescription,
     siteName: "Whisper of the House",
     images: [{ url: imageUrls[0], alt: "Probably Stolen store deed confirmation after buying the shop" }],
   },
   twitter: {
     card: "summary_large_image",
     title: metadataTitle,
-    description: "Use the 21-achievement checklist and follow the conditions for difficult and missable challenges.",
+    description: metadataDescription,
     images: [imageUrls[0]],
   },
 };
@@ -49,16 +49,19 @@ const toc = [
   { id: "machine-quality", label: "Cranked to Eleven" },
   { id: "reputation-achievements", label: "Reputation & Aug Hunter" },
   { id: "production-achievements", label: "Production Achievements" },
-  { id: "hidden-scenario", label: "We Have Rats!" },
+  { id: "green-thumb", label: "Green Thumb" },
+  { id: "hidden-scenario", label: "Hidden Scenario: We Have Rats!" },
   { id: "jackpot", label: "Scratcher Jackpot" },
   { id: "completion-check", label: "100% Completion Check" },
 ];
 
 const relatedLinks = [
-  { href: "/probably-stolen", label: "Probably Stolen: Starting Scenarios & Shop Basics" },
+  { href: "/probably-stolen", label: "Probably Stolen Walkthrough & Guide" },
   { href: "/probably-stolen/augs", label: "Identify Augs & Survive Encounters" },
   { href: "/probably-stolen/factions", label: "Faction Reputation & Security Effects" },
   { href: "/probably-stolen/rat-breeding", label: "Rat Wrangler: Breeding & Cages" },
+  { href: "/probably-stolen/hydroponics", label: "Hydroponics: Huge Nutrifruit & Gene Editing" },
+  { href: "/probably-stolen/chemist", label: "Chemist: Dream Dust & Chemistry Recipes" },
 ];
 
 const jsonLd = {
@@ -82,7 +85,7 @@ const jsonLd = {
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-10-29",
-      dateModified: "2026-10-29",
+      dateModified: "2026-12-13",
       about: [
         { "@type": "VideoGame", name: "Probably Stolen" },
         { "@type": "Thing", name: "Steam achievements" },
@@ -91,6 +94,14 @@ const jsonLd = {
         { "@type": "Thing", name: "Clean Hands and Rock Bottom" },
         { "@type": "Thing", name: "Perfect appraisals and Aug Hunter" },
         { "@type": "Thing", name: "Scratcher jackpot" },
+        {
+          "@type": "Thing",
+          name: "Rat Wrangler hidden scenario",
+        },
+        {
+          "@type": "Thing",
+          name: "Huge Nutrifruit",
+        },
       ],
       isPartOf: {
         "@type": "WebSite",
@@ -122,12 +133,12 @@ export default function Page() {
         />
         <GuideArticlePage
           title="How Do You Get All 21 Achievements in Probably Stolen?"
-          description="Track 21 Steam achievements, plan the Deed and Day 50 deadline, and check the requirements for Clean Hands, Rock Bottom, Aug Hunter, and more."
+          description={articleDescription}
           gameTitle="Probably Stolen"
           gameHref="/probably-stolen"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
-          updatedAt="October 29, 2026"
+          updatedAt="December 13, 2026"
           toc={toc}
           relatedLinks={relatedLinks}
         >

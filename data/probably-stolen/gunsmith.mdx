@@ -1,4 +1,4 @@
-
+import Image from "next/image";
 import GuideQuickAnswer from "@/components/guides/GuideQuickAnswer";
 import GuideTable from "@/components/GuideTable";
 import GunsmithOrderChecker from "@/components/tools/GunsmithOrderChecker";
@@ -94,22 +94,22 @@ export const gunsmithPrintingRows = [
 ];
 
 <GuideQuickAnswer title="Quick Answer">
-Open the customer's **Custom Gun Order**, identify every **Required** condition, and enter your firearm's current attributes into the checker below. Raise any missing required stat before pursuing Bonus rewards, then offer the completed gun with the correct Weapon Permit active.
+Match the customer's **Required** conditions using the gun's current displayed stats. A target such as Firepower > 17 requires at least 18. Check the correct Weapon Permit, then compare the optional Bonus rewards with the cost of additional mods.
 </GuideQuickAnswer>
 
-A Class I customer wants an accurate gun. Your Nestfire Compact shows **17 Firepower, 25 Accuracy, and 25 Reliability**. Three bonus conditions are already satisfied, yet the customer still cannot accept it.
+Gunsmith orders in Probably Stolen include sales from your own stock and services for customer-owned guns. Check which type of request is on the trade screen before choosing equipment or buying parts.
 
-The reason is one point of Firepower. The order requires **Firepower greater than 17**, not 17 or higher.
-
-That distinction changes how you should approach Gunsmith. A firearm with impressive Accuracy can fail a simple contract, while a cheaper gun with the right attachments can qualify and earn several additional rewards. The valuable work happens before the sale: choosing a compatible firearm, meeting its mandatory properties, and deciding whether another modification earns more than it costs.
+[Order checker](#gun-order-checker) · [Weapon Permits](#weapon-permits) · [Gun mods](#weapon-modifications) · [Upgrade services](#upgrade-service) · [3D Printer](#3d-printing) · [Ammo crafting](#ammo-crafting)
 
 <section id="gun-order-checker">
 
 ## Will Your Gun Complete the Custom Order?
 
+The checker uses 22 reference sale requests from before the December Junker update (19 fixed-condition and three Best Gun orders), plus the earlier Upgrade Service rules. The December update adds new rewards. If your current order differs from the selected example, use the requirements and payment on the customer's trade screen.
+
 <GunsmithOrderChecker />
 
-Choose the customer's permit class and the request that matches the trade screen. Enter the **current displayed attributes** from the gun's inventory tooltip, not the base attributes shown in parentheses.
+Choose the buyer's class and the matching request. Enter the **current attributes** from the inventory tooltip, not the base attributes shown in parentheses. Enter the actual acquisition and modification costs if you want a reference margin.
 
 For a normal gun sale, the checker separates three outcomes:
 
@@ -119,7 +119,7 @@ For a normal gun sale, the checker separates three outcomes:
 
 Select **Improve the customer's gun** when the visitor brings an existing firearm instead. That request checks the improvement from its starting attributes, not whether the finished weapon reaches a fixed absolute Firepower or Accuracy value.
 
-The example button loads a Nestfire Compact with the recorded attributes **17 Firepower, 12 Style, 25 Reliability, 55 Recoil Control, 42 Ergonomics, and 25 Accuracy**. Its Size is left blank because that example does not establish a value. Replace the example with your own weapon's displayed numbers before judging a live order.
+**Load Nestfire example** fills in the stats used in the [Accurate Gun example](#required-bonus-stats). Size is intentionally blank. Replace the example values with the current weapon's readings before checking an order.
 
 </section>
 
@@ -127,11 +127,19 @@ The example button loads a Nestfire Compact with the recorded attributes **17 Fi
 
 ## How Do You Complete Your First Gunsmith Order?
 
-The Gunsmith starting scenario provides a Class I Weapon Permit, firearm inventory, modification stock, a Gunsmith Storage Bay, and basic 3D-printing equipment. It also schedules a Class I gun buyer on **Day 1 and Day 4**, giving you an early opportunity to learn the order interface.
+The Gunsmith starting scenario provides a Class I Weapon Permit, firearms, modifications, a Gunsmith Storage Bay and basic 3D-printing equipment. In the earlier opening, Class I buyers were scheduled for Day 1 and Day 4. Prepare for the buyer shown in your current run rather than assuming every start follows that schedule.
 
 A customer may arrive asking for something accurate, more powerful, better handling, or a particular caliber. These are actual weapon contracts rather than ordinary purchases from the Display Case.
 
-![A Class I Custom Gun Order requiring Firepower above 17, with additional Accuracy and Reliability bonuses worth 46 Credits each.](/images/probably-stolen/gunsmith-class-i-custom-order.webp)
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/gunsmith-class-i-custom-order.webp"
+    alt="Class I Custom Gun Order showing the Firepower requirement and Accuracy and Reliability bonuses"
+    width={1206}
+    height={652}
+    className="h-auto w-full rounded-xl"
+  />
+</figure>
 
 When the order opens, work through this sequence:
 
@@ -139,11 +147,9 @@ When the order opens, work through this sequence:
 2. **Choose an eligible gun from your back inventory.** Check its current condition, caliber, and equipped attachments. A similar-looking weapon is not necessarily compatible with the customer's exact request.
 3. **Fit modifications in the relevant slots.** Check the firearm's updated attributes after each change. Parts can improve one requirement while reducing another.
 4. **Recheck every Required condition.** Numerical targets must be beaten strictly. A value equal to the listed requirement is still insufficient.
-5. **Offer the finished gun and inspect the quoted reward.** Customers with custom gun contracts do not use ordinary haggling. Keep the completed firearm available until the transaction is confirmed.
+5. **Submit the gun and check the quoted reward.** Finish the custom contract using the order screen. If the customer stays to buy other goods, that is a separate transaction.
 
-The first expensive mistake is modifying the wrong firearm. Class II and Class III buyers can require attributes that basic Class I equipment cannot realistically reach. Check the contract before committing a valuable suppressor, specialist magazine, or metal-printed component.
-
-There is also no reason to maximize every attribute. A gun that already satisfies the request can be profitable without receiving all the optional bonuses. Whether further modifications are worthwhile depends on their cost and the next reward threshold.
+If the customer supplies their own firearm, use the [Upgrade Service rules](#upgrade-service) instead of a sale request. Check the class, caliber and compatibility before committing parts to a contract.
 
 </section>
 
@@ -153,7 +159,7 @@ There is also no reason to maximize every attribute. A gun that already satisfie
 
 **Required** and **Bonus** are separate conditions. Missing a single Required value prevents the order from qualifying; missing a Bonus only removes the corresponding additional payment.
 
-The Class I Accurate Gun request is a useful example:
+The earlier Class I Accurate Gun request illustrates how the thresholds and bonuses work:
 
 - **Required:** Firepower greater than 17.
 - **Bonus:** Accuracy greater than 20, 24, and 30, each worth 46 Credits.
@@ -164,11 +170,9 @@ With **17 Firepower, 25 Accuracy, and 25 Reliability**, the Nestfire Compact alr
 
 Increasing Firepower to **18** makes the gun eligible for a reference payment of **224–234 Credits**, provided its other attributes remain unchanged. The next Accuracy bonus requires 31, so an upgrade from 25 to 26 adds nothing to this order. Reaching 31 would earn another 46 Credits.
 
-A different Class I customer may instead ask for serious firepower. In this request, the same **17 Firepower** clears the mandatory **Firepower > 11** requirement and earns the **> 14** bonus, but falls short of the additional bonuses at **> 17**, **> 20**, and **> 22**.
+In another reference request, a Class I customer asks for serious firepower. In this request, the same **17 Firepower** clears the mandatory **Firepower > 11** requirement and earns the **> 14** bonus, but falls short of the additional bonuses at **> 17**, **> 20**, and **> 22**.
 
-
-
-This gun can already complete the second order. Installing a .22 Magazine is worthwhile only if the resulting Firepower crosses another bonus threshold and the added payment justifies the part's cost.
+The same gun qualifies for that second request without further changes. Check the next bonus threshold before spending more Credits.
 
 ### Why do numbers in parentheses not count?
 
@@ -186,7 +190,9 @@ The same principle works for Style, Firepower, Reliability, and other attributes
 
 A proper **Suppressor** can also satisfy both the general suppressor condition and the separate proper-suppressor bonus on orders that list both.
 
-That creates potentially valuable upgrades, but only after the mandatory conditions are secure.
+### New Custom Gun Order rewards
+
+The December update adds new rewards from Gunsmith customers. Check the actual reward lines on the current request; do not assume the older Credit bonuses in the checker cover every new reward.
 
 </section>
 
@@ -198,7 +204,7 @@ Weapon Permits determine which firearm classes you can legally trade and which c
 
 The Gunsmith start includes Class I. Other starts can obtain the Gunsmith-related network projects through **Joe Wild's Network**. The **Retired Gunsmith** project costs a base **650 Credits** and provides a starter kit plus access to the visiting specialist, who subsequently returns weekly.
 
-Higher Weapon Permits are separate network purchases with Security reputation requirements. Buying the network project and receiving the actual permit are not identical steps.
+Higher Weapon Permits require separate Network purchases and Security reputation. Buying a project and receiving its permit are different steps. The following values are the earlier standard-mode reference costs and reputation thresholds.
 
 <GuideTable columns={weaponPermitColumns} rows={weaponPermitRows} />
 
@@ -208,9 +214,9 @@ After purchasing the required project, reach the stated Security reputation. The
 
 ### Why are gun buyers not visiting?
 
-A Class I permit begins with a **50% daily arrival chance**, increasing to 75% and then 100% on successive days without a buyer. Class II begins at **40%**, progressing to 60%, 80%, and 100%. Class III begins at **35%**, then approximately 52%, 70%, 87%, and 100%.
+Under the earlier buyer rules, a Class I permit begins with a **50% daily arrival chance**, increasing to 75% and then 100% on successive days without a buyer. Class II begins at **40%**, progressing to 60%, 80%, and 100%. Class III begins at **35%**, then approximately 52%, 70%, 87%, and 100%.
 
-These are the normal chances while the matching permit is displayed. Weapon-market events can alter them, and a gun buyer occupies one of the day's customer opportunities.
+These reference chances apply while the matching permit is displayed. Weapon-market events can alter them, and a gun buyer occupies one of the day's customer opportunities.
 
 There are three checks worth making before spending money on additional equipment:
 
@@ -228,7 +234,7 @@ Class I is at risk below **0 Security reputation**, Class II below **+30**, and 
 
 Recovering Security reputation can allow an already purchased permit project to issue a replacement at a later morning opening. The issuance threshold still matters: recovering to +35 may prevent further Class II revocation, but it is not enough to issue a missing Class II permit, which requires +50.
 
-This distinction is important before spending on Class III stock. A weapon that was legal under an active permit can become an investigation risk after authorization is lost. For the consequences of an existing crime record, use the [Security Investigation Calculator](/probably-stolen/security-investigation); firearm modifications do not erase offenses already recorded.
+Revocation does not clear an existing [Security Record](/probably-stolen/security-investigation). The defensive shotgun provided for Aug encounters has a specific exception: the December fix preserves it when Class I is lost while the Aug threat is active. See [shotgun restrictions](/probably-stolen/augs#shotgun) if that weapon cannot be equipped.
 
 </section>
 
@@ -238,9 +244,9 @@ This distinction is important before spending on Class III stock. A weapon that 
 
 A typical moddable firearm has slots for **Stock, Rail, Magazine, Underbarrel, Barrel**, and three **Special** modifications. Slots and compatibility still depend on the weapon. A Lancewell Revolver, for example, does not accept the ordinary modification setup.
 
-The fastest way to complete an order is to identify the failing attribute and select a compatible part that improves it without dragging another mandatory stat below its target.
+Start with the failing Required attribute. Check the updated tooltip after each change so that improving one in-game stat does not make another requirement fail.
 
-Gun condition also changes the result. The condition adjustment applied to base attributes is:
+Gun condition also changes the result. The earlier condition adjustments to base attributes are:
 
 - New: **+30%**
 - Excellent: **+15%**
@@ -254,15 +260,21 @@ For example, a New Liberator 3D Printed Pistol with base Firepower 15 reaches **
 
 Use the resulting **26**, not the original 15, when testing a custom order.
 
+### Why is a gun mod blocked by another item?
+
+When the game blocks a mod because another item occupies the necessary space, the interface now shows how much space the modification needs. Clear that area and try again. A detached mod in the position intended for the replacement no longer blocks the new mod by itself.
+
+The Junker update also adds the moddable Stinger .22 SMG and Decker 10mm SMG, a double-barrel shotgun and new mods. Check their in-game tooltips for compatibility rather than assuming the older weapon's slots or values apply.
+
 ### Is a Suppressor worth using?
 
-A real Suppressor can earn two rewards on orders that separately pay for a makeshift-or-proper suppressor and a proper Suppressor. For the Class I suppressed Accurate Gun order, those rewards are **+22 and +53 Credits**, or **75 Credits combined**.
+The in-game Suppressor can earn two rewards on orders that list a general suppressor bonus and a separate proper-suppressor bonus. For the Class I suppressed Accurate Gun order, those rewards are **+22 and +53 Credits**, or **75 Credits combined**.
 
 The Makeshift Suppressor qualifies for the lower reward but can seriously damage other attributes. Its modifiers include **Style -50% -15**, **Reliability -35% -10**, and **Ergonomics -30% -9**, alongside a Recoil Control improvement.
 
 That makes it a poor automatic choice when the same order requires Reliability, Style, or handling. A modification that earns 22 extra Credits is not helpful if it makes the firearm ineligible for the entire sale.
 
-For the accurate-gun example, secure **Firepower > 17** first. Only then compare the suppressor reward against its acquisition cost and the effect on the gun's remaining attributes.
+Check the Required conditions again before submitting the modified gun.
 
 ### Should you repair a gun before modifying it?
 
@@ -282,11 +294,19 @@ Not every Gunsmith customer wants to buy one of your firearms. Some arrive with 
 
 This is an **Upgrade Service Order**. You receive the customer's firearm, install or use appropriate parts, and return it after achieving the required improvements. The important figures are the **change in each attribute**, not its absolute final value.
 
-![A Lower Level Citizen requesting upgrades to their Liberator 3D Printed Pistol and offering to pay for the installed parts.](/images/probably-stolen/gunsmith-upgrade-service-order.webp)
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/gunsmith-upgrade-service-order.webp"
+    alt="Customer requesting an Upgrade Service for a Liberator 3D Printed Pistol"
+    width={1284}
+    height={910}
+    className="h-auto w-full rounded-xl"
+  />
+</figure>
 
 For example, if a Class I customer requests **Firepower +8**, a firearm starting at Firepower 17 needs to reach at least **25**. A result of 24 does not qualify, even though 24 may satisfy a separate custom sale asking for Firepower greater than 17.
 
-The three service classes work differently:
+The earlier Upgrade Service rules distinguish the three classes:
 
 - **Class I:** Improve one required attribute by at least **8**. Raising a required attribute by 16 earns a 15-Credit bonus. Two other specified attributes can each earn 12 Credits for an improvement of 8.
 - **Class II:** Improve two required attributes by at least **10 each**. Raising one required attribute by 20 earns 25 extra Credits. Two designated bonus attributes can each add 20 Credits for an increase of 10.
@@ -312,7 +332,7 @@ If a customer leaves before completing the service, your installed modifications
 
 ## How Do You Use the 3D Printer for Guns, Gun Parts, and Attachments?
 
-The Gunsmith start includes basic printing equipment. A different starting scenario can obtain the printer through specialist stock or the Retired Gunsmith network upgrade.
+The Gunsmith start includes basic printing equipment. Other starts can obtain a printer through specialist stock or the Retired Gunsmith route in Wild's Network. Since the December update, a printer and certain chips can also appear once Winemaking is unlocked.
 
 A 3D Printer needs a compatible **blueprint chip**, the exact recipe materials, sufficient power, and any specialist modules required by the chosen blueprint. The chip is reusable: it is not consumed every time you complete a print.
 
@@ -320,9 +340,9 @@ The critical distinction is between ordinary attachments and metal-frame product
 
 <GuideTable columns={gunsmithPrintingColumns} rows={gunsmithPrintingRows} />
 
-The table lists base recipe quantities and **work points**, not guaranteed calendar days.
+These are earlier in-game chip recipes and **work points**, not guaranteed calendar days. Compare the current blueprint's displayed requirements before starting a print. The December update expands the chip selection; it does not make every chip available from the same merchant.
 
-At its normal starting speed, a printer completes **24 work per powered night** and consumes approximately **8 Energy per night**. The first effective cycle consumes the recipe inputs and begins progressing immediately. A 50-work pistol therefore takes **three effective powered cycles** at a constant speed of 24.
+In the earlier basic configuration, a printer completes **24 work per powered night** and consumes approximately **8 Energy per night**. The first effective cycle consumes the recipe inputs and begins progressing immediately. A 50-work pistol therefore takes **three effective powered cycles** at a constant speed of 24.
 
 Printer condition, installed modules, and performance effects can change that schedule. Do not promise an order customer a finished gun tomorrow simply because the recipe is already loaded.
 
@@ -330,13 +350,21 @@ Printer condition, installed modules, and performance effects can change that sc
 
 Some chips cannot operate in a basic printer. A 10mm Magazine needs the Metal Printing Module, while Nestfire Compact Frames, Ironcraft 10 Frames, and Gun Parts additionally need the **Computer Numerical Control Module**.
 
-![Computer Numerical Control Module showing -25% Performance and Efficiency, and the requirement to pair it with Metal Printing for gun frames and Gun Parts.](/images/probably-stolen/gunsmith-metal-cnc-printer-requirements.webp)
+<figure className="my-8">
+  <Image
+    src="/images/probably-stolen/gunsmith-metal-cnc-printer-requirements.webp"
+    alt="Computer Numerical Control Module tooltip showing its in-game printer requirements"
+    width={516}
+    height={358}
+    className="mx-auto h-auto w-full max-w-lg rounded-xl"
+  />
+</figure>
 
 A Metal Printing Module by itself does not satisfy a frame chip's requirements. Install both modules before committing resources to frame production.
 
 These modules also affect performance. The Metal Printing Module carries a **-50 Efficiency** modifier; the CNC Module applies **-25 Performance and -25 Efficiency**. Your printer may therefore take longer or consume more resources than an unmodified base-speed estimate suggests.
 
-For a missing order attachment, check whether a normal chip already produces what you need. A **Red Dot Sight ×2** print costs **3 Scrap Metal and 1 Common Electronic Part**, with only 24 base work. That is a much smaller commitment than installing multiple expensive specialist modules solely to produce a new firearm frame.
+Check the simpler blueprints first if the current contract needs only an attachment. The work and module requirements in the table help you decide whether a print will finish in time.
 
 ### How do you turn a printed frame into a gun?
 
@@ -355,7 +383,7 @@ A higher-quality ingot can provide more Gun Parts from the same one-ingot recipe
 
 If you need to produce higher-purity metal, follow the [Furnace Guide](/probably-stolen/furnace) for Scrap and Ore recipes, Quality thresholds, Flux, and Perfect Ingots.
 
-The tradeoff is timing. Waiting several days for better metal can make an otherwise straightforward Class I order unprofitable when a completed firearm and suitable attachment are already available for purchase.
+Check the Retired Gunsmith's stock when you need specialist modules. If dismantling is already part of your business, the [salvage guide](/probably-stolen/salvage) explains how to recover usable parts without destroying them.
 
 ### Why is printing not progressing overnight?
 
@@ -367,7 +395,15 @@ Inspect the printer in this order:
 4. **Work remaining:** A 60- or 70-work frame cannot finish in one ordinary 24-work cycle.
 5. **Output space:** Leave enough room for the completed items. Do not begin a large batch assuming the printer can safely overflow into another container.
 
-The printer consumes its recipe inputs when an effective production cycle begins. Losing power later delays the remaining work, so check the Energy Cell, required modules, and available work capacity before starting a batch with your last Metal Ingot or Filament.
+### How to cancel a stuck 3D Printer job
+
+Right-click the 3D Printer and select **Cancel**. This option was added in December and also frees chips and modules from a job that cannot progress because its work speed is zero. Check the input and output after cancelling before committing another batch. Do not assume the materials already consumed will be refunded.
+
+### Where to find printing chips
+
+Check the Retired Gunsmith's stock. The December update adjusts Gunsmith chip availability and introduces programmable chips. If the merchant's goods do not fit on the counter, browse the additional pages using the negotiation tablet's arrows.
+
+For ordinary printing materials, the Material Neon Sign attracts a seller whose stock increases as the run progresses. Unlocking Retired Gunsmith now increases that seller's stock further.
 
 </section>
 
@@ -377,31 +413,15 @@ The printer consumes its recipe inputs when an effective production cycle begins
 
 The reward displayed on a Custom Gun Order is revenue, not profit. Before accepting the job, compare the expected payment with what you paid for the gun, the value of parts you must install, and any Gun Parts consumed during refurbishment.
 
-A cheap damaged pistol can become an expensive order once repeated repair attempts and multiple modifications are included. A gun already close to its Required thresholds may earn less in bonuses but leave more Credits after the transaction.
+Use the checker to compare the next qualifying bonus with your actual costs. Repeated repair attempts and parts can make a cheap item expensive to fulfill. Separate reusable equipment purchases from the materials consumed by a particular order.
 
-Check the next required improvement before buying another attachment. If the gun already qualifies, the remaining decision is whether another bonus will pay enough to justify its cost. Money spent on printer upgrades or specialized equipment also needs to be recovered across later orders, not assumed to pay for itself immediately.
-
-Difficulty and weapon-market events can also change the quoted price. On standard Mark Up difficulty, the applicable weapon-sale price modifier is **+15%**, while Price Gouge provides **+20%**. Thin Margins and Red Ink do not provide that positive difficulty modifier.
-
-The checker shows a reference payment rather than pretending to predict every possible market quote. The trade screen's actual offer determines what you receive.
-
-### Should you chase every Bonus reward?
-
-A contract that already qualifies should be treated as a potential sale, not as a firearm that must be perfected at any cost.
-
-For the Accurate Gun example, taking Accuracy from 25 to 31 adds another **46 Credits**. If reaching 31 requires a modification worth more than the extra payment, or damages another attribute enough to fail the order, it is not worthwhile solely for that bonus.
-
-Conversely, a compatible part costing considerably less than 46 Credits may make sense if it produces that additional reward without damaging mandatory attributes.
-
-An important exception involves reusable equipment. Buying a 3D Printer or specialist module to produce one attachment has a different cost from using a printer you already own. If future orders are uncertain, do not justify an expensive machine purchase by assuming it will immediately pay for itself.
-
-For a wider comparison of available Credits, stock costs, and the next rent obligation, use the [Money-Making Planner](/probably-stolen/money-making). A profitable gun order is still a bad investment when its required equipment prevents you from paying rent.
+Under the earlier standard presets, Mark Up has a +15% retail modifier and Price Gouge +20%; Thin Margins and Red Ink do not have that positive markup. Market events and House Rules may change the final quote. The customer's current offer is the amount to use in the [Money-Making Planner](/probably-stolen/money-making#profit-planner).
 
 ### What does a "Best Gun" order pay?
 
 The Best Gun request works differently from the fixed-attribute contracts.
 
-A Class I buyer may request your best **.22 SR** firearm, while Class II and Class III buyers can request a **10mm** weapon. These orders pay **150% of the gun's market value**, rather than a fixed contract fee plus several stat bonuses.
+A Class I buyer may request your best **.22 SR** firearm, while Class II and Class III buyers can request a **10mm** weapon. In the earlier reference orders, these pay **150% of the gun's market value** instead of a fixed fee plus stat bonuses.
 
 That makes condition and market value especially relevant. Enter the firearm's actual market value in the checker instead of choosing an arbitrary price based on its Firepower.
 
@@ -415,7 +435,7 @@ The caliber must match. A powerful 10mm gun does not satisfy a request for a .22
 
 A successful firearm sale can lead to additional customer requests. The buyer may ask for ammunition matching the gun's caliber, a backup melee weapon, or munitions and explosives.
 
-The normal chances are:
+The earlier standard-mode chances are:
 
 - **Matching ammunition:** 50%.
 - **Melee weapon:** 40%.
@@ -425,11 +445,15 @@ Completed gun-order bonuses increase these chances by **5 percentage points per 
 
 Customer budgets still limit the value of the extra sale. Ammunition spending is approximately **one-third of the gun's value**. The melee-weapon budgets are **60 Credits for Class I**, **120 for Class II**, and **250 for Class III**. Munitions budgets are **150 Credits for Class II** and **350 for Class III**.
 
-Stocking matching ammunition can be useful because the request is directly connected to the firearm you sold. Bringing an unrelated caliber does not satisfy that need.
+The December update allows bargaining when a custom-order customer stays to buy ammunition or a melee weapon. Treat those follow-up trades separately from the original contract. Melee requests have also occurred without a completed gun sale. Check the offered budget rather than assuming every buyer will purchase additional goods.
 
-Melee weapons provide a second opportunity, including some encounters where a buyer who did not purchase a firearm still asks whether you have a melee weapon available.
+<h3 id="ammo-crafting">Ammo Crafting and the Ammo Reloading Press</h3>
 
-But extra sales are not guaranteed. Do not buy an expensive explosive or fill the counter with ammunition based on the assumption that every gun buyer will ask for more after the main order.
+The Junker update introduces ammunition production inside the game. The **Ammo Reloading Press** works overnight. New craftable items include 12 Gauge and 25mm Grenade. Check the selected in-game production option and its displayed requirements before using the machine.
+
+The Gunsmith Storage Bay now accepts the reloading components. A [Recycler](/probably-stolen/salvage#recycler) can process compatible discarded items into basic materials; check the machine's accepted inputs before recycling stock you still need.
+
+For the chemistry equipment used in the new game system, see the [Chemist guide](/probably-stolen/chemist#chemistry-recipes). Keep the requested ammunition separate from the stock for your next order so that an optional sale does not leave you short.
 
 </section>
 
@@ -439,11 +463,10 @@ But extra sales are not guaranteed. Do not buy an expensive explosive or fill th
 
 Owning the correct Weapon Permit does not guarantee that the next customer will ask to buy a firearm. Each permit class has several possible requests, including orders to upgrade a weapon the customer already owns.
 
-When you have **no firearms belonging to that permit class**, an Upgrade Service Order receives an additional **50% chance before the normal order selection**. This is why a shop displaying a Class II or III permit can repeatedly receive customers asking for modifications instead of buying stock.
+Under the earlier order-selection rules, having **no firearms belonging to that permit class** gives an Upgrade Service Order an additional **50% chance before normal selection**. This is why a shop displaying a Class II or III permit can repeatedly receive customers asking for modifications instead of buying stock.
 
 That changes what you should prepare. A service customer supplies the weapon, so compatible attachments and Gun Parts can be more useful than holding an expensive firearm that no buyer has requested. Keep those materials available before the customer arrives, then compare the requested attribute improvements with what your parts can actually deliver.
 
-There is also a restriction on Class III shotgun service orders: a **Rampart Dual-Action Shotgun** request does not select Firepower as an attribute to improve. Prepare modifications for the attributes actually requested rather than assuming every high-tier service job rewards additional Firepower.
+In the earlier Class III service rules, a **Rampart Dual-Action Shotgun** request does not select Firepower as an attribute to improve. Prepare modifications for the attributes actually requested rather than assuming every high-tier service job rewards additional Firepower.
 
 </section>
-
