@@ -59,6 +59,8 @@ const relatedLinks = [
   { href: "/probably-stolen/augs", label: "Aug Encounters & Security" },
   { href: "/probably-stolen/achievements", label: "Faction & Reporting Achievements" },
   { href: "/probably-stolen/security-investigation", label: "Security Investigation & Fixers Calculator" },
+  { href: "/probably-stolen/wanted-list", label: "Wanted List & Bounties" },
+  { href: "/probably-stolen/characters", label: "Characters & NPC Guide" },
 ];
 
 const jsonLd = {
@@ -82,7 +84,7 @@ const jsonLd = {
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-10-29",
-      dateModified: "2026-12-13",
+      dateModified: "2026-12-14",
       about: [
         { "@type": "VideoGame", name: "Probably Stolen" },
         { "@type": "Thing", name: "Faction reputation thresholds" },
@@ -113,27 +115,25 @@ export default function Page() {
   return (
     <>
       <Header />
-      <main>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
-        <GuideArticlePage
-          title="How Does Faction Reputation Work in Probably Stolen?"
-          description="Check all six reputation tracks, their bonuses and penalties, and how trading, reports and Starting Perks affect standing."
-          gameTitle="Probably Stolen"
-          gameHref="/probably-stolen"
-          breadcrumbBaseHref="/"
-          breadcrumbBaseLabel="Home"
-          updatedAt="December 13, 2026"
-          toc={toc}
-          relatedLinks={relatedLinks}
-        >
-          <FactionsContent />
-        </GuideArticlePage>
-      </main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <GuideArticlePage
+        title="How Does Faction Reputation Work in Probably Stolen?"
+        description="Check all six reputation tracks, their bonuses and penalties, and how trading, reports and Starting Perks affect standing."
+        gameTitle="Probably Stolen"
+        gameHref="/probably-stolen"
+        breadcrumbBaseHref="/"
+        breadcrumbBaseLabel="Home"
+        updatedAt="December 14, 2026"
+        toc={toc}
+        relatedLinks={relatedLinks}
+      >
+        <FactionsContent />
+      </GuideArticlePage>
       <Footer />
     </>
   );

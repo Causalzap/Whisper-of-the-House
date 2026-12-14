@@ -211,31 +211,29 @@ export default function Page() {
     <>
       <Header />
 
-      <main>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(
-              /</g,
-              "\\u003c"
-            ),
-          }}
-        />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(
+            /</g,
+            "\\u003c"
+          ),
+        }}
+      />
 
-        <GuideArticlePage
-          title={articleTitle}
-          description={articleDescription}
-          gameTitle="Probably Stolen"
-          gameHref="/probably-stolen"
-          breadcrumbBaseHref="/"
-          breadcrumbBaseLabel="Home"
-          updatedAt="December 13, 2026"
-          toc={toc}
-          relatedLinks={relatedLinks}
-        >
-          <FurnaceContent />
-        </GuideArticlePage>
-      </main>
+      <GuideArticlePage
+        title={articleTitle}
+        description={articleDescription}
+        gameTitle="Probably Stolen"
+        gameHref="/probably-stolen"
+        breadcrumbBaseHref="/"
+        breadcrumbBaseLabel="Home"
+        updatedAt="December 13, 2026"
+        toc={toc}
+        relatedLinks={relatedLinks}
+      >
+        <FurnaceContent />
+      </GuideArticlePage>
 
       <Footer />
     </>

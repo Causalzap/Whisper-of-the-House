@@ -19,7 +19,7 @@ const imageUrls = [
   `${siteUrl}/images/probably-stolen/aug-identification-guide.webp`,
   `${siteUrl}/images/probably-stolen/aug-suspicious-host-dialogue.webp`,
   `${siteUrl}/images/probably-stolen/aug-unit-dialogue.webp`,
-  `${siteUrl}/images/probably-stolen/aug-scanner-ready.webp`,
+  `${siteUrl}/images/probably-stolen/aug-scanner-detection.webp`,
   `${siteUrl}/images/probably-stolen/aug-shotgun-cannot-equip-landlord.webp`,
   `${siteUrl}/images/probably-stolen/aug-menace-starting-perk.webp`,
 ];
@@ -60,6 +60,7 @@ const relatedLinks = [
   { href: "/probably-stolen/achievements", label: "Aug Hunter & All Achievements" },
   { href: "/probably-stolen/factions", label: "Security and Faction Reputation" },
   { href: "/probably-stolen/security-investigation", label: "Security Investigation & Fixers Calculator" },
+  { href: "/probably-stolen/wanted-list#report-criminals", label: "How to Identify & Report Wanted Criminals" },
 ];
 
 const jsonLd = {
@@ -83,7 +84,7 @@ const jsonLd = {
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-10-29",
-      dateModified: "2026-12-13",
+      dateModified: "2026-12-14",
       about: [
         { "@type": "VideoGame", name: "Probably Stolen" },
         { "@type": "Thing", name: "Aug detection" },
@@ -122,27 +123,25 @@ export default function Page() {
   return (
     <>
       <Header />
-      <main>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
-        <GuideArticlePage
-          title="How Do You Identify and Kill Augs in Probably Stolen?"
-          description={articleDescription}
-          gameTitle="Probably Stolen"
-          gameHref="/probably-stolen"
-          breadcrumbBaseHref="/"
-          breadcrumbBaseLabel="Home"
-          updatedAt="December 13, 2026"
-          toc={toc}
-          relatedLinks={relatedLinks}
-        >
-          <AugsContent />
-        </GuideArticlePage>
-      </main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <GuideArticlePage
+        title="How Do You Identify and Kill Augs in Probably Stolen?"
+        description={articleDescription}
+        gameTitle="Probably Stolen"
+        gameHref="/probably-stolen"
+        breadcrumbBaseHref="/"
+        breadcrumbBaseLabel="Home"
+        updatedAt="December 14, 2026"
+        toc={toc}
+        relatedLinks={relatedLinks}
+      >
+        <AugsContent />
+      </GuideArticlePage>
       <Footer />
     </>
   );

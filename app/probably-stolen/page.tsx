@@ -27,7 +27,7 @@ const imageUrls = [
 ];
 
 const publishedDate = "2026-10-26";
-const modifiedDate = "2026-12-13";
+const modifiedDate = "2026-12-14";
 
 export const metadata: Metadata = {
   title: metadataTitle,
@@ -61,7 +61,7 @@ const toc = [
   { id: "difficulty", label: "Difficulty & House Rules" },
   { id: "perks", label: "Starting Perks" },
   { id: "crowbar", label: "Find a Crowbar" },
-  { id: "appraisal", label: "Appraisal & Counterfeit Goods" },
+  { id: "appraisal", label: "Counterfeits & Appraisals" },
   { id: "security", label: "Security & Contraband" },
   { id: "after-closing", label: "What to Do After Closing" },
   { id: "next-business", label: "Shop Progression & Upgrades" },
@@ -87,6 +87,11 @@ const relatedLinks = [
   { href: "/probably-stolen/factions", label: "Factions & Reputation Rewards" },
   { href: "/probably-stolen/money-making", label: "Money-Making Planner & Profit Calculator" },
   { href: "/probably-stolen/achievements", label: "Achievements & 100% Checklist" },
+  { href: "/probably-stolen/appraisal", label: "Appraisal Calculator & Guide" },
+  { href: "/probably-stolen/characters", label: "Characters & NPC Guide" },
+  { href: "/probably-stolen/eleanor", label: "Eleanor Quest Guide" },
+  { href: "/probably-stolen/serpico", label: "Serpico Quest Guide" },
+  { href: "/probably-stolen/wanted-list", label: "Wanted List & Bounties" },
 ];
 
 const jsonLd = {
@@ -238,31 +243,29 @@ export default function Page() {
     <>
       <Header />
 
-      <main>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(
-              /</g,
-              "\\u003c"
-            ),
-          }}
-        />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(
+            /</g,
+            "\\u003c"
+          ),
+        }}
+      />
 
-        <GuideArticlePage
-          title={articleTitle}
-          description={articleDescription}
-          gameTitle="Probably Stolen"
-          gameHref="/probably-stolen"
-          breadcrumbBaseHref="/"
-          breadcrumbBaseLabel="Home"
-          updatedAt="December 13, 2026"
-          toc={toc}
-          relatedLinks={relatedLinks}
-        >
-          <ProbablyStolenContent />
-        </GuideArticlePage>
-      </main>
+      <GuideArticlePage
+        title={articleTitle}
+        description={articleDescription}
+        gameTitle="Probably Stolen"
+        gameHref="/probably-stolen"
+        breadcrumbBaseHref="/"
+        breadcrumbBaseLabel="Home"
+        updatedAt="December 14, 2026"
+        toc={toc}
+        relatedLinks={relatedLinks}
+      >
+        <ProbablyStolenContent />
+      </GuideArticlePage>
 
       <Footer />
     </>

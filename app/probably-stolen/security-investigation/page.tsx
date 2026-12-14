@@ -83,6 +83,7 @@ const relatedLinks = [
   { href: "/probably-stolen/augs", label: "Augs: Identification & Shotgun" },
   { href: "/probably-stolen/money-making", label: "Money-Making Planner & Profit Calculator" },
   { href: "/probably-stolen/keycards", label: "Keycards & Supply Crates" },
+  { href: "/probably-stolen/wanted-list#dangerous-visitors", label: "Wanted List: Fake Inspectors & Dangerous Visitors" },
 ];
 
 const jsonLd = {
@@ -124,7 +125,7 @@ const jsonLd = {
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-10-30",
-      dateModified: "2026-12-13",
+      dateModified: "2026-12-14",
       about: [
         {
           "@type": "VideoGame",
@@ -195,31 +196,29 @@ export default function Page() {
     <>
       <Header />
 
-      <main>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(
-              /</g,
-              "\\u003c"
-            ),
-          }}
-        />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(
+            /</g,
+            "\\u003c"
+          ),
+        }}
+      />
 
-        <GuideArticlePage
-          title={articleTitle}
-          description={articleDescription}
-          gameTitle="Probably Stolen"
-          gameHref="/probably-stolen"
-          breadcrumbBaseHref="/"
-          breadcrumbBaseLabel="Home"
-          updatedAt="December 13, 2026"
-          toc={toc}
-          relatedLinks={relatedLinks}
-        >
-          <SecurityInvestigationContent />
-        </GuideArticlePage>
-      </main>
+      <GuideArticlePage
+        title={articleTitle}
+        description={articleDescription}
+        gameTitle="Probably Stolen"
+        gameHref="/probably-stolen"
+        breadcrumbBaseHref="/"
+        breadcrumbBaseLabel="Home"
+        updatedAt="December 14, 2026"
+        toc={toc}
+        relatedLinks={relatedLinks}
+      >
+        <SecurityInvestigationContent />
+      </GuideArticlePage>
 
       <Footer />
     </>

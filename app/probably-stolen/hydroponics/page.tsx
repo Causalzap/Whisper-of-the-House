@@ -89,6 +89,7 @@ const relatedLinks = [
   { href: "/probably-stolen/chemist", label: "Chemist: Coffee, Dream Caps & Recipes" },
   { href: "/probably-stolen/achievements", label: "Achievements & Green Thumb" },
   { href: "/probably-stolen/money-making", label: "Money-Making Planner" },
+  { href: "/probably-stolen/eleanor#eleanor-drive", label: "Eleanor: Return or Leak the Drive" },
 ];
 
 const jsonLd = {
@@ -130,7 +131,7 @@ const jsonLd = {
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-11-22",
-      dateModified: "2026-12-13",
+      dateModified: "2026-12-14",
       about: [
         {
           "@type": "VideoGame",
@@ -209,31 +210,29 @@ export default function Page() {
     <>
       <Header />
 
-      <main>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(
-              /</g,
-              "\\u003c"
-            ),
-          }}
-        />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(
+            /</g,
+            "\\u003c"
+          ),
+        }}
+      />
 
-        <GuideArticlePage
-          title={articleTitle}
-          description={articleDescription}
-          gameTitle="Probably Stolen"
-          gameHref="/probably-stolen"
-          breadcrumbBaseHref="/"
-          breadcrumbBaseLabel="Home"
-          updatedAt="December 13, 2026"
-          toc={toc}
-          relatedLinks={relatedLinks}
-        >
-          <HydroponicsContent />
-        </GuideArticlePage>
-      </main>
+      <GuideArticlePage
+        title={articleTitle}
+        description={articleDescription}
+        gameTitle="Probably Stolen"
+        gameHref="/probably-stolen"
+        breadcrumbBaseHref="/"
+        breadcrumbBaseLabel="Home"
+        updatedAt="December 14, 2026"
+        toc={toc}
+        relatedLinks={relatedLinks}
+      >
+        <HydroponicsContent />
+      </GuideArticlePage>
 
       <Footer />
     </>

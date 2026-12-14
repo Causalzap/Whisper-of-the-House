@@ -7789,10 +7789,10 @@ export const guideClusters: GuideCluster[] = [
   status: "active",
   accent: "amber",
   archiveCategory: "Strategy, simulation, puzzle & discovery",
-  label: "Walkthrough, Junker, Production, Security & Achievements",
+  label: "Walkthrough, Appraisals, Characters, Production & Achievements",
   eyebrow: "Shopkeeping & Trading Simulator",
-  hubStatus: "18 Guides + 10 Starting Scenarios + Junker & Salvage + House Rules + 4 Interactive Tools + 21 Achievements",
-  description: "Choose a starting scenario, run your shop, manage rent, dismantle Ruined Machines, produce and sell goods, handle Security and faction reputation, and work toward the Store Deed and all 21 achievements.",
+  hubStatus: "23 Guides + 10 Starting Scenarios + 5 Interactive Tools + Characters & Wanted List + 21 Achievements",
+  description: "Choose a starting scenario, manage your shop, produce and sell goods, calculate appraisals, follow character quests, identify wanted visitors, handle Security and work toward the Store Deed and all 21 achievements.",
   coverage: [
     "Ten starting scenarios, including Junker and the hidden Rat Wrangler start, Starting Perks, Specialist, House Rules and first-day priorities",
     "Trading, bargaining, Display Case customer attraction, counterfeit inspection, Appraiser Board, Crowbar and Hoarder debris, rent, mortgage and Store Deed purchase",
@@ -7812,7 +7812,12 @@ export const guideClusters: GuideCluster[] = [
     "Wine Making with Wine Scores, BloomBerry, Yeast, fermentation, Master Vintage, Wine Bottles and AgeWell",
     "Furnace operation, Scrap Metal, Metal Ore, Perfect Purity Ingots, Quality, Blast, Flux and Energy",
     "Interactive Money-Making Planner for water, wine, rat farming, Junker and reselling, with batch profit, equipment payback and seven-day cash flow",
-    "All 21 Steam achievements with a progress checklist, Prodigious, Rock Bottom, Clean Hands, Green Thumb, We Have Rats!, Aug Hunter and Jackpot"
+    "All 21 Steam achievements with a progress checklist, Prodigious, Rock Bottom, Clean Hands, Green Thumb, We Have Rats!, Aug Hunter and Jackpot",
+    "Appraisal Calculator for Cybernetic Hands, Ribwiches and Plasma Cartridges, including attributes, authenticity, set bonuses, manufacturer seals, grades and estimated fees",
+    "Eleanor quest with the fake uncle, Care Package, bail, 800-Credit investigation, drive choices and Nutrifruit seed consequences",
+    "Cadet Serpico rescue with 2,000 kcal food delivery, Georgio assistance, evidence choices and equipment rewards",
+    "Wanted List with nine poster criminals, bounty adjustments, reporting decisions, the Butcher retaliation and Lou storyline",
+    "Major NPCs, Georgio loan, Officer Lun, retired merchants, service unlocks and story visit schedule"
   ],
   image: "/images/probably-stolen/water-merchant-starting-stock.webp",
   imageFit: "cover",
@@ -7829,13 +7834,13 @@ export const guideClusters: GuideCluster[] = [
       title: "Probably Stolen Walkthrough & Guides Hub",
       href: "/probably-stolen",
       type: "Guide Hub",
-      description: "Probably Stolen walkthrough and guides for starting scenarios, perks, House Rules, Junker, trading, production, Security and Store Buyout.",
+      description: "Start and develop your shop, compare production systems, calculate appraisals, find character quests and wanted criminals, manage Security and complete achievements.",
       image: "/images/probably-stolen/water-merchant-starting-stock.webp",
       imageFit: "cover",
       imagePosition: "center",
       imagePadding: false,
       home: {
-        spotlightMeta: "Ten starting scenarios, House Rules, Starting Perks, Specialist, Crowbar, trading, rent, mortgage and Store Deed"
+        spotlightMeta: "Ten starting scenarios, House Rules, shop progression, trading, production, appraisals, NPC quests, Wanted List, Security and Store Deed"
       },
       archive: {
         showInCollections: true,
@@ -8166,9 +8171,112 @@ export const guideClusters: GuideCluster[] = [
         showInCollections: true,
         order: 18
       }
+    },
+    {
+      title: "Probably Stolen Appraisal Calculator & Guide",
+      href: "/probably-stolen/appraisal",
+      type: "Systems",
+      description: "Calculate Cybernetic Hand, Ribwich and Plasma Cartridge values, check authenticity and bonuses, and estimate appraisal fees.",
+      date: "Updated recently",
+      image: "/images/probably-stolen/cybernetic-hand-appraisal.webp",
+      imageFit: "contain",
+      imagePosition: "center",
+      imagePadding: false,
+      home: {
+        latest: true,
+        latestOrder: 655,
+        latestFeatured: true,
+        spotlightMeta: "Cybernetic Hand, Ribwich, Plasma Cartridge, appraisal calculator, authenticity, bonuses, manufacturer seals, grades and estimated fees"
+      },
+      archive: {
+        showInCollections: true,
+        order: 19
+      }
+    },
+    {
+      title: "Probably Stolen Eleanor Quest Guide",
+      href: "/probably-stolen/eleanor",
+      type: "Walkthrough",
+      description: "Handle the fake uncle and Care Package, arrange bail, raise 800 Credits for the investigation, and compare the two drive choices.",
+      date: "Updated recently",
+      image: "/images/probably-stolen/eleanor-drive-choice.webp",
+      imageFit: "contain",
+      imagePosition: "center",
+      imagePadding: false,
+      home: {
+        latest: true,
+        latestOrder: 653,
+        spotlightMeta: "Fake uncle, Care Package, bail, 800 Credits, private investigator, drive choices, Nutrifruit Seeds and perfume"
+      },
+      archive: {
+        showInCollections: true,
+        order: 20
+      }
+    },
+    {
+      title: "Probably Stolen Serpico Quest Guide",
+      href: "/probably-stolen/serpico",
+      type: "Walkthrough",
+      description: "Help Cadet Serpico escape, deliver 2,000 kcal of food or arrange Georgio’s assistance, choose where to send the evidence and collect equipment rewards.",
+      date: "Updated recently",
+      image: "/images/probably-stolen/georgio-serpico-food-options.webp",
+      imageFit: "contain",
+      imagePosition: "center",
+      imagePadding: false,
+      home: {
+        latest: true,
+        latestOrder: 652,
+        spotlightMeta: "Cadet Serpico, Dumping Ground, 2,000 kcal, Georgio, Lower Levels favor, Security reputation, evidence and equipment rewards"
+      },
+      archive: {
+        showInCollections: true,
+        order: 21
+      }
+    },
+    {
+      title: "Probably Stolen Wanted List & Bounties",
+      href: "/probably-stolen/wanted-list",
+      type: "Guide",
+      description: "Identify nine wanted criminals, compare bounties and trading opportunities, report visitors, and handle the Butcher and Lou storylines.",
+      date: "Updated recently",
+      image: "/images/probably-stolen/wanted-poster.webp",
+      imageFit: "contain",
+      imagePosition: "center",
+      imagePadding: false,
+      home: {
+        latest: true,
+        latestOrder: 651,
+        spotlightMeta: "Nine wanted criminals, Wanted poster, bounties, Call Security, reporting consequences, Butcher Hunting Service and Lou"
+      },
+      archive: {
+        showInCollections: true,
+        order: 22
+      }
+    },
+    {
+      title: "Probably Stolen Characters & NPC Guide",
+      href: "/probably-stolen/characters",
+      type: "Guide",
+      description: "Find major characters and NPC visit schedules, check merchant unlocks, Georgio’s loan, Officer Lun’s choices and important story events.",
+      date: "Updated recently",
+      image: "/images/probably-stolen/water-merchant-georgio-return.webp",
+      imageFit: "cover",
+      imagePosition: "center",
+      imagePadding: false,
+      home: {
+        latest: true,
+        latestOrder: 654,
+        latestFeatured: true,
+        spotlightMeta: "Georgio, Officer Lun, Sawyer, Dr. Jackson, retired merchants, NPC schedules, service unlocks and story choices"
+      },
+      archive: {
+        showInCollections: true,
+        order: 23
+      }
     }
   ]
 },
+
   
 {
   title: "Don't Starve Together",

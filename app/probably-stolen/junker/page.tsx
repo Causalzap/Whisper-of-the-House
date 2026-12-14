@@ -151,31 +151,29 @@ export default function Page() {
     <>
       <Header />
 
-      <main>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(
-              /</g,
-              "\\u003c"
-            ),
-          }}
-        />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(
+            /</g,
+            "\\u003c"
+          ),
+        }}
+      />
 
-        <GuideArticlePage
-          title={articleTitle}
-          description="Check whether your gun meets a customer's order, calculate bonus rewards, unlock Weapon Permits, and choose the right modifications and 3D Printing recipes."
-          gameTitle="Probably Stolen"
-          gameHref="/probably-stolen"
-          breadcrumbBaseHref="/"
-          breadcrumbBaseLabel="Home"
-          updatedAt="December 13, 2026"
-          toc={toc}
-          relatedLinks={relatedLinks}
-        >
-          <JunkerContent />
-        </GuideArticlePage>
-      </main>
+      <GuideArticlePage
+        title={articleTitle}
+        description="Check whether your gun meets a customer's order, calculate bonus rewards, unlock Weapon Permits, and choose the right modifications and 3D Printing recipes."
+        gameTitle="Probably Stolen"
+        gameHref="/probably-stolen"
+        breadcrumbBaseHref="/"
+        breadcrumbBaseLabel="Home"
+        updatedAt="December 13, 2026"
+        toc={toc}
+        relatedLinks={relatedLinks}
+      >
+        <JunkerContent />
+      </GuideArticlePage>
 
       <Footer />
     </>

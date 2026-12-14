@@ -86,6 +86,7 @@ const relatedLinks = [
   { href: "/probably-stolen/money-making", label: "Money-Making Planner" },
   { href: "/probably-stolen/water-purification", label: "Pure Water & Filtering" },
   { href: "/probably-stolen/salvage", label: "Salvage: Recycler & Deconstructor" },
+  { href: "/probably-stolen/eleanor#eleanor-uncle", label: "Eleanor’s Care Package" },
 ];
 
 const jsonLd = {
@@ -198,28 +199,26 @@ export default function Page() {
     <>
       <Header />
 
-      <main>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
 
-        <GuideArticlePage
-          title={articleTitle}
-          description={articleDescription}
-          gameTitle="Probably Stolen"
-          gameHref="/probably-stolen"
-          breadcrumbBaseHref="/"
-          breadcrumbBaseLabel="Home"
-          updatedAt="December 13, 2026"
-          toc={toc}
-          relatedLinks={relatedLinks}
-        >
-          <KeycardsContent />
-        </GuideArticlePage>
-      </main>
+      <GuideArticlePage
+        title={articleTitle}
+        description={articleDescription}
+        gameTitle="Probably Stolen"
+        gameHref="/probably-stolen"
+        breadcrumbBaseHref="/"
+        breadcrumbBaseLabel="Home"
+        updatedAt="December 13, 2026"
+        toc={toc}
+        relatedLinks={relatedLinks}
+      >
+        <KeycardsContent />
+      </GuideArticlePage>
 
       <Footer />
     </>

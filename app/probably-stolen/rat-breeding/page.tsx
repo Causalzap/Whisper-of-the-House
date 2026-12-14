@@ -173,28 +173,26 @@ export default function Page() {
     <>
       <Header />
 
-      <main>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
 
-        <GuideArticlePage
-          title="How to Breed Better Rats in Probably Stolen"
-          description="Select stronger breeding parents, compare the Growth of newborn rats, manage cages and feeding, and decide which animals to keep or harvest."
-          gameTitle="Probably Stolen"
-          gameHref="/probably-stolen"
-          breadcrumbBaseHref="/"
-          breadcrumbBaseLabel="Home"
-          updatedAt="December 13, 2026"
-          toc={toc}
-          relatedLinks={relatedLinks}
-        >
-          <RatBreedingContent />
-        </GuideArticlePage>
-      </main>
+      <GuideArticlePage
+        title="How to Breed Better Rats in Probably Stolen"
+        description="Select stronger breeding parents, compare the Growth of newborn rats, manage cages and feeding, and decide which animals to keep or harvest."
+        gameTitle="Probably Stolen"
+        gameHref="/probably-stolen"
+        breadcrumbBaseHref="/"
+        breadcrumbBaseLabel="Home"
+        updatedAt="December 13, 2026"
+        toc={toc}
+        relatedLinks={relatedLinks}
+      >
+        <RatBreedingContent />
+      </GuideArticlePage>
 
       <Footer />
     </>

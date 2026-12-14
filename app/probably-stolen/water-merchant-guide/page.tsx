@@ -70,6 +70,7 @@ const relatedLinks = [
   { href: "/probably-stolen/water-purification", label: "How to Make Pure Water & Fix Filtering Problems" },
   { href: "/probably-stolen/money-making", label: "Compare Water Profits & Equipment Payback" },
   { href: "/probably-stolen/wine-making", label: "Wine Making: Master Vintage & Aging" },
+  { href: "/probably-stolen/characters#georgio", label: "Georgio: Scavenging & Spaceship Loan" },
 ];
 
 const jsonLd = {
@@ -112,7 +113,7 @@ const jsonLd = {
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-10-26",
-      dateModified: "2026-12-13",
+      dateModified: "2026-12-14",
       about: [
         {
           "@type": "VideoGame",
@@ -175,28 +176,26 @@ export default function Page() {
     <>
       <Header />
 
-      <main>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
 
-        <GuideArticlePage
-          title="Probably Stolen Water Merchant Guide: How to Start and Survive"
-          description={articleDescription}
-          gameTitle="Probably Stolen"
-          gameHref="/probably-stolen"
-          breadcrumbBaseHref="/"
-          breadcrumbBaseLabel="Home"
-          updatedAt="December 13, 2026"
-          toc={toc}
-          relatedLinks={relatedLinks}
-        >
-          <WaterMerchantGuideContent />
-        </GuideArticlePage>
-      </main>
+      <GuideArticlePage
+        title="Probably Stolen Water Merchant Guide: How to Start and Survive"
+        description={articleDescription}
+        gameTitle="Probably Stolen"
+        gameHref="/probably-stolen"
+        breadcrumbBaseHref="/"
+        breadcrumbBaseLabel="Home"
+        updatedAt="December 14, 2026"
+        toc={toc}
+        relatedLinks={relatedLinks}
+      >
+        <WaterMerchantGuideContent />
+      </GuideArticlePage>
 
       <Footer />
     </>

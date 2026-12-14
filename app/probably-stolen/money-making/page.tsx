@@ -43,7 +43,7 @@ const toc = [
   { id: "profit-planner", label: "Interactive Profit Planner" },
   { id: "rent-survival", label: "Case 1: Survive Rent" },
   { id: "water-crisis", label: "Case 2: Water Crisis" },
-  { id: "business-comparison", label: "Compare Business Profits" },
+  { id: "business-comparison", label: "Case 3: Compare Water, Wine, Rat Farming and Junker" },
   { id: "junker-profit", label: "Junker Profit Comparison" },
   { id: "reselling", label: "Buying & Reselling Goods" },
   { id: "cash-flow", label: "Profit, Payback & Cash Flow" },
@@ -57,6 +57,9 @@ const relatedLinks = [
   { href: "/probably-stolen/rat-breeding", label: "Rat Farming: Breeding, Growth & Harvesting" },
   { href: "/probably-stolen/junker", label: "Junker: Start & Shop Progression" },
   { href: "/probably-stolen/salvage", label: "Salvage: Recycler & Deconstructor" },
+  { href: "/probably-stolen/appraisal", label: "Appraisal Calculator & Guide" },
+  { href: "/probably-stolen/wanted-list", label: "Wanted List & Bounties" },
+  { href: "/probably-stolen/eleanor#eleanor-perfume", label: "Eleanor: Refillable Perfume" },
 ];
 
 const jsonLd = {
@@ -98,7 +101,7 @@ const jsonLd = {
       description: articleDescription,
       inLanguage: "en",
       datePublished: "2026-10-26",
-      dateModified: "2026-12-13",
+      dateModified: "2026-12-14",
       about: [
         {
           "@type": "VideoGame",
@@ -161,28 +164,26 @@ export default function Page() {
     <>
       <Header />
 
-      <main>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
 
-        <GuideArticlePage
-          title="Probably Stolen Money-Making Planner: Which Business Pays Best?"
-          description={articleDescription}
-          gameTitle="Probably Stolen"
-          gameHref="/probably-stolen"
-          breadcrumbBaseHref="/"
-          breadcrumbBaseLabel="Home"
-          updatedAt="December 13, 2026"
-          toc={toc}
-          relatedLinks={relatedLinks}
-        >
-          <MoneyMakingContent />
-        </GuideArticlePage>
-      </main>
+      <GuideArticlePage
+        title="Probably Stolen Money-Making Planner: Which Business Pays Best?"
+        description={articleDescription}
+        gameTitle="Probably Stolen"
+        gameHref="/probably-stolen"
+        breadcrumbBaseHref="/"
+        breadcrumbBaseLabel="Home"
+        updatedAt="December 14, 2026"
+        toc={toc}
+        relatedLinks={relatedLinks}
+      >
+        <MoneyMakingContent />
+      </GuideArticlePage>
 
       <Footer />
     </>

@@ -62,6 +62,8 @@ const relatedLinks = [
   { href: "/probably-stolen/rat-breeding", label: "Rat Wrangler: Breeding & Cages" },
   { href: "/probably-stolen/hydroponics", label: "Hydroponics: Huge Nutrifruit & Gene Editing" },
   { href: "/probably-stolen/chemist", label: "Chemist: Dream Dust & Chemistry Recipes" },
+  { href: "/probably-stolen/appraisal#appraisal-calculator", label: "Appraisal Calculator" },
+  { href: "/probably-stolen/wanted-list", label: "Wanted List & Bounties" },
 ];
 
 const jsonLd = {
@@ -85,7 +87,7 @@ const jsonLd = {
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-10-29",
-      dateModified: "2026-12-13",
+      dateModified: "2026-12-14",
       about: [
         { "@type": "VideoGame", name: "Probably Stolen" },
         { "@type": "Thing", name: "Steam achievements" },
@@ -124,27 +126,25 @@ export default function Page() {
   return (
     <>
       <Header />
-      <main>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
-        <GuideArticlePage
-          title="How Do You Get All 21 Achievements in Probably Stolen?"
-          description={articleDescription}
-          gameTitle="Probably Stolen"
-          gameHref="/probably-stolen"
-          breadcrumbBaseHref="/"
-          breadcrumbBaseLabel="Home"
-          updatedAt="December 13, 2026"
-          toc={toc}
-          relatedLinks={relatedLinks}
-        >
-          <AchievementsContent />
-        </GuideArticlePage>
-      </main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <GuideArticlePage
+        title="How Do You Get All 21 Achievements in Probably Stolen?"
+        description={articleDescription}
+        gameTitle="Probably Stolen"
+        gameHref="/probably-stolen"
+        breadcrumbBaseHref="/"
+        breadcrumbBaseLabel="Home"
+        updatedAt="December 14, 2026"
+        toc={toc}
+        relatedLinks={relatedLinks}
+      >
+        <AchievementsContent />
+      </GuideArticlePage>
       <Footer />
     </>
   );

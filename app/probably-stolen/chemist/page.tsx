@@ -82,6 +82,7 @@ const relatedLinks = [
   { href: "/probably-stolen/money-making", label: "Money-Making Planner" },
   { href: "/probably-stolen/hydroponics", label: "Hydroponics: Huge Nutrifruit & Gene Editing" },
   { href: "/probably-stolen/gunsmith", label: "Gunsmith: Custom Gun Orders & Mods" },
+  { href: "/probably-stolen/wanted-list#li-bei-wen", label: "Li Bei Wen & Nomore Formula" },
 ];
 
 const jsonLd = {
@@ -123,7 +124,7 @@ const jsonLd = {
       image: imageUrls,
       inLanguage: "en",
       datePublished: "2026-10-29",
-      dateModified: "2026-12-13",
+      dateModified: "2026-12-14",
       about: [
         {
           "@type": "VideoGame",
@@ -194,28 +195,26 @@ export default function Page() {
     <>
       <Header />
 
-      <main>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
 
-        <GuideArticlePage
-          title={articleTitle}
-          description={articleDescription}
-          gameTitle="Probably Stolen"
-          gameHref="/probably-stolen"
-          breadcrumbBaseHref="/"
-          breadcrumbBaseLabel="Home"
-          updatedAt="December 13, 2026"
-          toc={toc}
-          relatedLinks={relatedLinks}
-        >
-          <ChemistContent />
-        </GuideArticlePage>
-      </main>
+      <GuideArticlePage
+        title={articleTitle}
+        description={articleDescription}
+        gameTitle="Probably Stolen"
+        gameHref="/probably-stolen"
+        breadcrumbBaseHref="/"
+        breadcrumbBaseLabel="Home"
+        updatedAt="December 14, 2026"
+        toc={toc}
+        relatedLinks={relatedLinks}
+      >
+        <ChemistContent />
+      </GuideArticlePage>
 
       <Footer />
     </>
