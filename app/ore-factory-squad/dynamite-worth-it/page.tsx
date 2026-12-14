@@ -61,23 +61,23 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/ore-factory-squad/",
+    href: "/ore-factory-squad",
     label: "Ore Factory Squad Guide Hub",
   },
   {
-    href: "/ore-factory-squad/beginner-guide/",
+    href: "/ore-factory-squad/beginner-guide",
     label: "Beginner Guide",
   },
   {
-    href: "/ore-factory-squad/mining-lift-guide/",
+    href: "/ore-factory-squad/mining-lift-guide",
     label: "Mining Lift Guide",
   },
   {
-    href: "/ore-factory-squad/remaining-resources-switch-property/",
+    href: "/ore-factory-squad/remaining-resources-switch-property",
     label: "Remaining Resources & Property Guide",
   },
   {
-    href: "/ore-factory-squad/find-limestone-make-cement/",
+    href: "/ore-factory-squad/find-limestone-make-cement",
     label: "Limestone & Cement Guide",
   },
 ];
@@ -291,7 +291,7 @@ export default function Page() {
           title="Ore Factory Squad Dynamite Guide: Secret Caves, Cost & Reduced Yield"
           description="See when the $600 Dynamite unlock is worth buying, why every throw costs another $50, how explosions reduce resource yield, and how to use one stick to open cave routes without wasting a machine budget."
           gameTitle="Ore Factory Squad"
-          gameHref="/ore-factory-squad/"
+          gameHref="/ore-factory-squad"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 18, 2026"

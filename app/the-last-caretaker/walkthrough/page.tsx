@@ -113,35 +113,35 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/the-last-caretaker/",
+    href: "/the-last-caretaker",
     label: "The Last Caretaker Guides",
   },
   {
-    href: "/the-last-caretaker/power-fuel-wall-outlets/",
+    href: "/the-last-caretaker/power-fuel-wall-outlets",
     label: "Power, Fuel & Wall Outlets",
   },
   {
-    href: "/the-last-caretaker/exodus-launch-guide/",
+    href: "/the-last-caretaker/exodus-launch-guide",
     label: "Exodus Launch Guide",
   },
   {
-    href: "/the-last-caretaker/human-growth-professions-guide/",
+    href: "/the-last-caretaker/human-growth-professions-guide",
     label: "Human Growth & Professions",
   },
   {
-    href: "/the-last-caretaker/project-eden-guide/",
+    href: "/the-last-caretaker/project-eden-guide",
     label: "Project Eden",
   },
   {
-    href: "/the-last-caretaker/new-horizons-guide/",
+    href: "/the-last-caretaker/new-horizons-guide",
     label: "New Horizons",
   },
   {
-    href: "/the-last-caretaker/oil-whale-guide/",
+    href: "/the-last-caretaker/oil-whale-guide",
     label: "Oil Whale",
   },
   {
-    href: "/the-last-caretaker/research-outpost-theta-9-guide/",
+    href: "/the-last-caretaker/research-outpost-theta-9-guide",
     label: "Research Outpost Theta 9",
   },
 ];
@@ -281,7 +281,7 @@ export default function Page() {
           title={metadataTitle}
           description={articleDescription}
           gameTitle="The Last Caretaker"
-          gameHref="/the-last-caretaker/"
+          gameHref="/the-last-caretaker"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="October 11, 2026"

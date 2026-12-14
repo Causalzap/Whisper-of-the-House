@@ -134,7 +134,7 @@ export default function Page() {
           title="The Long Dark Episode 5 Guide: Walkthrough, Mission List, Ending, Missing People"
           description="The main The Long Dark Episode 5 guide with the full walkthrough, Missing People help, what to do after the autopsy, where to go after Terry, and how to get to Desperation Bay."
           gameTitle="The Long Dark Episode 5"
-          gameHref="/the-long-dark-episode-5/"
+          gameHref="/the-long-dark-episode-5"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           hideCurrentTitleInBreadcrumb={true}

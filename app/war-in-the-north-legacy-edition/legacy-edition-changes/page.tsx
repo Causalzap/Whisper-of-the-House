@@ -198,7 +198,7 @@ export default function Page() {
           title="War in the North Legacy Edition Changes"
           description="See what actually changed from the original War in the North, which old advice still works, and which Legacy Edition systems I re-check before relying on an older guide."
           gameTitle="The Lord of the Rings: War in the North - Legacy Edition"
-          gameHref="/war-in-the-north-legacy-edition/"
+          gameHref="/war-in-the-north-legacy-edition"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="August 13, 2026"

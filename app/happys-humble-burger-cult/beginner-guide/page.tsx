@@ -69,15 +69,15 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/happys-humble-burger-cult/",
+    href: "/happys-humble-burger-cult",
     label: "Happy's Humble Burger Cult Guide Hub",
   },
   {
-    href: "/happys-humble-burger-cult/quota-overtime-closeout-guide/",
+    href: "/happys-humble-burger-cult/quota-overtime-closeout-guide",
     label: "Quota, Overtime & Closeout Guide",
   },
   {
-    href: "/happys-humble-burger-cult/orders-kitchen-guide/",
+    href: "/happys-humble-burger-cult/orders-kitchen-guide",
     label: "Orders & Kitchen Guide",
   },
 ];
@@ -311,7 +311,7 @@ export default function Page() {
           title="Happy's Humble Burger Cult First Shift Guide: How I Cleared My First Shift"
           description="Follow my safest first-clear route from Tutorial and mode selection to the first three-item order, quota, one Closeout Duty, and the elevator—without wasting Stability on Overtime."
           gameTitle="Happy's Humble Burger Cult"
-          gameHref="/happys-humble-burger-cult/"
+          gameHref="/happys-humble-burger-cult"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 19, 2026"

@@ -355,7 +355,7 @@ export default function Page() {
           title="Esports Manager 2026 Achievements Guide"
           description="Track every Esports Manager 2026 achievement with a saved checklist, Steam Global unlock rates, route order, and cleanup plan."
           gameTitle="Esports Manager 2026"
-          gameHref="/esports-manager-2026/"
+          gameHref="/esports-manager-2026"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 7, 2026"

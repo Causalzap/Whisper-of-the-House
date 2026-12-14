@@ -76,19 +76,19 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/ace-combat-8/trophies-achievements/",
+    href: "/ace-combat-8/trophies-achievements",
     label: "Trophies & Achievements",
   },
   {
-    href: "/ace-combat-8/mission-27-fatsia-ocean-fortress/",
+    href: "/ace-combat-8/mission-27-fatsia-ocean-fortress",
     label: "Mission 27: Fatsia",
   },
   {
-    href: "/ace-combat-8/mission-30-song-of-wings/",
+    href: "/ace-combat-8/mission-30-song-of-wings",
     label: "Mission 30: Song of Wings",
   },
   {
-    href: "/ace-combat-8/walkthrough/",
+    href: "/ace-combat-8/walkthrough",
     label: "Campaign Walkthrough",
   },
 ];
@@ -207,7 +207,7 @@ export default function AceCombat8MedalsPage() {
           title="Ace Combat 8 Medals: All 29 Requirements and Easiest 10"
           description={articleDescription}
           gameTitle="Ace Combat 8: Wings of Theve"
-          gameHref="/ace-combat-8/"
+          gameHref="/ace-combat-8"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="October 7, 2026"

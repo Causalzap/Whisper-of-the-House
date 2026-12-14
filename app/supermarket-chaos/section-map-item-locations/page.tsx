@@ -358,7 +358,7 @@ export default function Page() {
           title="Find the Right Section Before You Guess"
           description="Use the 16-section route map for Tea/Candies, Breakfast/Sweets, Pasta/Condiments, Bento, Ramen, Cleaning, Toilet, iT, Home Decor, tricky items, and shelf feedback."
           gameTitle="Supermarket Chaos"
-          gameHref="/supermarket-chaos/"
+          gameHref="/supermarket-chaos"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 1, 2026"

@@ -397,7 +397,7 @@ export default function Page() {
           title="Unlock Tainted Characters Without Missing a Gate"
           description="Follow the full route from Blue Womb and Hush to Mother, Strange Door, The Fool, Dad's Note, Red Key, Cracked Key, Home, Dogma and Beast."
           gameTitle="The Binding of Isaac: Rebirth"
-          gameHref="/the-binding-of-isaac-rebirth/"
+          gameHref="/the-binding-of-isaac-rebirth"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 3, 2026"

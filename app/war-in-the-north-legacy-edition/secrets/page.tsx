@@ -186,7 +186,7 @@ export default function Page() {
           title="War in the North Legacy Edition Secrets Guide"
           description="Follow my early 25-Secret route through Fornost, the Barrow-downs, and Amon Gorthad, then use later backup Secrets if one trigger fails to register."
           gameTitle="The Lord of the Rings: War in the North - Legacy Edition"
-          gameHref="/war-in-the-north-legacy-edition/"
+          gameHref="/war-in-the-north-legacy-edition"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="August 13, 2026"

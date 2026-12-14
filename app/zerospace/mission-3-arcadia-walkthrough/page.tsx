@@ -84,19 +84,19 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/zerospace/",
+    href: "/zerospace",
     label: "ZeroSpace Guide Hub",
   },
   {
-    href: "/zerospace/beginner-guide/",
+    href: "/zerospace/beginner-guide",
     label: "ZeroSpace Beginner Guide",
   },
   {
-    href: "/zerospace/campaign-walkthrough-choices/",
+    href: "/zerospace/campaign-walkthrough-choices",
     label: "ZeroSpace Act 1 Campaign Walkthrough",
   },
   {
-    href: "/zerospace/galactic-war-beginner-guide/",
+    href: "/zerospace/galactic-war-beginner-guide",
     label: "ZeroSpace Galactic War Guide",
   },
 ];
@@ -325,7 +325,7 @@ export default function Page() {
           title="ZeroSpace Mission 3 Arcadia Walkthrough: Old Bessie, Final Swarm and Evacuation Choice"
           description="Follow the safe Arcadia route I used to stabilize the forward base, start Flux income, remove Old Bessie and the southern Grell source, survive the final swarm, and make the last-shuttle decision."
           gameTitle="ZeroSpace"
-          gameHref="/zerospace/"
+          gameHref="/zerospace"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 21, 2026"

@@ -40,7 +40,7 @@ export default function GuideArticlePage({
   title,
   description,
   gameTitle,
-  gameHref = "/retro-rewind/",
+  gameHref = "/retro-rewind",
   breadcrumbBaseHref = "/",
   breadcrumbBaseLabel = "Home",
   hideCurrentTitleInBreadcrumb = false,

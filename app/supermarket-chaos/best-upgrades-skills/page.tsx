@@ -367,7 +367,7 @@ export default function Page() {
           title="Buy Upgrades That Actually Fix the Run"
           description="Use the upgrade planner for Extra Carry, Match Finder, Shelf Finder, Match Finder+, current costs, level caps, money use, shelf feedback, and cleanup mistakes."
           gameTitle="Supermarket Chaos"
-          gameHref="/supermarket-chaos/"
+          gameHref="/supermarket-chaos"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 1, 2026"

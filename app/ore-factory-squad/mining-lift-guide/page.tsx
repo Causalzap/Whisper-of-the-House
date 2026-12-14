@@ -57,23 +57,23 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/ore-factory-squad/",
+    href: "/ore-factory-squad",
     label: "Ore Factory Squad Guide Hub",
   },
   {
-    href: "/ore-factory-squad/beginner-guide/",
+    href: "/ore-factory-squad/beginner-guide",
     label: "Beginner Guide",
   },
   {
-    href: "/ore-factory-squad/find-limestone-make-cement/",
+    href: "/ore-factory-squad/find-limestone-make-cement",
     label: "Limestone & Cement Guide",
   },
   {
-    href: "/ore-factory-squad/remaining-resources-switch-property/",
+    href: "/ore-factory-squad/remaining-resources-switch-property",
     label: "Remaining Resources & Property Guide",
   },
   {
-    href: "/ore-factory-squad/dynamite-worth-it/",
+    href: "/ore-factory-squad/dynamite-worth-it",
     label: "Dynamite Guide",
   },
 ];
@@ -278,7 +278,7 @@ export default function Page() {
           title="Ore Factory Squad Mining Lift Guide: Cargo, Extensions & Ladder Fixes"
           description="Place the Lift Head without blocking its ladder, add and test Extensions one section at a time, send packed mining boxes from underground to the surface, repair blocked connections, and stop extending when the useful resource layers are already reachable."
           gameTitle="Ore Factory Squad"
-          gameHref="/ore-factory-squad/"
+          gameHref="/ore-factory-squad"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 18, 2026"

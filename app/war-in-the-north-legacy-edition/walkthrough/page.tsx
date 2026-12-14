@@ -217,7 +217,7 @@ export default function Page() {
           title="War in the North Legacy Edition Walkthrough"
           description="Follow the main campaign in the order I actually use, fix the progression blockers that look like dead ends, and handle Bargrisar, Wulfrun, Saenathra, the Nordinbad siege, and Agandaûr without wasting resources."
           gameTitle="The Lord of the Rings: War in the North - Legacy Edition"
-          gameHref="/war-in-the-north-legacy-edition/"
+          gameHref="/war-in-the-north-legacy-edition"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="August 13, 2026"

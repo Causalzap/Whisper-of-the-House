@@ -275,7 +275,7 @@ export default function Page() {
           title="War in the North Legacy Edition Guide"
           description="Find the right guide for campaign progression, Legacy Edition changes, Eradan, Farin and Andriel builds, weapons and Mithril, Secrets, side quests, achievements, and co-op."
           gameTitle="The Lord of the Rings: War in the North - Legacy Edition"
-          gameHref="/war-in-the-north-legacy-edition/"
+          gameHref="/war-in-the-north-legacy-edition"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="August 13, 2026"

@@ -56,35 +56,35 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/ore-factory-squad/beginner-guide/",
+    href: "/ore-factory-squad/beginner-guide",
     label: "Ore Factory Squad Beginner Guide",
   },
   {
-    href: "/ore-factory-squad/how-to-sell-products/",
+    href: "/ore-factory-squad/how-to-sell-products",
     label: "How to Sell Products",
   },
   {
-    href: "/ore-factory-squad/complete-contracts-pallet-packer/",
+    href: "/ore-factory-squad/complete-contracts-pallet-packer",
     label: "Contracts & Pallet Packer Guide",
   },
   {
-    href: "/ore-factory-squad/mining-lift-guide/",
+    href: "/ore-factory-squad/mining-lift-guide",
     label: "Mining Lift Guide",
   },
   {
-    href: "/ore-factory-squad/find-limestone-make-cement/",
+    href: "/ore-factory-squad/find-limestone-make-cement",
     label: "Limestone & Cement Guide",
   },
   {
-    href: "/ore-factory-squad/remaining-resources-switch-property/",
+    href: "/ore-factory-squad/remaining-resources-switch-property",
     label: "Remaining Resources & Property Guide",
   },
   {
-    href: "/ore-factory-squad/dynamite-worth-it/",
+    href: "/ore-factory-squad/dynamite-worth-it",
     label: "Dynamite Guide",
   },
   {
-    href: "/ore-factory-squad/smelt-copper-iron-ingots/",
+    href: "/ore-factory-squad/smelt-copper-iron-ingots",
     label: "Copper & Iron Smelting Guide",
   },
 ];
@@ -336,7 +336,7 @@ export default function Page() {
           title="Ore Factory Squad Guides: Greenpark to Level 5"
           description="Start with the Greenpark factory loop, then find the exact guide for missing stock, blocked contracts, deep resources, property switching, Cement, Dynamite, Copper, Iron, and Smelting Furnace problems."
           gameTitle="Ore Factory Squad"
-          gameHref="/ore-factory-squad/"
+          gameHref="/ore-factory-squad"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 18, 2026"

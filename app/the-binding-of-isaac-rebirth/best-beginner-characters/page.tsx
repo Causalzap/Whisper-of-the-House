@@ -411,7 +411,7 @@ export default function Page() {
           title="Choose the Beginner Character That Solves Your Problem"
           description="Compare Isaac, Magdalene, Lazarus, Azazel, Cain and delayed characters by unlock condition, starting setup, Normal or Hard timing, and the problem killing your runs."
           gameTitle="The Binding of Isaac: Rebirth"
-          gameHref="/the-binding-of-isaac-rebirth/"
+          gameHref="/the-binding-of-isaac-rebirth"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 3, 2026"

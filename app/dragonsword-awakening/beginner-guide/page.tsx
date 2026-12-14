@@ -306,7 +306,7 @@ export default function Page() {
           title="DragonSword Awakening Beginner Guide: My First Team and Upgrade Route"
           description="Follow the opening route I use to unlock the first Familiar, complete one three-character team, spend early resources safely, and start farming without wasting Gold or Karma."
           gameTitle="DragonSword Awakening"
-          gameHref="/dragonsword-awakening/"
+          gameHref="/dragonsword-awakening"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 23, 2026"

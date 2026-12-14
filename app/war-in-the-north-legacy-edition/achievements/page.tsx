@@ -229,7 +229,7 @@ export default function Page() {
           title="War in the North Legacy Edition Achievements & 100% Roadmap"
           description="Plan all 46 achievements across three campaign clears, protect the single-playthrough requirements, handle the important missables, and finish Normal, Heroic, and Legendary efficiently."
           gameTitle="The Lord of the Rings: War in the North - Legacy Edition"
-          gameHref="/war-in-the-north-legacy-edition/"
+          gameHref="/war-in-the-north-legacy-edition"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="August 13, 2026"

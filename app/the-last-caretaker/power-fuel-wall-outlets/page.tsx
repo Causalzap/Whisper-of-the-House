@@ -117,27 +117,27 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/the-last-caretaker/",
+    href: "/the-last-caretaker",
     label: "The Last Caretaker Guides",
   },
   {
-    href: "/the-last-caretaker/walkthrough/",
+    href: "/the-last-caretaker/walkthrough",
     label: "Walkthrough & North Bastion",
   },
   {
-    href: "/the-last-caretaker/moses-warehouse-alpha-guide/",
+    href: "/the-last-caretaker/moses-warehouse-alpha-guide",
     label: "MOSES Warehouse Alpha",
   },
   {
-    href: "/the-last-caretaker/new-horizons-guide/",
+    href: "/the-last-caretaker/new-horizons-guide",
     label: "New Horizons",
   },
   {
-    href: "/the-last-caretaker/oil-whale-guide/",
+    href: "/the-last-caretaker/oil-whale-guide",
     label: "Oil Whale",
   },
   {
-    href: "/the-last-caretaker/project-eden-guide/",
+    href: "/the-last-caretaker/project-eden-guide",
     label: "Project Eden",
   },
 ];
@@ -280,7 +280,7 @@ export default function Page() {
           title={metadataTitle}
           description={articleDescription}
           gameTitle="The Last Caretaker"
-          gameHref="/the-last-caretaker/"
+          gameHref="/the-last-caretaker"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="October 11, 2026"

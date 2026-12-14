@@ -340,7 +340,7 @@ export default function Page() {
           title="Choose the Right Isaac Guide for Your Current Blocker"
           description="Start with the right Isaac route: DLC buying, first runs, beginner characters, unlock order, Repentance gates, Tainted characters, Home and Beast planning."
           gameTitle="The Binding of Isaac: Rebirth"
-          gameHref="/the-binding-of-isaac-rebirth/"
+          gameHref="/the-binding-of-isaac-rebirth"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 3, 2026"

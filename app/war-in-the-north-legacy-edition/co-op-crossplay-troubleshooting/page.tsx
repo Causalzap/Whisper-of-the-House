@@ -189,7 +189,7 @@ export default function Page() {
           title="War in the North Legacy Edition Co-op & Crossplay Guide"
           description="Set up online or split-screen co-op, understand Remote Play Together and current crossplay status, test multiplayer saves before a long campaign, and recover from common joining problems."
           gameTitle="The Lord of the Rings: War in the North - Legacy Edition"
-          gameHref="/war-in-the-north-legacy-edition/"
+          gameHref="/war-in-the-north-legacy-edition"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="August 13, 2026"

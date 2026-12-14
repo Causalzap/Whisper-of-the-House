@@ -12,7 +12,7 @@ export const esportsManager2026AchievementChecklistItems: ChecklistItem[] = [
     steamRate: "81.6%",
     timing: "First roster fix",
     risk: "Low",
-    detailHref: "/esports-manager-2026/achievements-guide/#first-week-achievements",
+    detailHref: "/esports-manager-2026/achievements-guide#first-week-achievements",
     searchText:
       "First Contract sign first player contract scouting free agent roster first week",
   },
@@ -24,7 +24,7 @@ export const esportsManager2026AchievementChecklistItems: ChecklistItem[] = [
     steamRate: "77.7%",
     timing: "First official match",
     risk: "Low",
-    detailHref: "/esports-manager-2026/achievements-guide/#first-week-achievements",
+    detailHref: "/esports-manager-2026/achievements-guide#first-week-achievements",
     searchText:
       "First Victory win first official match tournament map tactics first week",
   },
@@ -36,7 +36,7 @@ export const esportsManager2026AchievementChecklistItems: ChecklistItem[] = [
     steamRate: "72.2%",
     timing: "Early sponsor route",
     risk: "Low",
-    detailHref: "/esports-manager-2026/achievements-guide/#sponsor-budget-achievements",
+    detailHref: "/esports-manager-2026/achievements-guide#sponsor-budget-achievements",
     searchText:
       "First Deal sponsorship contract sponsor objective sponsors early deal",
   },
@@ -48,7 +48,7 @@ export const esportsManager2026AchievementChecklistItems: ChecklistItem[] = [
     steamRate: "57.4%",
     timing: "Early support staff",
     risk: "Low",
-    detailHref: "/esports-manager-2026/achievements-guide/#first-week-achievements",
+    detailHref: "/esports-manager-2026/achievements-guide#first-week-achievements",
     searchText:
       "Staff Debut hire first analyst psychologist staff support organization",
   },
@@ -60,7 +60,7 @@ export const esportsManager2026AchievementChecklistItems: ChecklistItem[] = [
     steamRate: "44.9%",
     timing: "After roster is stable",
     risk: "Medium",
-    detailHref: "/esports-manager-2026/achievements-guide/#scouting-roster-achievements",
+    detailHref: "/esports-manager-2026/achievements-guide#scouting-roster-achievements",
     searchText:
       "Rising Star scout sign player 4 star potential scouting contracts",
   },
@@ -72,7 +72,7 @@ export const esportsManager2026AchievementChecklistItems: ChecklistItem[] = [
     steamRate: "38.6%",
     timing: "Roster expansion",
     risk: "Medium",
-    detailHref: "/esports-manager-2026/achievements-guide/#scouting-roster-achievements",
+    detailHref: "/esports-manager-2026/achievements-guide#scouting-roster-achievements",
     searchText:
       "Global Scout sign players 5 different regions worldwide region scouting",
   },
@@ -84,7 +84,7 @@ export const esportsManager2026AchievementChecklistItems: ChecklistItem[] = [
     steamRate: "31.1%",
     timing: "First tournament push",
     risk: "Medium",
-    detailHref: "/esports-manager-2026/achievements-guide/#tournament-major-achievements",
+    detailHref: "/esports-manager-2026/achievements-guide#tournament-major-achievements",
     searchText:
       "Podium Newbie finish top 3 first tournament podium beginner tournament",
   },
@@ -96,7 +96,7 @@ export const esportsManager2026AchievementChecklistItems: ChecklistItem[] = [
     steamRate: "28.3%",
     timing: "After team can win events",
     risk: "Medium",
-    detailHref: "/esports-manager-2026/achievements-guide/#sponsor-budget-achievements",
+    detailHref: "/esports-manager-2026/achievements-guide#sponsor-budget-achievements",
     searchText:
       "Negotiation King sponsorship deal tournament win bonus sponsor objective",
   },
@@ -108,7 +108,7 @@ export const esportsManager2026AchievementChecklistItems: ChecklistItem[] = [
     steamRate: "16.9%",
     timing: "After budget stabilizes",
     risk: "Medium",
-    detailHref: "/esports-manager-2026/achievements-guide/#scouting-roster-achievements",
+    detailHref: "/esports-manager-2026/achievements-guide#scouting-roster-achievements",
     searchText:
       "Coaching Hire hire 4 star coach staff training coach recruitment",
   },
@@ -120,7 +120,7 @@ export const esportsManager2026AchievementChecklistItems: ChecklistItem[] = [
     steamRate: "12.4%",
     timing: "After player proves the fit",
     risk: "Medium",
-    detailHref: "/esports-manager-2026/achievements-guide/#scouting-roster-achievements",
+    detailHref: "/esports-manager-2026/achievements-guide#scouting-roster-achievements",
     searchText:
       "Loyalty First extend player contract 2 years contract duration roster",
   },
@@ -132,7 +132,7 @@ export const esportsManager2026AchievementChecklistItems: ChecklistItem[] = [
     steamRate: "10.5%",
     timing: "Planned cleanup spend",
     risk: "High",
-    detailHref: "/esports-manager-2026/achievements-guide/#sponsor-budget-achievements",
+    detailHref: "/esports-manager-2026/achievements-guide#sponsor-budget-achievements",
     searchText:
       "Risky Investor spend 80% budget single player transfer budget finance",
   },
@@ -144,7 +144,7 @@ export const esportsManager2026AchievementChecklistItems: ChecklistItem[] = [
     steamRate: "9.4%",
     timing: "Repeatable tournament route",
     risk: "High",
-    detailHref: "/esports-manager-2026/achievements-guide/#tournament-major-achievements",
+    detailHref: "/esports-manager-2026/achievements-guide#tournament-major-achievements",
     searchText:
       "Consistency finish top 3 5 consecutive tournaments tournament streak",
   },
@@ -156,7 +156,7 @@ export const esportsManager2026AchievementChecklistItems: ChecklistItem[] = [
     steamRate: "6.6%",
     timing: "After sponsor income supports it",
     risk: "High",
-    detailHref: "/esports-manager-2026/achievements-guide/#scouting-roster-achievements",
+    detailHref: "/esports-manager-2026/achievements-guide#scouting-roster-achievements",
     searchText:
       "New Face buy player over 1000000 one million transfer paid player",
   },
@@ -168,7 +168,7 @@ export const esportsManager2026AchievementChecklistItems: ChecklistItem[] = [
     steamRate: "2.2%",
     timing: "Long-term roster build",
     risk: "Very High",
-    detailHref: "/esports-manager-2026/achievements-guide/#scouting-roster-achievements",
+    detailHref: "/esports-manager-2026/achievements-guide#scouting-roster-achievements",
     searchText:
       "Dream Team 5 players 4 star skill ratings roster build scouting contracts",
   },
@@ -180,7 +180,7 @@ export const esportsManager2026AchievementChecklistItems: ChecklistItem[] = [
     steamRate: "1.2%",
     timing: "Major route",
     risk: "High",
-    detailHref: "/esports-manager-2026/achievements-guide/#tournament-major-achievements",
+    detailHref: "/esports-manager-2026/achievements-guide#tournament-major-achievements",
     searchText:
       "Casual Major win Major own created team Casual difficulty tournament",
   },
@@ -192,7 +192,7 @@ export const esportsManager2026AchievementChecklistItems: ChecklistItem[] = [
     steamRate: "0.7%",
     timing: "Long-term money route",
     risk: "Very High",
-    detailHref: "/esports-manager-2026/achievements-guide/#sponsor-budget-achievements",
+    detailHref: "/esports-manager-2026/achievements-guide#sponsor-budget-achievements",
     searchText:
       "Financial Cushion accumulate 20000000 organization account money budget finance",
   },
@@ -204,7 +204,7 @@ export const esportsManager2026AchievementChecklistItems: ChecklistItem[] = [
     steamRate: "0.4%",
     timing: "Late organization development",
     risk: "Very High",
-    detailHref: "/esports-manager-2026/achievements-guide/#academy-star",
+    detailHref: "/esports-manager-2026/achievements-guide#academy-star",
     searchText:
       "Academy Star youth academy player 4 star rating academy development",
   },
@@ -216,7 +216,7 @@ export const esportsManager2026AchievementChecklistItems: ChecklistItem[] = [
     steamRate: "0.2%",
     timing: "Major difficulty cleanup",
     risk: "Very High",
-    detailHref: "/esports-manager-2026/achievements-guide/#tournament-major-achievements",
+    detailHref: "/esports-manager-2026/achievements-guide#tournament-major-achievements",
     searchText:
       "Easy Major win Major own created team Easy difficulty tournament",
   },
@@ -228,7 +228,7 @@ export const esportsManager2026AchievementChecklistItems: ChecklistItem[] = [
     steamRate: "0.1%",
     timing: "Major difficulty cleanup",
     risk: "Very High",
-    detailHref: "/esports-manager-2026/achievements-guide/#tournament-major-achievements",
+    detailHref: "/esports-manager-2026/achievements-guide#tournament-major-achievements",
     searchText:
       "Normal Major win Major own created team Normal difficulty tournament",
   },
@@ -240,7 +240,7 @@ export const esportsManager2026AchievementChecklistItems: ChecklistItem[] = [
     steamRate: "0.1%",
     timing: "Final Major route",
     risk: "Very High",
-    detailHref: "/esports-manager-2026/achievements-guide/#tournament-major-achievements",
+    detailHref: "/esports-manager-2026/achievements-guide#tournament-major-achievements",
     searchText:
       "Hard Major win Major own created team Hard difficulty tournament hardest major",
   },
@@ -252,7 +252,7 @@ export const esportsManager2026AchievementChecklistItems: ChecklistItem[] = [
     steamRate: "0.1%",
     timing: "Long scouting routine",
     risk: "Very High",
-    detailHref: "/esports-manager-2026/achievements-guide/#scouting-roster-achievements",
+    detailHref: "/esports-manager-2026/achievements-guide#scouting-roster-achievements",
     searchText:
       "Scout of the Year 50 successful scouting operations scout scouting routine",
   },

@@ -56,27 +56,27 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/ore-factory-squad/",
+    href: "/ore-factory-squad",
     label: "Ore Factory Squad Guide Hub",
   },
   {
-    href: "/ore-factory-squad/beginner-guide/",
+    href: "/ore-factory-squad/beginner-guide",
     label: "Beginner Guide",
   },
   {
-    href: "/ore-factory-squad/mining-lift-guide/",
+    href: "/ore-factory-squad/mining-lift-guide",
     label: "Mining Lift Guide",
   },
   {
-    href: "/ore-factory-squad/find-limestone-make-cement/",
+    href: "/ore-factory-squad/find-limestone-make-cement",
     label: "Limestone & Cement Guide",
   },
   {
-    href: "/ore-factory-squad/smelt-copper-iron-ingots/",
+    href: "/ore-factory-squad/smelt-copper-iron-ingots",
     label: "Copper & Iron Smelting Guide",
   },
   {
-    href: "/ore-factory-squad/complete-contracts-pallet-packer/",
+    href: "/ore-factory-squad/complete-contracts-pallet-packer",
     label: "Contracts & Pallet Packer Guide",
   },
 ];
@@ -259,7 +259,7 @@ export default function Page() {
           title="Ore Factory Squad Property Guide: When to Leave Greenpark"
           description="Read Remaining Resources, recover the old dig site, fix Remove your first property first, compare Westmont with Forest, and test the replacement before building a permanent Mining Lift."
           gameTitle="Ore Factory Squad"
-          gameHref="/ore-factory-squad/"
+          gameHref="/ore-factory-squad"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 18, 2026"

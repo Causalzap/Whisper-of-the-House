@@ -70,23 +70,23 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/the-binding-of-isaac-rebirth/",
+    href: "/the-binding-of-isaac-rebirth",
     label: "The Binding of Isaac: Rebirth Guide Hub",
   },
   {
-    href: "/the-binding-of-isaac-rebirth/beginner-guide/",
+    href: "/the-binding-of-isaac-rebirth/beginner-guide",
     label: "Beginner Guide",
   },
   {
-    href: "/the-binding-of-isaac-rebirth/unlock-order/",
+    href: "/the-binding-of-isaac-rebirth/unlock-order",
     label: "Unlock Order Guide",
   },
   {
-    href: "/the-binding-of-isaac-rebirth/best-beginner-characters/",
+    href: "/the-binding-of-isaac-rebirth/best-beginner-characters",
     label: "Best Beginner Characters",
   },
   {
-    href: "/the-binding-of-isaac-rebirth/tainted-characters-unlock-guide/",
+    href: "/the-binding-of-isaac-rebirth/tainted-characters-unlock-guide",
     label: "Tainted Characters Unlock Guide",
   },
 ];
@@ -372,7 +372,7 @@ export default function Page() {
           title="Buy the Right Isaac DLC Without Guessing"
           description="Compare Rebirth, Afterbirth, Afterbirth+, Repentance, Repentance+, Complete Bundle pricing, Steam missing-item discounts, sale timing, online co-op and when to wait."
           gameTitle="The Binding of Isaac: Rebirth"
-          gameHref="/the-binding-of-isaac-rebirth/"
+          gameHref="/the-binding-of-isaac-rebirth"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 3, 2026"

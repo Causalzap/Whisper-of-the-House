@@ -222,7 +222,7 @@ export default function Page() {
           title="War in the North Legacy Edition Best Character & Builds"
           description="Choose between Eradan, Farin, and Andriel based on the problem you actually need to solve, then build around the skills and stats that support that role."
           gameTitle="The Lord of the Rings: War in the North - Legacy Edition"
-          gameHref="/war-in-the-north-legacy-edition/"
+          gameHref="/war-in-the-north-legacy-edition"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="August 13, 2026"

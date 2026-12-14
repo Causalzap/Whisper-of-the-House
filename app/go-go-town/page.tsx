@@ -66,15 +66,15 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/go-go-town/automation-not-working/",
+    href: "/go-go-town/automation-not-working",
     label: "Workers, Couriers & Automation Fixes",
   },
   {
-    href: "/go-go-town/progression-stuck/",
+    href: "/go-go-town/progression-stuck",
     label: "Town Goals, EGO Tech & Unlock Fixes",
   },
   {
-    href: "/go-go-town/agent-peanut-safe-code/",
+    href: "/go-go-town/agent-peanut-safe-code",
     label: "Agent Peanut, Safe Code & Town Deed",
   },
 ];
@@ -342,7 +342,7 @@ export default function Page() {
           title="Go-Go Town 1.0 Guide: My Full Progression Route"
           description="I build the first production loop, spend EGO around active Town Goals, automate only working routes, then prepare Treasures, Coins, and the final Agent sequence."
           gameTitle="Go-Go Town!"
-          gameHref="/go-go-town/"
+          gameHref="/go-go-town"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 28, 2026"

@@ -80,15 +80,15 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/happys-humble-burger-cult/",
+    href: "/happys-humble-burger-cult",
     label: "Happy's Humble Burger Cult Guide Hub",
   },
   {
-    href: "/happys-humble-burger-cult/beginner-guide/",
+    href: "/happys-humble-burger-cult/beginner-guide",
     label: "First Shift Guide",
   },
   {
-    href: "/happys-humble-burger-cult/orders-kitchen-guide/",
+    href: "/happys-humble-burger-cult/orders-kitchen-guide",
     label: "Orders & Kitchen Guide",
   },
 ];
@@ -334,7 +334,7 @@ export default function Page() {
           title="Happy's Humble Burger Cult Quota, Overtime & Closeout Guide"
           description="Reach quota, decide whether Overtime is worth the risk, clock out correctly, clear every duty, and wait for the Escape objective before returning to the elevator."
           gameTitle="Happy's Humble Burger Cult"
-          gameHref="/happys-humble-burger-cult/"
+          gameHref="/happys-humble-burger-cult"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="December 12, 2026"

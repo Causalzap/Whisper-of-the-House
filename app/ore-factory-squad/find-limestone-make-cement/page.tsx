@@ -61,23 +61,23 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/ore-factory-squad/",
+    href: "/ore-factory-squad",
     label: "Ore Factory Squad Guide Hub",
   },
   {
-    href: "/ore-factory-squad/beginner-guide/",
+    href: "/ore-factory-squad/beginner-guide",
     label: "Beginner Guide",
   },
   {
-    href: "/ore-factory-squad/mining-lift-guide/",
+    href: "/ore-factory-squad/mining-lift-guide",
     label: "Mining Lift Guide",
   },
   {
-    href: "/ore-factory-squad/remaining-resources-switch-property/",
+    href: "/ore-factory-squad/remaining-resources-switch-property",
     label: "Remaining Resources & Property Guide",
   },
   {
-    href: "/ore-factory-squad/complete-contracts-pallet-packer/",
+    href: "/ore-factory-squad/complete-contracts-pallet-packer",
     label: "Contracts & Pallet Packer Guide",
   },
 ];
@@ -283,7 +283,7 @@ export default function Page() {
           title="How to Find Limestone and Make Cement in Ore Factory Squad"
           description="Check whether Limestone remains in the Surface, Mid, or Deep Layer, follow changing Detector distances, transport the ore to the factory, make Cement with the tested 2:1 recipe, and fix Stone Crusher or Forming Press problems."
           gameTitle="Ore Factory Squad"
-          gameHref="/ore-factory-squad/"
+          gameHref="/ore-factory-squad"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 18, 2026"

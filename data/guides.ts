@@ -31530,7 +31530,7 @@ export const guideClusters: GuideCluster[] = [
   {
     "title": "All Will Fall",
     "game": "All Will Fall",
-    "href": "/all-will-fall/oil-rig-guide/",
+    "href": "/all-will-fall/oil-rig-guide",
     "slug": "all-will-fall",
     "kind": "game",
     "status": "archive",

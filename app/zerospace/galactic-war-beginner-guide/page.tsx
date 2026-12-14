@@ -90,19 +90,19 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/zerospace/",
+    href: "/zerospace",
     label: "ZeroSpace Guide Hub",
   },
   {
-    href: "/zerospace/beginner-guide/",
+    href: "/zerospace/beginner-guide",
     label: "ZeroSpace Beginner Guide",
   },
   {
-    href: "/zerospace/campaign-walkthrough-choices/",
+    href: "/zerospace/campaign-walkthrough-choices",
     label: "ZeroSpace Act 1 Campaign Walkthrough",
   },
   {
-    href: "/zerospace/mission-3-arcadia-walkthrough/",
+    href: "/zerospace/mission-3-arcadia-walkthrough",
     label: "ZeroSpace Mission 3 Arcadia Walkthrough",
   },
 ];
@@ -343,7 +343,7 @@ export default function Page() {
           title="ZeroSpace Galactic War Guide: Capture Points, Jump Fuel and Progression"
           description="Learn how I choose an alliance and first system, spend Jump Fuel, read Capture Points, separate occupation bonuses from permanent Mastery, and fix missions or travel that appear not to work."
           gameTitle="ZeroSpace"
-          gameHref="/zerospace/"
+          gameHref="/zerospace"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 21, 2026"

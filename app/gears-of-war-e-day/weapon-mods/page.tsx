@@ -80,15 +80,15 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/gears-of-war-e-day/act-2-walkthrough/",
+    href: "/gears-of-war-e-day/act-2-walkthrough",
     label: "Act 2 Walkthrough",
   },
   {
-    href: "/gears-of-war-e-day/act-4-walkthrough/",
+    href: "/gears-of-war-e-day/act-4-walkthrough",
     label: "Act 4 Walkthrough",
   },
   {
-    href: "/gears-of-war-e-day/achievements/",
+    href: "/gears-of-war-e-day/achievements",
     label: "Achievements",
   },
 ];
@@ -218,7 +218,7 @@ export default function GearsEDayWeaponModsPage() {
           title="Gears of War: E-Day Best Weapon Mods — Where to Find Them"
           description={articleDescription}
           gameTitle="Gears of War: E-Day"
-          gameHref="/gears-of-war-e-day/"
+          gameHref="/gears-of-war-e-day"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="October 5, 2026"

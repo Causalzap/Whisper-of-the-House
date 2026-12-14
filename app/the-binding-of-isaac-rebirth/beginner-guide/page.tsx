@@ -428,7 +428,7 @@ export default function Page() {
           title="Start Isaac Without Wasting Your First Runs"
           description="Learn the first-ten-run route with item rooms, shop thresholds, bomb value, tinted rocks, Secret Rooms, D6, Devil Deals, Mom's Foot and when to move on."
           gameTitle="The Binding of Isaac: Rebirth"
-          gameHref="/the-binding-of-isaac-rebirth/"
+          gameHref="/the-binding-of-isaac-rebirth"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 3, 2026"

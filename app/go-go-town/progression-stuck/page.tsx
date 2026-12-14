@@ -93,15 +93,15 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/go-go-town/",
+    href: "/go-go-town",
     label: "Go-Go Town 1.0 Guide Hub",
   },
   {
-    href: "/go-go-town/automation-not-working/",
+    href: "/go-go-town/automation-not-working",
     label: "Workers, Couriers & Automation Fixes",
   },
   {
-    href: "/go-go-town/agent-peanut-safe-code/",
+    href: "/go-go-town/agent-peanut-safe-code",
     label: "Agent Peanut, Safe Code & Town Deed",
   },
 ];
@@ -344,7 +344,7 @@ export default function Page() {
           title="How I Fix Stuck Progression in Go-Go Town 1.0"
           description="I use this progression check when Town Goals stop updating, rewards remain unclaimed, EGO Tech unlocks are missing, Rebuy is confusing, a building will not activate, or a recipe never appears."
           gameTitle="Go-Go Town!"
-          gameHref="/go-go-town/"
+          gameHref="/go-go-town"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 27, 2026"

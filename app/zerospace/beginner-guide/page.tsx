@@ -74,19 +74,19 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/zerospace/",
+    href: "/zerospace",
     label: "ZeroSpace Guide Hub",
   },
   {
-    href: "/zerospace/campaign-walkthrough-choices/",
+    href: "/zerospace/campaign-walkthrough-choices",
     label: "Campaign Walkthrough & Choices",
   },
   {
-    href: "/zerospace/mission-3-arcadia-walkthrough/",
+    href: "/zerospace/mission-3-arcadia-walkthrough",
     label: "Mission 3 Arcadia Walkthrough",
   },
   {
-    href: "/zerospace/galactic-war-beginner-guide/",
+    href: "/zerospace/galactic-war-beginner-guide",
     label: "Galactic War Beginner Guide",
   },
 ];
@@ -320,7 +320,7 @@ export default function Page() {
           title="ZeroSpace Beginner Guide: Economy, Supply and Your First Base"
           description="Learn the first 10-minute route I use to start Hexite and Flux income, avoid blocked unit queues, keep the hero alive, and expand without losing the original base."
           gameTitle="ZeroSpace"
-          gameHref="/zerospace/"
+          gameHref="/zerospace"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 21, 2026"

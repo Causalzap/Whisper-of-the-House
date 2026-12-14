@@ -59,27 +59,27 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/ore-factory-squad/",
+    href: "/ore-factory-squad",
     label: "Ore Factory Squad Guide Hub",
   },
   {
-    href: "/ore-factory-squad/beginner-guide/",
+    href: "/ore-factory-squad/beginner-guide",
     label: "Beginner Guide",
   },
   {
-    href: "/ore-factory-squad/remaining-resources-switch-property/",
+    href: "/ore-factory-squad/remaining-resources-switch-property",
     label: "Remaining Resources & Property Guide",
   },
   {
-    href: "/ore-factory-squad/mining-lift-guide/",
+    href: "/ore-factory-squad/mining-lift-guide",
     label: "Mining Lift Guide",
   },
   {
-    href: "/ore-factory-squad/complete-contracts-pallet-packer/",
+    href: "/ore-factory-squad/complete-contracts-pallet-packer",
     label: "Contracts & Pallet Packer Guide",
   },
   {
-    href: "/ore-factory-squad/how-to-sell-products/",
+    href: "/ore-factory-squad/how-to-sell-products",
     label: "How to Sell Products",
   },
 ];
@@ -263,7 +263,7 @@ export default function Page() {
           title="Ore Factory Squad Copper & Iron Ingots: Smelting Furnace Guide"
           description="Move Copper and Iron into Factory Storage, activate the first Metal Processing License, configure the Smelting Furnace, switch Ingot recipes, fix blocked output, and avoid buying the wrong metal-production stage."
           gameTitle="Ore Factory Squad"
-          gameHref="/ore-factory-squad/"
+          gameHref="/ore-factory-squad"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 18, 2026"

@@ -55,23 +55,23 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/ore-factory-squad/",
+    href: "/ore-factory-squad",
     label: "Ore Factory Squad Guide Hub",
   },
   {
-    href: "/ore-factory-squad/beginner-guide/",
+    href: "/ore-factory-squad/beginner-guide",
     label: "Beginner Guide",
   },
   {
-    href: "/ore-factory-squad/complete-contracts-pallet-packer/",
+    href: "/ore-factory-squad/complete-contracts-pallet-packer",
     label: "Contracts & Pallet Packer Guide",
   },
   {
-    href: "/ore-factory-squad/find-limestone-make-cement/",
+    href: "/ore-factory-squad/find-limestone-make-cement",
     label: "Limestone & Cement Guide",
   },
   {
-    href: "/ore-factory-squad/remaining-resources-switch-property/",
+    href: "/ore-factory-squad/remaining-resources-switch-property",
     label: "Remaining Resources & Property Guide",
   },
 ];
@@ -279,7 +279,7 @@ export default function Page() {
           title="How to Sell Products in Ore Factory Squad"
           description="Move finished product pallets into tracked storage, read Stock Sell demand and unit prices, fix missing inventory, recover negative cash, and decide when a Contract is more valuable than an immediate sale."
           gameTitle="Ore Factory Squad"
-          gameHref="/ore-factory-squad/"
+          gameHref="/ore-factory-squad"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 18, 2026"

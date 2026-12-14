@@ -77,27 +77,27 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/ore-factory-squad/",
+    href: "/ore-factory-squad",
     label: "Ore Factory Squad Guide Hub",
   },
   {
-    href: "/ore-factory-squad/how-to-sell-products/",
+    href: "/ore-factory-squad/how-to-sell-products",
     label: "How to Sell Products",
   },
   {
-    href: "/ore-factory-squad/complete-contracts-pallet-packer/",
+    href: "/ore-factory-squad/complete-contracts-pallet-packer",
     label: "Contracts & Pallet Packer Guide",
   },
   {
-    href: "/ore-factory-squad/mining-lift-guide/",
+    href: "/ore-factory-squad/mining-lift-guide",
     label: "Mining Lift Guide",
   },
   {
-    href: "/ore-factory-squad/remaining-resources-switch-property/",
+    href: "/ore-factory-squad/remaining-resources-switch-property",
     label: "Remaining Resources & Property Guide",
   },
   {
-    href: "/ore-factory-squad/smelt-copper-iron-ingots/",
+    href: "/ore-factory-squad/smelt-copper-iron-ingots",
     label: "Copper & Iron Smelting Guide",
   },
 ];
@@ -321,7 +321,7 @@ export default function Page() {
           title="Ore Factory Squad Beginner Guide: Best Opening Route to Level 5"
           description="Start with Greenpark Lot, build the first factory loop, avoid the upgrades that waste early cash, and reach Level 5 through practical contracts and a clean Mining Lift route."
           gameTitle="Ore Factory Squad"
-          gameHref="/ore-factory-squad/"
+          gameHref="/ore-factory-squad"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 18, 2026"

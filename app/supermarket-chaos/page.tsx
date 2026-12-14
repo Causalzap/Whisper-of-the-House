@@ -304,7 +304,7 @@ export default function Page() {
           title="Supermarket Chaos Guide Hub: Section Map, Upgrades, Achievements"
           description="Start here for the section-first route, 4,668-product cleanup, 16-section map, best upgrades, achievements, tricky item locations, and stuck fixes."
           gameTitle="Supermarket Chaos"
-          gameHref="/supermarket-chaos/"
+          gameHref="/supermarket-chaos"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 2, 2026"

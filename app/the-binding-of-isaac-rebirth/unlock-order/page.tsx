@@ -392,7 +392,7 @@ export default function Page() {
           title="Prioritize Unlocks That Make Future Runs Stronger"
           description="Plan Isaac unlock order around challenge rewards, regular and Greed donation machines, Boss Rush, Hush, Delirium, Repentance routes, Soul Stones and cleanup."
           gameTitle="The Binding of Isaac: Rebirth"
-          gameHref="/the-binding-of-isaac-rebirth/"
+          gameHref="/the-binding-of-isaac-rebirth"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 3, 2026"

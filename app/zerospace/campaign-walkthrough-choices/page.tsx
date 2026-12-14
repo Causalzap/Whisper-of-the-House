@@ -85,19 +85,19 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/zerospace/",
+    href: "/zerospace",
     label: "ZeroSpace Guide Hub",
   },
   {
-    href: "/zerospace/beginner-guide/",
+    href: "/zerospace/beginner-guide",
     label: "ZeroSpace Beginner Guide",
   },
   {
-    href: "/zerospace/mission-3-arcadia-walkthrough/",
+    href: "/zerospace/mission-3-arcadia-walkthrough",
     label: "Mission 3 Arcadia Walkthrough",
   },
   {
-    href: "/zerospace/galactic-war-beginner-guide/",
+    href: "/zerospace/galactic-war-beginner-guide",
     label: "Galactic War Beginner Guide",
   },
 ];
@@ -339,7 +339,7 @@ export default function Page() {
           title="ZeroSpace Act 1 Campaign Walkthrough: Missions, Choices and Objectives"
           description="Follow the mission-by-mission route I used through Operation Moby, Trisaris, Eterus, Deru Laboratory, Machine Works, and Trinity—with exact objective counts, failure checks, and confirmed choice consequences."
           gameTitle="ZeroSpace"
-          gameHref="/zerospace/"
+          gameHref="/zerospace"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 21, 2026"

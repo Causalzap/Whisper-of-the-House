@@ -333,7 +333,7 @@ export default function Page() {
           title="Esports Manager 2026 Guide Hub"
           description="Find the right Esports Manager 2026 guide for roster setup, scouting, contracts, sponsors, budget, training, tactics, crash fixes, and achievements."
           gameTitle="Esports Manager 2026"
-          gameHref="/esports-manager-2026/"
+          gameHref="/esports-manager-2026"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 7, 2026"

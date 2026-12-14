@@ -66,7 +66,7 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/war-in-the-north-legacy-edition/",
+    href: "/war-in-the-north-legacy-edition",
     label: "War in the North Legacy Edition Guide Hub",
   },
   {
@@ -202,7 +202,7 @@ export default function Page() {
           title="War in the North Legacy Edition Lidless Eye Scroll Locations"
           description="Follow all seven Cult of the Lidless Eye Scrolls in campaign order, collect every enemy drop before crossing the next checkpoint, and return the completed investigation to Elrond."
           gameTitle="The Lord of the Rings: War in the North - Legacy Edition"
-          gameHref="/war-in-the-north-legacy-edition/"
+          gameHref="/war-in-the-north-legacy-edition"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="August 13, 2026"

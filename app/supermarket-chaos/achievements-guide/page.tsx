@@ -329,7 +329,7 @@ export default function Page() {
           title="Get Every Supermarket Chaos Achievement"
           description="Use the 100% checklist for all 12 achievements, including Too Heavy, Lucky 777, One More, Complete, no-popup checks, and the full 4,668-product cleanup."
           gameTitle="Supermarket Chaos"
-          gameHref="/supermarket-chaos/"
+          gameHref="/supermarket-chaos"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 1, 2026"

@@ -196,7 +196,7 @@ export default function Page() {
           title="War in the North Legacy Edition Side Quests & Missables"
           description="Complete optional quests while the main campaign already has you in the correct region, preserve the important quest items, and use every hub return as a hand-in checkpoint."
           gameTitle="The Lord of the Rings: War in the North - Legacy Edition"
-          gameHref="/war-in-the-north-legacy-edition/"
+          gameHref="/war-in-the-north-legacy-edition"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="August 13, 2026"

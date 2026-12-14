@@ -68,23 +68,23 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/gears-of-war-e-day/walkthrough/",
+    href: "/gears-of-war-e-day/walkthrough",
     label: "Complete Campaign Walkthrough",
   },
   {
-    href: "/gears-of-war-e-day/bosses/",
+    href: "/gears-of-war-e-day/bosses",
     label: "Boss Guide",
   },
   {
-    href: "/gears-of-war-e-day/weapon-mods/",
+    href: "/gears-of-war-e-day/weapon-mods",
     label: "Weapon Mods & Locations",
   },
   {
-    href: "/gears-of-war-e-day/ending-final-boss/",
+    href: "/gears-of-war-e-day/ending-final-boss",
     label: "Final Boss & Ending",
   },
   {
-    href: "/gears-of-war-e-day/achievements/",
+    href: "/gears-of-war-e-day/achievements",
     label: "Achievement Tracker",
   },
 ];
@@ -198,7 +198,7 @@ export default function GearsEDayPage() {
           title="Gears of War: E-Day Guide — Walkthrough, Bosses & Achievements"
           description={articleDescription}
           gameTitle="Gears of War: E-Day"
-          gameHref="/gears-of-war-e-day/"
+          gameHref="/gears-of-war-e-day"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="October 5, 2026"

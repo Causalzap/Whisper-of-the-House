@@ -89,15 +89,15 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/go-go-town/",
+    href: "/go-go-town",
     label: "Go-Go Town 1.0 Guide Hub",
   },
   {
-    href: "/go-go-town/progression-stuck/",
+    href: "/go-go-town/progression-stuck",
     label: "Town Goals, EGO Tech & Progression Fixes",
   },
   {
-    href: "/go-go-town/automation-not-working/",
+    href: "/go-go-town/automation-not-working",
     label: "Workers, Couriers & Automation Fixes",
   },
 ];
@@ -326,7 +326,7 @@ export default function Page() {
           title="How I Get Agent Peanut's Safe Code and the Town Deed"
           description="I follow the post-tournament Town Deed call to Agent Peanut, the northwest Safe, the Bunker Door Key, the red bunker door, and the rear desks."
           gameTitle="Go-Go Town!"
-          gameHref="/go-go-town/"
+          gameHref="/go-go-town"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 28, 2026"

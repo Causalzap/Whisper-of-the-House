@@ -41,19 +41,19 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/zerospace/beginner-guide/",
+    href: "/zerospace/beginner-guide",
     label: "ZeroSpace Beginner Guide",
   },
   {
-    href: "/zerospace/campaign-walkthrough-choices/",
+    href: "/zerospace/campaign-walkthrough-choices",
     label: "ZeroSpace Act 1 Campaign Walkthrough",
   },
   {
-    href: "/zerospace/mission-3-arcadia-walkthrough/",
+    href: "/zerospace/mission-3-arcadia-walkthrough",
     label: "ZeroSpace Mission 3 Arcadia Walkthrough",
   },
   {
-    href: "/zerospace/galactic-war-beginner-guide/",
+    href: "/zerospace/galactic-war-beginner-guide",
     label: "ZeroSpace Galactic War Guide",
   },
 ];
@@ -268,7 +268,7 @@ export default function Page() {
           title="ZeroSpace Guide Hub: Beginner, Campaign, Arcadia and Galactic War"
           description="Find the right ZeroSpace guide for blocked production, Act 1 missions and choices, the Mission 3 Arcadia defense, or Galactic War systems such as Capture Points, Jump Fuel, and Mastery."
           gameTitle="ZeroSpace"
-          gameHref="/zerospace/"
+          gameHref="/zerospace"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 21, 2026"

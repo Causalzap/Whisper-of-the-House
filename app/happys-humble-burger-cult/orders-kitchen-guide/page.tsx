@@ -70,15 +70,15 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/happys-humble-burger-cult/",
+    href: "/happys-humble-burger-cult",
     label: "Happy's Humble Burger Cult Guide Hub",
   },
   {
-    href: "/happys-humble-burger-cult/beginner-guide/",
+    href: "/happys-humble-burger-cult/beginner-guide",
     label: "First Shift Guide",
   },
   {
-    href: "/happys-humble-burger-cult/quota-overtime-closeout-guide/",
+    href: "/happys-humble-burger-cult/quota-overtime-closeout-guide",
     label: "Quota, Overtime & Closeout Guide",
   },
 ];
@@ -316,7 +316,7 @@ export default function Page() {
           title="Happy's Humble Burger Cult Orders & Kitchen Guide"
           description="Follow the written recipes, fix Weird Sandwiches, find Salmon Nuggets, keep each customer tied to one bag, and stop Lobby, Pickup, and Drive-Thru orders from crossing."
           gameTitle="Happy's Humble Burger Cult"
-          gameHref="/happys-humble-burger-cult/"
+          gameHref="/happys-humble-burger-cult"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 19, 2026"

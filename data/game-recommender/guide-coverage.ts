@@ -366,7 +366,7 @@ export const GUIDE_COVERAGE = {
     4,
   ),
   "all-will-fall": whisperGuide(
-    "/all-will-fall/oil-rig-guide/",
+    "/all-will-fall/oil-rig-guide",
     4,
   ),
   "the-long-dark-episode-5": whisperGuide(

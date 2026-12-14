@@ -30,15 +30,15 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/happys-humble-burger-cult/beginner-guide/",
+    href: "/happys-humble-burger-cult/beginner-guide",
     label: "First Shift Guide",
   },
   {
-    href: "/happys-humble-burger-cult/orders-kitchen-guide/",
+    href: "/happys-humble-burger-cult/orders-kitchen-guide",
     label: "Orders & Kitchen Guide",
   },
   {
-    href: "/happys-humble-burger-cult/quota-overtime-closeout-guide/",
+    href: "/happys-humble-burger-cult/quota-overtime-closeout-guide",
     label: "Quota, Overtime & Closeout Guide",
   },
 ];
@@ -237,7 +237,7 @@ export default function Page() {
           title="Happy's Humble Burger Cult Guide Hub"
           description="Choose the exact guide for your current problem: finish the first shift, fix recipes and delivery errors, or complete quota, Closeout, and the elevator escape."
           gameTitle="Happy's Humble Burger Cult"
-          gameHref="/happys-humble-burger-cult/"
+          gameHref="/happys-humble-burger-cult"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 19, 2026"

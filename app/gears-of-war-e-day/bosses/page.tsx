@@ -63,15 +63,15 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/gears-of-war-e-day/act-3-walkthrough/",
+    href: "/gears-of-war-e-day/act-3-walkthrough",
     label: "Act 3 Walkthrough",
   },
   {
-    href: "/gears-of-war-e-day/act-4-walkthrough/",
+    href: "/gears-of-war-e-day/act-4-walkthrough",
     label: "Act 4 Walkthrough",
   },
   {
-    href: "/gears-of-war-e-day/ending-final-boss/",
+    href: "/gears-of-war-e-day/ending-final-boss",
     label: "Vraahk Final Boss & Ending",
   },
 ];
@@ -201,7 +201,7 @@ export default function GearsEDayBossesPage() {
           title="Gears of War: E-Day Boss Guide — Weak Points & How to Beat Them"
           description={articleDescription}
           gameTitle="Gears of War: E-Day"
-          gameHref="/gears-of-war-e-day/"
+          gameHref="/gears-of-war-e-day"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="October 5, 2026"

@@ -215,7 +215,7 @@ export default function Page() {
           title="War in the North Legacy Edition Weapons & Mithril Guide"
           description="Choose which weapons are worth keeping, compare sockets with raw Mithril upgrades, use enemy-specific damage intelligently, and spend rare upgrades only when the item solves a real long-term problem."
           gameTitle="The Lord of the Rings: War in the North - Legacy Edition"
-          gameHref="/war-in-the-north-legacy-edition/"
+          gameHref="/war-in-the-north-legacy-edition"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="August 13, 2026"

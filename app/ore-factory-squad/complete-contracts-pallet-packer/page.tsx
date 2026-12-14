@@ -66,23 +66,23 @@ const toc = [
 
 const relatedLinks = [
   {
-    href: "/ore-factory-squad/",
+    href: "/ore-factory-squad",
     label: "Ore Factory Squad Guide Hub",
   },
   {
-    href: "/ore-factory-squad/beginner-guide/",
+    href: "/ore-factory-squad/beginner-guide",
     label: "Beginner Guide",
   },
   {
-    href: "/ore-factory-squad/how-to-sell-products/",
+    href: "/ore-factory-squad/how-to-sell-products",
     label: "How to Sell Products",
   },
   {
-    href: "/ore-factory-squad/find-limestone-make-cement/",
+    href: "/ore-factory-squad/find-limestone-make-cement",
     label: "Limestone & Cement Guide",
   },
   {
-    href: "/ore-factory-squad/smelt-copper-iron-ingots/",
+    href: "/ore-factory-squad/smelt-copper-iron-ingots",
     label: "Copper & Iron Smelting Guide",
   },
 ];
@@ -314,7 +314,7 @@ export default function Page() {
           title="Ore Factory Squad Contracts Guide: Pallet Packer & Delivery"
           description="Complete manual contracts from the first stock check to the Delivery Gate. Match exact product stages, negotiate realistic offers, fix blocked Pallet Packer outputs, protect deadlines, and understand what each reward proves."
           gameTitle="Ore Factory Squad"
-          gameHref="/ore-factory-squad/"
+          gameHref="/ore-factory-squad"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 18, 2026"

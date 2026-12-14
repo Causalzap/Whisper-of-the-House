@@ -353,7 +353,7 @@ export default function Page() {
           title="Start Sorting Without Making a Second Mess"
           description="Learn the first-hour route, section signs, controls, shelf feedback, Extra Carry timing, temporary piles, and beginner mistakes before the 4,668-product cleanup gets messy."
           gameTitle="Supermarket Chaos"
-          gameHref="/supermarket-chaos/"
+          gameHref="/supermarket-chaos"
           breadcrumbBaseHref="/"
           breadcrumbBaseLabel="Home"
           updatedAt="July 1, 2026"
