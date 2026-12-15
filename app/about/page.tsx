@@ -13,7 +13,7 @@ const AboutPage = () => {
         <article className="about-card">
           <header className="about-header">
             <p className="about-eyebrow">
-              Independent PC & Indie Game Guides
+              Independent PC &amp; Indie Game Guides
             </p>
 
             <h1>About Whisper of the House</h1>
@@ -26,30 +26,29 @@ const AboutPage = () => {
           </header>
 
           <section aria-labelledby="about-who-we-are">
-            <h2 id="about-who-we-are">Who We Are</h2>
+            <h2 id="about-who-we-are">Who Runs This Site</h2>
 
             <p>
-              Whisper of the House was founded in 2025 by an independent PC
-              game enthusiast and game content creator. The website originally
-              started as a dedicated guide site for the game{" "}
-              <em>Whisper of the House</em>, then gradually expanded into a
-              broader guide website covering multiple PC and Steam titles.
+              I’m <strong>CausalZap</strong>, the founder and editor of Whisper
+              of the House. I started the site in 2025 to help players solve
+              puzzles in <em>Whisper of the House</em>. Today I cover a wider
+              range of PC games, from indie adventures to strategy and survival
+              games.
             </p>
 
             <p>
-              Today, we cover indie games, strategy games, survival games,
-              puzzle games, adventure games, simulation games, and other
-              player-focused PC titles. Our goal is to help players find clear,
-              practical, and easy-to-follow information when they are stuck,
-              exploring a new game, comparing options, or looking for useful
-              gaming resources.
+              I develop independent games and have worked in data analysis
+              across gaming, advertising, finance, and e-commerce. That
+              background shapes the guides and tools I build. When two upgrades
+              look equally useful, for example, I want to know what each one
+              costs, when it unlocks, and how long it takes to pay off.
             </p>
           </section>
 
           <section aria-labelledby="about-what-we-publish">
             <h2 id="about-what-we-publish">What We Publish</h2>
 
-            <p>Our coverage includes:</p>
+            <p>Here’s what you can find on the site.</p>
 
             <ul>
               <li>Game walkthroughs and progression guides</li>
@@ -65,24 +64,24 @@ const AboutPage = () => {
             <h2 id="about-editorial-approach">Our Editorial Approach</h2>
 
             <p>
-              We aim to create useful, readable, and accurate content for
-              players. Our guides may draw from gameplay experience, editorial
-              research, official game pages, developer announcements, patch
-              notes, publicly available information, and community knowledge.
+              Depending on the game, I draw on my own play, recorded
+              playthroughs, developer announcements, patch notes, and player
+              reports. I use AI tools to organize research and help draft
+              guides. I take responsibility for editorial decisions and
+              corrections.
             </p>
 
             <p>
-              Whenever possible, we focus on practical details that help
-              players solve a specific problem, understand a game system,
-              complete a route, compare options, or make a more informed
-              decision.
+              For a puzzle with a changing layout, a screenshot can show one
+              solution. The guide should also explain how to recognize the
+              pattern and solve the version on your screen.
             </p>
 
             <p>
-              Games can change through updates, balance adjustments, new
-              releases, and publisher decisions. We do our best to keep
-              important pages current, but some details may change after
-              publication.
+              Updates can change item locations, puzzle layouts, and quest
+              requirements. If a step no longer works, please include the guide
+              link, your game version, and what you saw when you{" "}
+              <a href="#about-contact" className="about-link">get in touch</a>.
             </p>
 
             <div className="igdb-credit">
@@ -94,22 +93,12 @@ const AboutPage = () => {
           </section>
 
           <section aria-labelledby="about-name">
-            <h2 id="about-name">
-              Why the Website Is Called Whisper of the House
-            </h2>
+            <h2 id="about-name">Why We Kept the Name</h2>
 
             <p>
-              The website name comes from our original focus on the game{" "}
-              <em>Whisper of the House</em>. As the site grew, we kept the name
-              as our publishing brand while expanding into a wider independent
-              PC and Steam game guide website.
-            </p>
-
-            <p>
-              Because of this history, some older pages may still focus on{" "}
-              <em>Whisper of the House</em>, while newer pages cover other
-              games. Our current direction is broader: independent PC and Steam
-              game guides for players looking for practical help.
+              The site takes its name from the first game I covered. I kept
+              the name as the collection grew so players who knew the original
+              guides could still find them here.
             </p>
           </section>
 
