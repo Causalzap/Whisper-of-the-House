@@ -1431,6 +1431,12 @@ const paths = [
 '/exodus/combat-guide',
 '/exodus/kay-locations',
 
+'/frostpunk-2-the-surge',
+'/frostpunk-2-the-surge/tesla-generator',
+'/frostpunk-2-the-surge/cave-diggers',
+'/frostpunk-2-the-surge/whiteout',
+'/frostpunk-2-the-surge/endings',
+
 ] as const;
 
 type SitemapPath = (typeof paths)[number];
@@ -1438,6 +1444,12 @@ type SitemapPath = (typeof paths)[number];
 // Add a date only after a page receives a meaningful content update.
 // Do not use new Date() here: that would mark every deployment as a page update.
 const lastModifiedByPath: Partial<Record<SitemapPath, string>> = {
+  '/frostpunk-2-the-surge': '2026-12-15',
+  '/frostpunk-2-the-surge/tesla-generator': '2026-12-15',
+  '/frostpunk-2-the-surge/cave-diggers': '2026-12-15',
+  '/frostpunk-2-the-surge/whiteout': '2026-12-15',
+  '/frostpunk-2-the-surge/endings': '2026-12-15',
+  
   '/exodus': '2026-12-12',
   '/exodus/choices': '2026-12-12',
   '/exodus/combat-guide': '2026-12-12',

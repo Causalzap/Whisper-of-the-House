@@ -130,7 +130,222 @@ export type GuideCluster = HomeImageFields & {
 };
 
 export const guideClusters: GuideCluster[] = [
-
+  {
+    title: "Frostpunk 2: The Surge",
+    game: "Frostpunk 2: The Surge",
+    href: "/frostpunk-2-the-surge",
+    slug: "frostpunk-2-the-surge",
+    kind: "game",
+    status: "active",
+    accent: "cyan",
+    archiveCategory: "Strategy, simulation, puzzle & discovery",
+  
+    label:
+      "Walkthrough, Tesla Generator, Cave Diggers, Whiteouts & Endings",
+  
+    eyebrow:
+      "The Surge DLC — City Building, Electricity & Survival",
+  
+    hubStatus:
+      "3 Chapters + Tesla Generator + Power Grid + Cavediggers + Machine Research + Electric Dome + Titan Endings",
+  
+    description:
+      "Restore Tesla Valley, rebuild the Tesla Generator, rescue stranded passengers, recover punch cards, survive three Whiteouts, and prepare the Electric Dome or Titan for the final storm.",
+  
+    coverage: [
+      "Three-chapter walkthrough from Titan's arrival in Tesla Valley through shelter, resource production, Tesla Vault, passenger rescue and the Storm of the Century",
+  
+      "Tesla Generator reconstruction, Power Plant repairs, Copper, Charge, Heat, Tesla Mast connections, transmission limits and electrical Overcharges",
+  
+      "Coal, Oil and Steam generation, Universal Fuel Furnace, High Pressure Pumps, Wind Turbines, Batteries, Voltage Stabilizers, district electrification and automation",
+  
+      "Cavediggers research and training, Titan Wagons 4–6, underground excavation stages, failure recovery and Grinners rescue choices",
+  
+      "Tesla's House punch cards, additional Copper rewards, Machine Stage 1–3 progression and advanced electrical research",
+  
+      "Three Whiteouts, the optional 40,000 electricity stockpile objective, four Electric Dome Pillars, charging stages and upgrade requirements",
+  
+      "Grinners attacks, district protection, Force Overcharge, tunnel sealing and final storm survival",
+  
+      "Julius Holden, Nellie Monrogue, Highbrows, Rovers, Titan wagon restoration, electrical engine conversion, departure requirements and combined Dome and Titan outcomes",
+  
+      "Free Update 1.7.0 Tesla Generator Mode in Utopia Builder and the distinction between campaign and sandbox electricity systems",
+    ],
+  
+    image:
+      "/images/frostpunk-2-the-surge/electric-dome-pillar-locations.webp",
+    imageFit: "cover",
+    imagePosition: "center",
+    imagePadding: false,
+  
+    home: {
+      featuredHub: true,
+      featuredHubSpotlight: true,
+      featuredHubOrder: 108,
+      footerFeatured: true,
+    },
+  
+    pages: [
+      {
+        title:
+          "Frostpunk 2 The Surge Walkthrough & Guide",
+  
+        href: "/frostpunk-2-the-surge",
+        type: "Guide Hub",
+  
+        description:
+          "Follow Frostpunk 2 The Surge through all three chapters, rebuild the Tesla Generator, find punch cards, survive Whiteouts and prepare the Dome or Titan.",
+  
+        image:
+          "/images/frostpunk-2-the-surge/electric-dome-pillar-locations.webp",
+        imageFit: "cover",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          spotlightMeta:
+            "Three chapters, Tesla Valley, stranded wagons, Tesla Vault, Machine research, Whiteouts, Electric Dome, Titan and final choices",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 1,
+        },
+      },
+  
+      {
+        title:
+          "Frostpunk 2 Tesla Generator & Power Grid Guide",
+  
+        href: "/frostpunk-2-the-surge/tesla-generator",
+        type: "Systems",
+  
+        description:
+          "Rebuild the Tesla Generator, connect your power grid, fix mast overloads, and use wind turbines, batteries and district electrification in Frostpunk 2.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/frostpunk-2-the-surge/tesla-mast-load-overlay.webp",
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 659,
+  
+          spotlightMeta:
+            "Tesla Generator reconstruction, Power Plants, Copper, Charge, Tesla Masts, Overcharges, Wind Turbines, Batteries and district electrification",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 2,
+        },
+      },
+  
+      {
+        title:
+          "Frostpunk 2 The Surge Cave Diggers & Punch Cards Guide",
+  
+        href: "/frostpunk-2-the-surge/cave-diggers",
+        type: "Guide",
+  
+        description:
+          "Train Cavediggers, rescue Titan's missing passengers, explore digging sites, and recover punch cards to unlock the Machine's advanced research.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/frostpunk-2-the-surge/tesla-house-digging-site.webp",
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 658,
+  
+          spotlightMeta:
+            "Cavediggers training, Titan Wagons 4–6, Grinners rescue choices, Tesla's House, excavation risks, Punch Cards and Machine Stage 1–3",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 3,
+        },
+      },
+  
+      {
+        title:
+          "Frostpunk 2 The Surge Whiteout & Electric Dome Guide",
+  
+        href: "/frostpunk-2-the-surge/whiteout",
+        type: "Guide",
+  
+        description:
+          "Prepare for the three Whiteouts, harness wind power, build and charge the Electric Dome, and repel the Grinners in Frostpunk 2 The Surge.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/frostpunk-2-the-surge/dome-pillar-charging-stage.webp",
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 657,
+  
+          spotlightMeta:
+            "Three Whiteouts, 40,000 optional electricity objective, four Dome Pillars, charging upgrades, Storm of the Century and Force Overcharge",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 4,
+        },
+      },
+  
+      {
+        title:
+          "Frostpunk 2 The Surge Endings & Choices",
+  
+        href: "/frostpunk-2-the-surge/endings",
+        type: "Endings",
+  
+        description:
+          "Compare Dome and Titan endings, prepare both projects, understand key choices, and meet the Titan's departure requirements in Frostpunk 2 The Surge.",
+  
+        date: "Updated recently",
+  
+        image:
+          "/images/frostpunk-2-the-surge/titan-wagon-restoration.webp",
+        imageFit: "contain",
+        imagePosition: "center",
+        imagePadding: false,
+  
+        home: {
+          latest: true,
+          latestFeatured: true,
+          latestOrder: 656,
+  
+          spotlightMeta:
+            "Julius Holden, Nellie Monrogue, Titan wagon restoration, electrical engine conversion, Dome or Titan, both projects, departure supplies and Conductor choices",
+        },
+  
+        archive: {
+          showInCollections: true,
+          order: 5,
+        },
+      },
+    ],
+  },
   {
     title: "EXODUS",
     game: "EXODUS",
