@@ -50,7 +50,7 @@ const jsonLd = {
       description:
         "This is the main The Occultist guide hub, covering Medallions, Altars, Codex Lumina fragments, key puzzle solutions, Redler Manor progression, and ending explained.",
       image: [
-        `${siteUrl}/images/the-occultist/redler-manor/codex-fragment-clock-room.webp`,
+        `${siteUrl}/images/the-occultist/redler-manor/codex-lumina-fragments/codex-fragment-1-clock-room-overview.webp`,
         `${siteUrl}/images/the-occultist/puzzles/planetarium-star-moon-panel.webp`,
         `${siteUrl}/images/the-occultist/altars/altar-07-redler-manor-music-room.webp`,
       ],

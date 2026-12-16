@@ -8,8 +8,7 @@ const siteUrl = "https://www.whisperofthehouse.com";
 const pageUrl = `${siteUrl}/solarpunk/airship-guide`;
 
 const imageUrls = [
-`${siteUrl}/images/solarpunk/solarpunk-crashed-airship-component-west-cliff.webp`,
-`${siteUrl}/images/solarpunk/solarpunk-stairs-to-crashed-airship.webp`,
+`${siteUrl}/images/solarpunk/solarpunk-crashed-airship-component-wreck.webp`,
 `${siteUrl}/images/solarpunk/solarpunk-first-airship-dock-build.webp`,
 `${siteUrl}/images/solarpunk/solarpunk-first-airship-build-materials.webp`,
 `${siteUrl}/images/solarpunk/solarpunk-airship-controls-first-flight.webp`,
@@ -90,8 +89,8 @@ type: "article",
 images: [
 {
 url: imageUrls[0],
-width: 1600,
-height: 900,
+width: 1368,
+height: 826,
 alt: "Solarpunk crashed airship component on the west-side cliff of the starter island.",
 },
 ],

@@ -11,7 +11,7 @@ const hubUrl = `${siteUrl}/big-walk`;
 const pageUrl = `${hubUrl}/peg-puzzle`;
 
 const imageUrls = [
-  `${siteUrl}/images/big-walk/big-walk-peg-puzzle-partial-layout.webp`,
+  `${siteUrl}/images/big-walk/big-walk-peg-puzzle-board.webp`,
   `${siteUrl}/images/big-walk/big-walk-peg-puzzle-landscape-clues.webp`,
   `${siteUrl}/images/big-walk/big-walk-peg-puzzle-bridge-pieces.webp`,
   `${siteUrl}/images/big-walk/big-walk-peg-puzzle-last-piece-rocks.webp`,

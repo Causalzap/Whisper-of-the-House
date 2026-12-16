@@ -20,7 +20,7 @@ export const blogArticlesMeta: BlogArticleMeta[] = [
      "category": "Game Guide",
      "readTime": "8 min",
      "publishedAt": "2025-12-05",
-     "imageUrl": "/assets/img/winter-burrow-guide-cover.jpg",
+     "imageUrl": "/images/winter-burrow/winter-burrow-guide-cover.jpg",
   },
   {
     id: '2',
@@ -30,7 +30,7 @@ export const blogArticlesMeta: BlogArticleMeta[] = [
     "category": "Game Guide",
     "readTime": "10 min",
     "publishedAt": "2025-12-06",
-    "imageUrl": "/assets/img/winter-burrow-owl-chase-guide-cover.jpg",
+    "imageUrl": "/images/winter-burrow/winter-burrow-owl-chase-guide-cover.jpg",
   },
   {
     id: '3',
@@ -40,7 +40,7 @@ export const blogArticlesMeta: BlogArticleMeta[] = [
     "category": "Game Guide",
     "readTime": "12 min",
     "publishedAt": "2025-12-07",
-    "imageUrl": "/assets/img/winter-burrow-gnawtusk-guide-cover.jpg",
+    "imageUrl": "/images/winter-burrow/winter-burrow-gnawtusk-guide-cover.jpg",
   },
   {
     id: '4',
@@ -50,7 +50,7 @@ export const blogArticlesMeta: BlogArticleMeta[] = [
     "category": "Game Guide",
     "readTime": "15 min",
     "publishedAt": "2025-12-08",
-    "imageUrl": "/assets/img/winter-burrow-bufo-request-part4-cover.jpg",
+    "imageUrl": "/images/winter-burrow/winter-burrow-bufo-request-part4-cover.jpg",
   },
   {
     id: '5',
@@ -60,6 +60,6 @@ export const blogArticlesMeta: BlogArticleMeta[] = [
     "category": "Game Guide",
     "readTime": "10 min",
     "publishedAt": "2025-12-09",
-    "imageUrl": "/assets/img/winter-burrow-finding-poliwog-cover.jpg",
+    "imageUrl": "/images/winter-burrow/winter-burrow-finding-poliwog-cover.jpg",
   }
 ];

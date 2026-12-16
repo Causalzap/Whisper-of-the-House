@@ -101,8 +101,8 @@ export const generateMetadata = (): Metadata => {
             url: articleContent.imageUrl.startsWith('http') 
               ? articleContent.imageUrl 
               : `${baseUrl}${articleContent.imageUrl}`,
-            width: 1200,
-            height: 630,
+            width: 1374,
+            height: 894,
             alt: articleContent.title,
           }
         ]

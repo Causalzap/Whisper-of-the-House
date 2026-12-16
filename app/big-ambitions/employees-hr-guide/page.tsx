@@ -16,7 +16,7 @@ const metadataDescription =
   "Hire and manage Big Ambitions 1.0 employees, handle demands and schedules, train staff, use HR Managers and Headhunters, and automate replacements.";
 
 const imageUrls = [
-  `${siteUrl}/images/big-ambitions/big-ambitions-employee-candidate-demands-office-phone.webp`,
+  `${siteUrl}/images/big-ambitions/big-ambitions-employee-demand-office-phone.webp`,
   `${siteUrl}/images/big-ambitions/big-ambitions-headhunter-recruitment-filters.webp`,
   `${siteUrl}/images/big-ambitions/big-ambitions-hr-manager-training-absence-plan.webp`,
   `${siteUrl}/images/big-ambitions/big-ambitions-headhunter-automatic-replacement.webp`,

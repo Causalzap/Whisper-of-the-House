@@ -54,7 +54,7 @@ const jsonLd = {
       description:
         "This Moomintroll Winter’s Warmth Great Winter Bonfire guide explains how to prepare the bonfire, collect 125 firewood, invite five guests, find the musician, help three winter beings, progress Little My and Sorry-oo, troubleshoot missing bonfire requirements, and finish cleanup before lighting the bonfire.",
       image: [
-        `${siteUrl}/images/moomintroll/great-winter-bonfire-site.webp`,
+        `${siteUrl}/images/moomintroll/great-winter-bonfire.webp`,
         `${siteUrl}/images/moomintroll/great-winter-bonfire-requirements.webp`,
         `${siteUrl}/images/moomintroll/firewood-collection.webp`,
         `${siteUrl}/images/moomintroll/musician-lunchbox.webp`,

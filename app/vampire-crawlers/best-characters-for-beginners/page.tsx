@@ -54,7 +54,7 @@ const jsonLd = {
         "Vampire Crawlers Best Characters for Beginners: Who to Unlock and Use First",
       description:
         "This Vampire Crawlers beginner character guide explains which crawlers are best for new players, why some rankings disagree, how combo colors affect character choice, which unlock order is best, and which beginner party setups work best.",
-      image: [`${siteUrl}/images/vampire-crawlers/all-characters-roster.png`],
+      image: [new URL("/images/vampire-crawlers/all-characters-roster.png", siteUrl).href],
       inLanguage: "en",
       dateModified: "2026-04-23",
       about: [

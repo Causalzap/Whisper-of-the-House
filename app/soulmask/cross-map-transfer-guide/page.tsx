@@ -56,9 +56,8 @@ const jsonLd = {
       description:
         "This guide explains how Cross-Map transfer works in Soulmask 1.0, including single-player save inheritance, private and official server transfer, what carries over, and which systems are map-locked.",
       image: [
-        `${siteUrl}/images/soulmask/save-inheritance-map-select.webp`,
-        `${siteUrl}/images/soulmask/sea-stargate-cross-server-portal.webp`,
-        `${siteUrl}/images/soulmask/portal-transfer-with-followers.webp`,
+        `${siteUrl}/images/soulmask/starter-ship-early-setup.webp`,
+        `${siteUrl}/images/soulmask/first-recruit-and-scout-route.webp`,
       ],
       inLanguage: "en",
       dateModified: "2026-04-11",

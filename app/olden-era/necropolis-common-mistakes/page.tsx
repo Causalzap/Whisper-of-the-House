@@ -55,7 +55,7 @@ const jsonLd = {
       description:
         "This Heroes of Might and Magic: Olden Era Necropolis mistakes guide explains why Necropolis starts fail, how to fix delayed Skeleton Archer timing, when to skip bad fights, why rushing Vampires or Liches can backfire, how to use Focus and Law Points correctly, and why Necromancy does not refund bad trades.",
       image: [
-        `${siteUrl}/images/olden-era/olden-era-necropolis-common-mistakes-skeleton-archers.webp`,
+        `${siteUrl}/images/olden-era/olden-era-necropolis-skeletal-archers.webp`,
         `${siteUrl}/images/olden-era/olden-era-necropolis-common-mistakes-starting-skeletons.webp`,
         `${siteUrl}/images/olden-era/olden-era-necropolis-common-mistakes-lethal-battle.webp`,
         `${siteUrl}/images/olden-era/olden-era-necropolis-common-mistakes-vampires-liches.webp`,

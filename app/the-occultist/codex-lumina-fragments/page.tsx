@@ -55,9 +55,9 @@ const jsonLd = {
       description:
         "This guide explains where to find all four Codex Lumina fragments in The Occultist, how the Redler Manor page sequence works, and what the completed Codex reveals about the ritual.",
       image: [
-        `${siteUrl}/images/the-occultist/redler-manor/codex-fragment-clock-room.webp`,
-        `${siteUrl}/images/the-occultist/redler-manor/gabriel-childhood-room.webp`,
-        `${siteUrl}/images/the-occultist/redler-manor/codex-fragment-star-moon-room.webp`,
+        `${siteUrl}/images/the-occultist/redler-manor/codex-lumina-fragments/codex-fragment-1-clock-room-overview.webp`,
+        `${siteUrl}/images/the-occultist/redler-manor/codex-lumina-fragments/codex-fragment-2-gabriel-room-entrance.webp`,
+        `${siteUrl}/images/the-occultist/redler-manor/codex-lumina-fragments/codex-fragment-4-star-moon-puzzle-overview.webp`,
       ],
       inLanguage: "en",
       dateModified: "2026-04-09",

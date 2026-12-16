@@ -9,9 +9,6 @@ const pageUrl = `${siteUrl}/house-flipper-remastered-collection/money-guide`;
 
 const imageUrls = [
   `${siteUrl}/images/house-flipper-remastered-collection/house-flipper-remastered-collection-oceanside-villa-dolan-trusk-sale.webp`,
-  `${siteUrl}/images/house-flipper-remastered-collection/house-flipper-remastered-collection-oceanside-villa-buyer-offers.webp`,
-  `${siteUrl}/images/house-flipper-remastered-collection/house-flipper-remastered-collection-oceanside-villa-office-setup.webp`,
-  `${siteUrl}/images/house-flipper-remastered-collection/house-flipper-remastered-collection-oceanside-villa-profit-summary.webp`,
 ];
 
 const toc = [

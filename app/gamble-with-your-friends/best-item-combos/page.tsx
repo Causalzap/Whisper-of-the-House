@@ -57,7 +57,6 @@ const jsonLd = {
       image: [
         `${siteUrl}/images/gamble-with-your-friends/gamble-with-your-friends-taser-golden-chip-combo.webp`,
         `${siteUrl}/images/gamble-with-your-friends/gamble-with-your-friends-prevent-loss-slots.webp`,
-        `${siteUrl}/images/gamble-with-your-friends/gamble-with-your-friends-microphone-profit-combo.webp`,
         `${siteUrl}/images/gamble-with-your-friends/gamble-with-your-friends-drink-insurance-craps.webp`,
         `${siteUrl}/images/gamble-with-your-friends/gamble-with-your-friends-time-machine-crash.webp`,
         `${siteUrl}/images/gamble-with-your-friends/gamble-with-your-friends-item-quota-gun-price.webp`,

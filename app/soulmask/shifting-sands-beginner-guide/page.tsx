@@ -56,9 +56,9 @@ const jsonLd = {
       description:
         "This guide explains the best beginner route for Soulmask: Shifting Sands, including your first mobility unlock, starter ship setup, first recruit, scout route, ore priorities, early Sobec attempts, and when to build a real bonfire base.",
       image: [
-        `${siteUrl}/images/soulmask/shifting-sands/beginner/celestial-wings-and-starter-ship.webp`,
-        `${siteUrl}/images/soulmask/shifting-sands/beginner/first-recruit-and-scout-route.webp`,
-        `${siteUrl}/images/soulmask/shifting-sands/beginner/bonfire-base-transition.webp`,
+        `${siteUrl}/images/soulmask/celestial-wings-and-starter-ship.webp`,
+        `${siteUrl}/images/soulmask/first-recruit-and-scout-route.webp`,
+        `${siteUrl}/images/soulmask/bonfire-base-transition.webp`,
       ],
       inLanguage: "en",
       dateModified: "2026-04-11",

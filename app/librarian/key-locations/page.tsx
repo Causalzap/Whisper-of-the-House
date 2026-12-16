@@ -62,7 +62,6 @@ const jsonLd = {
         `${siteUrl}/images/librarian/librarian-emerald-club-key-bench.webp`,
         `${siteUrl}/images/librarian/librarian-sprint-unlock-note.webp`,
         `${siteUrl}/images/librarian/librarian-azure-star-key-bookshelf.webp`,
-        `${siteUrl}/images/librarian/librarian-carry-capacity-15-books.webp`,
       ],
       inLanguage: "en",
       datePublished: "2026-05-05",

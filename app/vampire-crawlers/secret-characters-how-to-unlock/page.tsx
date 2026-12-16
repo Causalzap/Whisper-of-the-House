@@ -56,7 +56,7 @@ const jsonLd = {
       description:
         "This Vampire Crawlers secret characters guide explains what counts as a hidden character, which secret-style unlocks are currently being tracked, how Leda The Dealer and MissingN0 work, why Red Death needs more caution, and how The Trickster fits into the hidden challenge layer.",
       image: [
-        `${siteUrl}/images/vampire-crawlers/all-characters-roster.png`,
+        new URL("/images/vampire-crawlers/all-characters-roster.png", siteUrl).href,
       ],
       inLanguage: "en",
       dateModified: "2026-04-23",

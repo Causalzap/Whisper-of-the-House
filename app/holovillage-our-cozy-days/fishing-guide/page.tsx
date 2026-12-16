@@ -56,7 +56,7 @@ const jsonLd = {
       description:
         "This holoVillage: Our Cozy Days fishing guide explains how to unlock fishing, where fishing spots work, how to catch carp and koi, how bait and line snapping work, what Fisher Rank 2 unlocks, and how to progress toward Freshwater Crab.",
       image: [
-        `${siteUrl}/images/holovillage-our-cozy-days/fishing-guide.png`,
+        `${siteUrl}/images/holovillage-our-cozy-days/fishing-guide.webp`,
       ],
       inLanguage: "en",
       dateModified: "2026-04-24",

@@ -6,7 +6,7 @@ export const articleContent = {
   "category": "Game Guide",
   "readTime": "12 min",
   "publishedAt": "2025-12-17",
-  "imageUrl": "/assets/img/yes-im-alone-ultimate-guide-cover.jpg",
+  "imageUrl": "/images/yes-i-am-alone/yes-im-alone-are-you-alone-choice-yes.webp",
   "content": `
 ## Core Design Philosophy (Critical to All Endings)
 Before any step-by-step guidance, it is essential to understand the game’s foundational rules:

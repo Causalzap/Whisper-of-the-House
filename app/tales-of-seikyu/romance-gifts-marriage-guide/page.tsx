@@ -9,11 +9,10 @@ const pageUrl = `${siteUrl}/tales-of-seikyu/romance-gifts-marriage-guide`;
 
 const imageUrls = [
   `${siteUrl}/images/tales-of-seikyu/tales-of-seikyu-affinity-card-glow.webp`,
-  `${siteUrl}/images/tales-of-seikyu/tales-of-seikyu-mushashi-birthday-gift.webp`,
+  `${siteUrl}/images/tales-of-seikyu/tales-of-seikyu-musashi-birthday-event.webp`,
   `${siteUrl}/images/tales-of-seikyu/tales-of-seikyu-can-hug-interaction.webp`,
   `${siteUrl}/images/tales-of-seikyu/tales-of-seikyu-kincho-date-event.webp`,
   `${siteUrl}/images/tales-of-seikyu/tales-of-seikyu-mika-hot-springs-heart-event.webp`,
-  `${siteUrl}/images/tales-of-seikyu/tales-of-seikyu-yuki-permanent-relationship-decision.webp`,
   `${siteUrl}/images/tales-of-seikyu/tales-of-seikyu-wedding-attire-ama-shop.webp`,
   `${siteUrl}/images/tales-of-seikyu/tales-of-seikyu-leon-miss-ama-fishing-rod.webp`,
 ];

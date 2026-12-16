@@ -6,7 +6,7 @@ export const articleContent = {
   "category": "Game Guide",
   "readTime": "12 min",
   "publishedAt": "2025-12-07",
-  "imageUrl": "/assets/img/winter-burrow-gnawtusk-guide-cover.jpg",
+  "imageUrl": "/images/winter-burrow/winter-burrow-gnawtusk-guide-cover.jpg",
   "content": `
 Survival relies on proper Warmth management, upgraded digging tools, and reliable light sources for darker areas deeper within the forest.
 

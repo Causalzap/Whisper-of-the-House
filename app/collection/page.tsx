@@ -16,9 +16,9 @@ export const metadata: Metadata = {
     url: 'https://www.whisperofthehouse.com/collection',
     images: [
       {
-        url: '/images/og-collection.jpg',
-        width: 1200,
-        height: 630,
+        url: '/images/whisper-house-flower-shop-decor.jpg',
+        width: 1024,
+        height: 576,
         alt: 'Whisper of the House Collection',
       },
     ],

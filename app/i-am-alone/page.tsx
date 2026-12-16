@@ -7,7 +7,7 @@ const YesIAmAloneData = {
   hero: {
     title: "YES, I'M ALONE. Survival Horror Guide: All Endings & Walkthrough",
     subtitle: "Facing the stranger lurking outside your door — can you survive when trust itself becomes deadly in this psychological thriller?",
-    imageUrl: "/images/yes-i-am-alone-hero.jpg"
+    imageUrl: "/images/yes-i-am-alone/yes-im-alone-visitor-scratching-door.webp"
   },
   intro: [
     "YES, I'M ALONE. is a psychological survival visual novel that places players in a relentless atmosphere of paranoia, isolation, and moral uncertainty. Instead of relying on cheap jump scares, the game builds tension through distrust and fragmented information.",
@@ -116,8 +116,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: `${BASE_URL}${YesIAmAloneData.hero.imageUrl}`,
-        width: 1200, 
-        height: 630, 
+        width: 1200,
+        height: 876,
         alt: "YES, I'M ALONE. Game Guide"
       }
     ],

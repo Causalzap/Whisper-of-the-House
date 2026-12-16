@@ -55,7 +55,7 @@ const jsonLd = {
         "This GRIME II guide explains the best early weapons to use first, why Maul Axe is the safest early choice, and when it makes sense to respec into something else.",
       image: [
         `${siteUrl}/images/grime-2/best-early-weapons/maul-axe.webp`,
-        `${siteUrl}/images/grime-2/best-early-weapons/growth-screen.webp`,
+        `${siteUrl}/images/grime-2/best-early-weapons/trait-tree.webp`,
         `${siteUrl}/images/grime-2/best-early-weapons/knifehand.webp`,
         `${siteUrl}/images/grime-2/best-early-weapons/throwing-thumbs.webp`,
       ],

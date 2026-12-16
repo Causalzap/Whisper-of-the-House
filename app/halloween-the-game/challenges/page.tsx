@@ -280,10 +280,6 @@ const jsonLd = {
       "@id": `${siteUrl}#organization`,
       name: "Whisper of the House",
       url: siteUrl,
-      logo: {
-        "@type": "ImageObject",
-        url: `${siteUrl}/logo.png`,
-      },
     },
 
     {

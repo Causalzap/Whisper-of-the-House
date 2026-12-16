@@ -64,7 +64,7 @@ const jsonLd = {
         `${siteUrl}/images/olden-era/olden-era-necropolis-arcane-dust-upgrade.webp`,
         `${siteUrl}/images/olden-era/olden-era-necropolis-lethal-battle.webp`,
         `${siteUrl}/images/olden-era/olden-era-necropolis-week-1-recovery.webp`,
-        `${siteUrl}/images/olden-era/olden-era-necropolis-creature-growth.webp`,
+        `${siteUrl}/images/olden-era/olden-era-best-buildings-first-creature-growth-week-end.webp`,
       ],
       inLanguage: "en",
       datePublished: "2026-05-01",

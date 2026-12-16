@@ -56,9 +56,9 @@ const jsonLd = {
       description:
         "This full I Am Jesus Christ walkthrough covers the Revelation opening, John the Baptist, the Gate Puzzle, the Wilderness Satan fight, Wedding at Cana, apostle recruitment, the 20,000 followers requirement, the Last Supper, Gethsemane, Pilate, Barabbas, crucifixion, resurrection, and ascension.",
       image: [
-        `${siteUrl}/images/i-am-jesus-christ/walkthrough/john-gate-puzzle.webp`,
-        `${siteUrl}/images/i-am-jesus-christ/walkthrough/wilderness-satan.webp`,
-        `${siteUrl}/images/i-am-jesus-christ/walkthrough/crucifixion-ending.webp`,
+        `${siteUrl}/images/i-am-jesus-christ/john-gate-puzzle.webp`,
+        `${siteUrl}/images/i-am-jesus-christ/wilderness-satan.webp`,
+        `${siteUrl}/images/i-am-jesus-christ/crucifixion-ending.webp`,
       ],
       inLanguage: "en",
       dateModified: "2026-04-07",

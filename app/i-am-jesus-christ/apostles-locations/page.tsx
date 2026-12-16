@@ -56,9 +56,9 @@ const jsonLd = {
       description:
         "This I Am Jesus Christ apostles guide covers first encounter zones, recruitment triggers, missable routes, best order, and the fastest follower-friendly setup for midgame progression.",
       image: [
-        `${siteUrl}/images/i-am-jesus-christ/walkthrough/gather-apostles.webp`,
-        `${siteUrl}/images/i-am-jesus-christ/walkthrough/thomas-riddles.webp`,
-        `${siteUrl}/images/i-am-jesus-christ/walkthrough/20k-followers-gate.webp`,
+        `${siteUrl}/images/i-am-jesus-christ/gather-apostles.webp`,
+        `${siteUrl}/images/i-am-jesus-christ/thomas-riddles.webp`,
+        `${siteUrl}/images/i-am-jesus-christ/20k-followers-gate.webp`,
       ],
       inLanguage: "en",
       dateModified: "2026-04-07",

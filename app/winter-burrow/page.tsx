@@ -7,7 +7,7 @@ const WinterBurrowData = {
   hero: {
     title: "【Winter Burrow】Cozy and Healing Forest Survival: Complete Guide and Review",
     subtitle: "Play as a returning mouse, rebuilding your childhood home in the frozen Nordic forest. Enjoy a peaceful and therapeutic light-survival adventure.",
-    imageUrl: "/images/winter-burrow-hero.jpg"
+    imageUrl: "/images/winter-burrow/winter-burrow-guide-cover.jpg"
   },
   intro: [
     "Winter Burrow is a cozy and healing forest survival game. Players take on the role of a mouse returning from the big city to its dilapidated childhood home deep within the frozen Nordic forest.",
@@ -186,8 +186,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: `${BASE_URL}${WinterBurrowData.hero.imageUrl}`,
-        width: 1200, 
-        height: 630, 
+        width: 1920,
+        height: 1080,
         alt: WinterBurrowData.hero.title
       }
     ],

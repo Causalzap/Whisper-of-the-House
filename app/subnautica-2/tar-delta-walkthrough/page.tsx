@@ -22,7 +22,7 @@ const jsonLdDescription =
 const imageUrls = [
   `${siteUrl}/images/subnautica-2/subnautica-2-tar-delta-surface-contact.webp`,
   `${siteUrl}/images/subnautica-2/subnautica-2-axom-shed-exterior.webp`,
-  `${siteUrl}/images/subnautica-2/subnautica-2-tar-delta-NOA-investigation.webp`,
+  `${siteUrl}/images/subnautica-2/subnautica-2-tar-delta-noa-investigation.webp`,
   `${siteUrl}/images/subnautica-2/subnautica-2-tar-delta-emt-tool-fragment.webp`,
   `${siteUrl}/images/subnautica-2/subnautica-2-tar-delta-emt-tool-recipe.webp`,
   `${siteUrl}/images/subnautica-2/subnautica-2-tar-delta-leviathan-harp.webp`,

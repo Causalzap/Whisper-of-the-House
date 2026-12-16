@@ -49,7 +49,7 @@ const jsonLd = {
         "A progression hub for Road to Vostok beginners, linking the most important early guides for Area 05 routing, trader timing, permadeath and stash logic, and shelter progression.",
       image: [
         `${siteUrl}/images/road-to-vostok/road-to-vostok-beginner-hub-cover.webp`,
-        `${siteUrl}/images/road-to-vostok/all-shelters-network-map.webp`,
+        `${siteUrl}/images/road-to-vostok/all-shelters-network-map-n.webp`,
         `${siteUrl}/images/road-to-vostok/road-to-vostok-zone-progression-map.webp`,
       ],
       inLanguage: "en",

@@ -9,7 +9,7 @@ const pageUrl = `${siteUrl}/the-last-caretaker/transposium-room-998-guide`;
 
 const imageUrls = [
   `${siteUrl}/images/the-last-caretaker/the-last-caretaker-transposium-camera-room-998.webp`,
-  `${siteUrl}/images/the-last-caretaker/the-last-caretaker-transposium-room-051-door.webp`,
+  `${siteUrl}/images/the-last-caretaker/the-last-caretaker-transposium-flooded-room-number.webp`,
 ];
 
 export const metadata: Metadata = {

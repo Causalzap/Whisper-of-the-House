@@ -16,9 +16,9 @@ export const metadata: Metadata = {
     url: 'https://whisperofthehouse.com/abnormal-points-collection',
     images: [
       {
-        url: '/images/og-abnormal-points.jpg',
-        width: 1200,
-        height: 630,
+        url: '/images/whisper-of-the-house-game-cover.webp',
+        width: 616,
+        height: 353,
         alt: 'Whisper of the House Abnormal Points Collection',
       },
     ],

@@ -15,7 +15,7 @@ const pageUrl =
 
 
 const imageUrls = [
-  `${siteUrl}/images/bombanana/bombanana-symbol-module.webp`,
+  `${siteUrl}/images/bombanana/bombanana-symbol-module-selector.webp`,
   `${siteUrl}/images/bombanana/bombanana-symbol-module-manual.webp`,
 ];
 
@@ -126,10 +126,10 @@ export const metadata: Metadata = {
           imageUrls[0],
 
         width:
-          1600,
+          550,
 
         height:
-          900,
+          598,
 
         alt:
           "BOMBANANA Symbol Module with selectable shapes and colored answer buttons.",

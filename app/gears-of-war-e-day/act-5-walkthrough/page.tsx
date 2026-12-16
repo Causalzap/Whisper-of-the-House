@@ -85,9 +85,9 @@ export const metadata: Metadata = {
     siteName: "Whisper of the House",
     images: [
       {
-        url: `${siteUrl}/images/gears-of-war-e-day/gears-e-day-train-facing-colona.webp`,
-        width: 1600,
-        height: 900,
+        url: `${siteUrl}/images/gears-of-war-e-day/gears-e-day-train-facing-kolona.webp`,
+        width: 1234,
+        height: 647,
         alt: "Gears of War E-Day Act 5 train route back toward Kalona",
       },
     ],
@@ -97,7 +97,7 @@ export const metadata: Metadata = {
     title: metadataTitle,
     description: metadataDescription,
     images: [
-      `${siteUrl}/images/gears-of-war-e-day/gears-e-day-train-facing-colona.webp`,
+      `${siteUrl}/images/gears-of-war-e-day/gears-e-day-train-facing-kolona.webp`,
     ],
   },
 };
@@ -161,7 +161,7 @@ export default function GearsEDayAct5WalkthroughPage() {
           name: "Gears of War: E-Day",
         },
         image: [
-          `${siteUrl}/images/gears-of-war-e-day/gears-e-day-train-facing-colona.webp`,
+          `${siteUrl}/images/gears-of-war-e-day/gears-e-day-train-facing-kolona.webp`,
           `${siteUrl}/images/gears-of-war-e-day/gears-e-day-resolute-three-valves.webp`,
           `${siteUrl}/images/gears-of-war-e-day/gears-e-day-resolute-third-valve-access-hatch.webp`,
           `${siteUrl}/images/gears-of-war-e-day/gears-e-day-paths-diverge-east-control-room.webp`,

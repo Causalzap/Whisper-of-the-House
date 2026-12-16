@@ -55,7 +55,7 @@ const jsonLd = {
       description:
         "This Vampire Crawlers all characters unlock guide explains how character unlocks work, where to find coffin characters, which boss and card-based unlocks matter, how the party system changes unlock priority, and which characters are best to unlock first.",
       image: [
-        `${siteUrl}/images/vampire-crawlers/all-characters-roster.webp`,
+        new URL("/images/vampire-crawlers/all-characters-roster.png", siteUrl).href,
         
       ],
       inLanguage: "en",

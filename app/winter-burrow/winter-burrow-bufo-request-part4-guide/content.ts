@@ -6,7 +6,7 @@ export const articleContent = {
   "category": "Game Guide",
   "readTime": "15 min",
   "publishedAt": "2025-12-08",
-  "imageUrl": "/assets/img/winter-burrow-bufo-request-part4-cover.jpg",
+  "imageUrl": "/images/winter-burrow/winter-burrow-bufo-request-part4-cover.jpg",
   "content": `
 
 Completing these steps opens Bufo's main mission to find his missing child, Poliwog, and introduces new side quests involving Moss. Resource control and base development structure the entire progression.

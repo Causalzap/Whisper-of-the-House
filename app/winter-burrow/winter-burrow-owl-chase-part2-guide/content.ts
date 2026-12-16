@@ -5,7 +5,7 @@ export const articleContent = {
   "category": "Game Guide",
   "readTime": "10 min",
   "publishedAt": "2025-12-06",
-  "imageUrl": "/assets/img/winter-burrow-owl-chase-guide-cover.jpg",
+  "imageUrl": "/images/winter-burrow/winter-burrow-owl-chase-guide-cover.jpg",
   "content": `
 The Owl Chase chapter introduces harsher temperatures, new NPC questlines, tool upgrades, and access to the challenging region known as Shadow Pines.
 

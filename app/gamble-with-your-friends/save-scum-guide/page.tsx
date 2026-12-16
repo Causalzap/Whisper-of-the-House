@@ -58,7 +58,6 @@ const jsonLd = {
         `${siteUrl}/images/gamble-with-your-friends/gamble-with-your-friends-rng-seed-change-shop.webp`,
         `${siteUrl}/images/gamble-with-your-friends/gamble-with-your-friends-crash-penguin-rng-games.webp`,
         `${siteUrl}/images/gamble-with-your-friends/gamble-with-your-friends-roulette-rng-outcome.webp`,
-        `${siteUrl}/images/gamble-with-your-friends/gamble-with-your-friends-autosave-wake-up.webp`,
         `${siteUrl}/images/gamble-with-your-friends/gamble-with-your-friends-all-in-rng-risk.webp`,
       ],
       inLanguage: "en",

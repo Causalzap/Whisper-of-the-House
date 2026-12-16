@@ -7,7 +7,7 @@ const RoutineData = {
   hero: {
     title: "█ ROUTINE: Analog Horror Mastery on a Derelict Moon",
     subtitle: "Survival in ROUTINE is not about fighting. It is about understanding a world that has already decided you are the anomaly.",
-    imageUrl: "/images/routine/lunar-base-hero.jpg"
+    imageUrl: "/images/routine/environmental-storytelling-screenshot.jpg"
   },
   intro: [
     "Set within an abandoned lunar base imagined through an 80s vision of the future, ROUTINE strips away every modern convenience. There are no icons to follow, no HUD to reassure you, and no system that exists outside the world itself.",
@@ -208,8 +208,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: `${BASE_URL}${RoutineData.hero.imageUrl}`,
-        width: 1200, 
-        height: 630, 
+        width: 1024,
+        height: 576,
         alt: "ROUTINE Tactical Interface Hub"
       }
     ],

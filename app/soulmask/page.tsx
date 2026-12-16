@@ -50,9 +50,9 @@ const jsonLd = {
       description:
         "This hub collects the most useful Soulmask: Shifting Sands guides, including the Beginner Guide, Cross-Map Transfer Guide, Airship Guide, and Tribesmen Guide.",
       image: [
-        `${siteUrl}/images/soulmask/shifting-sands/beginner/celestial-wings-and-starter-ship.webp`,
-        `${siteUrl}/images/soulmask/shifting-sands/airship/first-flight-upgrade.webp`,
-        `${siteUrl}/images/soulmask/shifting-sands/tribesmen/farm-manager-grainery-well.webp`,
+        `${siteUrl}/images/soulmask/celestial-wings-and-starter-ship.webp`,
+        `${siteUrl}/images/soulmask/first-flight-upgrade.webp`,
+        `${siteUrl}/images/soulmask/farm-manager-grainery-well.webp`,
       ],
       inLanguage: "en",
       dateModified: "2026-04-11",

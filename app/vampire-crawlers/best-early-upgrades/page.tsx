@@ -55,7 +55,7 @@ const jsonLd = {
         "Vampire Crawlers Best Early Upgrades: What to Buy First in the Power-Up Shop",
       description:
         "This Vampire Crawlers early upgrade guide explains which Power-Ups to buy first, including Reroll, Recovery, Might, Max Health, Duration, Greed, Cooldown, Magnet, Arcana, Floor Chicken timing, Bing Upgrade machines, and Blacksmith spending traps.",
-      image: [`${siteUrl}/images/vampire-crawlers/best-early-upgrades.png`],
+      image: [`${siteUrl}/images/vampire-crawlers/best-early-upgrades.webp`],
       inLanguage: "en",
       dateModified: "2026-04-24",
       about: [

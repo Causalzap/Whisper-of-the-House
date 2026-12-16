@@ -54,9 +54,9 @@ const jsonLd = {
       description:
         "This guide explains The Long Dark Episode 5 ending, including Wintermute, Dr. Atwood's reveal, Astrid's hardcase, the final broadcast, Mackenzie's sacrifice, and why the ending works as both resolution and cliffhanger.",
       image: [
-        `${siteUrl}/images/the-long-dark/episode-5/suzuki-radio-telescope.jpg`,
-        `${siteUrl}/images/the-long-dark/episode-5/cargo-ship.jpg`,
-        `${siteUrl}/images/the-long-dark/episode-5/perseverance-mills-arrival.jpg`,
+        `${siteUrl}/images/the-long-dark/episode-5/suzuki-radio-telescope.webp`,
+        `${siteUrl}/images/the-long-dark/episode-5/cargo-ship.webp`,
+        `${siteUrl}/images/the-long-dark/episode-5/perseverance-mills-arrival.webp`,
       ],
       inLanguage: "en",
       dateModified: "2026-04-05",

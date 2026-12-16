@@ -6,7 +6,7 @@ export const articleContent = {
   "category": "Game Guide",
   "readTime": "10 min",
   "publishedAt": "2025-12-09",
-  "imageUrl": "/assets/img/winter-burrow-finding-poliwog-cover.jpg",
+  "imageUrl": "/images/winter-burrow/winter-burrow-finding-poliwog-cover.jpg",
   "content": `
 This chapter features light survival challenges, cold-weather navigation, and new resource zones that expand mid-game exploration.
 

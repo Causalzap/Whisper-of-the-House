@@ -16,7 +16,7 @@ const pageUrl =
 
 const imageUrls = [
   `${siteUrl}/images/bombanana/bombanana-calculator-module-manual.webp`,
-  `${siteUrl}/images/bombanana/bombanana-calculator-red-led-after-result.webp`,
+  `${siteUrl}/images/bombanana/bombanana-calculator-red-led-keypad.webp`,
   `${siteUrl}/images/bombanana/bombanana-calculator-mistake-state.webp`,
 ];
 

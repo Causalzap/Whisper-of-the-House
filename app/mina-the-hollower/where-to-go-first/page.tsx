@@ -11,7 +11,7 @@ const imageUrls = [
 `${siteUrl}/images/mina-the-hollower/mina-the-hollower-tenebrous-times-newspaper.webp`,
 `${siteUrl}/images/mina-the-hollower/mina-the-hollower-drillhardt-map-purchase.webp`,
 `${siteUrl}/images/mina-the-hollower/mina-the-hollower-eastern-heath-route.webp`,
-`${siteUrl}/images/mina-the-hollower/mina-the-hollower-crypt-red-carpet-room-marked.webp`,
+`${siteUrl}/images/mina-the-hollower/mina-the-hollower-crypt-red-carpet-room.webp`,
 `${siteUrl}/images/mina-the-hollower/mina-the-hollower-proto-spark-duke.webp`,
 ];
 

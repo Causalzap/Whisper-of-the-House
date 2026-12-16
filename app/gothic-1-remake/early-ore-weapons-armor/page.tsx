@@ -17,7 +17,7 @@ const imageUrls = [
 `${siteUrl}/images/gothic-1-remake/gothic-1-remake-drax-hunting-skills.webp`,
 `${siteUrl}/images/gothic-1-remake/gothic-1-remake-mining-ore-nuggets.webp`,
 `${siteUrl}/images/gothic-1-remake/gothic-1-remake-fisk-trader-gear.webp`,
-`${siteUrl}/images/gothic-1-remake/gothic-1-remake-whistlers-sword-fisk.webp`,
+`${siteUrl}/images/gothic-1-remake/gothic-1-remake-fisk-ornamented-sword.webp`,
 `${siteUrl}/images/gothic-1-remake/gothic-1-remake-graham-map.webp`,
 ];
 

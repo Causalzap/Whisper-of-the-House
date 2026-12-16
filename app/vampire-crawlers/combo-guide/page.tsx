@@ -55,7 +55,7 @@ const jsonLd = {
         "Vampire Crawlers Combo Guide: Mana Order, Wildcards, Gems, and Play All Explained",
       description:
         "This Vampire Crawlers combo guide explains how rising mana order works, when skipped numbers still count, how Wildcards and combo Gems change sequencing, why Sharp Mind matters, and when to avoid Play All.",
-      image: [`${siteUrl}/images/vampire-crawlers/combo-guide.png`],
+      image: [`${siteUrl}/images/vampire-crawlers/combo-guide.webp`],
       inLanguage: "en",
       dateModified: "2026-04-24",
       about: [

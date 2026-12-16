@@ -12,7 +12,7 @@ const pageUrl = `${siteUrl}/how-many-dudes`;
 
 const imageUrls = [
   `${siteUrl}/images/how-many-dudes/how-many-dudes-cyborg-samurai-assassin-franken-general-build.webp`,
-  `${siteUrl}/images/how-many-dudes/how-many-dudes-time-trigger-void-amethyst-shadowy-funnel.webp`,
+  `${siteUrl}/images/how-many-dudes/how-many-dudes-andon-cord-shadowy-funnel-time-sink.webp`,
   `${siteUrl}/images/how-many-dudes/how-many-dudes-five-gold-stars-unlock-tier-2.webp`,
 ];
 
