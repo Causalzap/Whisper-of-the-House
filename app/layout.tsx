@@ -32,7 +32,10 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const isProduction = process.env.NODE_ENV === "production";
+  // Public Pages previews must never send ad or analytics traffic.
+  const isPagesPreview =
+    process.env.CF_PAGES === "1" && process.env.CF_PAGES_BRANCH !== "main";
+  const isProduction = process.env.NODE_ENV === "production" && !isPagesPreview;
 
   return (
     <html lang="en">
@@ -65,7 +68,7 @@ export default function RootLayout({
         {children}
 
         {/* Google Analytics 4 */}
-        <GoogleAnalytics gaId="G-CKPEMMMTCR" />
+        {!isPagesPreview && <GoogleAnalytics gaId="G-CKPEMMMTCR" />}
       </body>
     </html>
   );
