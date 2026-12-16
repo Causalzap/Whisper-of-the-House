@@ -55,10 +55,6 @@ const jsonLd = {
         "Soulmask Cross-Map Transfer Guide: What Carries Over Between Cloud Mist Forest and Shifting Sands",
       description:
         "This guide explains how Cross-Map transfer works in Soulmask 1.0, including single-player save inheritance, private and official server transfer, what carries over, and which systems are map-locked.",
-      image: [
-        `${siteUrl}/images/soulmask/starter-ship-early-setup.webp`,
-        `${siteUrl}/images/soulmask/first-recruit-and-scout-route.webp`,
-      ],
       inLanguage: "en",
       dateModified: "2026-04-11",
       about: [

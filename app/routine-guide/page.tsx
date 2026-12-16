@@ -69,7 +69,7 @@ const RoutineData = {
         title: "Environmental Reading & Deduction",
         detail: "There are no waypoints. Progress depends on your ability to read: **Broadcast logs reference departments and locations**, **CRT terminals hint at system states and failures**, **Visual trails—damage, blood, displaced machinery—suggest past events**. The environment is your only map.",
         image: "/images/routine/environmental-storytelling-screenshot.jpg",
-        imageAlt: "ROUTINE environmental storytelling through logs, terminals, and visual clues"
+        imageAlt: "A dim green corridor with tiled walls, exposed pipes and a fluorescent light in ROUTINE."
       },
     ],
   },
@@ -210,7 +210,7 @@ export const metadata: Metadata = {
         url: `${BASE_URL}${RoutineData.hero.imageUrl}`,
         width: 1024,
         height: 576,
-        alt: "ROUTINE Tactical Interface Hub"
+        alt: "A dim green corridor with tiled walls, exposed pipes and a fluorescent light in ROUTINE."
       }
     ],
     type: 'website', // 从 article 改为 website，更符合工具属性

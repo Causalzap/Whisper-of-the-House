@@ -103,7 +103,7 @@ export const generateMetadata = (): Metadata => {
               : `${baseUrl}${articleContent.imageUrl}`,
             width: 1374,
             height: 894,
-            alt: articleContent.title,
+            alt: "The grinning Pale Guy asks if the player is alone in Yes, I’m Alone.",
           }
         ]
       }),

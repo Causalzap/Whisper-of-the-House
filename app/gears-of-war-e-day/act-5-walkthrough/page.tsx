@@ -88,7 +88,7 @@ export const metadata: Metadata = {
         url: `${siteUrl}/images/gears-of-war-e-day/gears-e-day-train-facing-kolona.webp`,
         width: 1234,
         height: 647,
-        alt: "Gears of War E-Day Act 5 train route back toward Kalona",
+        alt: "An armored soldier faces a train on a dark platform in Gears of War E-Day.",
       },
     ],
   },

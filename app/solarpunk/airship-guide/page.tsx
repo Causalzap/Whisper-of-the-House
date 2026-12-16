@@ -91,7 +91,7 @@ images: [
 url: imageUrls[0],
 width: 1368,
 height: 826,
-alt: "Solarpunk crashed airship component on the west-side cliff of the starter island.",
+alt: "Solarpunk airship wreck with a notification that the airship component was obtained.",
 },
 ],
 },

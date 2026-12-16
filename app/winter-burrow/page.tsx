@@ -188,7 +188,7 @@ export const metadata: Metadata = {
         url: `${BASE_URL}${WinterBurrowData.hero.imageUrl}`,
         width: 1920,
         height: 1080,
-        alt: WinterBurrowData.hero.title
+        alt: "A mouse approaches a stone marker in the snow during the owl chase in Winter Burrow."
       }
     ],
     type: 'article',

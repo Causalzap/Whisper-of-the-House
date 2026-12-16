@@ -1,5 +1,6 @@
 // Run at the repository root after the static export.
-import { readFileSync, readdirSync } from 'node:fs';
+import { imageGuard, inspectImages } from './image-guard.mjs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { parse } from 'parse5';
 
@@ -87,37 +88,13 @@ for (const slug of games) {
   }
 }
 
-// Use the case-sensitive export inventory even on case-insensitive filesystems.
-function checkImage(raw, path, source) {
-  if (typeof raw !== 'string' || !raw) return;
-  const url = internal(raw, path);
-  if (!url) return;
-  if (source === 'img') images++;
-  else metadataImages++;
-  if (!assets.has(decodeURIComponent(url.pathname))) {
-    errors.add(path + ' missing image ' + raw + ' (' + source + ')');
-  }
-}
-
-function checkSchemaImages(value, path, isImage = false) {
-  if (Array.isArray(value)) {
-    for (const item of value) checkSchemaImages(item, path, isImage);
-  } else if (value && typeof value === 'object') {
-    const imageObject = isImage || value['@type'] === 'ImageObject';
-    for (const [key, item] of Object.entries(value)) {
-      const image = ['image', 'thumbnailUrl', 'logo', 'primaryImageOfPage'].includes(key)
-        || (imageObject && ['url', 'contentUrl'].includes(key));
-      checkSchemaImages(item, path, image);
-    }
-  } else if (isImage) {
-    checkImage(value, path, 'JSON-LD');
-  }
+const guard = imageGuard(assets, errors);
+for (const asset of assets) {
+  if (/\.css$/i.test(asset)) guard.css(text(join('out', asset)), encodeURI(asset).replaceAll('#', '%23').replaceAll('?', '%3F'));
 }
 
 const anchors = [];
 let links = 0;
-let images = 0;
-let metadataImages = 0;
 function visit(node, page, path) {
   if (node.tagName) {
     const attrs = Object.fromEntries(node.attrs.map(a => [a.name, a.value]));
@@ -126,29 +103,7 @@ function visit(node, page, path) {
     if (node.tagName === 'link' && attrs.rel?.toLowerCase().split(/\s+/).includes('canonical')) {
       page.canonical.push(attrs.href);
     }
-    if (node.tagName === 'img') checkImage(attrs.src, path, 'img');
-    if (attrs.style) {
-      for (const match of attrs.style.matchAll(/url\(\s*['"]?([^'"()\s]+)['"]?\s*\)/gi)) {
-        checkImage(match[1], path, 'inline style');
-      }
-    }
-    if (node.tagName === 'meta') {
-      const key = attrs.property || attrs.name;
-      if (/^(?:og:image(?::(?:url|secure_url))?|twitter:image(?::src)?)$/i.test(key)) {
-        checkImage(attrs.content, path, key);
-      }
-    }
-    if (node.tagName === 'link' && attrs.as === 'image' && attrs.rel === 'preload') {
-      checkImage(attrs.href, path, 'preload');
-    }
-    if (node.tagName === 'script' && attrs.type === 'application/ld+json') {
-      const raw = node.childNodes.map(child => child.value).join('');
-      try {
-        checkSchemaImages(JSON.parse(raw), path);
-      } catch (error) {
-        errors.add(path + ' invalid JSON-LD: ' + error.message);
-      }
-    }
+    guard.element(node, attrs, path);
     if (['a', 'area'].includes(node.tagName) && attrs.href) {
       const url = internal(attrs.href, path);
       if (url) {
@@ -177,6 +132,11 @@ for (const [path, page] of pages) {
 for (const [path, dest, id] of anchors) {
   if (!pages.get(dest).ids.has(id)) errors.add(path + ' missing anchor ' + dest + '#' + id);
 }
-console.log({ html: pages.size, sitemap: sitemap.size, links, anchors: anchors.length, images, metadataImages, errors: errors.size });
+const proofFile = 'scripts/image-decodes.json';
+const refresh = process.argv.includes('--rebuild-image-proof');
+const result = await inspectImages('out', assets, guard.targets, errors,
+  JSON.parse(text('scripts/historical-image-formats.json')), refresh ? {} : JSON.parse(text(proofFile)));
+if (refresh && result.proof) writeFileSync(proofFile, JSON.stringify(result.proof, null, 2) + '\n');
+console.log({ html: pages.size, sitemap: sitemap.size, links, anchors: anchors.length, ...guard.stats, ...result.stats, errors: errors.size });
 for (const message of errors) console.error(message);
 if (errors.size) process.exitCode = 1;

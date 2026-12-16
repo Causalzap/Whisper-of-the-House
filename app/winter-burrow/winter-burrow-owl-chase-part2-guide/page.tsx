@@ -103,7 +103,7 @@ export const generateMetadata = (): Metadata => {
               : `${baseUrl}${articleContent.imageUrl}`,
             width: 1920,
             height: 1080,
-            alt: articleContent.title,
+            alt: "The mouse follows a trail through the snow while searching for a notebook in Winter Burrow.",
           }
         ]
       }),

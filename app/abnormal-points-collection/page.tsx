@@ -19,7 +19,7 @@ export const metadata: Metadata = {
         url: '/images/whisper-of-the-house-game-cover.webp',
         width: 616,
         height: 353,
-        alt: 'Whisper of the House Abnormal Points Collection',
+        alt: "Whisper of the House cover showing a mover with a box, a robot and cats by a piano.",
       },
     ],
   },

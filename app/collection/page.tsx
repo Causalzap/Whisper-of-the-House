@@ -19,7 +19,7 @@ export const metadata: Metadata = {
         url: '/images/whisper-house-flower-shop-decor.jpg',
         width: 1024,
         height: 576,
-        alt: 'Whisper of the House Collection',
+        alt: "Flower shop with a wooden staircase and shelves of potted plants in Whisper of the House.",
       },
     ],
   },

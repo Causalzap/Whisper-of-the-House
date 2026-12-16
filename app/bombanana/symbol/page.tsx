@@ -132,7 +132,7 @@ export const metadata: Metadata = {
           598,
 
         alt:
-          "BOMBANANA Symbol Module with selectable shapes and colored answer buttons.",
+          "BOMBANANA symbol selector with a hand pointing at the central dial beside three empty slots.",
       },
     ],
   },

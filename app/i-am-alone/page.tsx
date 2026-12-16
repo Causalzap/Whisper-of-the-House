@@ -118,7 +118,7 @@ export const metadata: Metadata = {
         url: `${BASE_URL}${YesIAmAloneData.hero.imageUrl}`,
         width: 1200,
         height: 876,
-        alt: "YES, I'M ALONE. Game Guide"
+        alt: "A closed door and a chair in a dark room during the Pale Guy encounter in Yes, I’m Alone."
       }
     ],
     type: 'article',
